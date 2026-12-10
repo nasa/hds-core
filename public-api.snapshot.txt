@@ -415,6 +415,13 @@ hds-type-classes
 .hds-btn-icon--utility
 .hds-btn-icon--xl
 .hds-btn-icon--xs
+.hds-btn-primary
+.hds-btn-primary--2xl
+.hds-btn-primary--external
+.hds-btn-primary--lg
+.hds-btn-primary--sm
+.hds-btn-primary--xl
+.hds-btn-primary--xs
 .hds-caption
 .hds-display-2xl
 .hds-display-xl
@@ -499,6 +506,7 @@ hds-type-classes
 .usa-legend--large
 .usa-link
 .usa-link--external
+.usa-link--internal
 .usa-list
 .usa-list--horizontal
 .usa-list--top-level
@@ -512,6 +520,8 @@ hds-type-classes
 .usa-pagination__next-page
 .usa-pagination__overflow
 .usa-pagination__previous-page
+.usa-pagination__simplified-btn
+.usa-pagination__simplified-text
 .usa-prose
 .usa-radio
 .usa-radio__input

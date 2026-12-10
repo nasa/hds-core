@@ -12,7 +12,7 @@ A button draws attention to important actions with a large selectable surface. H
 
 ### Primary Arrow
 
-Text + animated arrow circle for editorial CTA links in hero sections and content cards. The arrow direction auto-swaps for external links. No SVG markup needed — the arrow is rendered via CSS.
+Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary--external` to links that leave NASA, which swaps the arrow to the diagonal, and include `<span class="usa-sr-only"> (external)</span>` in the link text so screen reader users hear it too. No SVG markup needed — the arrow is rendered via CSS.
 
 <Canvas of={ButtonStories.PrimaryArrow} />
 
@@ -22,16 +22,28 @@ Six sizes are available, aligned with the icon button size scale for the circle 
 
 <Canvas of={ButtonStories.PrimaryArrowSizes} />
 
-| Size    | Class                    | Text | Circle | Use                      |
-| ------- | ------------------------ | ---- | ------ | ------------------------ |
-| XS      | `.hds-btn--primary--xs`  | 14px | 16px   | Compact UI, card footers |
-| Small   | `.hds-btn--primary--sm`  | 16px | 20px   | Inline, secondary CTAs   |
-| Default | _(no modifier)_          | 18px | 24px   | General purpose          |
-| Large   | `.hds-btn--primary--lg`  | 22px | 28px   | Section headers          |
-| XL      | `.hds-btn--primary--xl`  | 29px | 32px   | Hero sections            |
-| 2XL     | `.hds-btn--primary--2xl` | 36px | 36px   | Landing page hero        |
+| Size    | Class                   | Text | Circle | Use                      |
+| ------- | ----------------------- | ---- | ------ | ------------------------ |
+| XS      | `.hds-btn-primary--xs`  | 14px | 16px   | Compact UI, card footers |
+| Small   | `.hds-btn-primary--sm`  | 16px | 20px   | Inline, secondary CTAs   |
+| Default | _(no modifier)_         | 18px | 24px   | General purpose          |
+| Large   | `.hds-btn-primary--lg`  | 22px | 28px   | Section headers          |
+| XL      | `.hds-btn-primary--xl`  | 29px | 32px   | Hero sections            |
+| 2XL     | `.hds-btn-primary--2xl` | 36px | 36px   | Landing page hero        |
 
 <Note type="figma">The HDS Figma spec labels these sizes 14–36 by font size. HDS Core uses USWDS-style t-shirt naming (xs through 2xl) for consistency with the icon button size scale. Circle containers match the icon button sizes at each step.</Note>
+
+#### Renamed classes
+
+The primary arrow classes were renamed in v0.11.0 to follow the HDS [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming). The old names still work in v0.11 and are removed in v1.0.
+
+| Deprecated                                  | Use instead                  |
+| ------------------------------------------- | ---------------------------- |
+| `.hds-btn--primary`                         | `.hds-btn-primary`           |
+| `.hds-btn--primary--{xs,sm,lg,xl,2xl}`      | `.hds-btn-primary--{size}`   |
+| `.hds-btn--primary` + `.usa-link--external` | `.hds-btn-primary--external` |
+
+When you replace `.usa-link--external` on an arrow button, add `<span class="usa-sr-only"> (external)</span>` to the link text if it is not already there. The old combination picked up a screen reader label from the USWDS link styles; the new class does not.
 
 ### Call to Action (CTA)
 
@@ -101,7 +113,7 @@ For overlay buttons (semi-transparent on imagery), play buttons (audio/video), a
 
 ## When to use the button component
 
-- Use **Primary Arrow** (`.hds-btn--primary`) for editorial CTA links in hero sections and content cards.
+- Use **Primary Arrow** (`.hds-btn-primary`) for editorial CTA links in hero sections and content cards.
 - Use **Call to Action** (red, `.usa-button`) when the action **navigates the user away** — downloads, applications, key tasks.
 - Use **Secondary Filled** (blue, `.usa-button--secondary`) when the action **stays on the current page** — submit, filter, search.
 - Use **Outline** (`.usa-button--outline`) for lower-emphasis on-page actions.

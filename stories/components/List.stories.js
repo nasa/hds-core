@@ -104,6 +104,36 @@ export const LongOrdered = {
   render: () => list('ol', longItems, '', 'Extended findings'),
 };
 
+export const Horizontal = {
+  name: 'Horizontal',
+  tags: ['!dev'],
+  render: () =>
+    list(
+      'ul',
+      ['Artemis', 'Europa Clipper', 'Mars 2020', 'James Webb Space Telescope'],
+      'usa-list--horizontal',
+      'Missions',
+    ),
+};
+
+export const TopLevel = {
+  name: 'Top level only',
+  tags: ['!dev'],
+  render: () => `<ul class="usa-list usa-list--top-level" role="list" aria-label="Destinations">
+  <li role="listitem">The Moon
+    <ul class="usa-list" role="list">
+      <li role="listitem">Artemis II</li>
+    </ul>
+  </li>
+  <li role="listitem">Mars
+    <ul class="usa-list" role="list">
+      <li role="listitem">Perseverance</li>
+    </ul>
+  </li>
+  <li role="listitem">Jupiter</li>
+</ul>`,
+};
+
 // --- Palette accessibility tests ---
 
 export const PaletteA11y = {
