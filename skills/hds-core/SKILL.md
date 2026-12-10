@@ -48,11 +48,11 @@ These files ship with the package and match the installed version. The same page
 
 **2. If HDS documents no variant you need, use USWDS markup for that component.** `hds.min.css` contains every USWDS component, so USWDS markup renders and gets themed. Still read the HDS page first, because several components change USWDS behavior.
 
-**3. Never infer `hds-*` markup from USWDS patterns.** These have no USWDS equivalent: `.hds-blockquote`, `.hds-btn-primary`, `.hds-btn-icon`, `.hds-stat-lg`, `.hds-overline`, and the typography classes. If `references/` doesn't show it, check `class-inventory.md` before assuming it exists.
+**3. Never infer `hds-*` markup from USWDS patterns.** These have no USWDS equivalent: `.hds-blockquote`, `.hds-btn-primary-arrow`, `.hds-btn-icon`, `.hds-stat-lg`, `.hds-overline`, and the typography classes. If `references/` doesn't show it, check `class-inventory.md` before assuming it exists.
 
 **4. Invent markup only when nothing above covers it** — see "Writing new markup" below.
 
-Prefixes follow a rule (see Class prefixes), but which variants exist does not, so don't extrapolate. `.hds-btn-primary` exists but `.hds-btn-secondary` does not — the secondary button is `.usa-button--secondary`. Meanwhile `.hds-btn-icon--secondary` does exist. Check `references/class-inventory.md` rather than guessing.
+Prefixes follow a rule (see Class prefixes), but which variants exist does not, so don't extrapolate. `.hds-btn-primary-arrow` exists but `.hds-btn-secondary` does not — the secondary button is `.usa-button--secondary`. Meanwhile `.hds-btn-icon--secondary` does exist. Check `references/class-inventory.md` rather than guessing.
 
 ### What the class inventory does and does not list
 
@@ -98,7 +98,7 @@ Where the two disagree, HDS wins.
 
 Use at most one red button per visible section, and pair it with secondary or outline for the rest.
 
-`.hds-btn-primary` (Primary Arrow) is a third, separate thing: an editorial CTA link with an animated arrow, for hero sections and content cards. It is not part of the red/blue system and does not replace it. It only ever appears on an `<a>`; for a link that leaves NASA, add `.hds-btn-primary--external`, never `.usa-link--external`. When a hero needs a button whose color carries the away/on-page signal, use `.usa-button` or `.usa-button--secondary`, not the arrow link.
+`.hds-btn-primary-arrow` (Primary Arrow) is a third, separate thing: an editorial CTA link with an animated arrow, for hero sections and content cards. It is not part of the red/blue system and does not replace it. It only ever appears on an `<a>`; for a link that leaves NASA, add `.hds-btn-primary-arrow--external`, never `.usa-link--external`. When a hero needs a button whose color carries the away/on-page signal, use `.usa-button` or `.usa-button--secondary`, not the arrow link.
 
 ## Palettes
 
@@ -122,13 +122,13 @@ A dark background means a palette wrapper, not a hardcoded color. If contrast lo
 The prefix says which component a class belongs to:
 
 - `usa-*` belongs to a USWDS component, including the parts HDS adds to one. Those additions (`.usa-link--internal`, `.usa-list--horizontal`, `.usa-pagination__simplified-btn`) are not in the USWDS documentation; the inventory marks them `HDS-only, not in USWDS`.
-- `hds-*` is a whole HDS component with no USWDS equivalent (`.hds-blockquote`, `.hds-btn-icon`, `.hds-btn-primary`) or a utility that works on any element (`.hds-palette-dark`, `.hds-h2`).
+- `hds-*` is a whole HDS component with no USWDS equivalent (`.hds-blockquote`, `.hds-btn-icon`, `.hds-btn-primary-arrow`) or a utility that works on any element (`.hds-palette-dark`, `.hds-h2`).
 
 Components nest, and utilities go on any element. Parts never cross prefixes: no `hds-` modifier or element on a `usa-` component, and no `usa-` modifier on an `hds-` one.
 
 ```html
 <section class="usa-section hds-palette-dark">
-  <a class="hds-btn-primary hds-btn-primary--external" href="https://www.flickr.com/photos/nasa2explore/">
+  <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://www.flickr.com/photos/nasa2explore/">
     View on Flickr<span class="usa-sr-only"> (external)</span>
   </a>
 </section>
@@ -215,7 +215,7 @@ Card, modal, footer, banner, header, identifier, and nav ship with USWDS default
 When nothing in `references/` covers the case:
 
 1. Start from the closest documented example and extend it.
-2. Keep its semantic element. `.hds-btn-primary` only ever appears on `<a>`; `.usa-accordion__button` only on `<button>`. `class-inventory.md` records the element for every class a documented example uses.
+2. Keep its semantic element. `.hds-btn-primary-arrow` only ever appears on `<a>`; `.usa-accordion__button` only on `<button>`. `class-inventory.md` records the element for every class a documented example uses.
 3. Preserve every ARIA attribute from the source. They're there because the example is tested.
 4. Use existing classes. An invented `hds-*` class silently does nothing.
 5. For something genuinely new, write plain semantic HTML and style it in `@layer site`. Don't add classes to the `hds-` or `usa-` namespaces.

@@ -40,12 +40,12 @@ not error, it just will not style.
 | `.hds-blockquote__avatar` | `<img>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__description` | `<cite>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__name` | `<a>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md), [`foundations-typography`](./foundations-typography.md) |
-| `.hds-btn--primary` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary`; for external links, use `.hds-btn-primary--external` instead of `.usa-link--external` | — not in an example |
-| `.hds-btn--primary--2xl` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary--2xl` | — not in an example |
-| `.hds-btn--primary--lg` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary--lg` | — not in an example |
-| `.hds-btn--primary--sm` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary--sm` | — not in an example |
-| `.hds-btn--primary--xl` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary--xl` | — not in an example |
-| `.hds-btn--primary--xs` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary--xs` | — not in an example |
+| `.hds-btn--primary` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow`; for external links, use `.hds-btn-primary-arrow--external` instead of `.usa-link--external` | — not in an example |
+| `.hds-btn--primary--2xl` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--2xl` | — not in an example |
+| `.hds-btn--primary--lg` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--lg` | — not in an example |
+| `.hds-btn--primary--sm` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--sm` | — not in an example |
+| `.hds-btn--primary--xl` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--xl` | — not in an example |
+| `.hds-btn--primary--xs` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--xs` | — not in an example |
 | `.hds-btn-icon` | `<a>`, `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
 | `.hds-btn-icon--2xl` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
 | `.hds-btn-icon--2xs` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
@@ -60,13 +60,13 @@ not error, it just will not style.
 | `.hds-btn-icon--utility` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +1 |
 | `.hds-btn-icon--xl` | `<a>`, `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.hds-btn-icon--xs` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
-| `.hds-btn-primary` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`foundations-color-palettes`](./foundations-color-palettes.md) |
-| `.hds-btn-primary--2xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn-primary--external` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn-primary--lg` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn-primary--sm` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn-primary--xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn-primary--xs` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`foundations-color-palettes`](./foundations-color-palettes.md) |
+| `.hds-btn-primary-arrow--2xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--external` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--lg` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--sm` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--xs` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
 | `.hds-caption` | `<p>`, `<span>` | HDS | [`components-table-guidance`](./components-table-guidance.md), [`foundations-color-palettes`](./foundations-color-palettes.md) +1 |
 | `.hds-display-2xl` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-display-xl` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |

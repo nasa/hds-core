@@ -74,7 +74,7 @@ BEM shape, for the classes HDS adds: a block, `__element`, and `--modifier`, one
 <!-- Mixing: a usa- modifier on an hds- component. -->
 <a class="hds-btn--primary usa-link--external">…</a>
 <!-- no -->
-<a class="hds-btn-primary hds-btn-primary--external">…</a>
+<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external">…</a>
 <!-- yes -->
 
 <!-- Mixing: hds- elements inside a usa- block. -->
@@ -246,7 +246,7 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 
 A rename is a deprecation of the old name, done so adopters' markup keeps working for at least one minor release.
 
-1. **Ship both names in one rule.** Add the new selector to the existing rule as a selector list (`.hds-btn-primary, .hds-btn--primary { … }`), so the two cannot drift. Then check the compiled CSS: a nested selector that interpolates the parent (`button#{&}`) compiles to selectors that never match once the parent is a list. `&:is(button)` composes correctly.
+1. **Ship both names in one rule.** Add the new selector to the existing rule as a selector list (`.hds-btn-primary-arrow, .hds-btn--primary { … }`), so the two cannot drift. Then check the compiled CSS: a nested selector that interpolates the parent (`button#{&}`) compiles to selectors that never match once the parent is a list. `&:is(button)` composes correctly.
 2. **Record it.** In the SCSS file header, add a `DEPRECATED NAMES` block mapping each old name to its new one with the release that removes it. On the Guidance page, add a `Renamed classes` table under the variant that uses them. Say both in the changeset summary. Add each old name to `DEPRECATED` in `scripts/lib/class-status.mjs`, which marks it in the class inventory agents read and fails `npm test` if a story still uses it.
 3. **Use only the new name everywhere else.** Stories, MDX copy-paste markup, and the guides. The llms.txt export and Agent Skill are generated from them.
 4. **Update the snapshot** (`npm run build && npm run update:api-snapshot`). The new names appear as added lines; the old names stay until removal.

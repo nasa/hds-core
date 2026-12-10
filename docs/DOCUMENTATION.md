@@ -547,7 +547,7 @@ Example — Button has two distinct treatments:
 | Treatment | SCSS | Visual |
 | --- | --- | --- |
 | `.usa-button` (all filled/outline variants) | `components/_button.scss`: `2px dashed Carbon-30` (fixed) | Dashed gray ring |
-| `.hds-btn-primary` (arrow button) | `components/_primary-arrow-button.scss`: `2px dotted palette-aware` | Dotted, color adapts |
+| `.hds-btn-primary-arrow` (arrow button) | `components/_primary-arrow-button.scss`: `2px dotted palette-aware` | Dotted, color adapts |
 
 Result: 2 FocusTest stories for Button.
 

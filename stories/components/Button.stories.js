@@ -89,11 +89,11 @@ export const PrimaryArrow = {
   },
   render: (args = {}) => {
     const { text = 'Explore the Mission', external = false, size = 'default' } = args;
-    const externalClass = external ? ' hds-btn-primary--external' : '';
-    const sizeClass = size && size !== 'default' ? ` hds-btn-primary--${size}` : '';
+    const externalClass = external ? ' hds-btn-primary-arrow--external' : '';
+    const sizeClass = size && size !== 'default' ? ` hds-btn-primary-arrow--${size}` : '';
     const href = external ? 'https://flickr.com' : '#';
     const srText = external ? '<span class="usa-sr-only"> (external)</span>' : '';
-    return `<a class="hds-btn-primary${sizeClass}${externalClass}" href="${href}">${text}${srText}</a>`;
+    return `<a class="hds-btn-primary-arrow${sizeClass}${externalClass}" href="${href}">${text}${srText}</a>`;
   },
 };
 
@@ -161,8 +161,8 @@ export const AllVariants = {
         ${label('Primary Arrow')}
         <div style="margin-top: 0.5rem;">
           ${grid(`
-            ${gridItem('Internal', '<a class="hds-btn-primary" href="#">Explore the Mission</a>')}
-            ${gridItem('External', '<a class="hds-btn-primary hds-btn-primary--external" href="https://flickr.com">View on Flickr<span class="usa-sr-only"> (external)</span></a>')}
+            ${gridItem('Internal', '<a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>')}
+            ${gridItem('External', '<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com">View on Flickr<span class="usa-sr-only"> (external)</span></a>')}
           `)}
         </div>
       </div>
@@ -208,37 +208,37 @@ export const PrimaryArrowSizes = {
       <div>
         <span class="hds-overline">XS (14px)</span>
         <div style="margin-top: 0.5rem;">
-          <a class="hds-btn-primary hds-btn-primary--xs" href="#">Explore</a>
+          <a class="hds-btn-primary-arrow hds-btn-primary-arrow--xs" href="#">Explore</a>
         </div>
       </div>
       <div>
         <span class="hds-overline">SM (16px)</span>
         <div style="margin-top: 0.5rem;">
-          <a class="hds-btn-primary hds-btn-primary--sm" href="#">Explore</a>
+          <a class="hds-btn-primary-arrow hds-btn-primary-arrow--sm" href="#">Explore</a>
         </div>
       </div>
       <div>
         <span class="hds-overline">Default (18px)</span>
         <div style="margin-top: 0.5rem;">
-          <a class="hds-btn-primary" href="#">Explore</a>
+          <a class="hds-btn-primary-arrow" href="#">Explore</a>
         </div>
       </div>
       <div>
         <span class="hds-overline">LG (22px)</span>
         <div style="margin-top: 0.5rem;">
-          <a class="hds-btn-primary hds-btn-primary--lg" href="#">Explore</a>
+          <a class="hds-btn-primary-arrow hds-btn-primary-arrow--lg" href="#">Explore</a>
         </div>
       </div>
       <div>
         <span class="hds-overline">XL (29px)</span>
         <div style="margin-top: 0.5rem;">
-          <a class="hds-btn-primary hds-btn-primary--xl" href="#">Explore</a>
+          <a class="hds-btn-primary-arrow hds-btn-primary-arrow--xl" href="#">Explore</a>
         </div>
       </div>
       <div>
         <span class="hds-overline">2XL (36px)</span>
         <div style="margin-top: 0.5rem;">
-          <a class="hds-btn-primary hds-btn-primary--2xl" href="#">Explore</a>
+          <a class="hds-btn-primary-arrow hds-btn-primary-arrow--2xl" href="#">Explore</a>
         </div>
       </div>
     </div>
@@ -285,7 +285,7 @@ export const FocusPrimaryArrow = {
   name: 'Focus [primary arrow]',
   tags: ['!dev'],
   parameters: focusParams,
-  render: () => '<a class="hds-btn-primary" href="#">Explore the Mission</a>',
+  render: () => '<a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>',
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     const link = canvas.getByRole('link', { name: 'Explore the Mission' });

@@ -16,15 +16,15 @@
  */
 export const DEPRECATED = {
   'hds-btn--primary': {
-    use: 'hds-btn-primary',
+    use: 'hds-btn-primary-arrow',
     removedIn: '1.0.0',
-    note: 'for external links, use `.hds-btn-primary--external` instead of `.usa-link--external`',
+    note: 'for external links, use `.hds-btn-primary-arrow--external` instead of `.usa-link--external`',
   },
-  'hds-btn--primary--xs': { use: 'hds-btn-primary--xs', removedIn: '1.0.0' },
-  'hds-btn--primary--sm': { use: 'hds-btn-primary--sm', removedIn: '1.0.0' },
-  'hds-btn--primary--lg': { use: 'hds-btn-primary--lg', removedIn: '1.0.0' },
-  'hds-btn--primary--xl': { use: 'hds-btn-primary--xl', removedIn: '1.0.0' },
-  'hds-btn--primary--2xl': { use: 'hds-btn-primary--2xl', removedIn: '1.0.0' },
+  'hds-btn--primary--xs': { use: 'hds-btn-primary-arrow--xs', removedIn: '1.0.0' },
+  'hds-btn--primary--sm': { use: 'hds-btn-primary-arrow--sm', removedIn: '1.0.0' },
+  'hds-btn--primary--lg': { use: 'hds-btn-primary-arrow--lg', removedIn: '1.0.0' },
+  'hds-btn--primary--xl': { use: 'hds-btn-primary-arrow--xl', removedIn: '1.0.0' },
+  'hds-btn--primary--2xl': { use: 'hds-btn-primary-arrow--2xl', removedIn: '1.0.0' },
   'hds-link--internal': { use: 'usa-link--internal', removedIn: '1.0.0' },
   'hds-pagination__simplified-btn': { use: 'usa-pagination__simplified-btn', removedIn: '1.0.0' },
   'hds-pagination__simplified-text': { use: 'usa-pagination__simplified-text', removedIn: '1.0.0' },
