@@ -1,12 +1,27 @@
 ---
 name: hds-core
-description: Build web pages and components with the NASA Horizon Design System (HDS) Core — a CSS-only theme layer over USWDS used on nasa.gov sites. Use this skill whenever a project depends on @nasa-hds/core, loads hds.min.css, or uses hds-* or usa-* classes, and whenever the user asks to build, style, review, or fix a NASA or .gov page, component, or layout where HDS is in play — even if they never name HDS, and even if no HDS files exist in the project yet. HDS ships no JavaScript and no React components: markup is hand-written HTML. HDS also inverts several USWDS defaults (button colors, breadcrumb structure, external link labels, accordion icon placement), so writing USWDS markup from memory produces wrong results. This skill provides the tested markup for every component plus a class inventory. Do not use it for non-NASA design systems such as Material, Bootstrap, Tailwind, or vanilla USWDS projects with no HDS dependency.
+description: Build web pages and components with the NASA Horizon Design System (HDS) Core — a CSS-only theme layer over USWDS for NASA-branded *.nasa.gov sites. Use this skill whenever a project depends on @nasa-hds/core, loads hds.min.css, or uses hds-* or usa-* classes; whenever the user asks to build, style, review, or fix a page, component, or layout for a *.nasa.gov site, even if they never name HDS and no HDS files exist yet; and whenever they ask to convert or restyle an existing site to HDS or NASA branding from anything else — vanilla USWDS, Bootstrap, Tailwind, or Material. HDS ships no JavaScript and no React components: markup is hand-written HTML. HDS also inverts several USWDS defaults (button colors, breadcrumb structure, external link labels, accordion icon placement), so writing USWDS markup from memory produces wrong results. Provides tested markup for every component, a class inventory, and the rules for which sites may use HDS. Not for non-NASA or interagency .gov sites, which use plain USWDS.
 license: CC0-1.0
 ---
 
 # HDS Core
 
 HDS Core is compiled CSS and Sass — a theme layer over the [U.S. Web Design System](https://designsystem.digital.gov/). There are no JavaScript exports and no components to import. You write HTML; HDS supplies the classes.
+
+## Scope: HDS is for `*.nasa.gov` sites only
+
+HDS Core applies NASA's brand. Applying it to a site that does not represent NASA misleads the public, so eligibility is a real constraint rather than a preference.
+
+Proceed without asking when any of these is true:
+
+- The project already depends on `@nasa-hds/core` or loads `hds.min.css`.
+- The site is on a `*.nasa.gov` domain.
+- The work is on HDS Core itself — contributing, testing, reviewing, or reproducing a bug.
+- The work is a microapp, data visualization, or embed to be served on a NASA platform such as `science.data.nasa.gov` or a Flagship CMS site, even when styled outside the host theme.
+
+Ask one question first when the target is none of those, and especially when it looks like an interagency or non-NASA `.gov` site. Sites NASA staff maintain that do not represent NASA — `earth.gov` among them — should use plain [USWDS](https://designsystem.digital.gov/) instead. Ask which domain the work deploys to, offer USWDS as the alternative, and do not quietly put NASA branding on a site that should not carry it.
+
+`references/overview-getting-started.md` has the full criteria, including the cases where a site should consolidate into a Flagship CMS rather than adopt HDS at all.
 
 ## Before writing markup, read the component's reference page
 
@@ -133,6 +148,16 @@ They initialize on page load and generate the rest of the markup at runtime — 
 
 Stylesheet load order doesn't affect priority — layers do.
 
+## Converting an existing site to HDS
+
+Replacing another design system with HDS is a supported, ordinary task, and a vanilla USWDS site is the easiest case. This skill applies to that work.
+
+**From vanilla USWDS.** Most `usa-*` markup carries over untouched, because HDS themes the same classes. Two things still need doing: apply the inversions in the table above — button colors and breadcrumb depth are the ones that bite — and add a palette class wherever the site used USWDS dark or light context markup. `references/guides-existing-uswds-site-guidance.md` is the step-by-step, including how to move accumulated custom CSS into `@layer site`.
+
+**From Bootstrap, Tailwind, Material, or bespoke CSS.** Replace the old system; do not layer HDS over it. Translate each component to its `usa-*` or `hds-*` equivalent and delete the old framework's stylesheet and classes as you go. Keeping both is not a halfway state that mostly works: those stylesheets are unlayered, and in the CSS cascade an unlayered rule beats every rule inside a layer whatever its specificity, so the old framework silently wins over all of HDS. A page that keeps Bootstrap's button CSS and adds `.usa-button` renders a Bootstrap button.
+
+Convert in slices — a template or a component at a time — and finish removing one slice's old classes before starting the next.
+
 ## Design tokens
 
 - CSS: `var(--hds-color-nasa-red)`, `var(--hds-spacing-3)`, `var(--hds-font-weight-bold)`
@@ -163,6 +188,7 @@ Automated checks catch roughly half of real accessibility issues, so the documen
 - `.usa-button--accent-cool`, `.usa-button--accent-warm`, `.usa-button--base`. These render, because all of USWDS ships in the CSS, but they are not themed and fall outside the two-color wayfinding system. Switch to `.usa-button` (away) or `.usa-button--secondary` (on-page); for a neutral action use an icon button utility variant.
 - More than one red (`.usa-button`) per visible section.
 - `<div>` or `<span>` as an interactive control. `<button>` for actions, `<a>` for navigation; a link styled as a button is still an `<a>`.
+- HDS layered over another design system's stylesheet. Replace it instead — see Converting an existing site to HDS.
 - `import … from '@nasa-hds/core'` for components. The package ships CSS, Sass, fonts and the USWDS scripts — there are no JS or React exports to import.
 
 ## Components with no HDS theme yet
