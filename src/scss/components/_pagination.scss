@@ -14,10 +14,12 @@
 // DEPRECATED NAMES (v0.11.0, removed in v1.0.0)
 //   .hds-pagination__simplified-btn  → .usa-pagination__simplified-btn
 //   .hds-pagination__simplified-text → .usa-pagination__simplified-text
+//   .hds-icon (the circled glyph)    → .usa-icon
 // The old names were elements of an hds-pagination block that
 // does not exist, inside usa-pagination (docs/COMPONENTS.md,
-// "Class naming"). Each old selector shares its rule with the
-// new one.
+// "Class naming"). .hds-icon was an hds- part inside a usa-
+// component, and .usa-icon already exists. Each old selector
+// shares its rule with the new one.
 //
 // Two markup paths for numbered prev/next arrows:
 //   Recommended: .hds-btn-icon--utility with HDS sprite chevron
@@ -236,6 +238,9 @@
   // Icon circle inside the button — styled inline rather than
   // using .hds-btn-icon--utility because the circle is a visual
   // element within a larger button, not a standalone button.
+  // The glyph is .usa-icon; .hds-icon is the deprecated name,
+  // removed in v1.0.0.
+  .usa-icon,
   .hds-icon {
     align-items: center;
     background-color: var(--hds-palette-utility-fill, #{$hds-color-spacesuit-white});
@@ -253,6 +258,7 @@
 
   // Hover — circle gets hover treatment
   &:hover:not([disabled]) {
+    .usa-icon,
     .hds-icon {
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
       border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});
@@ -263,6 +269,7 @@
   &:active:not([disabled]) {
     outline: none;
 
+    .usa-icon,
     .hds-icon {
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
       border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});
@@ -295,6 +302,7 @@
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
+    .usa-icon,
     .hds-icon {
       border-color: var(--hds-palette-utility-disabled-stroke, #{$hds-color-carbon-05});
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
@@ -302,6 +310,7 @@
     }
 
     &:hover {
+      .usa-icon,
       .hds-icon {
         background-color: var(--hds-palette-utility-fill, #{$hds-color-spacesuit-white});
         border-color: var(--hds-palette-utility-disabled-stroke, #{$hds-color-carbon-05});

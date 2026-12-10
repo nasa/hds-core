@@ -6,7 +6,7 @@ export default {
 };
 
 const icon = (name) => `
-  <svg class="hds-icon" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="assets/img/hds-sprite.svg#${name}"></use>
   </svg>`;
 

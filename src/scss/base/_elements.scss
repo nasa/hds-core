@@ -163,6 +163,9 @@ $_p: '[data-hds-palette], [class*="hds-palette-"]';
 // ------------------------------------------------------------
 // Palette Icons (always active)
 // ------------------------------------------------------------
+// .hds-icon is deprecated (use .usa-icon), removed in v1.0.0.
+// .usa-icon needs no rule here: USWDS already fills it with
+// currentColor, which follows the palette text color.
 
 #{$_p} {
   .hds-icon {

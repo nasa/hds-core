@@ -166,7 +166,7 @@ Themeable icons are drawn with a CSS mask so their color follows the palette. Se
 }
 ```
 
-Precedent: `_accordion.scss`, `_link.scss`, `_table.scss`, `_form.scss`, `_blockquote.scss`. For an icon in markup rather than CSS, use the sprite: `<svg class="hds-glyph"><use href="/assets/img/hds-sprite.svg#<name>"></use></svg>`. One gotcha: `mask-image` does not load over `file://`, so a local HTML file shows an empty icon box. Serve over HTTP to check.
+Precedent: `_accordion.scss`, `_link.scss`, `_table.scss`, `_form.scss`, `_blockquote.scss`. For an icon in markup rather than CSS, use the sprite with USWDS's icon class: `<svg class="usa-icon"><use href="/assets/img/hds-sprite.svg#<name>"></use></svg>`. One gotcha: `mask-image` does not load over `file://`, so a local HTML file shows an empty icon box. Serve over HTTP to check.
 
 ### Register and wire up
 

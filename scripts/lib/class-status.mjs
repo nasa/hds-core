@@ -28,6 +28,12 @@ export const DEPRECATED = {
   'hds-link--internal': { use: 'usa-link--internal', removedIn: '1.0.0' },
   'hds-pagination__simplified-btn': { use: 'usa-pagination__simplified-btn', removedIn: '1.0.0' },
   'hds-pagination__simplified-text': { use: 'usa-pagination__simplified-text', removedIn: '1.0.0' },
+  'hds-icon': {
+    use: 'usa-icon',
+    removedIn: '1.0.0',
+    note: 'containers size both the same way, and `.usa-icon` is also `1em` on its own, where `.hds-icon` had no size',
+  },
+  'hds-glyph': { use: 'usa-icon', removedIn: '1.0.0' },
 };
 
 /**

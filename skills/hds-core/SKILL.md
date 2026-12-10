@@ -126,6 +126,8 @@ The prefix says which component a class belongs to:
 
 Components nest, and utilities go on any element. Parts never cross prefixes: no `hds-` modifier or element on a `usa-` component, and no `usa-` modifier on an `hds-` one.
 
+Icons show the nesting: a sprite icon is always USWDS's `.usa-icon`, including inside `.hds-btn-icon`, which sizes it. HDS has no icon class of its own; `.hds-icon` and `.hds-glyph` are deprecated.
+
 ```html
 <section class="usa-section hds-palette-dark">
   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://www.flickr.com/photos/nasa2explore/">

@@ -90,7 +90,7 @@ Per HDS Figma accessibility guidance, popovers should **automatically display wh
 
 ```html
 <button class="hds-btn-icon hds-btn-icon--interactive" type="button" aria-label="Sample Handling" aria-expanded="false" aria-controls="popover-sample">
-  <svg class="hds-icon" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#plus"></use>
   </svg>
 </button>
@@ -141,7 +141,7 @@ Eight sizes are available. Size and role classes are independent; combine any si
 - For **text paired with a red arrow**, such as "Explore the mission", use the [Primary Arrow button](?path=/docs/components-button-guidance--docs) rather than placing a CTA icon button next to text
 - For **inline text navigation**, use a [Link](?path=/docs/components-link-guidance--docs)
 - If the icon's meaning is **not universally obvious** (e.g., a domain-specific glyph), use a text button. Don't rely on `aria-label` alone to convey meaning to sighted users
-- For **decorative icons** that aren't interactive, use `.hds-glyph` instead. See [Icons](?path=/docs/foundations-icons--docs) for all available glyphs.
+- For **decorative icons** that aren't interactive, use a bare `.usa-icon` instead. See [Icons](?path=/docs/foundations-icons--docs) for all available glyphs.
 
 ## Usability guidance
 
@@ -156,21 +156,21 @@ Eight sizes are available. Size and role classes are independent; combine any si
 - **`aria-hidden="true"` on the SVG.** The icon is decorative; the `aria-label` on the button provides the accessible name.
 - **`focusable="false"` on the SVG** prevents a double-focus issue in older browsers.
 - **Don't remove focus styles.** HDS Core applies a visible focus ring on all interactive elements.
-- **Touch target size.** Default (24px) and larger meet the WCAG 2.5.8 minimum target size. 2XS, XS, and Small are below it, but still pass if nothing else that can be tapped sits within 24px of the button's center. Don't pack small buttons tightly together; on touch devices, prefer Default or larger. Inside a fully clickable card, use a decorative `.hds-glyph` instead of a separate button, since a button nested in a link is invalid HTML.
+- **Touch target size.** Default (24px) and larger meet the WCAG 2.5.8 minimum target size. 2XS, XS, and Small are below it, but still pass if nothing else that can be tapped sits within 24px of the button's center. Don't pack small buttons tightly together; on touch devices, prefer Default or larger. Inside a fully clickable card, use a decorative `.usa-icon` instead of a separate button, since a button nested in a link is invalid HTML.
 - **Interactive disclosure buttons** require `aria-expanded` and `aria-controls` linking the button to its popover. The icon glyph must have at least 3:1 contrast against its background. The circle stroke is decorative framing; accessibility does not depend on it being visible.
 - **Name the destination in social labels.** Write `aria-label="NASA on Facebook"`, not `aria-label="Facebook icon"`. A brand mark has no accessible name of its own.
 
 ```html
 <!-- ✅ Correct -->
 <button class="hds-btn-icon hds-btn-icon--secondary" type="button" aria-label="Download report">
-  <svg class="hds-icon" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
   </svg>
 </button>
 
 <!-- ❌ Missing aria-label -->
 <button class="hds-btn-icon hds-btn-icon--secondary" type="button">
-  <svg class="hds-icon" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
   </svg>
 </button>
