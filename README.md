@@ -32,6 +32,14 @@ Full documentation, component examples, and integration guides are published in 
 
 The same documentation is published as Markdown for LLMs and coding agents, indexed at <https://nasa.github.io/hds-core/llms.txt>. Each page includes the markup for every example, plus guidance on tokens and class prefixes. Point your agent at the index so it writes supported HDS markup instead of falling back to stock USWDS from memory.
 
+For [Claude Code](https://claude.com/claude-code), the same content ships as an Agent Skill that loads itself when a project uses HDS, so you don't have to remember to point at anything:
+
+```bash
+/plugin install hds-core --marketplace nasa/hds-core
+```
+
+Pin it to the release you build against with a tag — `--marketplace nasa/hds-core#v0.10.0` — so the markup your agent copies matches the CSS you installed. The skill carries every documented example offline and needs no network access.
+
 ## Installation
 
 ```bash

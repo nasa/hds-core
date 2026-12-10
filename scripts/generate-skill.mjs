@@ -1,0 +1,256 @@
+#!/usr/bin/env node
+/**
+ * generate-skill.mjs
+ *
+ * Builds the Agent Skill payload at skills/hds-core/ from the llms.txt export
+ * that generate-llms.mjs produces, so the skill an agent reads and the docs a
+ * human reads come from one source and cannot drift apart.
+ *
+ * Two outputs:
+ *   references/<slug>.md      verbatim copies of the llms/*.md pages
+ *   references/class-inventory.md   generated class lookup table
+ *
+ * The inventory is the union of two sources, because neither alone is complete:
+ *   - the HDS-authored selectors in public-api.snapshot.txt (the adopter
+ *     contract, including classes no example happens to use), and
+ *   - every hds- or usa- prefixed class in documented example markup, which
+ *     catches inherited USWDS classes the examples depend on (usa-sr-only is
+ *     required by the external-link pattern but is not HDS-authored).
+ * Each row records which source it came from, so an agent can tell "HDS owns
+ * this" from "this is inherited USWDS that our examples use".
+ *
+ * Prerequisites: npm run build-storybook && npm run docs:llms
+ *
+ * Usage:  npm run docs:skill
+ *         node scripts/generate-skill.mjs [--dist storybook-static] [--out skills/hds-core]
+ *         node scripts/generate-skill.mjs --check     # CI drift gate, writes nothing
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import process from 'node:process';
+import { fileURLToPath } from 'node:url';
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function arg(flag, fallback) {
+  const i = process.argv.indexOf(flag);
+  return i === -1 ? fallback : process.argv[i + 1];
+}
+
+const check = process.argv.includes('--check');
+const distDir = path.resolve(repoRoot, arg('--dist', 'storybook-static'));
+const outDir = path.resolve(repoRoot, arg('--out', path.join('skills', 'hds-core')));
+const llmsDir = path.join(distDir, 'llms');
+
+const problems = [];
+
+// ─── Inputs ───────────────────────────────────────────────────────────────────
+
+if (!fs.existsSync(llmsDir)) {
+  console.error(
+    `No llms export at ${path.relative(repoRoot, llmsDir)}.\n` + `Run: npm run build-storybook && npm run docs:llms`,
+  );
+  process.exit(1);
+}
+
+const pages = fs
+  .readdirSync(llmsDir)
+  .filter((f) => f.endsWith('.md'))
+  .sort()
+  .map((file) => ({
+    file,
+    slug: file.replace(/\.md$/, ''),
+    body: fs.readFileSync(path.join(llmsDir, file), 'utf8'),
+  }));
+
+if (pages.length === 0) {
+  console.error(`No Markdown pages in ${path.relative(repoRoot, llmsDir)}.`);
+  process.exit(1);
+}
+
+const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+
+// ─── HDS-authored selectors (the adopter contract) ────────────────────────────
+
+const snapshotPath = path.join(repoRoot, 'public-api.snapshot.txt');
+const snapshot = fs.readFileSync(snapshotPath, 'utf8');
+const SECTION = '## Selectors — HDS Authored';
+if (!snapshot.includes(SECTION)) {
+  console.error(`public-api.snapshot.txt has no "${SECTION}" section; cannot build the inventory.`);
+  process.exit(1);
+}
+const authored = new Set(
+  [
+    ...snapshot
+      .split(SECTION)[1]
+      .split(/^## /m)[0]
+      .matchAll(/^\.([A-Za-z0-9_-]+)\s*$/gm),
+  ].map((m) => m[1]),
+);
+
+// ─── Classes used in documented example markup ────────────────────────────────
+
+/** class name -> { elements: Set<string>, pages: Set<string> } */
+const used = new Map();
+
+for (const { slug, body } of pages) {
+  for (const [, block] of body.matchAll(/```html\s*\n([\s\S]*?)```/g)) {
+    for (const [, tag, classAttr] of block.matchAll(/<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*\bclass="([^"]*)"/g)) {
+      for (const cls of classAttr.split(/\s+/)) {
+        if (!/^(hds|usa)-/.test(cls)) continue;
+        if (!used.has(cls)) used.set(cls, { elements: new Set(), pages: new Set() });
+        const rec = used.get(cls);
+        rec.elements.add(tag.toLowerCase());
+        rec.pages.add(slug);
+      }
+    }
+  }
+}
+
+// ─── Inventory table ──────────────────────────────────────────────────────────
+
+const allClasses = [...new Set([...authored, ...used.keys()])].sort();
+
+const inventoryRows = allClasses.map((cls) => {
+  const rec = used.get(cls);
+  const elements = rec
+    ? [...rec.elements]
+        .sort()
+        .map((e) => `\`<${e}>\``)
+        .join(', ')
+    : '—';
+  const origin = authored.has(cls) ? 'HDS' : 'USWDS (inherited)';
+  const where = rec
+    ? [...rec.pages]
+        .sort()
+        .slice(0, 2)
+        .map((p) => `\`${p}\``)
+        .join(', ') + (rec.pages.size > 2 ? ` +${rec.pages.size - 2}` : '')
+    : '— not in an example';
+  return `| \`.${cls}\` | ${elements} | ${origin} | ${where} |`;
+});
+
+const authoredUndocumented = allClasses.filter((c) => authored.has(c) && !used.has(c));
+const inheritedUsed = allClasses.filter((c) => !authored.has(c) && used.has(c));
+
+const inventory = `<!-- Generated by scripts/generate-skill.mjs. Do not edit directly. -->
+<!-- Source: public-api.snapshot.txt + example markup in references/*.md -->
+
+# HDS Core class inventory
+
+Every class HDS Core ships that an agent may need, for \`@nasa-hds/core\` v${pkg.version}.
+
+This table is the union of two sources, because neither is complete on its own:
+
+- **${authored.size} HDS-authored selectors** from \`public-api.snapshot.txt\`, the enforced adopter
+  contract. ${authoredUndocumented.length} of them appear in no documented example, so their
+  element column reads \`—\`; they still exist in the shipped CSS.
+- **${inheritedUsed.length} inherited USWDS classes** that documented example markup depends on.
+  These are not HDS-authored and will never appear in the snapshot, but the examples do not work
+  without them — \`.usa-sr-only\` is required by the external-link pattern, for instance.
+
+The **Origin** column says which. \`HDS\` means HDS Core authors the styles and the class is part of
+the versioned public API. \`USWDS (inherited)\` means the class comes from USWDS, ships inside
+\`hds.min.css\`, and is used by HDS's own examples.
+
+Two things this table does **not** record: whether a class is prohibited by HDS conventions (the
+\`.usa-button--accent-*\` variants render but are not part of the HDS color system) and whether a
+component needs USWDS JavaScript. See SKILL.md and the component guidance pages for both.
+
+A class absent from this table is not part of HDS Core's surface. Inventing one is silent: it will
+not error, it just will not style.
+
+| Class | Element(s) | Origin | Documented in |
+| --- | --- | --- | --- |
+${inventoryRows.join('\n')}
+`;
+
+// ─── SKILL.md consistency checks ──────────────────────────────────────────────
+
+const skillPath = path.join(outDir, 'SKILL.md');
+if (fs.existsSync(skillPath)) {
+  const skill = fs.readFileSync(skillPath, 'utf8');
+
+  // Every reference file SKILL.md points at must exist.
+  const slugs = new Set(pages.map((p) => p.slug));
+  slugs.add('class-inventory');
+  for (const [, named] of skill.matchAll(/references\/([a-z0-9-]+)\.md/g)) {
+    if (!slugs.has(named)) {
+      problems.push(`SKILL.md points at references/${named}.md, which the export does not produce`);
+    }
+  }
+
+  // Every class in a SKILL.md code example must exist. Only code blocks are
+  // checked: prose mentions classes in order to rule them out ("`.hds-btn--secondary`
+  // does not exist", "`--icon-start` is not supported"), so a prose scan cannot
+  // tell an endorsement from a warning. Markup an agent might copy is unambiguous.
+  const classSet = new Set(allClasses);
+  for (const [, block] of skill.matchAll(/```[a-z]*\s*\n([\s\S]*?)```/g)) {
+    for (const [, classAttr] of block.matchAll(/\bclass="([^"]*)"/g)) {
+      for (const cls of classAttr.split(/\s+/)) {
+        if (!/^(hds|usa)-/.test(cls)) continue;
+        if (!classSet.has(cls)) {
+          problems.push(`SKILL.md's example markup uses \`.${cls}\`, which is not in the inventory`);
+        }
+      }
+    }
+  }
+} else if (!check) {
+  problems.push(`No SKILL.md at ${path.relative(repoRoot, skillPath)}; references generated anyway`);
+}
+
+// ─── Write, or check for drift ────────────────────────────────────────────────
+
+const planned = new Map([['references/class-inventory.md', inventory]]);
+for (const { file, body } of pages) planned.set(`references/${file}`, body);
+
+if (check) {
+  const drifted = [];
+  for (const [rel, content] of planned) {
+    const abs = path.join(outDir, rel);
+    if (!fs.existsSync(abs)) drifted.push(`${rel} (missing)`);
+    else if (fs.readFileSync(abs, 'utf8') !== content) drifted.push(`${rel} (differs)`);
+  }
+  const refDir = path.join(outDir, 'references');
+  if (fs.existsSync(refDir)) {
+    for (const file of fs.readdirSync(refDir)) {
+      if (file.endsWith('.md') && !planned.has(`references/${file}`)) {
+        drifted.push(`references/${file} (stale, no longer exported)`);
+      }
+    }
+  }
+  for (const p of problems) console.error(`problem: ${p}`);
+  if (drifted.length) {
+    console.error(`\n${drifted.length} file(s) out of date in ${path.relative(repoRoot, outDir)}:`);
+    for (const d of drifted) console.error(`  ${d}`);
+    console.error(`\nRun: npm run build-storybook && npm run docs:llms && npm run docs:skill`);
+    process.exit(1);
+  }
+  if (problems.length) process.exit(1);
+  console.log(`Skill payload is up to date (${planned.size} files, ${allClasses.length} classes).`);
+  process.exit(0);
+}
+
+const refOut = path.join(outDir, 'references');
+fs.rmSync(refOut, { recursive: true, force: true });
+fs.mkdirSync(refOut, { recursive: true });
+for (const [rel, content] of planned) {
+  fs.writeFileSync(path.join(outDir, rel), content);
+}
+
+const bytes = [...planned.values()].reduce((n, s) => n + Buffer.byteLength(s), 0);
+console.log(
+  `Wrote ${planned.size} files to ${path.relative(repoRoot, outDir)}/references ` + `(${(bytes / 1024).toFixed(0)} KB)`,
+);
+console.log(
+  `Inventory: ${allClasses.length} classes — ${authored.size} HDS-authored ` +
+    `(${authoredUndocumented.length} with no example), ${inheritedUsed.length} inherited USWDS`,
+);
+
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):`);
+  for (const p of problems) console.error(`  ${p}`);
+  process.exit(1);
+}
