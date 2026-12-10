@@ -97,6 +97,13 @@ export const AllVariants = {
 
 // --- Guidance embeds (MDX only) ---
 
+export const InternalEscape = {
+  name: 'Internal escape',
+  tags: ['!dev'],
+  render: () =>
+    '<p>Explore the latest findings on <a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/">science.nasa.gov</a>.</p>',
+};
+
 export const LinksInContext = {
   name: 'Links in context',
   tags: ['!dev'],

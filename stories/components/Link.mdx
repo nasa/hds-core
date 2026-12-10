@@ -26,17 +26,19 @@ Add `.usa-link--external` to display a diagonal arrow icon after the link text. 
 
 <Canvas of={LinkStories.External} />
 
-Toggle the "Internal escape" control above to see `.usa-link--internal`, an escape hatch that suppresses the arrow for NASA subdomains (e.g., `science.nasa.gov`) while keeping any CMS-driven external class intact.
+<Note type="uswds">
+  USWDS applies the external arrow automatically when <code>.usa-link--external</code> is present. The HDS external arrow CSS replaces USWDS's built-in external link screen reader labels. Developers <strong>must</strong> add SR text manually: <code>&lt;span class="usa-sr-only"&gt; (external)&lt;/span&gt;</code>
+</Note>
+
+Add `.usa-link--internal` to suppress the arrow on links to NASA subdomains (e.g., `science.nasa.gov`) while keeping any CMS-driven external class intact.
+
+<Canvas of={LinkStories.InternalEscape} />
 
 <Note type="uswds">`.usa-link--internal` is an HDS addition, not a USWDS class. You won't find it in the USWDS documentation, and it has no effect without HDS Core CSS.</Note>
 
 #### Renamed class
 
 `.hds-link--internal` was renamed to `.usa-link--internal` in v0.11.0 to follow the HDS [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming). The old name still works in v0.11 and is removed in v1.0.
-
-<Note type="uswds">
-  USWDS applies the external arrow automatically when <code>.usa-link--external</code> is present. The HDS external arrow CSS replaces USWDS's built-in external link screen reader labels. Developers <strong>must</strong> add SR text manually: <code>&lt;span class="usa-sr-only"&gt; (external)&lt;/span&gt;</code>
-</Note>
 
 ## Links in context
 
