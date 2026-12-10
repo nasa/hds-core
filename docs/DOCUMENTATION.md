@@ -220,7 +220,7 @@ import { Note } from '../helpers/Note';
 - 1–3 sentences max — longer content belongs in the main text
 - Main text must stand alone without Notes
 - Only when a developer would be genuinely confused
-- **USWDS notes:** Focus on markup and usage differences, not visual differences. HDS is a visual theme — everything looks different from vanilla USWDS. Only note differences that affect how a developer writes markup.
+- **USWDS notes:** Focus on markup and usage differences, not visual differences. HDS is a visual theme — everything looks different from vanilla USWDS. Only note differences that affect how a developer writes markup. Every HDS-invented `usa-` class gets one, in the wording [COMPONENTS.md](COMPONENTS.md#class-naming) gives (rule 5).
 - **Figma notes:** Flag where developers or designers would see a discrepancy between Storybook and Figma. Don't flag maintainer concerns (pending reviews, inferred values) — those belong in code comments or GitHub issues.
 
 ### Future Foundations improvements
@@ -547,7 +547,7 @@ Example — Button has two distinct treatments:
 | Treatment | SCSS | Visual |
 | --- | --- | --- |
 | `.usa-button` (all filled/outline variants) | `components/_button.scss`: `2px dashed Carbon-30` (fixed) | Dashed gray ring |
-| `.hds-btn--primary` (arrow button) | `components/_primary-arrow-button.scss`: `2px dotted palette-aware` | Dotted, color adapts |
+| `.hds-btn-primary` (arrow button) | `components/_primary-arrow-button.scss`: `2px dotted palette-aware` | Dotted, color adapts |
 
 Result: 2 FocusTest stories for Button.
 
