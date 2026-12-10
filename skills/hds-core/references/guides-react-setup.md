@@ -159,8 +159,8 @@ Some HDS components have no USWDS equivalent and no react-uswds wrapper. They ar
   /* Icon button */
 }
 <button type="button" className="hds-btn-icon hds-btn-icon--utility">
-  <svg className="hds-glyph" role="img" aria-hidden="true">
-    <use href="/assets/hds-sprite.svg#close" />
+  <svg className="usa-icon" aria-hidden="true" focusable="false">
+    <use href="/assets/img/hds-sprite.svg#close" />
   </svg>
   <span className="usa-sr-only">Close</span>
 </button>;

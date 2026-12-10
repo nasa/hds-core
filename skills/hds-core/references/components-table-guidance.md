@@ -79,7 +79,7 @@ Tables support inline text links and icon buttons. Use `.usa-link` for text link
       </td>
       <td>
         <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download Artemis I Press Kit" type="button">
-          <svg class="hds-icon" aria-hidden="true" focusable="false">
+          <svg class="usa-icon" aria-hidden="true" focusable="false">
             <use xlink:href="assets/img/hds-sprite.svg#download"></use>
           </svg>
         </button>
@@ -97,7 +97,7 @@ Tables support inline text links and icon buttons. Use `.usa-link` for text link
       </td>
       <td>
         <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download Orion Heat Shield Analysis" type="button">
-          <svg class="hds-icon" aria-hidden="true" focusable="false">
+          <svg class="usa-icon" aria-hidden="true" focusable="false">
             <use xlink:href="assets/img/hds-sprite.svg#download"></use>
           </svg>
         </button>
@@ -115,7 +115,7 @@ Tables support inline text links and icon buttons. Use `.usa-link` for text link
       </td>
       <td>
         <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download SLS Block 1 Fact Sheet" type="button">
-          <svg class="hds-icon" aria-hidden="true" focusable="false">
+          <svg class="usa-icon" aria-hidden="true" focusable="false">
             <use xlink:href="assets/img/hds-sprite.svg#download"></use>
           </svg>
         </button>
@@ -145,7 +145,7 @@ Tables support inline text links and icon buttons. Use `.usa-link` for text link
       </td>
       <td>
         <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download Lunar Surface Science Plan" type="button">
-          <svg class="hds-icon" aria-hidden="true" focusable="false">
+          <svg class="usa-icon" aria-hidden="true" focusable="false">
             <use xlink:href="assets/img/hds-sprite.svg#download"></use>
           </svg>
         </button>

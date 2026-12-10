@@ -226,7 +226,8 @@
   // Icon circle inside the button — styled inline rather than
   // using .hds-btn-icon--utility because the circle is a visual
   // element within a larger button, not a standalone button.
-  .hds-icon {
+  .usa-icon,
+  .hds-icon { // deprecated, will be removed in the next major version
     align-items: center;
     background-color: var(--hds-palette-utility-fill, #{$hds-color-spacesuit-white});
     border: $hds-border-width-thin solid var(--hds-palette-utility-stroke, #{$hds-color-carbon-20});
@@ -243,7 +244,8 @@
 
   // Hover — circle gets hover treatment
   &:hover:not([disabled]) {
-    .hds-icon {
+    .usa-icon,
+    .hds-icon { // deprecated, will be removed in the next major version
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
       border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});
     }
@@ -253,7 +255,8 @@
   &:active:not([disabled]) {
     outline: none;
 
-    .hds-icon {
+    .usa-icon,
+    .hds-icon { // deprecated, will be removed in the next major version
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
       border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});
     }
@@ -285,14 +288,16 @@
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
-    .hds-icon {
+    .usa-icon,
+    .hds-icon { // deprecated, will be removed in the next major version
       border-color: var(--hds-palette-utility-disabled-stroke, #{$hds-color-carbon-05});
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
       fill: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
     &:hover {
-      .hds-icon {
+      .usa-icon,
+      .hds-icon { // deprecated, will be removed in the next major version
         background-color: var(--hds-palette-utility-fill, #{$hds-color-spacesuit-white});
         border-color: var(--hds-palette-utility-disabled-stroke, #{$hds-color-carbon-05});
       }
