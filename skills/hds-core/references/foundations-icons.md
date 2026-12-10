@@ -25,7 +25,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-line-diagonal"></use>
 </svg>
@@ -43,7 +43,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-line-down"></use>
 </svg>
@@ -61,7 +61,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-line-left"></use>
 </svg>
@@ -79,7 +79,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-line-right"></use>
 </svg>
@@ -97,7 +97,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-line-up"></use>
 </svg>
@@ -122,7 +122,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-down"></use>
 </svg>
@@ -140,7 +140,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
@@ -158,7 +158,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
@@ -176,7 +176,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-up"></use>
 </svg>
@@ -201,7 +201,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-double-left"></use>
 </svg>
@@ -219,7 +219,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-double-right"></use>
 </svg>
@@ -237,7 +237,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-down"></use>
 </svg>
@@ -255,7 +255,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-left"></use>
 </svg>
@@ -273,7 +273,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-right"></use>
 </svg>
@@ -291,7 +291,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-up"></use>
 </svg>
@@ -316,7 +316,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-filled-down"></use>
 </svg>
@@ -334,7 +334,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-filled-left"></use>
 </svg>
@@ -352,7 +352,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-filled-right"></use>
 </svg>
@@ -370,7 +370,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-filled-up"></use>
 </svg>
@@ -395,7 +395,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#archive"></use>
 </svg>
@@ -413,7 +413,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#calendar"></use>
 </svg>
@@ -431,7 +431,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#check"></use>
 </svg>
@@ -449,7 +449,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#check-circled"></use>
 </svg>
@@ -467,7 +467,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#close"></use>
 </svg>
@@ -485,7 +485,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#collapse"></use>
 </svg>
@@ -503,7 +503,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#comment"></use>
 </svg>
@@ -521,7 +521,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
@@ -539,7 +539,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#error"></use>
 </svg>
@@ -557,7 +557,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#expand"></use>
 </svg>
@@ -575,7 +575,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#facility"></use>
 </svg>
@@ -593,7 +593,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#filter"></use>
 </svg>
@@ -611,7 +611,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#info"></use>
 </svg>
@@ -629,7 +629,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#list"></use>
 </svg>
@@ -647,7 +647,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#location"></use>
 </svg>
@@ -665,7 +665,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#mail"></use>
 </svg>
@@ -683,7 +683,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#map"></use>
 </svg>
@@ -701,7 +701,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#menu"></use>
 </svg>
@@ -719,7 +719,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#minus"></use>
 </svg>
@@ -737,7 +737,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#notification"></use>
 </svg>
@@ -755,7 +755,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#pause"></use>
 </svg>
@@ -773,7 +773,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#play"></use>
 </svg>
@@ -791,7 +791,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#plus"></use>
 </svg>
@@ -809,7 +809,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#print"></use>
 </svg>
@@ -827,7 +827,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#quote"></use>
 </svg>
@@ -845,7 +845,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#rotate"></use>
 </svg>
@@ -863,7 +863,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#rss"></use>
 </svg>
@@ -881,7 +881,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#search"></use>
 </svg>
@@ -899,7 +899,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#selection"></use>
 </svg>
@@ -917,7 +917,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#settings"></use>
 </svg>
@@ -935,7 +935,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#share"></use>
 </svg>
@@ -953,7 +953,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#slideshow"></use>
 </svg>
@@ -971,7 +971,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#sound-off"></use>
 </svg>
@@ -989,7 +989,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#sound-on"></use>
 </svg>
@@ -1007,7 +1007,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#view-grid"></use>
 </svg>
@@ -1025,7 +1025,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#view-list"></use>
 </svg>
@@ -1043,7 +1043,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#view-mosaic"></use>
 </svg>
@@ -1061,7 +1061,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#view-single"></use>
 </svg>
@@ -1079,7 +1079,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#x-circled"></use>
 </svg>
@@ -1104,7 +1104,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#asteroid"></use>
 </svg>
@@ -1122,7 +1122,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#gas-giant"></use>
 </svg>
@@ -1140,7 +1140,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#moon"></use>
 </svg>
@@ -1158,7 +1158,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#orbiter"></use>
 </svg>
@@ -1176,7 +1176,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#rover"></use>
 </svg>
@@ -1194,7 +1194,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#terrestrial"></use>
 </svg>
@@ -1219,7 +1219,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-archive"></use>
 </svg>
@@ -1237,7 +1237,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-audio"></use>
 </svg>
@@ -1255,7 +1255,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-code"></use>
 </svg>
@@ -1273,7 +1273,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-document"></use>
 </svg>
@@ -1291,7 +1291,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-generic"></use>
 </svg>
@@ -1309,7 +1309,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-image"></use>
 </svg>
@@ -1327,7 +1327,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-spreadsheet"></use>
 </svg>
@@ -1345,7 +1345,7 @@ System icons represent common actions and are used in [Icon Buttons](./component
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#file-video"></use>
 </svg>
@@ -1379,7 +1379,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-all"></use>
 </svg>
@@ -1397,7 +1397,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-announcement"></use>
 </svg>
@@ -1415,7 +1415,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-audio"></use>
 </svg>
@@ -1433,7 +1433,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-bookmark"></use>
 </svg>
@@ -1451,7 +1451,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-comment"></use>
 </svg>
@@ -1469,7 +1469,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-data"></use>
 </svg>
@@ -1487,7 +1487,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-document"></use>
 </svg>
@@ -1505,7 +1505,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-edit"></use>
 </svg>
@@ -1523,7 +1523,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-event"></use>
 </svg>
@@ -1541,7 +1541,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-folder"></use>
 </svg>
@@ -1559,7 +1559,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-gallery"></use>
 </svg>
@@ -1577,7 +1577,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-graph"></use>
 </svg>
@@ -1595,7 +1595,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-image"></use>
 </svg>
@@ -1613,7 +1613,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-interactive"></use>
 </svg>
@@ -1631,7 +1631,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-landing"></use>
 </svg>
@@ -1649,7 +1649,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-launch"></use>
 </svg>
@@ -1667,7 +1667,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-mail"></use>
 </svg>
@@ -1685,7 +1685,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-movie"></use>
 </svg>
@@ -1703,7 +1703,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-notification"></use>
 </svg>
@@ -1721,7 +1721,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-person"></use>
 </svg>
@@ -1739,7 +1739,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-play"></use>
 </svg>
@@ -1757,7 +1757,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-podcast"></use>
 </svg>
@@ -1775,7 +1775,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-reference"></use>
 </svg>
@@ -1793,7 +1793,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-repeat"></use>
 </svg>
@@ -1811,7 +1811,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-slideshow"></use>
 </svg>
@@ -1829,7 +1829,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-star"></use>
 </svg>
@@ -1847,7 +1847,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-status-update"></use>
 </svg>
@@ -1865,7 +1865,7 @@ Unlike system icons, tag icons include a built-in circle outline in the glyph it
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2.5rem; height: 2.5rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#tag-topic"></use>
 </svg>
@@ -1898,7 +1898,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-figma"></use>
 </svg>
@@ -1916,7 +1916,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-uswds"></use>
 </svg>
@@ -1934,7 +1934,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-android"></use>
 </svg>
@@ -1952,7 +1952,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-apple"></use>
 </svg>
@@ -1970,7 +1970,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-apple-podcasts"></use>
 </svg>
@@ -1988,7 +1988,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-facebook"></use>
 </svg>
@@ -2006,7 +2006,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-flickr"></use>
 </svg>
@@ -2024,7 +2024,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-giphy"></use>
 </svg>
@@ -2042,7 +2042,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-github"></use>
 </svg>
@@ -2060,7 +2060,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-google-play"></use>
 </svg>
@@ -2078,7 +2078,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-instagram"></use>
 </svg>
@@ -2096,7 +2096,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-linkedin"></use>
 </svg>
@@ -2114,7 +2114,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-pinterest"></use>
 </svg>
@@ -2132,7 +2132,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-reddit"></use>
 </svg>
@@ -2150,7 +2150,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-snapchat"></use>
 </svg>
@@ -2168,7 +2168,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-soundcloud"></use>
 </svg>
@@ -2186,7 +2186,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-spotify"></use>
 </svg>
@@ -2204,7 +2204,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-telegram"></use>
 </svg>
@@ -2222,7 +2222,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-threads"></use>
 </svg>
@@ -2240,7 +2240,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-tiktok"></use>
 </svg>
@@ -2258,7 +2258,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-tumblr"></use>
 </svg>
@@ -2276,7 +2276,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-twitch"></use>
 </svg>
@@ -2294,7 +2294,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-whatsapp"></use>
 </svg>
@@ -2312,7 +2312,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-x"></use>
 </svg>
@@ -2330,7 +2330,7 @@ Logo icons are third-party platform marks. The set covers the platforms where NA
   text-align: center;
 ">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#logo-youtube"></use>
 </svg>
@@ -2356,7 +2356,7 @@ Icons appear at various sizes in multiples of 4px to align with [Spacing](./foun
     <div style="text-align: center;">
       <div style="border: 1px dashed #D1D1D1; padding: 0.5rem; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 24px; height: 24px; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#search"></use>
 </svg>
@@ -2367,7 +2367,7 @@ Icons appear at various sizes in multiples of 4px to align with [Spacing](./foun
     <div style="text-align: center;">
       <div style="border: 1px dashed #D1D1D1; padding: 0.5rem; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 32px; height: 32px; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#search"></use>
 </svg>
@@ -2378,7 +2378,7 @@ Icons appear at various sizes in multiples of 4px to align with [Spacing](./foun
     <div style="text-align: center;">
       <div style="border: 1px dashed #D1D1D1; padding: 0.5rem; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 48px; height: 48px; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#search"></use>
 </svg>
@@ -2406,7 +2406,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
         <tbody>
           <tr>
             <td style="padding: 0.75rem; border-bottom: 1px solid #E3E3E3;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-line-right"></use>
   </svg>
@@ -2416,7 +2416,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
           </tr>
           <tr>
             <td style="padding: 0.75rem; border-bottom: 1px solid #E3E3E3;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-line-left"></use>
   </svg>
@@ -2426,7 +2426,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
           </tr>
           <tr>
             <td style="padding: 0.75rem; border-bottom: 1px solid #E3E3E3;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-line-down"></use>
   </svg>
@@ -2436,7 +2436,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
           </tr>
           <tr>
             <td style="padding: 0.75rem; border-bottom: 1px solid #E3E3E3;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-line-diagonal"></use>
   </svg>
@@ -2446,7 +2446,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
           </tr>
           <tr>
             <td style="padding: 0.75rem; border-bottom: 1px solid #E3E3E3;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-down"></use>
   </svg>
@@ -2456,7 +2456,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
           </tr>
           <tr>
             <td style="padding: 0.75rem; border-bottom: 1px solid #E3E3E3;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-circle-up"></use>
   </svg>
@@ -2466,7 +2466,7 @@ Certain icons are reserved for specific uses to ensure continuity across the sys
           </tr>
           <tr>
             <td style="padding: 0.75rem;">
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: 1.5rem; height: 1.5rem; fill: currentColor;">
     <use xlink:href="assets/img/hds-sprite.svg#arrow-filled-down"></use>
   </svg>
@@ -2489,7 +2489,7 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
       <p class="hds-overline" style="margin-block-end: 0.5rem;">Layer 1: Glyph</p>
       <div style="padding: 1rem; border: 1px dashed #D1D1D1; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
@@ -2504,7 +2504,7 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
       <p class="hds-overline" style="margin-block-end: 0.5rem;">Layer 2: Container</p>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 1em; height: 1em; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
@@ -2519,12 +2519,12 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
       <p class="hds-overline" style="margin-block-end: 0.5rem;">Inline Glyph</p>
       <span>
         Download file
-        <svg class="hds-glyph" aria-hidden="true" focusable="false">
+        <svg class="usa-icon" aria-hidden="true" focusable="false">
           <use xlink:href="assets/img/hds-sprite.svg#download"></use>
         </svg>
       </span>
       <p style="font-size: 0.75rem; opacity: 0.7; margin-block-start: 0.5rem;">
-        Bare icon via <code>.hds-glyph</code>.<br>
+        Bare icon via <code>.usa-icon</code>.<br>
         No button container needed.
       </p>
     </div>
@@ -2535,30 +2535,34 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
 
 ## Using icons in code
 
-### SVG sprite (recommended)
+Every icon uses one class: USWDS's `.usa-icon`. On its own it is `1em` square, so it scales with the text around it, and it fills with `currentColor`, so it follows the palette. Inside an HDS component such as an [Icon Button](./components-icon-button-guidance.md), the component sets its size instead.
 
-```html
-<svg class="hds-icon" aria-hidden="true" focusable="false">
-  <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
-</svg>
-```
-
-### Inline glyph (no container)
+### Inline with text
 
 ```html
 <span>
   Download file
-  <svg class="hds-glyph" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
   </svg>
 </span>
+```
+
+### Larger standalone icon
+
+For an icon bigger than the surrounding text, add a USWDS size modifier, `usa-icon--size-3` through `usa-icon--size-9` (24px to 72px in 8px steps, matching the sizing grid above).
+
+```html
+<svg class="usa-icon usa-icon--size-4" aria-hidden="true" focusable="false">
+  <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
+</svg>
 ```
 
 ### Icon button
 
 ```html
 <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
-  <svg class="hds-icon" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
   </svg>
 </button>
@@ -2566,9 +2570,18 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
 
 See [Icon Button](./components-icon-button-guidance.md) for all button variants and usage guidance.
 
+### Renamed classes
+
+HDS used to ship two icon classes of its own. Both were retired in v0.11.0 in favor of `.usa-icon`, which already did the same job, following the HDS [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming). The old names still work in v0.11 and are removed in v1.0.
+
+| Deprecated   | Use instead | Notes                                                                                                                                                                |
+| ------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.hds-icon`  | `.usa-icon` | Rendered the same inside icon buttons and simplified pagination. On its own it had no size, so an `.hds-icon` outside a component drew at the SVG default of 300×150 |
+| `.hds-glyph` | `.usa-icon` | Rendered the same everywhere                                                                                                                                         |
+
 ## Using USWDS and Material icons
 
-USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS and Material Design icons. These work alongside HDS icons using the same markup pattern — just reference the USWDS sprite instead:
+USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS and Material Design icons. These use the same `.usa-icon` markup as HDS icons. Only the sprite file changes:
 
 ```html
   <div style="max-width: 72em;">
@@ -2577,7 +2590,7 @@ USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS an
         <p class="hds-overline" style="margin-block-end: 0.5rem;">HDS sprite</p>
         <div style="padding: 1rem; border: 1px dashed #D1D1D1; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
@@ -2591,7 +2604,7 @@ USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS an
         <p class="hds-overline" style="margin-block-end: 0.5rem;">USWDS sprite</p>
         <div style="padding: 1rem; border: 1px dashed #D1D1D1; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/sprite.svg#thumb_up_alt"></use>
 </svg>
@@ -2605,7 +2618,7 @@ USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS an
         <p class="hds-overline" style="margin-block-end: 0.5rem;">USWDS (Material)</p>
         <div style="padding: 1rem; border: 1px dashed #D1D1D1; display: inline-block;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false"
+<svg class="usa-icon" aria-hidden="true" focusable="false"
      style="width: 2rem; height: 2rem; fill: currentColor;">
   <use xlink:href="assets/img/sprite.svg#science"></use>
 </svg>
@@ -2621,7 +2634,7 @@ USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS an
 
 ```html
 <!-- HDS icon -->
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
 </svg>
 

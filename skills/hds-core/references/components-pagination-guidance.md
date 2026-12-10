@@ -22,7 +22,7 @@ Use bounded pagination when the total number of pages is known. The last page is
         aria-label="Previous page"
         disabled
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -89,7 +89,7 @@ Use bounded pagination when the total number of pages is known. The last page is
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -113,7 +113,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Previous page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -173,7 +173,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -192,7 +192,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Previous page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -259,7 +259,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -278,7 +278,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Previous page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -345,7 +345,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Next page"
         disabled
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -364,7 +364,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Previous page"
         disabled
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -438,7 +438,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -457,7 +457,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Previous page"
         disabled
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -486,7 +486,7 @@ Ellipsis position, boundary behavior, and edge cases:
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -510,7 +510,7 @@ Use unbounded pagination when the total number of pages is unknown — for examp
         aria-label="Previous page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -568,7 +568,7 @@ Use unbounded pagination when the total number of pages is unknown — for examp
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -590,7 +590,7 @@ For mobile viewports or touch-heavy contexts, a simplified Previous/Next pattern
             aria-label="Previous page"
           >
 
-<svg class="hds-icon" aria-hidden="true" role="img">
+<svg class="usa-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
             <span class="usa-pagination__simplified-text">Previous</span>
@@ -604,7 +604,7 @@ For mobile viewports or touch-heavy contexts, a simplified Previous/Next pattern
           >
             <span class="usa-pagination__simplified-text">Next</span>
 
-<svg class="hds-icon" aria-hidden="true" role="img">
+<svg class="usa-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
           </button>
@@ -629,7 +629,7 @@ Boundary states — disabled previous on first page, disabled next on last:
             aria-label="Previous page"
           >
 
-<svg class="hds-icon" aria-hidden="true" role="img">
+<svg class="usa-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
             <span class="usa-pagination__simplified-text">Previous</span>
@@ -643,7 +643,7 @@ Boundary states — disabled previous on first page, disabled next on last:
           >
             <span class="usa-pagination__simplified-text">Next</span>
 
-<svg class="hds-icon" aria-hidden="true" role="img">
+<svg class="usa-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
           </button>
@@ -663,7 +663,7 @@ Boundary states — disabled previous on first page, disabled next on last:
             aria-label="Previous page"
           >
 
-<svg class="hds-icon" aria-hidden="true" role="img">
+<svg class="usa-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
             <span class="usa-pagination__simplified-text">Previous</span>
@@ -677,7 +677,7 @@ Boundary states — disabled previous on first page, disabled next on last:
           >
             <span class="usa-pagination__simplified-text">Next</span>
 
-<svg class="hds-icon" aria-hidden="true" role="img">
+<svg class="usa-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
           </button>
@@ -720,7 +720,7 @@ All three pagination types at a glance.
         aria-label="Previous page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -780,7 +780,7 @@ All three pagination types at a glance.
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -801,7 +801,7 @@ All three pagination types at a glance.
         aria-label="Previous page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg></button>
     </li>
@@ -861,7 +861,7 @@ All three pagination types at a glance.
         aria-label="Next page"
 
       >
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg></button>
     </li>
@@ -882,7 +882,7 @@ All three pagination types at a glance.
               aria-label="Previous page"
             >
 
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg>
               <span class="usa-pagination__simplified-text">Previous</span>
@@ -896,7 +896,7 @@ All three pagination types at a glance.
             >
               <span class="usa-pagination__simplified-text">Next</span>
 
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg>
             </button>

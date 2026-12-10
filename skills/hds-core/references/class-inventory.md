@@ -8,9 +8,9 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
 This table is the union of two sources, because neither is complete on its own:
 
 - **156 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 34 of them appear in no documented example, so their
+  contract. 36 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
-- **22 inherited USWDS classes** that documented example markup depends on.
+- **23 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
   without them — `.usa-sr-only` is required by the external-link pattern, for instance.
 
@@ -71,14 +71,14 @@ not error, it just will not style.
 | `.hds-display-2xl` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-display-xl` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-global-styles-reset` | — | HDS | — not in an example |
-| `.hds-glyph` | `<svg>` | HDS | [`foundations-icons`](./foundations-icons.md) |
+| `.hds-glyph` | — | Deprecated, removed in v1.0.0: use `.usa-icon` | — not in an example |
 | `.hds-h1` | `<h1>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h2` | `<h2>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h3` | `<h3>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h4` | `<h4>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h5` | `<h5>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h6` | `<h6>` | HDS | [`foundations-typography`](./foundations-typography.md) |
-| `.hds-icon` | `<svg>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
+| `.hds-icon` | — | Deprecated, removed in v1.0.0: use `.usa-icon`; containers size both the same way, and `.usa-icon` is also `1em` on its own, where `.hds-icon` had no size | — not in an example |
 | `.hds-intro` | — | HDS | — not in an example |
 | `.hds-link--internal` | — | Deprecated, removed in v1.0.0: use `.usa-link--internal` | — not in an example |
 | `.hds-metadata` | `<p>`, `<span>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-typography`](./foundations-typography.md) |
@@ -140,7 +140,8 @@ not error, it just will not style.
 | `.usa-hero__heading--alt` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-hint` | `<abbr>`, `<p>`, `<span>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
 | `.usa-hint--required` | `<abbr>` | USWDS (inherited) | [`components-form-guidance`](./components-form-guidance.md) |
-| `.usa-icon` | `<svg>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md), [`foundations-icons`](./foundations-icons.md) |
+| `.usa-icon` | `<svg>` | USWDS, restyled by HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
+| `.usa-icon--size-4` | `<svg>` | USWDS (inherited) | [`foundations-icons`](./foundations-icons.md) |
 | `.usa-identifier` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-in-page-nav` | `<aside>` | USWDS, restyled by HDS | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
 | `.usa-in-page-nav-container` | `<div>` | USWDS (inherited) | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
