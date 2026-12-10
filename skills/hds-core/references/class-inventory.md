@@ -12,7 +12,7 @@ This table is the union of two sources, because neither is complete on its own:
   element column reads `—`; they still exist in the shipped CSS.
 - **22 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
-  without them — `.usa-sr-only` is required by the external-link pattern, for instance.
+  without them — `.usa-sr-only`, for instance.
 
 The **Origin** column says where each class comes from:
 
@@ -204,7 +204,7 @@ not error, it just will not style.
 | `.usa-site-alert--no-icon` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--slim` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-skipnav` | — | USWDS, restyled by HDS | — not in an example |
-| `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-link-guidance`](./components-link-guidance.md) +1 |
+| `.usa-sr-only` | `<div>` | USWDS (inherited) | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--borderless` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--compact` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |

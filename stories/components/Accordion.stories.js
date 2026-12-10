@@ -55,8 +55,7 @@ const faqItems = [
   {
     title: 'Do I need JavaScript for accordions?',
     content: `<p>Yes. Accordions require the standard
-      <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript
-      <span class="usa-sr-only">(external)</span></a>
+      <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript</a>
       for expand/collapse toggling. HDS Core does not add any additional JavaScript.</p>`,
   },
   {
