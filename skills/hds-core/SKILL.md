@@ -142,6 +142,22 @@ Layout spacing uses whole-number keys (`--hds-spacing-1`, `-2`, `-3`, …). Frac
 
 Never hardcode a value a token covers. When a design calls for something close to a token — 15px where `--hds-spacing-2` is 16px — use the token. When no token is close, say so instead of inventing a value. Every token is listed in `references/overview-design-tokens.md`.
 
+## Accessibility
+
+HDS Core targets **WCAG 2.1 AA**, and **AAA (7.0:1)** for body text and headings. Every component example is checked against WCAG 2.1 A and AA rules with axe-core in CI, across all six palettes, including hover and focus states. Conformance is documented in `docs/508.md` in the repository, covering WCAG 2.0 A/AA and Revised Section 508 Chapters 5 and 6.
+
+Automated checks catch roughly half of real accessibility issues, so the documented markup is doing work you cannot verify by inspection. Copy it rather than reconstructing it, and keep these when you adapt it — each one is a rule an agent writing from USWDS memory gets wrong:
+
+- **Current page in a breadcrumb:** `aria-current="page"`, and never a link.
+- **Ordered lists:** add `role="list"`, or Safari VoiceOver won't announce them as lists.
+- **External links:** add `<span class="usa-sr-only"> (external)</span>`. The HDS arrow is CSS-only and invisible to screen readers.
+- **Disabled controls:** prefer `aria-disabled="true"` over `disabled` when the control must stay focusable.
+- **Focus rings:** HDS applies a visible ring to every interactive element. Don't remove or override it. Don't remove a link's underline either — HDS links use body-text color, so the underline is the only non-color affordance (WCAG 1.4.1).
+- **Interactive elements:** `<button>` for actions, `<a>` for navigation. Never a `<div>` or `<span>`.
+- **Color is never the only signal.** Don't introduce a color outside the token palette; contrast is verified per palette, and a hardcoded value is untested on the other five.
+
+`references/foundations-accessibility.md` has the full guidance, including what still needs manual testing.
+
 ## Do not use
 
 - `.usa-button--accent-cool`, `.usa-button--accent-warm`, `.usa-button--base`. These render, because all of USWDS ships in the CSS, but they are not themed and fall outside the two-color wayfinding system. Switch to `.usa-button` (away) or `.usa-button--secondary` (on-page); for a neutral action use an icon button utility variant.
