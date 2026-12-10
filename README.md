@@ -32,13 +32,22 @@ Full documentation, component examples, and integration guides are published in 
 
 The same documentation is published as Markdown for LLMs and coding agents, indexed at <https://nasa.github.io/hds-core/llms.txt>. Each page includes the markup for every example, plus guidance on tokens and class prefixes. Point your agent at the index so it writes supported HDS markup instead of falling back to stock USWDS from memory.
 
-For [Claude Code](https://claude.com/claude-code), the same content ships as an Agent Skill that loads itself when a project uses HDS, so you don't have to remember to point at anything:
+The same content also ships as an [Agent Skill](https://agentskills.io/) that loads itself when a project uses HDS, so you don't have to remember to point at anything. It uses only standard `SKILL.md` frontmatter and a `references/` directory, with no vendor-specific fields, so any agent implementing the format can read it.
+
+For [Claude Code](https://claude.com/claude-code):
 
 ```bash
 /plugin install hds-core --marketplace nasa/hds-core
 ```
 
-Pin it to the release you build against with a tag — `--marketplace nasa/hds-core#v0.10.0` — so the markup your agent copies matches the CSS you installed. The skill carries every documented example offline and needs no network access.
+For any other agent that supports skills, copy the directory into the skills location your tool reads — commonly `.agents/skills/` for one project, or `~/.agents/skills/` for all of them:
+
+```bash
+git clone --depth 1 --branch v0.10.0 https://github.com/nasa/hds-core.git
+cp -r hds-core/skills/hds-core .agents/skills/
+```
+
+Either way, pin to the release you build against — add a tag to the marketplace (`--marketplace nasa/hds-core#v0.10.0`) or clone one as above — so the markup your agent copies matches the CSS you installed. The skill carries every documented example offline and needs no network access.
 
 ## Installation
 
