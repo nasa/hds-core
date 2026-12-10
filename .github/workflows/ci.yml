@@ -338,6 +338,13 @@ jobs:
         if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         run: npm run docs:llms
 
+      # The committed skill payload is generated from the llms.txt export above,
+      # so a docs change that is not regenerated into skills/hds-core fails here
+      # instead of shipping a stale class inventory to adopters' agents.
+      - name: Check Agent Skill payload
+        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
+        run: npm run check:skill
+
   # -----------------------------------------------------------------------
   # Detect visual change -- the Chromatic trigger. Builds base and PR fresh
   # (not against a committed baseline, which goes stale as main moves) and
