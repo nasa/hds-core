@@ -148,7 +148,7 @@ The Storybook deploy publishes `llms.txt` and one Markdown file per docs page at
 
 ### Agent Skill payload
 
-`skills/hds-core/` packages the same export as an [Agent Skill](https://agentskills.io/): a hand-written `SKILL.md` plus a `references/` directory of verbatim copies of the published pages, the class inventory included. Unlike the llms.txt export, this payload **is** committed, because both install routes read it straight from the repo.
+`skills/hds-core/` packages the same export as an [Agent Skill](https://agentskills.io/): a hand-written `SKILL.md` plus a `references/` directory of verbatim copies of the published pages, the class inventory included. Unlike the llms.txt export, this payload **is** committed, because the install step reads it straight from the repo.
 
 `scripts/generate-skill.mjs` copies and validates; it generates nothing itself. Run `npm run docs:skill` after `docs:llms`. `npm run check:skill` is the CI gate: it fails if the committed payload has drifted from the export, if a reference page SKILL.md names is missing, or if SKILL.md's example markup uses a class the inventory does not list.
 

@@ -1,8 +1,0 @@
-{
-  "name": "hds-core",
-  "description": "Markup, class inventory and conventions for the NASA Horizon Design System (HDS) Core, a CSS-only theme layer over USWDS.",
-  "homepage": "https://nasa.github.io/hds-core/",
-  "repository": "https://github.com/nasa/hds-core",
-  "license": "CC0-1.0",
-  "keywords": ["nasa", "design-system", "uswds", "css", "accessibility"]
-}
