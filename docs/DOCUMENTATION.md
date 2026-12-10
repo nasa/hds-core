@@ -139,12 +139,20 @@ When renaming or removing story exports, always check the corresponding MDX file
 
 ### llms.txt export
 
-The Storybook deploy publishes `llms.txt` and one Markdown file per docs page at `nasa.github.io/hds-core/llms/` for adopters' AI agents. `scripts/generate-llms.mjs` builds them from the MDX source (`npm run docs:llms` after `npm run build-storybook`). Nothing generated is committed. How you write MDX shapes what agents see:
+The Storybook deploy publishes `llms.txt` and one Markdown file per docs page at `nasa.github.io/hds-core/llms/` for adopters' AI agents. `scripts/generate-llms.mjs` builds them from the MDX source (`npm run docs:llms` after `npm run build-storybook`). It also publishes `llms/class-inventory.md`, a generated lookup table of every class HDS Core ships, built from `public-api.snapshot.txt` plus the classes in the example markup — the one page with no MDX source of its own. How you write MDX shapes what agents see:
 
 - **Each `<Canvas>` becomes a fenced HTML block** of the story's own render output, captured without decorators, so it shows the markup adopters write before USWDS JS runs.
 - **`sourceState="none"` excludes a Canvas.** If adopters need that example's markup, add a hand-written ` ```html ` snippet next to it (see Blockquote).
 - **Lines about Storybook UI are stripped**, such as the palette switcher caption and "Show code" instructions. Put real guidance on its own line so it isn't removed with them.
 - **Broken doc links, unresolved Canvases, and empty renders fail CI and the deploy.**
+
+### Agent Skill payload
+
+`skills/hds-core/` packages the same export as an [Agent Skill](https://agentskills.io/): a hand-written `SKILL.md` plus a `references/` directory of verbatim copies of the published pages, the class inventory included. Unlike the llms.txt export, this payload **is** committed, because both install routes read it straight from the repo.
+
+`scripts/generate-skill.mjs` copies and validates; it generates nothing itself. Run `npm run docs:skill` after `docs:llms`. `npm run check:skill` is the CI gate: it fails if the committed payload has drifted from the export, if a reference page SKILL.md names is missing, or if SKILL.md's example markup uses a class the inventory does not list.
+
+Editing `SKILL.md` is editing a published contract — it is what an adopter's agent loads before writing any HDS markup. Its `description` is the trigger that decides whether the skill fires at all, so a change there changes behavior; keep it within the spec's 1024-character limit. Never hand-edit anything under `references/`.
 
 ### Live component demos
 
