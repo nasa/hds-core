@@ -43,7 +43,7 @@ Every class HDS Core ships is part of a component or is a utility, and that deci
 2. **`hds-` is for whole components and utilities, never for parts of a `usa-` component.** An `hds-` component can sit inside a `usa-` component; that is composition, and each element still belongs to one component. An `hds-` class never acts as an element or modifier of a `usa-` component, and a `usa-` modifier never attaches to an `hds-` component. Utilities belong to no component, so they can go on any element, `usa-` components included.
 3. **No infixes.** The prefix goes at the start of a class name and nowhere else: `.usa-identifier__socials`, not `.usa-identifier__hds-socials`.
 4. **A structural departure from USWDS is a net-new `hds-` component.** Adding elements or modifiers inside stock USWDS markup is rule 1. Changing the structure that USWDS's markup, JavaScript, or templates depend on is a different component: build it as `hds-*` and keep the stock USWDS markup documented as the legacy path.
-5. **Label every HDS-invented `usa-` class as HDS-only.** Adopters look these up in the USWDS documentation and find nothing. Say so in the SCSS header, and add this note on the component's Guidance page, after the example that uses the class:
+5. **Label every HDS-invented `usa-` class as HDS-only.** Adopters look these up in the USWDS documentation and find nothing. Say so in the SCSS header, list the class in `HDS_ONLY` in `scripts/lib/class-status.mjs` (`npm test` fails on a shipped `usa-` class that USWDS does not define and that is not listed), and add this note on the component's Guidance page, after the example that uses the class:
 
    ```mdx
    <Note type="uswds">
@@ -84,7 +84,7 @@ BEM shape, for the classes HDS adds: a block, `__element`, and `--modifier`, one
 <!-- yes -->
 ```
 
-The VA Design System and Login.gov follow the same split: their additions to USWDS components stay in the `usa-` namespace (`.usa-alert--continue`, `.usa-button--danger`), and their own prefix marks whole new components. HDS-invented `usa-` classes do carry a small risk that a future USWDS release adds a class with the same name. The HDS-only label (rule 5) is how a USWDS upgrade review spots that.
+The VA Design System and Login.gov follow the same split: their additions to USWDS components stay in the `usa-` namespace (`.usa-alert--continue`, `.usa-button--danger`), and their own prefix marks whole new components. HDS-invented `usa-` classes do carry a small risk that a future USWDS release adds a class with the same name. The same `npm test` check fails if a USWDS upgrade starts defining a class listed as HDS-only.
 
 To rename a class that has already shipped, see [Rename a class](#rename-a-class).
 
@@ -247,7 +247,7 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 A rename is a deprecation of the old name, done so adopters' markup keeps working for at least one minor release.
 
 1. **Ship both names in one rule.** Add the new selector to the existing rule as a selector list (`.hds-btn-primary, .hds-btn--primary { … }`), so the two cannot drift. Then check the compiled CSS: a nested selector that interpolates the parent (`button#{&}`) compiles to selectors that never match once the parent is a list. `&:is(button)` composes correctly.
-2. **Record it.** In the SCSS file header, add a `DEPRECATED NAMES` block mapping each old name to its new one with the release that removes it. On the Guidance page, add a `Renamed classes` table under the variant that uses them. Say both in the changeset summary.
+2. **Record it.** In the SCSS file header, add a `DEPRECATED NAMES` block mapping each old name to its new one with the release that removes it. On the Guidance page, add a `Renamed classes` table under the variant that uses them. Say both in the changeset summary. Add each old name to `DEPRECATED` in `scripts/lib/class-status.mjs`, which marks it in the class inventory agents read and fails `npm test` if a story still uses it.
 3. **Use only the new name everywhere else.** Stories, MDX copy-paste markup, and the guides. The llms.txt export and Agent Skill are generated from them.
 4. **Update the snapshot** (`npm run build && npm run update:api-snapshot`). The new names appear as added lines; the old names stay until removal.
-5. **Remove the old names** in a later release by deleting them from the selector lists, the header block, and the Guidance table, and list the removal in that release's changeset.
+5. **Remove the old names** in a later release by deleting them from the selector lists, the header block, the Guidance table, and `class-status.mjs`, and list the removal in that release's changeset.

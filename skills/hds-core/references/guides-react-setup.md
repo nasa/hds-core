@@ -151,7 +151,7 @@ Some HDS components have no USWDS equivalent and no react-uswds wrapper. They ar
 {
   /* Primary arrow button */
 }
-<a href="/missions" className="hds-btn--primary">
+<a href="/missions" className="hds-btn-primary">
   Explore Missions
 </a>;
 

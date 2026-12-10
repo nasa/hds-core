@@ -149,6 +149,8 @@ Two rules define the public Sass surface:
 
 The public Sass files are `_hds-tokens.scss`, `_hds-config.scss`, `_hds-mixins.scss`, and `_hds-dataviz-palettes.scss`. Compiled CSS custom properties and selectors are public too and are tracked in the snapshot; the internal Sass that produces them is not. Refactoring internals without changing compiled output needs no changeset.
 
+Class names follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming): which classes take `usa-` and which take `hds-`, and what may combine. Check a new selector against it before it ships, because renaming it afterward is a breaking change. To rename one that has already shipped, follow [Rename a class](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#rename-a-class).
+
 ### When CI fails the snapshot check
 
 ```
@@ -212,7 +214,7 @@ When filing, note in the issue title or description that the root cause is upstr
 ## Code style conventions
 
 - **Sass and PostCSS:** Write styles using Sass, processed with PostCSS. Keep code clean, modular, and lean.
-- **Naming conventions:** Follow BEM (Block Element Modifier) for custom CSS classes (`.hds-block`, `.hds-block__element`, `.hds-block--modifier`). For Sass variables and DTCG tokens, use lowercase kebab-case.
+- **Naming conventions:** Follow BEM (Block Element Modifier) for custom CSS classes (`.hds-block`, `.hds-block__element`, `.hds-block--modifier`), and the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming) for choosing between `usa-` and `hds-`. For Sass variables and DTCG tokens, use lowercase kebab-case.
 - **File organization:** Place component styles in `src/scss/components/`. Foundational updates or tokens belong in `src/scss/base/` or root `src/scss/` files. See [ARCHITECTURE.md](https://github.com/nasa/hds-core/blob/main/docs/ARCHITECTURE.md) for full details.
 
 ## Storybook documentation
