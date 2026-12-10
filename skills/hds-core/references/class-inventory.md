@@ -204,7 +204,7 @@ not error, it just will not style.
 | `.usa-site-alert--no-icon` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--slim` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-skipnav` | — | USWDS, restyled by HDS | — not in an example |
-| `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-button-guidance`](./components-button-guidance.md) +2 |
+| `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-button-guidance`](./components-button-guidance.md), [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--borderless` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--compact` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |

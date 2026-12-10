@@ -13,6 +13,9 @@
 //
 // External links get HDS diagonal arrow (not USWDS launch icon).
 //
+// External links keep USWDS's own screen reader label
+// ("External."), so USWDS external link markup needs no changes.
+//
 // HDS-only class: .usa-link--internal is an HDS addition to
 // the USWDS link namespace, not a USWDS class.
 //
@@ -60,10 +63,13 @@
 // as part of the text line, aligning correctly regardless
 // of line-height.
 //
-// NOTE: USWDS's built-in SR label for external links
-// ($theme-external-link-sr-label-tab-new/same) is overridden
-// by this ::after replacement. Add SR text manually:
-//   <span class="usa-sr-only">(external)</span>
+// Screen reader label: this rule replaces only ::after. USWDS's
+// external-link() mixin puts a visually hidden label on ::before
+// ("External.", or "External, opens in a new tab." with
+// target="_blank"; set by $theme-external-link-sr-label-tab-same
+// and -tab-new), and HDS leaves it alone. So USWDS markup works
+// unchanged: don't add your own SR text to a .usa-link--external,
+// or the link is announced as external twice.
 
 .usa-link--external::after {
   background-color: var(--hds-palette-link-arrow, #{$hds-color-carbon-60});
@@ -93,9 +99,26 @@
 
 // ── Internal link escape hatch ────────────────────────────────
 // For links that look external but shouldn't show the arrow
-// (e.g., links to nasa.gov subdomains).
+// (e.g., links to nasa.gov subdomains). Drops the arrow and the
+// USWDS "External." screen reader label on ::before.
+//
+// content: none rather than display: none, so this can never
+// hide a focus ring drawn on the same pseudo-element. A link that
+// opens a new tab keeps a new-tab notice; it is scoped to
+// .usa-link--external, whose USWDS rule makes ::before visually
+// hidden, so the text is never shown on screen.
 
 .usa-link--internal::after,
 .hds-link--internal::after {
   display: none;
+}
+
+.usa-link--internal::before,
+.hds-link--internal::before {
+  content: none;
+}
+
+.usa-link--external.usa-link--internal[target='_blank']::before,
+.usa-link--external.hds-link--internal[target='_blank']::before {
+  content: 'Opens in a new tab.';
 }

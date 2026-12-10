@@ -57,8 +57,7 @@ One section open at a time. Clicking a new heading closes the previously open se
 </h4>
 <div id="default-3" class="usa-accordion__content usa-prose" hidden>
   <p>Yes. Accordions require the standard
-    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript
-    <span class="usa-sr-only">(external)</span></a>
+    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript</a>
     for expand/collapse toggling. HDS Core does not add any additional JavaScript.</p>
 </div>
 
@@ -153,8 +152,7 @@ Multiple sections can be open at the same time. Add `data-allow-multiple` and th
 </h4>
 <div id="multi-3" class="usa-accordion__content usa-prose" hidden>
   <p>Yes. Accordions require the standard
-    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript
-    <span class="usa-sr-only">(external)</span></a>
+    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript</a>
     for expand/collapse toggling. HDS Core does not add any additional JavaScript.</p>
 </div>
 

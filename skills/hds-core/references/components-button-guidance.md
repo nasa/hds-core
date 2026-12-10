@@ -8,7 +8,7 @@ A button draws attention to important actions with a large selectable surface. H
 
 ### Primary Arrow
 
-Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary-arrow--external` to links that leave NASA, which swaps the arrow to the diagonal, and include `<span class="usa-sr-only"> (external)</span>` in the link text so screen reader users hear it too. No SVG markup needed — the arrow is rendered via CSS.
+Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary-arrow--external` to links that leave NASA, which swaps the arrow to the diagonal, and start the link text with `<span class="usa-sr-only">External. </span>` so screen reader users hear it too. That matches what USWDS external links announce; use `External, opens in a new tab. ` when the link has `target="_blank"`. No SVG markup needed — the arrow is rendered via CSS.
 
 ```html
 <a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>
@@ -78,7 +78,7 @@ The primary arrow classes were renamed in v0.11.0 to follow the HDS [class namin
 | `.hds-btn--primary--{xs,sm,lg,xl,2xl}`      | `.hds-btn-primary-arrow--{size}`   |
 | `.hds-btn--primary` + `.usa-link--external` | `.hds-btn-primary-arrow--external` |
 
-When you replace `.usa-link--external` on an arrow button, add `<span class="usa-sr-only"> (external)</span>` to the link text if it is not already there. The old combination picked up a screen reader label from the USWDS link styles; the new class does not.
+When you replace `.usa-link--external` on an arrow button, start the link text with `<span class="usa-sr-only">External. </span>`. The old combination picked up a screen reader label from the USWDS link styles; the new class does not.
 
 ### Call to Action (CTA)
 
@@ -147,7 +147,7 @@ All button types in one view, including disabled states. Disabled buttons use di
 
 <div style="min-width: 10rem;">
   <span class="hds-overline">External</span>
-  <div style="margin-top: 0.5rem;"><a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com">View on Flickr<span class="usa-sr-only"> (external)</span></a></div>
+  <div style="margin-top: 0.5rem;"><a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com"><span class="usa-sr-only">External. </span>View on Flickr</a></div>
 </div>
 
 </div>

@@ -92,8 +92,8 @@ export const PrimaryArrow = {
     const externalClass = external ? ' hds-btn-primary-arrow--external' : '';
     const sizeClass = size && size !== 'default' ? ` hds-btn-primary-arrow--${size}` : '';
     const href = external ? 'https://flickr.com' : '#';
-    const srText = external ? '<span class="usa-sr-only"> (external)</span>' : '';
-    return `<a class="hds-btn-primary-arrow${sizeClass}${externalClass}" href="${href}">${text}${srText}</a>`;
+    const srText = external ? '<span class="usa-sr-only">External. </span>' : '';
+    return `<a class="hds-btn-primary-arrow${sizeClass}${externalClass}" href="${href}">${srText}${text}</a>`;
   },
 };
 
@@ -162,7 +162,7 @@ export const AllVariants = {
         <div style="margin-top: 0.5rem;">
           ${grid(`
             ${gridItem('Internal', '<a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>')}
-            ${gridItem('External', '<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com">View on Flickr<span class="usa-sr-only"> (external)</span></a>')}
+            ${gridItem('External', '<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com"><span class="usa-sr-only">External. </span>View on Flickr</a>')}
           `)}
         </div>
       </div>
@@ -278,6 +278,22 @@ export const FocusButton = {
     await userEvent.tab();
     const button = canvas.getByRole('button', { name: 'CTA Button' });
     await expect(button).toHaveFocus();
+  },
+};
+
+// The arrow button can't carry USWDS's ::before "External." label (its
+// ::before is the focus ring), so the label is in the markup. It must
+// read like a USWDS external link and survive focus.
+export const ExternalArrowName = {
+  name: 'External arrow name',
+  tags: ['!dev'],
+  render: () =>
+    '<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com/nasa"><span class="usa-sr-only">External. </span>View on Flickr</a>',
+  play: async ({ canvas, userEvent }) => {
+    const name = 'External. View on Flickr';
+    await expect(canvas.getByRole('link', { name })).toBeInTheDocument();
+    await userEvent.tab();
+    await expect(canvas.getByRole('link', { name })).toHaveFocus();
   },
 };
 

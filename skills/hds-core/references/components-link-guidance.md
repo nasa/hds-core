@@ -21,12 +21,12 @@ The default link. Apply `.usa-link` to any `<a>` tag. The link renders in the cu
 Add `.usa-link--external` to display a diagonal arrow icon after the link text. Use this for any URL that takes the visitor **outside of NASA.gov**.
 
 ```html
-<p>View the gallery on <a class="usa-link usa-link--external" href="https://flickr.com/nasa" rel="noreferrer">NASA's Flickr<span class="usa-sr-only"> (external)</span></a>.</p>
+<p>View the gallery on <a class="usa-link usa-link--external" href="https://flickr.com/nasa" rel="noreferrer">NASA's Flickr</a>.</p>
 ```
 
-> **Differs from USWDS:** USWDS applies the external arrow automatically when `.usa-link--external` is present. The HDS external arrow CSS replaces USWDS's built-in external link screen reader labels. Developers must add SR text manually: `&lt;span class="usa-sr-only"&gt; (external)&lt;/span&gt;`
+> **Differs from USWDS:** Use the USWDS markup as is. HDS swaps the USWDS launch icon for its diagonal arrow but keeps the USWDS screen reader label, so a screen reader still hears "External." before the link text, or "External, opens in a new tab." when the link has `target="_blank"`. Don't add your own screen reader text such as `&lt;span class="usa-sr-only"&gt; (external)&lt;/span&gt;`: the link would be announced as external twice. Earlier HDS versions told you to add that span; remove it.
 
-Add `.usa-link--internal` to suppress the arrow on links to NASA subdomains (e.g., `science.nasa.gov`) while keeping any CMS-driven external class intact.
+Add `.usa-link--internal` to suppress the arrow on links to NASA subdomains (e.g., `science.nasa.gov`) while keeping any CMS-driven external class intact. It also drops the "External." screen reader label. A link that opens a new tab is still announced "Opens in a new tab."
 
 ```html
 <p>Explore the latest findings on <a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/">science.nasa.gov</a>.</p>
@@ -48,7 +48,7 @@ Links work in headings, body text, and across line breaks. The external arrow sc
     <span class="hds-overline">In headings</span>
     <h2 style="margin-top: 0.5rem;">
       <a class="usa-link usa-link--external" href="https://www.spacex.com"
-         rel="noreferrer">Heading with external link<span class="usa-sr-only"> (external)</span></a>
+         rel="noreferrer">Heading with external link</a>
     </h2>
     <h3>
       <a class="usa-link" href="#">Heading with internal link</a>
@@ -64,7 +64,7 @@ Links work in headings, body text, and across line breaks. The external arrow sc
       space transportation, and
       <a class="usa-link usa-link--external"
          href="https://science.nasa.gov/"
-         rel="noreferrer">scientific research<span class="usa-sr-only"> (external)</span></a>.
+         rel="noreferrer">scientific research</a>.
     </p>
   </div>
   <div>
@@ -73,7 +73,7 @@ Links work in headings, body text, and across line breaks. The external arrow sc
       On narrow viewports, this longer link wraps to multiple lines:
       <a class="usa-link usa-link--external" href="https://example.com"
          rel="noreferrer">a multi-line external link that demonstrates
-      the underline following across line breaks<span class="usa-sr-only"> (external)</span></a>.
+      the underline following across line breaks</a>.
     </p>
   </div>
 </div>
@@ -108,10 +108,11 @@ By default, bare `<a>` tags are unstyled. HDS link treatment only applies via `.
 
 ## Accessibility
 
-- **External links require screen reader text.** The HDS external arrow is CSS-only and invisible to screen readers. Add SR text manually:
+- **External links are announced by USWDS, once.** The arrow is decorative. The USWDS styles that `.usa-link--external` brings add a hidden "External." label (or "External, opens in a new tab.") that screen readers read before the link text, so no extra markup is needed:
   ```html
-  <a class="usa-link usa-link--external" href="https://example.com" rel="noreferrer"> Example<span class="usa-sr-only"> (external)</span> </a>
+  <a class="usa-link usa-link--external" href="https://example.com" rel="noreferrer">Example</a>
   ```
+  Don't add a `usa-sr-only` "(external)" span as well, or the link is announced as external twice.
 - **Visited links** look the same as unvisited links — intentional to prevent contrast issues across palettes.
 - **Don't remove focus styles.** HDS Core applies a visible focus ring on all interactive elements.
 - **Underline is the affordance.** Removing it breaks accessibility.

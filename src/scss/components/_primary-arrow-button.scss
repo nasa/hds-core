@@ -9,8 +9,15 @@
 // Markup:
 //   <a class="hds-btn-primary-arrow" href="/missions">Explore</a>
 //   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external"
-//      href="https://flickr.com/nasa">View on Flickr
-//     <span class="usa-sr-only"> (external)</span></a>
+//      href="https://flickr.com/nasa"><span class="usa-sr-only">External.
+//     </span>View on Flickr</a>
+//
+// Screen reader label: a USWDS external link gets "External." from
+// a hidden ::before label, but this button uses ::before for its
+// focus ring and ::after for the arrow circle, so the label goes in
+// the markup instead. Match the USWDS wording so both read the same:
+// "External. " before the text, or "External, opens in a new tab. "
+// when the link has target="_blank".
 //
 // DEPRECATED NAMES (v0.11.0, removed in v1.0.0)
 //   .hds-btn--primary                     → .hds-btn-primary-arrow

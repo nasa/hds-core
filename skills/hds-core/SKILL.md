@@ -59,7 +59,7 @@ Prefixes follow a rule (see Class prefixes), but which variants exist does not, 
 `class-inventory.md` lists every class HDS Core ships that you may need, from two sources, with an **Origin** column saying which:
 
 - **HDS-authored selectors**, taken from the enforced public API contract. Some appear in no documented example; they still exist.
-- **Inherited USWDS classes that HDS's own examples depend on.** These are not HDS-authored, so they never appear in the API contract, but the examples do not work without them — `.usa-sr-only` is required by the external-link pattern and is one of these.
+- **Inherited USWDS classes that HDS's own examples depend on.** These are not HDS-authored, so they never appear in the API contract, but the examples do not work without them — `.usa-sr-only` is required by the external arrow button pattern and is one of these.
 
 So "not HDS-authored" does not mean "does not exist". A class absent from the inventory _entirely_ is not part of the surface, and inventing one is silent: it won't error, it just won't style. The inventory does not record which classes are prohibited (see "Do not use") or which need USWDS JavaScript.
 
@@ -77,7 +77,7 @@ Where the two disagree, HDS wins.
 | Button | secondary is fixed | On the blue palette, secondary filled auto-renders as outline. Automatic, no class change. |
 | Accordion | 3.14.0 moved the icon to the leading edge | Chevron stays on the **trailing** edge. `.usa-accordion--icon-start` / `--icon-end` are not supported. |
 | Breadcrumb | chevrons, unlimited depth | Slashes, **max 3 elements / 2 separators**, ellipsis truncation, current page always shown and never a link. |
-| Link | `.usa-link--external` adds SR text automatically | **You must add it:** `<span class="usa-sr-only"> (external)</span>` |
+| Link | `.usa-link--external` shows a launch icon and adds hidden "External." text | Diagonal arrow instead of the icon; the USWDS hidden text is kept. **Don't add your own** `usa-sr-only` "(external)" span, or the link is announced twice. |
 | List | items inherit body size | One step smaller (14px vs 16px). Intentional. |
 | List (ordered) | native numerals | CSS counters. **Add `role="list"`** or Safari VoiceOver won't announce it as a list. |
 | Pagination | visible Previous/Next text | Text hidden visually, circle containers. The simplified variant adds HDS-only classes (`.usa-pagination__simplified-btn`). |
@@ -129,7 +129,7 @@ Components nest, and utilities go on any element. Parts never cross prefixes: no
 ```html
 <section class="usa-section hds-palette-dark">
   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://www.flickr.com/photos/nasa2explore/">
-    View on Flickr<span class="usa-sr-only"> (external)</span>
+    <span class="usa-sr-only">External. </span>View on Flickr
   </a>
 </section>
 ```
@@ -190,7 +190,7 @@ Automated checks catch roughly half of real accessibility issues, so the documen
 
 - **Current page in a breadcrumb:** `aria-current="page"`, and never a link.
 - **Ordered lists:** add `role="list"`, or Safari VoiceOver won't announce them as lists.
-- **External links:** add `<span class="usa-sr-only"> (external)</span>`. The HDS arrow is CSS-only and invisible to screen readers.
+- **External links:** use USWDS's `.usa-link--external` markup as is; its styles announce "External." Don't add an "(external)" span. The arrow button is the exception: it can't carry that label, so start its text with `<span class="usa-sr-only">External. </span>`.
 - **Disabled controls:** prefer `aria-disabled="true"` over `disabled` when the control must stay focusable.
 - **Focus rings:** HDS applies a visible ring to every interactive element. Don't remove or override it. Don't remove a link's underline either — HDS links use body-text color, so the underline is the only non-color affordance (WCAG 1.4.1).
 - **Interactive elements:** `<button>` for actions, `<a>` for navigation. Never a `<div>` or `<span>`.
