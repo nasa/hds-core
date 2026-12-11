@@ -176,6 +176,19 @@ When the snapshot changes, use this to pick the bump for your changeset. The sna
 | Public symbol added, or a component promoted to stable | minor | minor |
 | Only a sort-order fix from a stale snapshot | none | none |
 
+### Changes that ship outside the npm package
+
+`package.json` `files[]` limits the npm package to `dist/` and `src/scss/`, but a release tag carries the whole repository, and the Agent Skill at `skills/hds-core/` is installed from that tag rather than from npm (see the [README](README.md#for-coding-agents)). So the snapshot is not the only arbiter of whether something ships: a change under `skills/**` reaches adopters even though the compiled CSS is identical.
+
+Those changes need a changeset. Releases are Changesets-driven and a `vX.Y.Z` tag is only pushed by the publish job once a version bump lands, so a skill change with no changeset produces no tag and can never reach anyone following the install instructions — including a correction to guidance that is actively wrong.
+
+| What changed                                     | Bump (pre- and post-v1.0) |
+| ------------------------------------------------ | ------------------------- |
+| Skill payload added or removed                   | minor                     |
+| `SKILL.md` or a generated reference page changed | patch                     |
+
+Regenerating `references/` counts as a content change. The committed payload is what adopters install, so if `npm run check:skill` would fail without regenerating, that regeneration ships and needs a changeset.
+
 ### Experimental components
 
 Experimental components are not covered by the stability guarantee. Adding one is a minor, because it is additive. Changing or removing one is a minor at most, never a major, with no deprecation cycle required, at any version. The rubric rows above apply once a component is marked stable. See [docs/COMPONENTS.md](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#component-lifecycle-and-status) for the status model.
