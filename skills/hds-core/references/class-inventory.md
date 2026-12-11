@@ -7,16 +7,24 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
 
 This table is the union of two sources, because neither is complete on its own:
 
-- **146 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 28 of them appear in no documented example, so their
+- **156 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
+  contract. 34 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
 - **22 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
   without them — `.usa-sr-only` is required by the external-link pattern, for instance.
 
-The **Origin** column says which. `HDS` means HDS Core authors the styles and the class is part of
-the versioned public API. `USWDS (inherited)` means the class comes from USWDS, ships inside
-`hds.min.css`, and is used by HDS's own examples.
+The **Origin** column says where each class comes from:
+
+- `HDS`: an HDS Core component or utility, part of the versioned public API.
+- `USWDS, restyled by HDS`: a USWDS class HDS restyles. The USWDS documentation describes it,
+  but HDS's guidance page wins where they differ.
+- `HDS-only, not in USWDS`: a class HDS added to a USWDS component's namespace. Despite the
+  `usa-` prefix, the USWDS documentation does not describe it.
+- `USWDS (inherited)`: a USWDS class HDS does not restyle, which ships inside `hds.min.css` and
+  is used by HDS's own examples.
+- `Deprecated`: an old name that still works but is being removed. Write the replacement it
+  names, never the deprecated class.
 
 Two things this table does **not** record: whether a class is prohibited by HDS conventions (the
 `.usa-button--accent-*` variants render but are not part of the HDS color system) and whether a
@@ -32,12 +40,12 @@ not error, it just will not style.
 | `.hds-blockquote__avatar` | `<img>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__description` | `<cite>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__name` | `<a>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md), [`foundations-typography`](./foundations-typography.md) |
-| `.hds-btn--primary` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`foundations-color-palettes`](./foundations-color-palettes.md) |
-| `.hds-btn--primary--2xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn--primary--lg` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn--primary--sm` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn--primary--xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.hds-btn--primary--xs` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn--primary` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow`; with `.usa-link--external`, use `.hds-btn-primary-arrow--external` | — not in an example |
+| `.hds-btn--primary--2xl` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--2xl` | — not in an example |
+| `.hds-btn--primary--lg` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--lg` | — not in an example |
+| `.hds-btn--primary--sm` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--sm` | — not in an example |
+| `.hds-btn--primary--xl` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--xl` | — not in an example |
+| `.hds-btn--primary--xs` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--xs` | — not in an example |
 | `.hds-btn-icon` | `<a>`, `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
 | `.hds-btn-icon--2xl` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
 | `.hds-btn-icon--2xs` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
@@ -52,6 +60,13 @@ not error, it just will not style.
 | `.hds-btn-icon--utility` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +1 |
 | `.hds-btn-icon--xl` | `<a>`, `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.hds-btn-icon--xs` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
+| `.hds-btn-primary-arrow` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`foundations-color-palettes`](./foundations-color-palettes.md) |
+| `.hds-btn-primary-arrow--2xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--external` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--lg` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--sm` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--xl` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.hds-btn-primary-arrow--xs` | `<a>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
 | `.hds-caption` | `<p>`, `<span>` | HDS | [`components-table-guidance`](./components-table-guidance.md), [`foundations-color-palettes`](./foundations-color-palettes.md) +1 |
 | `.hds-display-2xl` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-display-xl` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
@@ -65,12 +80,12 @@ not error, it just will not style.
 | `.hds-h6` | `<h6>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-icon` | `<svg>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
 | `.hds-intro` | — | HDS | — not in an example |
-| `.hds-link--internal` | — | HDS | — not in an example |
+| `.hds-link--internal` | — | Deprecated, will be removed in v1.0.0: use `.usa-link--internal` | — not in an example |
 | `.hds-metadata` | `<p>`, `<span>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-typography`](./foundations-typography.md) |
 | `.hds-overline` | `<p>`, `<span>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-icon-button-guidance`](./components-icon-button-guidance.md) +7 |
 | `.hds-p` | — | HDS | — not in an example |
-| `.hds-pagination__simplified-btn` | `<button>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.hds-pagination__simplified-text` | `<span>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.hds-pagination__simplified-btn` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-btn` | — not in an example |
+| `.hds-pagination__simplified-text` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-text` | — not in an example |
 | `.hds-palette-black` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
 | `.hds-palette-blue` | `<div>`, `<section>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
 | `.hds-palette-dark` | `<div>`, `<footer>`, `<section>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-data-visualization-palettes`](./foundations-data-visualization-palettes.md) +2 |
@@ -83,115 +98,118 @@ not error, it just will not style.
 | `.hds-stat-md` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-stat-sm` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-stat-xs` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |
-| `.usa-accordion` | `<div>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
+| `.usa-accordion` | `<div>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
 | `.usa-accordion--multiselectable` | `<div>` | USWDS (inherited) | [`components-accordion-guidance`](./components-accordion-guidance.md) |
-| `.usa-accordion__button` | `<button>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
-| `.usa-accordion__content` | `<div>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
-| `.usa-accordion__heading` | `<h4>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
-| `.usa-alert` | `<div>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-alert__body` | `<div>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-alert__heading` | `<h4>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-alert__text` | `<p>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-banner` | — | HDS | — not in an example |
-| `.usa-breadcrumb` | `<nav>` | HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
-| `.usa-breadcrumb--truncate` | `<nav>` | HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
-| `.usa-breadcrumb__link` | `<a>`, `<span>` | HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
-| `.usa-breadcrumb__list` | `<ol>` | HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
-| `.usa-breadcrumb__list-item` | `<li>` | HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
-| `.usa-button` | `<a>`, `<button>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
-| `.usa-button--inverse` | — | HDS | — not in an example |
-| `.usa-button--outline` | `<button>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
-| `.usa-button--secondary` | `<button>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
-| `.usa-button--unstyled` | `<button>` | HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.usa-accordion__button` | `<button>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
+| `.usa-accordion__content` | `<div>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
+| `.usa-accordion__heading` | `<h4>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
+| `.usa-alert` | `<div>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-alert__body` | `<div>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-alert__heading` | `<h4>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-alert__text` | `<p>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-banner` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-breadcrumb` | `<nav>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
+| `.usa-breadcrumb--truncate` | `<nav>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
+| `.usa-breadcrumb__link` | `<a>`, `<span>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
+| `.usa-breadcrumb__list` | `<ol>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
+| `.usa-breadcrumb__list-item` | `<li>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md) |
+| `.usa-button` | `<a>`, `<button>` | USWDS, restyled by HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
+| `.usa-button--inverse` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-button--outline` | `<button>` | USWDS, restyled by HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
+| `.usa-button--secondary` | `<button>` | USWDS, restyled by HDS | [`components-button-guidance`](./components-button-guidance.md) |
+| `.usa-button--unstyled` | `<button>` | USWDS, restyled by HDS | [`components-button-guidance`](./components-button-guidance.md) |
 | `.usa-button-group` | `<ul>` | USWDS (inherited) | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
 | `.usa-button-group__item` | `<li>` | USWDS (inherited) | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
-| `.usa-checkbox` | `<div>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
-| `.usa-checkbox__input` | `<input>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
-| `.usa-checkbox__input--tile` | `<input>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md) |
-| `.usa-checkbox__label` | `<label>`, `<span>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
-| `.usa-checkbox__label-description` | `<span>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
-| `.usa-current` | `<a>`, `<li>` | HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +1 |
-| `.usa-dark-background` | — | HDS | — not in an example |
-| `.usa-error-message` | `<span>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +3 |
-| `.usa-fieldset` | `<fieldset>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
-| `.usa-footer` | `<footer>` | HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
+| `.usa-checkbox` | `<div>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
+| `.usa-checkbox__input` | `<input>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
+| `.usa-checkbox__input--tile` | `<input>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md) |
+| `.usa-checkbox__label` | `<label>`, `<span>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
+| `.usa-checkbox__label-description` | `<span>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
+| `.usa-current` | `<a>`, `<li>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +1 |
+| `.usa-dark-background` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-error-message` | `<span>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +3 |
+| `.usa-fieldset` | `<fieldset>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
+| `.usa-footer` | `<footer>` | USWDS, restyled by HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
 | `.usa-form` | `<form>` | USWDS (inherited) | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +2 |
 | `.usa-form--large` | `<form>` | USWDS (inherited) | [`components-form-guidance`](./components-form-guidance.md) |
 | `.usa-form-group` | `<div>` | USWDS (inherited) | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
-| `.usa-form-group--disabled` | `<div>` | HDS | [`components-select-guidance`](./components-select-guidance.md), [`components-text-input-guidance`](./components-text-input-guidance.md) |
-| `.usa-form-group--error` | `<div>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
-| `.usa-header` | — | HDS | — not in an example |
-| `.usa-hero__callout` | — | HDS | — not in an example |
-| `.usa-hero__heading--alt` | — | HDS | — not in an example |
-| `.usa-hint` | `<abbr>`, `<p>`, `<span>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
+| `.usa-form-group--disabled` | `<div>` | HDS-only, not in USWDS | [`components-select-guidance`](./components-select-guidance.md), [`components-text-input-guidance`](./components-text-input-guidance.md) |
+| `.usa-form-group--error` | `<div>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
+| `.usa-header` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-hero__callout` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-hero__heading--alt` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-hint` | `<abbr>`, `<p>`, `<span>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
 | `.usa-hint--required` | `<abbr>` | USWDS (inherited) | [`components-form-guidance`](./components-form-guidance.md) |
-| `.usa-icon` | `<svg>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md), [`foundations-icons`](./foundations-icons.md) |
-| `.usa-identifier` | — | HDS | — not in an example |
-| `.usa-in-page-nav` | `<aside>` | HDS | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
+| `.usa-icon` | `<svg>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md), [`foundations-icons`](./foundations-icons.md) |
+| `.usa-identifier` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-in-page-nav` | `<aside>` | USWDS, restyled by HDS | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
 | `.usa-in-page-nav-container` | `<div>` | USWDS (inherited) | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
-| `.usa-in-page-nav__heading` | — | HDS | — not in an example |
-| `.usa-in-page-nav__item` | — | HDS | — not in an example |
-| `.usa-in-page-nav__item--primary` | — | HDS | — not in an example |
-| `.usa-in-page-nav__link` | — | HDS | — not in an example |
-| `.usa-in-page-nav__list` | — | HDS | — not in an example |
-| `.usa-in-page-nav__nav` | — | HDS | — not in an example |
-| `.usa-input` | `<input>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-text-input-guidance`](./components-text-input-guidance.md) |
+| `.usa-in-page-nav__heading` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-in-page-nav__item` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-in-page-nav__item--primary` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-in-page-nav__link` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-in-page-nav__list` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-in-page-nav__nav` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-input` | `<input>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-text-input-guidance`](./components-text-input-guidance.md) |
 | `.usa-input--2xl` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
 | `.usa-input--2xs` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
-| `.usa-input--error` | `<input>`, `<select>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
+| `.usa-input--error` | `<input>`, `<select>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
 | `.usa-input--lg` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
 | `.usa-input--md` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
 | `.usa-input--sm` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
-| `.usa-input--success` | `<input>` | HDS | [`components-text-input-guidance`](./components-text-input-guidance.md) |
+| `.usa-input--success` | `<input>` | USWDS, restyled by HDS | [`components-text-input-guidance`](./components-text-input-guidance.md) |
 | `.usa-input--xl` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
 | `.usa-input--xs` | `<input>` | USWDS (inherited) | [`components-text-input-guidance`](./components-text-input-guidance.md) |
-| `.usa-intro` | `<p>` | HDS | [`components-intro-text-guidance`](./components-intro-text-guidance.md), [`components-prose-guidance`](./components-prose-guidance.md) +1 |
-| `.usa-label` | `<label>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
-| `.usa-legend` | `<legend>` | HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
-| `.usa-legend--large` | `<legend>` | HDS | [`components-form-guidance`](./components-form-guidance.md) |
-| `.usa-link` | `<a>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +4 |
-| `.usa-link--external` | `<a>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-button-guidance`](./components-button-guidance.md) +3 |
-| `.usa-list` | `<ol>`, `<ul>` | HDS | [`components-list-guidance`](./components-list-guidance.md) |
-| `.usa-list--horizontal` | — | HDS | — not in an example |
-| `.usa-list--top-level` | — | HDS | — not in an example |
-| `.usa-list--unstyled` | `<ul>` | HDS | [`components-list-guidance`](./components-list-guidance.md) |
-| `.usa-nav` | — | HDS | — not in an example |
-| `.usa-pagination` | `<nav>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-pagination__arrow` | `<li>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-pagination__button` | `<a>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-intro` | `<p>` | USWDS, restyled by HDS | [`components-intro-text-guidance`](./components-intro-text-guidance.md), [`components-prose-guidance`](./components-prose-guidance.md) +1 |
+| `.usa-label` | `<label>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) +1 |
+| `.usa-legend` | `<legend>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
+| `.usa-legend--large` | `<legend>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md) |
+| `.usa-link` | `<a>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +4 |
+| `.usa-link--external` | `<a>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-link-guidance`](./components-link-guidance.md) +2 |
+| `.usa-link--internal` | `<a>` | HDS-only, not in USWDS | [`components-link-guidance`](./components-link-guidance.md) |
+| `.usa-list` | `<ol>`, `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
+| `.usa-list--horizontal` | `<ul>` | HDS-only, not in USWDS | [`components-list-guidance`](./components-list-guidance.md) |
+| `.usa-list--top-level` | `<ul>` | HDS-only, not in USWDS | [`components-list-guidance`](./components-list-guidance.md) |
+| `.usa-list--unstyled` | `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
+| `.usa-nav` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-pagination` | `<nav>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__arrow` | `<li>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__button` | `<a>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.usa-pagination__item` | `<li>` | USWDS (inherited) | [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.usa-pagination__link` | `<a>` | USWDS (inherited) | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-pagination__link-text` | `<span>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-pagination__list` | `<ul>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-pagination__next-page` | — | HDS | — not in an example |
-| `.usa-pagination__overflow` | `<li>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__link-text` | `<span>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__list` | `<ul>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__next-page` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-pagination__overflow` | `<li>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.usa-pagination__page-no` | `<li>` | USWDS (inherited) | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-pagination__previous-page` | `<a>` | HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
-| `.usa-prose` | `<div>`, `<main>` | HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) +2 |
-| `.usa-radio` | `<div>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
-| `.usa-radio__input` | `<input>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
-| `.usa-radio__input--tile` | `<input>` | HDS | [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
-| `.usa-radio__label` | `<label>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
-| `.usa-radio__label-description` | — | HDS | — not in an example |
-| `.usa-section` | `<section>` | HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
-| `.usa-section--dark` | `<section>` | HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
-| `.usa-select` | `<select>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) |
-| `.usa-sidenav` | `<ul>` | HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
-| `.usa-sidenav__item` | `<li>` | HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
-| `.usa-sidenav__sublist` | `<ul>` | HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
-| `.usa-sidenav__sublist-item` | — | HDS | — not in an example |
-| `.usa-site-alert` | `<section>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-site-alert--emergency` | `<section>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-site-alert--info` | `<section>` | HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-pagination__previous-page` | `<a>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__simplified-btn` | `<button>` | HDS-only, not in USWDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-pagination__simplified-text` | `<span>` | HDS-only, not in USWDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-prose` | `<div>`, `<main>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) +2 |
+| `.usa-radio` | `<div>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
+| `.usa-radio__input` | `<input>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
+| `.usa-radio__input--tile` | `<input>` | USWDS, restyled by HDS | [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
+| `.usa-radio__label` | `<label>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
+| `.usa-radio__label-description` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-section` | `<section>` | USWDS, restyled by HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
+| `.usa-section--dark` | `<section>` | USWDS, restyled by HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
+| `.usa-select` | `<select>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-select-guidance`](./components-select-guidance.md) |
+| `.usa-sidenav` | `<ul>` | USWDS, restyled by HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
+| `.usa-sidenav__item` | `<li>` | USWDS, restyled by HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
+| `.usa-sidenav__sublist` | `<ul>` | USWDS, restyled by HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
+| `.usa-sidenav__sublist-item` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-site-alert` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-site-alert--emergency` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-site-alert--info` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--no-icon` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--slim` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-skipnav` | — | HDS | — not in an example |
-| `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-link-guidance`](./components-link-guidance.md) +1 |
-| `.usa-table` | `<table>` | HDS | [`components-table-guidance`](./components-table-guidance.md) |
-| `.usa-table--borderless` | `<table>` | HDS | [`components-table-guidance`](./components-table-guidance.md) |
-| `.usa-table--compact` | `<table>` | HDS | [`components-table-guidance`](./components-table-guidance.md) |
-| `.usa-table--striped` | — | HDS | — not in an example |
-| `.usa-table-container--scrollable` | `<div>` | HDS | [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-skipnav` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-button-guidance`](./components-button-guidance.md), [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-table` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-table--borderless` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-table--compact` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-table--striped` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-table-container--scrollable` | `<div>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table__announcement-region` | `<div>` | USWDS (inherited) | [`components-table-guidance`](./components-table-guidance.md) |
-| `.usa-table__header__button` | — | HDS | — not in an example |
-| `.usa-textarea` | `<textarea>` | HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-text-input-guidance`](./components-text-input-guidance.md) |
+| `.usa-table__header__button` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-textarea` | `<textarea>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-text-input-guidance`](./components-text-input-guidance.md) |

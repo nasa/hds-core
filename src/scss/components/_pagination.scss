@@ -6,8 +6,16 @@
 // HDS simplified pagination (Previous/Next composed button).
 //
 // Numbered pagination uses standard USWDS markup with HDS
-// theming applied automatically. Simplified pagination uses
-// HDS-specific markup (.hds-pagination__simplified-btn).
+// theming applied automatically. Simplified pagination adds
+// two elements to the USWDS block.
+//
+// HDS-ONLY CLASSES (not in USWDS)
+//   .usa-pagination__simplified-btn
+//   .usa-pagination__simplified-text
+//
+// DEPRECATED NAMES (will be removed in v1.0.0)
+//   .hds-pagination__simplified-btn → .usa-pagination__simplified-btn
+//   .hds-pagination__simplified-text → .usa-pagination__simplified-text
 //
 // Two markup paths for numbered prev/next arrows:
 //   Recommended: .hds-btn-icon--utility with HDS sprite chevron
@@ -212,6 +220,7 @@
 // a single interactive element. No USWDS equivalent.
 // Used on small screens or touch-heavy contexts.
 
+.usa-pagination__simplified-btn,
 .hds-pagination__simplified-btn {
   align-items: center;
   background: none;
@@ -259,10 +268,11 @@
   }
 
   // Focus — dashed box around the WHOLE button (text + circle).
-  // Must override global focus-visible outline (base/_focus.scss)
-  // because this is a <button> element.
-  &:focus-visible,
-  button#{&}:focus-visible {
+  // Overrides the global focus-visible outline (base/_focus.scss),
+  // which sits in a lower layer, so no extra specificity is needed.
+  // (A former button#{&} selector here compiled to a nested
+  // descendant that never matched; removing it changes nothing.)
+  &:focus-visible {
     @include hds-focus-ring($color: 'subtle');
 
     // Override the global focus outline in normal mode only. In
@@ -278,6 +288,7 @@
   &:disabled {
     cursor: not-allowed;
 
+    .usa-pagination__simplified-text,
     .hds-pagination__simplified-text {
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
@@ -298,6 +309,7 @@
 }
 
 // Text label inside simplified button
+.usa-pagination__simplified-text,
 .hds-pagination__simplified-text {
   color: var(--hds-palette-heading, #{$hds-color-carbon-black});
   font-family: family('heading'); // Inter

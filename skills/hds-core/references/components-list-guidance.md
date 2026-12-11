@@ -71,6 +71,41 @@ Use the unstyled variant to remove markers and indentation. Useful for navigatio
 
 > **Differs from USWDS:** **Differs from USWDS:** HDS list item text is one step smaller than body text (14px vs 16px). In vanilla USWDS, list items inherit the body font size. This is an intentional HDS design choice — lists appear more compact and subordinate to surrounding paragraph text.
 
+## Horizontal list
+
+`.usa-list--horizontal` lays list items out in a row that wraps, with 24px between items and 12px between rows. Use it for short sets of peer items, such as related missions or tags.
+
+```html
+<ul class="usa-list usa-list--horizontal" role="list" aria-label="Missions">
+  <li role="listitem">Artemis</li>
+  <li role="listitem">Europa Clipper</li>
+  <li role="listitem">Mars 2020</li>
+  <li role="listitem">James Webb Space Telescope</li>
+</ul>
+```
+
+## Top-level only
+
+`.usa-list--top-level` shows only the first level of a nested list and hides nested unordered lists. Use it where a CMS outputs a nested list but the design calls for one level. Hidden items are hidden from everyone, including screen reader users, so don't use it to hide content people need.
+
+```html
+<ul class="usa-list usa-list--top-level" role="list" aria-label="Destinations">
+  <li role="listitem">The Moon
+    <ul class="usa-list" role="list">
+      <li role="listitem">Artemis II</li>
+    </ul>
+  </li>
+  <li role="listitem">Mars
+    <ul class="usa-list" role="list">
+      <li role="listitem">Perseverance</li>
+    </ul>
+  </li>
+  <li role="listitem">Jupiter</li>
+</ul>
+```
+
+> **Differs from USWDS:** `.usa-list--horizontal` and `.usa-list--top-level` are HDS additions, not USWDS classes. You won't find them in the USWDS documentation, and they have no effect without HDS Core CSS.
+
 ## When to use
 
 - **Unordered list:** Group related items that have no inherent order — feature highlights, requirements, supporting facts.

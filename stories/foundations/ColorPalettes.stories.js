@@ -25,7 +25,7 @@ const paletteSample = () => `
     </div>
     <div>
       <div style="margin-bottom: 1rem;">
-        <a class="hds-btn--primary" href="#">Learn More</a>
+        <a class="hds-btn-primary-arrow" href="#">Learn More</a>
       </div>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
         <a class="usa-button" href="#">Explore</a>

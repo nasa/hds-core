@@ -177,6 +177,10 @@ Disabled selects prevent interaction. The label dims to match.
 </form>
 ```
 
+To dim the label, add `.usa-form-group--disabled` to the form group that wraps the disabled control.
+
+> **Differs from USWDS:** `.usa-form-group--disabled` is an HDS addition, not a USWDS class. You won't find it in the USWDS documentation, and it has no effect without HDS Core CSS.
+
 > **Differs from USWDS:** USWDS recommends avoiding disabled states. Disabled selects have low contrast, don't receive focus, and provide no feedback to screen readers. If you must disable a field, explain why using visible help text and use `aria-disabled="true"` with JavaScript instead of the HTML `disabled` attribute. See the [USWDS disabled state guidance](https://github.com/uswds/uswds/wiki/Disabled-States-Research-Findings-2023) for details.
 
 ## When to use select fields

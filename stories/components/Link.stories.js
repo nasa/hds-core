@@ -6,9 +6,11 @@
 //   Guidance   — Link.mdx (design rationale, Canvas embeds, usage rules)
 //   Stories    — Internal (default), External, All Variants
 //              (visible in sidebar)
+//   Tests      — External link names (screen reader names), palette
+//              a11y, focus (hidden from sidebar via !dev)
 // ============================================================
 
-import { expect } from 'storybook/test';
+import { configure, expect, getConfig } from 'storybook/test';
 import { paletteModes } from '../../.storybook/modes';
 import { paletteA11yParams, paletteRender, pseudoParams } from '../helpers/paletteTests';
 
@@ -67,15 +69,14 @@ export const External = {
     href: { control: 'text', description: 'URL' },
     suppressArrow: {
       control: 'boolean',
-      name: 'Internal escape (.hds-link--internal)',
+      name: 'Internal escape (.usa-link--internal)',
       description: 'Suppress external arrow for NASA subdomains',
     },
   },
   render: (args = {}) => {
     const { text = "NASA's Flickr", href = 'https://flickr.com/nasa', suppressArrow = false } = args;
-    const escapeClass = suppressArrow ? ' hds-link--internal' : '';
-    const srText = suppressArrow ? '' : '<span class="usa-sr-only"> (external)</span>';
-    return `<p>View the gallery on <a class="usa-link usa-link--external${escapeClass}" href="${href}" rel="noreferrer">${text}${srText}</a>.</p>`;
+    const escapeClass = suppressArrow ? ' usa-link--internal' : '';
+    return `<p>View the gallery on <a class="usa-link usa-link--external${escapeClass}" href="${href}" rel="noreferrer">${text}</a>.</p>`;
   },
 };
 
@@ -86,16 +87,23 @@ export const AllVariants = {
       gridItem('Internal', '<a class="usa-link" href="#">Artemis Program</a>'),
       gridItem(
         'External',
-        '<a class="usa-link usa-link--external" href="https://flickr.com/nasa" rel="noreferrer">NASA Flickr<span class="usa-sr-only"> (external)</span></a>',
+        '<a class="usa-link usa-link--external" href="https://flickr.com/nasa" rel="noreferrer">NASA Flickr</a>',
       ),
       gridItem(
         'Internal escape',
-        '<a class="usa-link usa-link--external hds-link--internal" href="https://science.nasa.gov/" rel="noreferrer">science.nasa.gov</a>',
+        '<a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/" rel="noreferrer">science.nasa.gov</a>',
       ),
     ]),
 };
 
 // --- Guidance embeds (MDX only) ---
+
+export const InternalEscape = {
+  name: 'Internal escape',
+  tags: ['!dev'],
+  render: () =>
+    '<p>Explore the latest findings on <a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/">science.nasa.gov</a>.</p>',
+};
 
 export const LinksInContext = {
   name: 'Links in context',
@@ -106,7 +114,7 @@ export const LinksInContext = {
         ${label('In headings')}
         <h2 style="margin-top: 0.5rem;">
           <a class="usa-link usa-link--external" href="https://www.spacex.com"
-             rel="noreferrer">Heading with external link<span class="usa-sr-only"> (external)</span></a>
+             rel="noreferrer">Heading with external link</a>
         </h2>
         <h3>
           <a class="usa-link" href="#">Heading with internal link</a>
@@ -122,7 +130,7 @@ export const LinksInContext = {
           space transportation, and
           <a class="usa-link usa-link--external"
              href="https://science.nasa.gov/"
-             rel="noreferrer">scientific research<span class="usa-sr-only"> (external)</span></a>.
+             rel="noreferrer">scientific research</a>.
         </p>
       </div>
       <div>
@@ -131,12 +139,57 @@ export const LinksInContext = {
           On narrow viewports, this longer link wraps to multiple lines:
           <a class="usa-link usa-link--external" href="https://example.com"
              rel="noreferrer">a multi-line external link that demonstrates
-          the underline following across line breaks<span class="usa-sr-only"> (external)</span></a>.
+          the underline following across line breaks</a>.
         </p>
       </div>
     </div>
   `,
 };
+
+// --- Screen reader name tests ---
+// USWDS's external-link styles label .usa-link--external on ::before
+// ("External."). HDS keeps that label and adds no SR text of its own,
+// so each link must be announced as external exactly once, and the
+// internal escape not at all. Runs in npm test.
+
+export const ExternalLinkNames = {
+  name: 'External link names',
+  tags: ['!dev'],
+  render: () => `
+    <p><a class="usa-link usa-link--external" href="https://flickr.com/nasa" rel="noreferrer">NASA Flickr</a></p>
+    <p><a class="usa-link usa-link--external" href="https://flickr.com/nasa" rel="noreferrer" target="_blank">NASA Flickr in a new tab</a></p>
+    <p><a class="usa-link usa-link--alt usa-link--external" href="https://flickr.com/nasa" rel="noreferrer">NASA Flickr alt</a></p>
+    <p><a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/">science.nasa.gov</a></p>
+    <p><a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/" target="_blank">science.nasa.gov in a new tab</a></p>
+  `,
+  play: async ({ canvas }) => {
+    // The label is CSS-generated text on ::before. Browsers include it in
+    // the accessible name; Testing Library only does when told to.
+    const previous = getConfig().computedStyleSupportsPseudoElements;
+    configure({ computedStyleSupportsPseudoElements: true });
+    try {
+      await checkNames(canvas);
+    } finally {
+      configure({ computedStyleSupportsPseudoElements: previous });
+    }
+  },
+};
+
+async function checkNames(canvas) {
+  const names = [
+    'External. NASA Flickr',
+    'External, opens in a new tab. NASA Flickr in a new tab',
+    'External. NASA Flickr alt',
+    'science.nasa.gov',
+    'Opens in a new tab. science.nasa.gov in a new tab',
+  ];
+  for (const name of names) {
+    const link = canvas.getByRole('link', { name });
+    // The label must survive focus too (a focus ring drawn on ::before would erase it).
+    link.focus();
+    await expect(canvas.getByRole('link', { name })).toHaveFocus();
+  }
+}
 
 // --- Palette accessibility tests ---
 

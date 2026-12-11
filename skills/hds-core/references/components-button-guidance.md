@@ -8,10 +8,10 @@ A button draws attention to important actions with a large selectable surface. H
 
 ### Primary Arrow
 
-Text + animated arrow circle for editorial CTA links in hero sections and content cards. The arrow direction auto-swaps for external links. No SVG markup needed — the arrow is rendered via CSS.
+Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary-arrow--external` to links that leave NASA, which swaps the arrow to the diagonal, and start the link text with `<span class="usa-sr-only">External. </span>` so screen reader users hear it too. That matches what USWDS external links announce; use `External, opens in a new tab. ` when the link has `target="_blank"`. No SVG markup needed — the arrow is rendered via CSS.
 
 ```html
-<a class="hds-btn--primary" href="#">Explore the Mission</a>
+<a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>
 ```
 
 Six sizes are available, aligned with the icon button size scale for the circle container.
@@ -21,52 +21,54 @@ Six sizes are available, aligned with the icon button size scale for the circle 
   <div>
     <span class="hds-overline">XS (14px)</span>
     <div style="margin-top: 0.5rem;">
-      <a class="hds-btn--primary hds-btn--primary--xs" href="#">Explore</a>
+      <a class="hds-btn-primary-arrow hds-btn-primary-arrow--xs" href="#">Explore</a>
     </div>
   </div>
   <div>
     <span class="hds-overline">SM (16px)</span>
     <div style="margin-top: 0.5rem;">
-      <a class="hds-btn--primary hds-btn--primary--sm" href="#">Explore</a>
+      <a class="hds-btn-primary-arrow hds-btn-primary-arrow--sm" href="#">Explore</a>
     </div>
   </div>
   <div>
     <span class="hds-overline">Default (18px)</span>
     <div style="margin-top: 0.5rem;">
-      <a class="hds-btn--primary" href="#">Explore</a>
+      <a class="hds-btn-primary-arrow" href="#">Explore</a>
     </div>
   </div>
   <div>
     <span class="hds-overline">LG (22px)</span>
     <div style="margin-top: 0.5rem;">
-      <a class="hds-btn--primary hds-btn--primary--lg" href="#">Explore</a>
+      <a class="hds-btn-primary-arrow hds-btn-primary-arrow--lg" href="#">Explore</a>
     </div>
   </div>
   <div>
     <span class="hds-overline">XL (29px)</span>
     <div style="margin-top: 0.5rem;">
-      <a class="hds-btn--primary hds-btn--primary--xl" href="#">Explore</a>
+      <a class="hds-btn-primary-arrow hds-btn-primary-arrow--xl" href="#">Explore</a>
     </div>
   </div>
   <div>
     <span class="hds-overline">2XL (36px)</span>
     <div style="margin-top: 0.5rem;">
-      <a class="hds-btn--primary hds-btn--primary--2xl" href="#">Explore</a>
+      <a class="hds-btn-primary-arrow hds-btn-primary-arrow--2xl" href="#">Explore</a>
     </div>
   </div>
 </div>
 ```
 
-| Size    | Class                    | Text | Circle | Use                      |
-| ------- | ------------------------ | ---- | ------ | ------------------------ |
-| XS      | `.hds-btn--primary--xs`  | 14px | 16px   | Compact UI, card footers |
-| Small   | `.hds-btn--primary--sm`  | 16px | 20px   | Inline, secondary CTAs   |
-| Default | _(no modifier)_          | 18px | 24px   | General purpose          |
-| Large   | `.hds-btn--primary--lg`  | 22px | 28px   | Section headers          |
-| XL      | `.hds-btn--primary--xl`  | 29px | 32px   | Hero sections            |
-| 2XL     | `.hds-btn--primary--2xl` | 36px | 36px   | Landing page hero        |
+| Size    | Class                         | Text | Circle | Use                      |
+| ------- | ----------------------------- | ---- | ------ | ------------------------ |
+| XS      | `.hds-btn-primary-arrow--xs`  | 14px | 16px   | Compact UI, card footers |
+| Small   | `.hds-btn-primary-arrow--sm`  | 16px | 20px   | Inline, secondary CTAs   |
+| Default | _(no modifier)_               | 18px | 24px   | General purpose          |
+| Large   | `.hds-btn-primary-arrow--lg`  | 22px | 28px   | Section headers          |
+| XL      | `.hds-btn-primary-arrow--xl`  | 29px | 32px   | Hero sections            |
+| 2XL     | `.hds-btn-primary-arrow--2xl` | 36px | 36px   | Landing page hero        |
 
 > **Differs from Figma:** The HDS Figma spec labels these sizes 14–36 by font size. HDS Core uses USWDS-style t-shirt naming (xs through 2xl) for consistency with the icon button size scale. Circle containers match the icon button sizes at each step.
+
+> **How this works:** These classes were renamed in v0.11.0 to follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming). The old names still work but will be removed in v1.0.0: `.hds-btn--primary` is now `.hds-btn-primary-arrow`, `.hds-btn--primary--{size}` is now `.hds-btn-primary-arrow--{size}`, and `.hds-btn--primary.usa-link--external` is now `.hds-btn-primary-arrow--external` plus the `External.` span above.
 
 ### Call to Action (CTA)
 
@@ -130,12 +132,12 @@ All button types in one view, including disabled states. Disabled buttons use di
 
 <div style="min-width: 10rem;">
   <span class="hds-overline">Internal</span>
-  <div style="margin-top: 0.5rem;"><a class="hds-btn--primary" href="#">Explore the Mission</a></div>
+  <div style="margin-top: 0.5rem;"><a class="hds-btn-primary-arrow" href="#">Explore the Mission</a></div>
 </div>
 
 <div style="min-width: 10rem;">
   <span class="hds-overline">External</span>
-  <div style="margin-top: 0.5rem;"><a class="hds-btn--primary usa-link--external" href="https://flickr.com">View on Flickr</a></div>
+  <div style="margin-top: 0.5rem;"><a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com"><span class="usa-sr-only">External. </span>View on Flickr</a></div>
 </div>
 
 </div>
@@ -222,7 +224,7 @@ For overlay buttons (semi-transparent on imagery), play buttons (audio/video), a
 
 ## When to use the button component
 
-- Use **Primary Arrow** (`.hds-btn--primary`) for editorial CTA links in hero sections and content cards.
+- Use **Primary Arrow** (`.hds-btn-primary-arrow`) for editorial CTA links in hero sections and content cards.
 - Use **Call to Action** (red, `.usa-button`) when the action **navigates the user away** — downloads, applications, key tasks.
 - Use **Secondary Filled** (blue, `.usa-button--secondary`) when the action **stays on the current page** — submit, filter, search.
 - Use **Outline** (`.usa-button--outline`) for lower-emphasis on-page actions.
