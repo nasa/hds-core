@@ -8,7 +8,7 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
 This table is the union of two sources, because neither is complete on its own:
 
 - **156 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 34 of them appear in no documented example, so their
+  contract. 36 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
 - **22 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
@@ -168,8 +168,8 @@ not error, it just will not style.
 | `.usa-link--external` | `<a>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-link-guidance`](./components-link-guidance.md) +2 |
 | `.usa-link--internal` | `<a>` | HDS-only, not in USWDS | [`components-link-guidance`](./components-link-guidance.md) |
 | `.usa-list` | `<ol>`, `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
-| `.usa-list--horizontal` | `<ul>` | HDS-only, not in USWDS | [`components-list-guidance`](./components-list-guidance.md) |
-| `.usa-list--top-level` | `<ul>` | HDS-only, not in USWDS | [`components-list-guidance`](./components-list-guidance.md) |
+| `.usa-list--horizontal` | — | HDS-only, not in USWDS | — not in an example |
+| `.usa-list--top-level` | — | HDS-only, not in USWDS | — not in an example |
 | `.usa-list--unstyled` | `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
 | `.usa-nav` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-pagination` | `<nav>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |

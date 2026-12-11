@@ -125,7 +125,7 @@ describe('class inventory Origin column', () => {
   it('tells each kind of class apart', () => {
     expect(originOf('hds-blockquote', shipped, status)).toBe('HDS');
     expect(originOf('usa-button', shipped, status)).toBe('USWDS, restyled by HDS');
-    expect(originOf('usa-list--horizontal', shipped, status)).toBe('HDS-only, not in USWDS');
+    expect(originOf('usa-link--internal', shipped, status)).toBe('HDS-only, not in USWDS');
     expect(originOf('usa-sr-only', shipped, status)).toBe('USWDS (inherited)');
     expect(originOf('hds-link--internal', shipped, status)).toBe(
       'Deprecated, will be removed in v1.0.0: use `.usa-link--internal`',

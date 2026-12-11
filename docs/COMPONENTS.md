@@ -35,7 +35,7 @@ Each class HDS Core ships is either part of a component or a utility. That decid
 | A net-new component | `hds-` | `.hds-blockquote__name`, `.hds-btn-icon--utility` |
 | A utility, which works on any element | `hds-` | `.hds-palette-dark`, `.hds-h2` |
 
-- **A part takes its component's block name.** An element or modifier HDS adds to a USWDS component stays in that component's `usa-` block: `.usa-list--horizontal`, not `.hds-list--horizontal`.
+- **A part takes its component's block name.** An element or modifier HDS adds to a USWDS component stays in that component's `usa-` block: `.usa-link--internal`, not `.hds-link--internal`.
 - **Components nest, but parts don't mix.** An `hds-` component can sit inside a `usa-` one, and a utility can go on any element. An `hds-` part never goes on a `usa-` component, a `usa-` part never goes on an `hds-` component, and a prefix never appears mid-name (`.usa-identifier__hds-socials`).
 - **A new structure is a new component.** If HDS changes markup that USWDS JavaScript or templates depend on, build it as an `hds-` component and keep the USWDS markup documented as the legacy path.
 - **BEM, one level deep.** A block, `__element`, and `--modifier`. A modifier always goes alongside its block class. Utilities are one class with no `__` or `--`. Inherited USWDS names such as `.usa-table__header__button` keep their upstream form.
@@ -56,14 +56,14 @@ Each class HDS Core ships is either part of a component or a utility. That decid
 
 ```scss
 // HDS-ONLY CLASSES (not in USWDS)
-//   .usa-list--horizontal
+//   .usa-link--internal
 ```
 
 And on the Guidance page, after the example that uses it:
 
 ```mdx
 <Note type="uswds">
-  `.usa-list--horizontal` is an HDS addition, not a USWDS class. It has no effect without HDS Core CSS.
+  `.usa-link--internal` is an HDS addition, not a USWDS class. It has no effect without HDS Core CSS.
 </Note>
 ```
 
@@ -124,7 +124,7 @@ Create `src/scss/components/_my-component.scss`. Match the header-comment style 
 - Styles belong only in `hds.min.css`, via this file. Never touch `hds-uswds.min.css`.
 - **Record deviations in the component MDX, not here.** Behavioral or markup differences from USWDS go in a `Differs from USWDS` callout; intentional departures from the Figma spec go in a Figma callout. Keep only a one-line _why_ in the SCSS header.
 
-> [!NOTE] **Restyling a USWDS component.** Name HDS-invented parts in the existing `usa-` namespace, not a parallel `hds-` prefix ([Class naming](#class-naming), rule 1). When Figma specs an element USWDS has no class for, keep it in the component's namespace (e.g. `.usa-step-indicator__segment-caption`, `--condensed`), the way `.usa-list--top-level` does, and label it HDS-only (rule 5). Such a net-new selector is still a new public API entry, so it lands on the snapshot (step 6). When a USWDS `$theme-*` setting expresses what you need, prefer it over a direct override, and mirror the change in both `_hds-uswds-theme.scss` and `_hds-uswds-theme-utils.scss`; the two must stay identical.
+> [!NOTE] **Restyling a USWDS component.** Name HDS-invented parts in the existing `usa-` namespace, not a parallel `hds-` prefix ([Class naming](#class-naming), rule 1). When Figma specs an element USWDS has no class for, keep it in the component's namespace (e.g. `.usa-step-indicator__segment-caption`, `--condensed`), the way `.usa-link--internal` does, and label it HDS-only (rule 5). Such a net-new selector is still a new public API entry, so it lands on the snapshot (step 6). When a USWDS `$theme-*` setting expresses what you need, prefer it over a direct override, and mirror the change in both `_hds-uswds-theme.scss` and `_hds-uswds-theme-utils.scss`; the two must stay identical.
 
 For the rationale behind these rules, see [ARCHITECTURE.md](ARCHITECTURE.md) (layers, palette variables, focus ring architecture).
 

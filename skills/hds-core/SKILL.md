@@ -121,7 +121,7 @@ A dark background means a palette wrapper, not a hardcoded color. If contrast lo
 
 The prefix says which component a class belongs to:
 
-- `usa-*` belongs to a USWDS component, including the parts HDS adds to one. Those additions (`.usa-link--internal`, `.usa-list--horizontal`, `.usa-pagination__simplified-btn`) are not in the USWDS documentation; the inventory marks them `HDS-only, not in USWDS`.
+- `usa-*` belongs to a USWDS component, including the parts HDS adds to one. Those additions (`.usa-link--internal`, `.usa-pagination__simplified-btn`) are not in the USWDS documentation; the inventory marks them `HDS-only, not in USWDS`.
 - `hds-*` is a whole HDS component with no USWDS equivalent (`.hds-blockquote`, `.hds-btn-icon`, `.hds-btn-primary-arrow`) or a utility that works on any element (`.hds-palette-dark`, `.hds-h2`).
 
 Components nest, and utilities go on any element. Parts never cross prefixes: no `hds-` modifier or element on a `usa-` component, and no `usa-` modifier on an `hds-` one.
