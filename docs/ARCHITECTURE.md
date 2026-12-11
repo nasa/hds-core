@@ -372,7 +372,7 @@ Uses Chromatic via @chromatic-com/storybook. Snapshots are disabled globally (di
 
 Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. TurboSnap is OFF, because it can't trace the compiled CSS Storybook loads from `dist/`. Every build is full: 177 snapshots, about 28 builds a month on the 5k free tier. Recount when adding snapshot stories or modes.
 
-**When Chromatic runs.** Only when a PR changes something a snapshot can see: compiled CSS, built JS or assets, story sources, or Storybook config. Edits to `.mdx` and `.md` docs pages never cost a build. Later pushes to the same PR (rebases, doc-only commits, re-runs) are free if nothing visual changed since the last clean build. After you accept changes in Chromatic, the next push pays for one more full build. Fork PRs run once a maintainer approves the workflow. The fingerprint is `scripts/visual-fingerprint.sh`, and the gating logic is in `.github/workflows/ci.yml`.
+**When Chromatic runs.** Only when a PR changes something a snapshot can see: compiled CSS, built JS or assets, story sources, Storybook config, or the locked version of Storybook, a Storybook addon, or Vite. Edits to `.mdx` and `.md` docs pages never cost a build. Later pushes to the same PR (rebases, doc-only commits, re-runs) are free if nothing visual changed since the last clean build. After you accept changes in Chromatic, the next push pays for one more full build. Fork PRs run once a maintainer approves the workflow. The fingerprint is `scripts/visual-fingerprint.sh`, and the gating logic is in `.github/workflows/ci.yml`.
 
 **Where to look on a PR.** The **Chromatic upload** check only reports that the build uploaded, and goes green even with visual changes pending. The review verdict is the **UI Tests** status, which Chromatic updates as you accept or deny changes. Don't run `npm run test:visual` against a PR commit: it spends a full build and posts a second set of statuses.
 
@@ -380,7 +380,7 @@ Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. T
 
 ### Dependency and Toolchain Changes
 
-Any change to `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too.
+Any change to `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too. So does every Storybook, Storybook addon, or Vite bump, even with identical output. Dependabot groups those packages into one `storybook` PR (and one `storybook-security` PR for advisories) so they cost one build, not one each. A unit test fails if `scripts/visual-fingerprint.sh` hashes a package the groups miss.
 
 ## Codespaces
 
