@@ -246,7 +246,7 @@ Semantic tokens (`--hds-palette-focus`, `-bold`, `-subtle`, `-minimal`) are defi
 
 **Naming prefixes:** `arrow-*` (directional), `tag-*` (category markers), `logo-*` (third-party marks).
 
-**Icon class:** sprite icons in markup use USWDS's `.usa-icon`: `1em` with `currentColor` on its own, and sized by the container inside HDS components (`.hds-btn-icon`, simplified pagination). HDS has no icon class of its own. `.hds-icon` and `.hds-glyph` are deprecated aliases, removed in v1.0.0.
+**Icon class:** sprite icons in markup use USWDS's `.usa-icon`: `1em` with `currentColor` on its own, and sized by the container inside HDS components (`.hds-btn-icon`, simplified pagination). HDS has no icon class of its own. `.hds-icon` and `.hds-glyph` are deprecated aliases that will be removed in v1.0.0.
 
 **USWDS icons:** USWDS's icon sprite (`sprite.svg`) and individual icons (`usa-icons/`) are copied to `dist/assets/img/` for components that reference them. See the UswdsIconDemo story under Foundations/Icons.
 

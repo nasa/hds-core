@@ -131,7 +131,7 @@ Icons show the nesting: a sprite icon is always USWDS's `.usa-icon`, including i
 ```html
 <section class="usa-section hds-palette-dark">
   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://www.flickr.com/photos/nasa2explore/">
-    View on Flickr<span class="usa-sr-only"> (external)</span>
+    <span class="usa-sr-only">External. </span>View on Flickr
   </a>
 </section>
 ```

@@ -2570,14 +2570,7 @@ For an icon bigger than the surrounding text, add a USWDS size modifier, `usa-ic
 
 See [Icon Button](./components-icon-button-guidance.md) for all button variants and usage guidance.
 
-### Renamed classes
-
-HDS used to ship two icon classes of its own. Both were retired in v0.11.0 in favor of `.usa-icon`, which already did the same job, following the HDS [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming). The old names still work in v0.11 and are removed in v1.0.
-
-| Deprecated   | Use instead | Notes                                                                                                                                                                |
-| ------------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.hds-icon`  | `.usa-icon` | Rendered the same inside icon buttons and simplified pagination. On its own it had no size, so an `.hds-icon` outside a component drew at the SVG default of 300×150 |
-| `.hds-glyph` | `.usa-icon` | Rendered the same everywhere                                                                                                                                         |
+> **How this works:** HDS's own icon classes were deprecated in v0.11.0 in favor of `.usa-icon`, which does the same job. `.hds-icon` and `.hds-glyph` still work but will be removed in v1.0.0. Inside icon buttons and simplified pagination, swapping in `.usa-icon` changes nothing. On its own, `.usa-icon` is `1em`, where `.hds-icon` had no size.
 
 ## Using USWDS and Material icons
 

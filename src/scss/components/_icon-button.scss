@@ -15,9 +15,9 @@
 // it the same way inside its pagination arrows. HDS keeps no icon
 // class of its own.
 //
-// DEPRECATED NAMES (v0.11.0, removed in v1.0.0)
-//   .hds-icon  → .usa-icon (same container sizing; no size of its own)
-//   .hds-glyph → .usa-icon (identical rendering)
+// DEPRECATED NAMES (will be removed in v1.0.0)
+//   .hds-icon → .usa-icon
+//   .hds-glyph → .usa-icon
 //
 // Roles:
 //   --cta         NASA Red, navigates to a new page
@@ -330,7 +330,7 @@
   }
 }
 
-// ── Inline glyph (deprecated, removed in v1.0.0) ─────────────
+// ── Inline glyph (deprecated, will be removed in v1.0.0) ─────
 // Use .usa-icon, which renders identically: 1em, currentColor,
 // inline-block. vertical-align: baseline is the CSS initial value,
 // so it does nothing here; kept only so old markup is unchanged.
