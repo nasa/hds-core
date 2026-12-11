@@ -68,4 +68,5 @@ Run the relevant checks before finishing SCSS, token, or doc work:
 - Branch from `main` with a prefix (`feature/`, `fix/`, `docs/`, `chore/`). → [CONTRIBUTING.md](CONTRIBUTING.md#branch-naming)
 - Commit messages use Conventional Commits: `type(scope): summary`, for example `fix(link): ...` or `ci: ...`.
 - Anything that ships (styles, tokens, `src/assets/**`) needs a changeset (`npx changeset`) at the semver rubric level. Changes that leave compiled output identical don't. → [CONTRIBUTING.md](CONTRIBUTING.md#semver-rubric)
+- **`skills/**` needs a changeset too**, even though compiled output is identical. The Agent Skill is installed from the release tag, and tags are only pushed when a version bump lands, so no changeset means no tag and no way for adopters to receive the change. Adding or removing the payload is a minor; changing its content is a patch. → [CONTRIBUTING.md](CONTRIBUTING.md#changes-that-ship-outside-the-npm-package)
 - Fill in the PR template (`.github/pull_request_template.md`).
