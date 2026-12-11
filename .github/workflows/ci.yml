@@ -453,7 +453,7 @@ jobs:
 
       - name: Mark commit passing (already clean at this fingerprint)
         if: steps.clean.outputs.cache-hit == 'true'
-        uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+        uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           configFile: .config/chromatic.config.json
@@ -472,7 +472,7 @@ jobs:
       - name: Run Chromatic
         id: chromatic
         if: steps.clean.outputs.cache-hit != 'true'
-        uses: chromaui/action@be7717762c5efa8c59c1e51b7ee173ae9968aa73 # v18.15.5
+        uses: chromaui/action@2bf39c5491a49e013e1be4f110a28999b2057601 # v18.17.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           # The CLI only auto-detects the config at the repo root.
