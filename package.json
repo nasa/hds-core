@@ -107,7 +107,7 @@
     "@vitest/coverage-v8": "^4.1.11",
     "autoprefixer": "^10.5.4",
     "concurrently": "^10.0.4",
-    "cssnano": "^9.0.4",
+    "cssnano": "^10.0.2",
     "eslint": "^10.7.0",
     "eslint-plugin-mdx": "^3.8.1",
     "eslint-plugin-storybook": "^10.5.3",
