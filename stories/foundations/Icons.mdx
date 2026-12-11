@@ -52,30 +52,34 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
 
 ## Using icons in code
 
-### SVG sprite (recommended)
+Every icon uses one class: USWDS's `.usa-icon`. On its own it is `1em` square, so it scales with the text around it, and it fills with `currentColor`, so it follows the palette. Inside an HDS component such as an [Icon Button](?path=/docs/components-icon-button-guidance--docs), the component sets its size instead.
 
-```html
-<svg class="hds-icon" aria-hidden="true" focusable="false">
-  <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
-</svg>
-```
-
-### Inline glyph (no container)
+### Inline with text
 
 ```html
 <span>
   Download file
-  <svg class="hds-glyph" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
   </svg>
 </span>
+```
+
+### Larger standalone icon
+
+For an icon bigger than the surrounding text, add a USWDS size modifier, `usa-icon--size-3` through `usa-icon--size-9` (24px to 72px in 8px steps, matching the sizing grid above).
+
+```html
+<svg class="usa-icon usa-icon--size-4" aria-hidden="true" focusable="false">
+  <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
+</svg>
 ```
 
 ### Icon button
 
 ```html
 <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
-  <svg class="hds-icon" aria-hidden="true" focusable="false">
+  <svg class="usa-icon" aria-hidden="true" focusable="false">
     <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
   </svg>
 </button>
@@ -83,15 +87,17 @@ HDS separates icon glyphs from their containers. A single SVG works across all p
 
 See [Icon Button](?path=/docs/components-icon-button-guidance--docs) for all button variants and usage guidance.
 
+<Note type="code">HDS's own icon classes were deprecated in v0.11.0 in favor of `.usa-icon`, which does the same job. `.hds-icon` and `.hds-glyph` still work but will be removed in v1.0.0. Inside icon buttons and simplified pagination, swapping in `.usa-icon` changes nothing. On its own, `.usa-icon` is `1em`, where `.hds-icon` had no size.</Note>
+
 ## Using USWDS and Material icons
 
-USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS and Material Design icons. These work alongside HDS icons using the same markup pattern — just reference the USWDS sprite instead:
+USWDS ships with its own icon sprite (`sprite.svg`) which includes both USWDS and Material Design icons. These use the same `.usa-icon` markup as HDS icons. Only the sprite file changes:
 
 <Canvas of={IconStories.UswdsIconDemo} />
 
 ```html
 <!-- HDS icon -->
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="/assets/img/hds-sprite.svg#download"></use>
 </svg>
 

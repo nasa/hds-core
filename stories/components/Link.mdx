@@ -26,11 +26,17 @@ Add `.usa-link--external` to display a diagonal arrow icon after the link text. 
 
 <Canvas of={LinkStories.External} />
 
-Toggle the "Internal escape" control above to see `.hds-link--internal` — an HDS-only escape hatch that suppresses the arrow for NASA subdomains (e.g., `science.nasa.gov`) while keeping any CMS-driven external class intact.
-
 <Note type="uswds">
   USWDS applies the external arrow automatically when <code>.usa-link--external</code> is present. The HDS external arrow CSS replaces USWDS's built-in external link screen reader labels. Developers <strong>must</strong> add SR text manually: <code>&lt;span class="usa-sr-only"&gt; (external)&lt;/span&gt;</code>
 </Note>
+
+Add `.usa-link--internal` to suppress the arrow on links to NASA subdomains (e.g., `science.nasa.gov`) while keeping any CMS-driven external class intact.
+
+<Canvas of={LinkStories.InternalEscape} />
+
+<Note type="uswds">`.usa-link--internal` is an HDS addition, not a USWDS class. You won't find it in the USWDS documentation, and it has no effect without HDS Core CSS.</Note>
+
+<Note type="code">Renamed in v0.11.0 to follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming): `.hds-link--internal` still works but will be removed in v1.0.0.</Note>
 
 ## Links in context
 
@@ -54,7 +60,7 @@ Links work in headings, body text, and across line breaks. The external arrow sc
 
 - **Don't rely on color alone.** HDS links use body-text color intentionally — the dashed underline is the affordance. This meets WCAG 1.4.1 (Use of Color).
 - **Write meaningful link text.** Avoid "click here" or "read more." The link text should make sense out of context (e.g., in a screen reader's links list).
-- **Mark external links consistently.** Any URL that leaves NASA.gov should get `.usa-link--external` unless the destination is a NASA subdomain using `.hds-link--internal`.
+- **Mark external links consistently.** Any URL that leaves NASA.gov should get `.usa-link--external` unless the destination is a NASA subdomain using `.usa-link--internal`.
 - **Links inherit font size.** No link-specific size classes. Links scale with their parent text.
 - **Never remove the underline in the default state.** Because HDS links use body-text color, the dashed underline is the **sole** visual differentiator. On focus, the underline is replaced by the full dashed focus ring; the bottom edge of the ring serves the same purpose.
 

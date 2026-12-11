@@ -149,6 +149,8 @@ Two rules define the public Sass surface:
 
 The public Sass files are `_hds-tokens.scss`, `_hds-config.scss`, `_hds-mixins.scss`, and `_hds-dataviz-palettes.scss`. Compiled CSS custom properties and selectors are public too and are tracked in the snapshot; the internal Sass that produces them is not. Refactoring internals without changing compiled output needs no changeset.
 
+Class names follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming): which classes take `usa-` and which take `hds-`, and what may combine. Check a new selector against it before it ships, because renaming it afterward is a breaking change. To rename one that has already shipped, follow [Rename a class](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#rename-a-class).
+
 ### When CI fails the snapshot check
 
 ```
@@ -173,6 +175,19 @@ When the snapshot changes, use this to pick the bump for your changeset. The sna
 | Public symbol removed or renamed (custom property, variable, mixin, selector, or entry point), or `@layer site` no longer last | major | minor |
 | Public symbol added, or a component promoted to stable | minor | minor |
 | Only a sort-order fix from a stale snapshot | none | none |
+
+### Changes that ship outside the npm package
+
+`package.json` `files[]` limits the npm package to `dist/` and `src/scss/`, but a release tag carries the whole repository, and the Agent Skill at `skills/hds-core/` is installed from that tag rather than from npm (see the [README](README.md#for-coding-agents)). So the snapshot is not the only arbiter of whether something ships: a change under `skills/**` reaches adopters even though the compiled CSS is identical.
+
+Those changes need a changeset. Releases are Changesets-driven and a `vX.Y.Z` tag is only pushed by the publish job once a version bump lands, so a skill change with no changeset produces no tag and can never reach anyone following the install instructions — including a correction to guidance that is actively wrong.
+
+| What changed                                     | Bump (pre- and post-v1.0) |
+| ------------------------------------------------ | ------------------------- |
+| Skill payload added or removed                   | minor                     |
+| `SKILL.md` or a generated reference page changed | patch                     |
+
+Regenerating `references/` counts as a content change. The committed payload is what adopters install, so if `npm run check:skill` would fail without regenerating, that regeneration ships and needs a changeset.
 
 ### Experimental components
 
@@ -212,7 +227,7 @@ When filing, note in the issue title or description that the root cause is upstr
 ## Code style conventions
 
 - **Sass and PostCSS:** Write styles using Sass, processed with PostCSS. Keep code clean, modular, and lean.
-- **Naming conventions:** Follow BEM (Block Element Modifier) for custom CSS classes (`.hds-block`, `.hds-block__element`, `.hds-block--modifier`). For Sass variables and DTCG tokens, use lowercase kebab-case.
+- **Naming conventions:** Follow BEM (Block Element Modifier) for custom CSS classes (`.hds-block`, `.hds-block__element`, `.hds-block--modifier`), and the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming) for choosing between `usa-` and `hds-`. For Sass variables and DTCG tokens, use lowercase kebab-case.
 - **File organization:** Place component styles in `src/scss/components/`. Foundational updates or tokens belong in `src/scss/base/` or root `src/scss/` files. See [ARCHITECTURE.md](https://github.com/nasa/hds-core/blob/main/docs/ARCHITECTURE.md) for full details.
 
 ## Storybook documentation

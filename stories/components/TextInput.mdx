@@ -74,6 +74,10 @@ Disabled fields prevent interaction. The label dims to match. Help text remains 
 
 <Canvas of={TextInputStories.Disabled} />
 
+To dim the label, add `.usa-form-group--disabled` to the form group that wraps the disabled control.
+
+<Note type="uswds">`.usa-form-group--disabled` is an HDS addition, not a USWDS class. You won't find it in the USWDS documentation, and it has no effect without HDS Core CSS.</Note>
+
 <Note type="uswds">USWDS recommends avoiding disabled states. Disabled inputs have low contrast, don't receive focus, and provide no feedback to screen readers. If you must disable a field, explain why using visible help text and use `aria-disabled="true"` with JavaScript instead of the HTML `disabled` attribute. See the [USWDS disabled state guidance](https://github.com/uswds/uswds/wiki/Disabled-States-Research-Findings-2023) for details.</Note>
 
 ## When to use text inputs

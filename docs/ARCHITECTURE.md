@@ -246,7 +246,7 @@ Semantic tokens (`--hds-palette-focus`, `-bold`, `-subtle`, `-minimal`) are defi
 
 **Naming prefixes:** `arrow-*` (directional), `tag-*` (category markers), `logo-*` (third-party marks).
 
-**Inline glyphs:** `.hds-glyph` renders icons inline with text. Uses `vertical-align: baseline` — do not change to `middle`.
+**Icon class:** sprite icons in markup use USWDS's `.usa-icon`: `1em` with `currentColor` on its own, and sized by the container inside HDS components (`.hds-btn-icon`, simplified pagination). HDS has no icon class of its own. `.hds-icon` and `.hds-glyph` are deprecated aliases that will be removed in v1.0.0.
 
 **USWDS icons:** USWDS's icon sprite (`sprite.svg`) and individual icons (`usa-icons/`) are copied to `dist/assets/img/` for components that reference them. See the UswdsIconDemo story under Foundations/Icons.
 
@@ -268,7 +268,7 @@ Components are organized by category in `components/_index.scss`:
 | **Text styles** | `_text-styles.scss` | `.hds-overline`, `.hds-metadata`, `.hds-caption` |
 | **Foundational** | `_link.scss` | Loaded before button (unstyled button depends on link appearance) |
 |  | `_button.scss` | CTA, secondary, outline, unstyled, blue palette override |
-|  | `_icon-button.scss` | 6 roles, 8 sizes, inline glyph |
+|  | `_icon-button.scss` | 6 roles, 8 sizes, `.usa-icon` sizing inside the button |
 |  | `_primary-arrow-button.scss` | Text + red circle arrow, 6 sizes |
 | **Form controls** | `_form.scss` | Text inputs, selects, checkbox, radio, labels, help text, errors, file input |
 | **Content** | `_intro-text.scss` |  |

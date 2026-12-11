@@ -52,26 +52,26 @@ The default palette for body content. Use for text-heavy sections, reference pag
   </div>
   <div>
     <div style="margin-bottom: 1rem;">
-      <a class="hds-btn--primary" href="#">Learn More</a>
+      <a class="hds-btn-primary-arrow" href="#">Learn More</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
       <a class="usa-button" href="#">Explore</a>
       <button class="usa-button usa-button--outline">Outline</button>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--outline" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
       </button>
@@ -103,26 +103,26 @@ Provides subtle visual separation from White without a change in text treatment.
   </div>
   <div>
     <div style="margin-bottom: 1rem;">
-      <a class="hds-btn--primary" href="#">Learn More</a>
+      <a class="hds-btn-primary-arrow" href="#">Learn More</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
       <a class="usa-button" href="#">Explore</a>
       <button class="usa-button usa-button--outline">Outline</button>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--outline" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
       </button>
@@ -154,26 +154,26 @@ A true middle ground: headings stay dark while muted text and borders shift to a
   </div>
   <div>
     <div style="margin-bottom: 1rem;">
-      <a class="hds-btn--primary" href="#">Learn More</a>
+      <a class="hds-btn-primary-arrow" href="#">Learn More</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
       <a class="usa-button" href="#">Explore</a>
       <button class="usa-button usa-button--outline">Outline</button>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--outline" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
       </button>
@@ -205,26 +205,26 @@ Serves two roles: as the dominant palette for immersive, media-rich pages, or as
   </div>
   <div>
     <div style="margin-bottom: 1rem;">
-      <a class="hds-btn--primary" href="#">Learn More</a>
+      <a class="hds-btn-primary-arrow" href="#">Learn More</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
       <a class="usa-button" href="#">Explore</a>
       <button class="usa-button usa-button--outline">Outline</button>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--outline" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
       </button>
@@ -256,26 +256,26 @@ Used with intention for accent sections that need to stand apart from Dark: call
   </div>
   <div>
     <div style="margin-bottom: 1rem;">
-      <a class="hds-btn--primary" href="#">Learn More</a>
+      <a class="hds-btn-primary-arrow" href="#">Learn More</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
       <a class="usa-button" href="#">Explore</a>
       <button class="usa-button usa-button--outline">Outline</button>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--outline" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
       </button>
@@ -307,26 +307,26 @@ Reserved for the site header and footer. Do not use Black for content sections w
   </div>
   <div>
     <div style="margin-bottom: 1rem;">
-      <a class="hds-btn--primary" href="#">Learn More</a>
+      <a class="hds-btn-primary-arrow" href="#">Learn More</a>
     </div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
       <a class="usa-button" href="#">Explore</a>
       <button class="usa-button usa-button--outline">Outline</button>
       <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--outline" aria-label="Download">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#download"></use>
 </svg>
       </button>
       <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
       </button>
@@ -351,7 +351,7 @@ Palettes can be nested. A child palette overrides its parent for everything insi
         <p style="margin-top: 0.5rem;">Paragraph with <a class="usa-link" href="#">link</a>.</p>
         <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next" style="margin-top: 0.75rem;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
         </button>
@@ -362,7 +362,7 @@ Palettes can be nested. A child palette overrides its parent for everything insi
         <p style="margin-top: 0.5rem;">Paragraph with <a class="usa-link" href="#">link</a>.</p>
         <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next" style="margin-top: 0.75rem;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
         </button>
@@ -373,7 +373,7 @@ Palettes can be nested. A child palette overrides its parent for everything insi
         <p style="margin-top: 0.5rem;">Paragraph with <a class="usa-link" href="#">link</a>.</p>
         <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next" style="margin-top: 0.75rem;">
 
-<svg class="hds-icon" aria-hidden="true" focusable="false">
+<svg class="usa-icon" aria-hidden="true" focusable="false">
   <use xlink:href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
 </svg>
         </button>

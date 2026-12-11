@@ -5,6 +5,20 @@
 // Interactive circle containers. Require aria-label when used
 // without visible text. SVG inside always gets aria-hidden="true".
 //
+// Markup:
+//   <button class="hds-btn-icon hds-btn-icon--secondary" aria-label="…">
+//     <svg class="usa-icon" aria-hidden="true" focusable="false">…</svg>
+//   </button>
+//
+// The glyph is USWDS's .usa-icon, which is 1em on its own and is
+// sized here by the button (60%, or 70% for --social). USWDS sizes
+// it the same way inside its pagination arrows. HDS keeps no icon
+// class of its own.
+//
+// DEPRECATED NAMES (will be removed in v1.0.0)
+//   .hds-icon → .usa-icon
+//   .hds-glyph → .usa-icon
+//
 // Roles:
 //   --cta         NASA Red, navigates to a new page
 //   --secondary   NASA Blue filled, on-page actions
@@ -55,6 +69,7 @@
     cursor: not-allowed;
   }
 
+  .usa-icon,
   .hds-icon {
     fill: currentcolor;
     height: 60%;
@@ -186,6 +201,7 @@
   // 70% matches the Figma social spec. Brand marks are denser than
   // UI glyphs and read undersized at the base 60%. Glyph artwork
   // stays on the standard 20-unit convention; size is tuned here.
+  .usa-icon,
   .hds-icon {
     height: 70%;
     width: 70%;
@@ -314,8 +330,10 @@
   }
 }
 
-// ── Inline glyph ──────────────────────────────────────────────
-// For bare icons inline with text. Inherits color from parent.
+// ── Inline glyph (deprecated, will be removed in v1.0.0) ─────
+// Use .usa-icon, which renders identically: 1em, currentColor,
+// inline-block. vertical-align: baseline is the CSS initial value,
+// so it does nothing here; kept only so old markup is unchanged.
 
 .hds-glyph {
   display: inline-block;
