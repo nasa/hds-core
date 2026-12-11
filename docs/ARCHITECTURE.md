@@ -380,7 +380,7 @@ Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. T
 
 ### Dependency and Toolchain Changes
 
-Any change to `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too. So does every Storybook, Storybook addon, or Vite bump, even with identical output. Dependabot groups those packages into one `storybook` PR (and one `storybook-security` PR for advisories) so they cost one build, not one each. A unit test fails if `scripts/visual-fingerprint.sh` hashes a package the groups miss.
+Any change to `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too. So does every Storybook, Storybook addon, or Vite bump, even with identical output. To keep that affordable, Dependabot groups those packages into one `storybook` PR (and one `storybook-security` PR for advisories) and skips their patch releases, which arrive rolled into the next minor's PR. Security updates still open at any version. A unit test fails if `scripts/visual-fingerprint.sh` hashes a package the groups or the patch-ignore rules miss.
 
 ## Codespaces
 

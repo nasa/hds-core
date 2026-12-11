@@ -17,6 +17,13 @@ function groupPatterns(name) {
   if (!block) throw new Error(`.github/dependabot.yml has no "${name}" group`);
   return [...block[1].matchAll(/^ {10}- '([^']+)'$/gm)].map((m) => m[1]);
 }
+// dependency-name patterns of the npm ignore rules that skip patch releases.
+function patchIgnores() {
+  const yml = read('.github/dependabot.yml');
+  return [...yml.matchAll(/^ {6}- dependency-name: '([^']+)'\n {8}update-types: \[([^\]]*)\]$/gm)]
+    .filter((m) => m[2].includes("'version-update:semver-patch'"))
+    .map((m) => m[1]);
+}
 const globToRegExp = (glob) => new RegExp(`^${glob.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`);
 
 const installed = Object.keys(JSON.parse(read('package-lock.json')).packages)
@@ -39,4 +46,11 @@ describe('Chromatic-triggering dependency bumps', () => {
       expect(ungrouped, `add these to the "${group}" group in .github/dependabot.yml`).toEqual([]);
     });
   }
+
+  // Each patch would otherwise spend a build; patches ride in with the next minor.
+  it('skip patch releases in Dependabot version updates', () => {
+    const patterns = patchIgnores().map(globToRegExp);
+    const unignored = triggering.filter((name) => !patterns.some((re) => re.test(name)));
+    expect(unignored, 'add a semver-patch ignore rule for these in .github/dependabot.yml').toEqual([]);
+  });
 });

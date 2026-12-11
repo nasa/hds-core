@@ -8,9 +8,10 @@
 # excluding .mdx/.md docs pages, and the locked versions of the packages
 # that build and render the Storybook preview (PREVIEW_PACKAGES below).
 #
-# Keep PREVIEW_PACKAGES in step with the `storybook` group in
-# .github/dependabot.yml, so every bump that triggers Chromatic arrives
-# in one weekly PR and costs one build, not one each.
+# Full versions, so no bump reaches main without Chromatic. To keep that
+# affordable, .github/dependabot.yml groups these packages into one PR and
+# skips their patch releases (they arrive with the next minor). Keep the
+# lists in step; scripts/__tests__/visual-fingerprint.test.js checks them.
 #
 # Usage: visual-fingerprint.sh [repo-root]   (default: this script's repo)
 set -e
