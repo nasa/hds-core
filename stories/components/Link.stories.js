@@ -67,13 +67,13 @@ export const External = {
     href: { control: 'text', description: 'URL' },
     suppressArrow: {
       control: 'boolean',
-      name: 'Internal escape (.hds-link--internal)',
+      name: 'Internal escape (.usa-link--internal)',
       description: 'Suppress external arrow for NASA subdomains',
     },
   },
   render: (args = {}) => {
     const { text = "NASA's Flickr", href = 'https://flickr.com/nasa', suppressArrow = false } = args;
-    const escapeClass = suppressArrow ? ' hds-link--internal' : '';
+    const escapeClass = suppressArrow ? ' usa-link--internal' : '';
     const srText = suppressArrow ? '' : '<span class="usa-sr-only"> (external)</span>';
     return `<p>View the gallery on <a class="usa-link usa-link--external${escapeClass}" href="${href}" rel="noreferrer">${text}${srText}</a>.</p>`;
   },
@@ -90,12 +90,19 @@ export const AllVariants = {
       ),
       gridItem(
         'Internal escape',
-        '<a class="usa-link usa-link--external hds-link--internal" href="https://science.nasa.gov/" rel="noreferrer">science.nasa.gov</a>',
+        '<a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/" rel="noreferrer">science.nasa.gov</a>',
       ),
     ]),
 };
 
 // --- Guidance embeds (MDX only) ---
+
+export const InternalEscape = {
+  name: 'Internal escape',
+  tags: ['!dev'],
+  render: () =>
+    '<p>Explore the latest findings on <a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/">science.nasa.gov</a>.</p>',
+};
 
 export const LinksInContext = {
   name: 'Links in context',

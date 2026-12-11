@@ -11,15 +11,39 @@
  *     catches the inherited USWDS classes the examples depend on (usa-sr-only
  *     is required by the external-link pattern but is not HDS-authored).
  *
- * Each row records which source it came from, so an agent can tell "HDS owns
- * this" from "this is inherited USWDS that our examples use".
+ * Each row records where the class comes from, so an agent can tell an hds-
+ * class from a USWDS class HDS restyles, an HDS-only class in a usa- namespace
+ * (which USWDS documents nowhere), and inherited USWDS. Deprecated names say
+ * what replaces them. Those two labels come from the SCSS file headers, read
+ * by class-status.mjs.
  *
  * Lives here rather than in either generator because the table ships twice:
  * published alongside llms.txt for agents working from the URL, and copied
  * into the Agent Skill payload for agents working offline.
  */
 
+import { readClassStatus } from './class-status.mjs';
+
 const SECTION = '## Selectors — HDS Authored';
+
+/**
+ * The Origin column value for one class.
+ * @param {string} cls class name, no leading dot
+ * @param {Set<string>} authored HDS-authored selectors
+ * @param {ReturnType<typeof readClassStatus>} [status] labels from the SCSS headers
+ * @returns {string}
+ */
+export function originOf(cls, authored, status = readClassStatus()) {
+  const dep = status.deprecated.get(cls);
+  if (dep) {
+    const uses = [dep.use && `use \`.${dep.use}\``, ...dep.notes].filter(Boolean).join('; ');
+    return `Deprecated, will be removed in v${dep.removedIn}: ${uses}`;
+  }
+  if (!authored.has(cls)) return 'USWDS (inherited)';
+  if (cls.startsWith('hds-')) return 'HDS';
+  if (status.hdsOnly.has(cls)) return 'HDS-only, not in USWDS';
+  return 'USWDS, restyled by HDS';
+}
 
 /**
  * HDS-authored selectors from the public API snapshot.
@@ -87,6 +111,7 @@ export function buildInventory({ pages, snapshot, version, generator, linkBase }
   const authored = authoredSelectors(snapshot);
   const used = classesInExamples(pages);
   const classes = [...new Set([...authored, ...used.keys()])].sort();
+  const status = readClassStatus();
 
   const pageRef = (slug) => (linkBase ? `[\`${slug}\`](${linkBase}/${slug}.md)` : `\`${slug}\``);
 
@@ -98,7 +123,7 @@ export function buildInventory({ pages, snapshot, version, generator, linkBase }
           .map((e) => `\`<${e}>\``)
           .join(', ')
       : '—';
-    const origin = authored.has(cls) ? 'HDS' : 'USWDS (inherited)';
+    const origin = originOf(cls, authored, status);
     const where = rec
       ? [...rec.pages].sort().slice(0, 2).map(pageRef).join(', ') +
         (rec.pages.size > 2 ? ` +${rec.pages.size - 2}` : '')
@@ -125,9 +150,17 @@ This table is the union of two sources, because neither is complete on its own:
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
   without them — \`.usa-sr-only\` is required by the external-link pattern, for instance.
 
-The **Origin** column says which. \`HDS\` means HDS Core authors the styles and the class is part of
-the versioned public API. \`USWDS (inherited)\` means the class comes from USWDS, ships inside
-\`hds.min.css\`, and is used by HDS's own examples.
+The **Origin** column says where each class comes from:
+
+- \`HDS\`: an HDS Core component or utility, part of the versioned public API.
+- \`USWDS, restyled by HDS\`: a USWDS class HDS restyles. The USWDS documentation describes it,
+  but HDS's guidance page wins where they differ.
+- \`HDS-only, not in USWDS\`: a class HDS added to a USWDS component's namespace. Despite the
+  \`usa-\` prefix, the USWDS documentation does not describe it.
+- \`USWDS (inherited)\`: a USWDS class HDS does not restyle, which ships inside \`hds.min.css\` and
+  is used by HDS's own examples.
+- \`Deprecated\`: an old name that still works but is being removed. Write the replacement it
+  names, never the deprecated class.
 
 Two things this table does **not** record: whether a class is prohibited by HDS conventions (the
 \`.usa-button--accent-*\` variants render but are not part of the HDS color system) and whether a
