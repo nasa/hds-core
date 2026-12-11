@@ -14,14 +14,15 @@
  * Each row records where the class comes from, so an agent can tell an hds-
  * class from a USWDS class HDS restyles, an HDS-only class in a usa- namespace
  * (which USWDS documents nowhere), and inherited USWDS. Deprecated names say
- * what replaces them. The last two come from class-status.mjs.
+ * what replaces them. Those two labels come from the SCSS file headers, read
+ * by class-status.mjs.
  *
  * Lives here rather than in either generator because the table ships twice:
  * published alongside llms.txt for agents working from the URL, and copied
  * into the Agent Skill payload for agents working offline.
  */
 
-import { DEPRECATED, HDS_ONLY } from './class-status.mjs';
+import { readClassStatus } from './class-status.mjs';
 
 const SECTION = '## Selectors — HDS Authored';
 
@@ -29,16 +30,18 @@ const SECTION = '## Selectors — HDS Authored';
  * The Origin column value for one class.
  * @param {string} cls class name, no leading dot
  * @param {Set<string>} authored HDS-authored selectors
+ * @param {ReturnType<typeof readClassStatus>} [status] labels from the SCSS headers
  * @returns {string}
  */
-export function originOf(cls, authored) {
-  const dep = DEPRECATED[cls];
+export function originOf(cls, authored, status = readClassStatus()) {
+  const dep = status.deprecated.get(cls);
   if (dep) {
-    return `Deprecated, removed in v${dep.removedIn}: use \`.${dep.use}\`${dep.note ? `; ${dep.note}` : ''}`;
+    const uses = [dep.use && `use \`.${dep.use}\``, ...dep.notes].filter(Boolean).join('; ');
+    return `Deprecated, will be removed in v${dep.removedIn}: ${uses}`;
   }
   if (!authored.has(cls)) return 'USWDS (inherited)';
   if (cls.startsWith('hds-')) return 'HDS';
-  if (HDS_ONLY.includes(cls)) return 'HDS-only, not in USWDS';
+  if (status.hdsOnly.has(cls)) return 'HDS-only, not in USWDS';
   return 'USWDS, restyled by HDS';
 }
 
@@ -108,6 +111,7 @@ export function buildInventory({ pages, snapshot, version, generator, linkBase }
   const authored = authoredSelectors(snapshot);
   const used = classesInExamples(pages);
   const classes = [...new Set([...authored, ...used.keys()])].sort();
+  const status = readClassStatus();
 
   const pageRef = (slug) => (linkBase ? `[\`${slug}\`](${linkBase}/${slug}.md)` : `\`${slug}\``);
 
@@ -119,7 +123,7 @@ export function buildInventory({ pages, snapshot, version, generator, linkBase }
           .map((e) => `\`<${e}>\``)
           .join(', ')
       : '—';
-    const origin = originOf(cls, authored);
+    const origin = originOf(cls, authored, status);
     const where = rec
       ? [...rec.pages].sort().slice(0, 2).map(pageRef).join(', ') +
         (rec.pages.size > 2 ? ` +${rec.pages.size - 2}` : '')

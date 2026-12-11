@@ -9,27 +9,18 @@
 // Markup:
 //   <a class="hds-btn-primary-arrow" href="/missions">Explore</a>
 //   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external"
-//      href="https://flickr.com/nasa"><span class="usa-sr-only">External.
-//     </span>View on Flickr</a>
+//      href="https://flickr.com/nasa"><span class="usa-sr-only">External. </span>View on Flickr</a>
 //
-// Screen reader label: a USWDS external link gets "External." from
-// a hidden ::before label, but this button uses ::before for its
-// focus ring and ::after for the arrow circle, so the label goes in
-// the markup instead. Match the USWDS wording so both read the same:
-// "External. " before the text, or "External, opens in a new tab. "
-// when the link has target="_blank".
+// The external label is a real span, not CSS content, because
+// both pseudo-elements are taken: ::before is the focus ring
+// and ::after is the circle. Word it as USWDS words its
+// .usa-link--external label: "External. ", or "External, opens
+// in a new tab. " when the link has target="_blank".
 //
-// DEPRECATED NAMES (v0.11.0, removed in v1.0.0)
-//   .hds-btn--primary                     → .hds-btn-primary-arrow
-//   .hds-btn--primary--{size}             → .hds-btn-primary-arrow--{size}
-//   .hds-btn--primary.usa-link--external  → .hds-btn-primary-arrow--external
-// Each old selector sits in the same rule as its replacement,
-// so the two render identically until removal. The old names
-// broke the class naming convention: a modifier with no base
-// class, a modifier of a modifier, and a usa- modifier on an
-// hds- component (docs/COMPONENTS.md, "Class naming").
-// The new block is primary-arrow, not primary, so it isn't
-// read as the primary button, which is .usa-button.
+// DEPRECATED NAMES (will be removed in v1.0.0)
+//   .hds-btn--primary → .hds-btn-primary-arrow
+//   .hds-btn--primary--{xs,sm,lg,xl,2xl} → .hds-btn-primary-arrow--{xs,sm,lg,xl,2xl}
+//   .hds-btn--primary.usa-link--external → .hds-btn-primary-arrow--external
 //
 // SIZE SCALE
 // 6 sizes matching HDS Figma spec, aligned with the icon

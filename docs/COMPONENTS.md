@@ -27,66 +27,49 @@ Mirror the status in `Roadmap.mdx` so adopters who read the roadmap, not the sid
 
 ## Class naming
 
-Every class HDS Core ships is part of a component or is a utility, and that decides its prefix. From v1.0, renaming a shipped class is a major release, so get the name right before it ships.
+Each class HDS Core ships is either part of a component or a utility. That decides its prefix:
 
-| Kind | Prefix | Shape | Examples |
-| --- | --- | --- | --- |
-| A USWDS component HDS restyles, including every part HDS adds to it | `usa-` | BEM, in the USWDS block | `.usa-link--internal`, `.usa-pagination__simplified-btn` |
-| A net-new component | `hds-` | BEM | `.hds-blockquote__name`, `.hds-btn-icon--utility` |
-| A utility | `hds-` | One class, hyphens only (no `__` or `--`) | `.hds-palette-dark`, `.hds-h2`, `.hds-global-styles` |
+| Kind | Prefix | Examples |
+| --- | --- | --- |
+| A USWDS component, and any part HDS adds to it | `usa-` | `.usa-button`, `.usa-link--internal`, `.usa-pagination__simplified-btn` |
+| A net-new component | `hds-` | `.hds-blockquote__name`, `.hds-btn-icon--utility` |
+| A utility, which works on any element | `hds-` | `.hds-palette-dark`, `.hds-h2` |
 
-**Part or utility?** Ask whether the class does anything on its own. A utility means the same thing on any element. A class that only works alongside one component's class is part of that component, so it takes that component's block name, whatever it is called.
-
-### The rules
-
-1. **Restyling a USWDS component: new parts join its `usa-` namespace.** An element or modifier HDS adds to a USWDS component uses that component's block name: `.usa-link--internal`, `.usa-list--horizontal`, `.usa-step-indicator__segment-caption`. Do not start a parallel `hds-` block for it.
-2. **`hds-` is for whole components and utilities, never for parts of a `usa-` component.** An `hds-` component can sit inside a `usa-` component; that is composition, and each element still belongs to one component. An `hds-` class never acts as an element or modifier of a `usa-` component, and a `usa-` modifier never attaches to an `hds-` component. Utilities belong to no component, so they can go on any element, `usa-` components included.
-3. **No infixes.** The prefix goes at the start of a class name and nowhere else: `.usa-identifier__socials`, not `.usa-identifier__hds-socials`.
-4. **A structural departure from USWDS is a net-new `hds-` component.** Adding elements or modifiers inside stock USWDS markup is rule 1. Changing the structure that USWDS's markup, JavaScript, or templates depend on is a different component: build it as `hds-*` and keep the stock USWDS markup documented as the legacy path.
-5. **Label every HDS-invented `usa-` class as HDS-only.** Adopters look these up in the USWDS documentation and find nothing. Say so in the SCSS header, list the class in `HDS_ONLY` in `scripts/lib/class-status.mjs` (`npm test` fails on a shipped `usa-` class that USWDS does not define and that is not listed), and add this note on the component's Guidance page, after the example that uses the class:
-
-   ```mdx
-   <Note type="uswds">
-     `.usa-list--horizontal` is an HDS addition, not a USWDS class. You won't find it in the USWDS documentation, and it
-     has no effect without HDS Core CSS.
-   </Note>
-   ```
-
-BEM shape, for the classes HDS adds: a block, `__element`, and `--modifier`, one level of each. A modifier always goes alongside its block class, which carries the base styles, so a modifier never stands in for a block (`.hds-btn--primary` had no block) and never modifies another modifier (`.hds-btn--primary--xs`). Inherited USWDS classes such as `.usa-table__header__button` keep their upstream names.
-
-### Composition and mixing
+- **A part takes its component's block name.** An element or modifier HDS adds to a USWDS component stays in that component's `usa-` block: `.usa-list--horizontal`, not `.hds-list--horizontal`.
+- **Components nest, but parts don't mix.** An `hds-` component can sit inside a `usa-` one, and a utility can go on any element. An `hds-` part never goes on a `usa-` component, a `usa-` part never goes on an `hds-` component, and a prefix never appears mid-name (`.usa-identifier__hds-socials`).
+- **A new structure is a new component.** If HDS changes markup that USWDS JavaScript or templates depend on, build it as an `hds-` component and keep the USWDS markup documented as the legacy path.
+- **BEM, one level deep.** A block, `__element`, and `--modifier`. A modifier always goes alongside its block class. Utilities are one class with no `__` or `--`. Inherited USWDS names such as `.usa-table__header__button` keep their upstream form.
 
 ```html
-<!-- Composition: allowed. The hds- component is a whole component inside a usa- one. -->
-<li class="usa-pagination__item usa-pagination__arrow">
+<!-- Yes: an hds- component inside a usa- one, and a utility on a usa- component -->
+<li class="usa-pagination__item">
   <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next page">…</button>
 </li>
-
-<!-- A utility on a usa- component: allowed. -->
 <section class="usa-section hds-palette-dark">…</section>
 
-<!-- Mixing: an hds- modifier on a usa- component. -->
-<a class="usa-link usa-link--external hds-link--internal">…</a>
-<!-- no -->
-<a class="usa-link usa-link--external usa-link--internal">…</a>
-<!-- yes -->
-
-<!-- Mixing: a usa- modifier on an hds- component. -->
-<a class="hds-btn--primary usa-link--external">…</a>
-<!-- no -->
-<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external">…</a>
-<!-- yes -->
-
-<!-- Mixing: hds- elements inside a usa- block. -->
-<button class="hds-pagination__simplified-btn">…</button>
-<!-- no -->
-<button class="usa-pagination__simplified-btn">…</button>
-<!-- yes -->
+<!-- No: an hds- modifier on a usa- component, then the fix -->
+<a class="usa-link hds-link--internal">…</a>
+<a class="usa-link usa-link--internal">…</a>
 ```
 
-The VA Design System and Login.gov follow the same split: their additions to USWDS components stay in the `usa-` namespace (`.usa-alert--continue`, `.usa-button--danger`), and their own prefix marks whole new components. HDS-invented `usa-` classes do carry a small risk that a future USWDS release adds a class with the same name. The same `npm test` check fails if a USWDS upgrade starts defining a class listed as HDS-only.
+**HDS-only `usa-` classes.** A `usa-` class HDS invents isn't in the USWDS documentation, so label it in two places. In the SCSS file header:
 
-To rename a class that has already shipped, see [Rename a class](#rename-a-class).
+```scss
+// HDS-ONLY CLASSES (not in USWDS)
+//   .usa-list--horizontal
+```
+
+And on the Guidance page, after the example that uses it:
+
+```mdx
+<Note type="uswds">
+  `.usa-list--horizontal` is an HDS addition, not a USWDS class. It has no effect without HDS Core CSS.
+</Note>
+```
+
+`npm test` fails if a shipped `usa-` class is neither in USWDS nor labeled, and if a USWDS upgrade adds a class with the same name as a labeled one.
+
+From v1.0, renaming a shipped class is a major change. To rename one, see [Rename a class](#rename-a-class).
 
 ## Restyling a USWDS component
 
@@ -244,10 +227,23 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 
 ### Rename a class
 
-A rename is a deprecation of the old name, done so adopters' markup keeps working for at least one minor release.
+Keep the old name working until the next major release, so adopters have time to update their markup.
 
-1. **Ship both names in one rule.** Add the new selector to the existing rule as a selector list (`.hds-btn-primary-arrow, .hds-btn--primary { … }`), so the two cannot drift. Then check the compiled CSS: a nested selector that interpolates the parent (`button#{&}`) compiles to selectors that never match once the parent is a list. `&:is(button)` composes correctly.
-2. **Record it.** In the SCSS file header, add a `DEPRECATED NAMES` block mapping each old name to its new one with the release that removes it. On the Guidance page, add a `Renamed classes` table under the variant that uses them. Say both in the changeset summary. Add each old name to `DEPRECATED` in `scripts/lib/class-status.mjs`, which marks it in the class inventory agents read and fails `npm test` if a story still uses it.
-3. **Use only the new name everywhere else.** Stories, MDX copy-paste markup, and the guides. The llms.txt export and Agent Skill are generated from them.
-4. **Update the snapshot** (`npm run build && npm run update:api-snapshot`). The new names appear as added lines; the old names stay until removal.
-5. **Remove the old names** in a later release by deleting them from the selector lists, the header block, the Guidance table, and `class-status.mjs`, and list the removal in that release's changeset.
+1. **Ship both names in one rule**, as a selector list (`.hds-btn-primary-arrow, .hds-btn--primary { … }`), so they can't drift apart. Check the compiled CSS: a nested `button#{&}` breaks once the parent is a list; use `&:is(button)`.
+2. **List the old name in the SCSS file header:**
+
+   ```scss
+   // DEPRECATED NAMES (will be removed in v1.0.0)
+   //   .hds-link--internal → .usa-link--internal
+   ```
+
+   This header is the only record. The class inventory for agents reads it, and `npm test` uses it to fail any story that still uses the old name.
+
+3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add a short note after the example so adopters searching for the old name find it:
+
+   ```mdx
+   <Note type="code">`.hds-link--internal` still works but will be removed in v1.0.0. Use `.usa-link--internal`.</Note>
+   ```
+
+4. **Add a changeset and update the snapshot** (`npm run build && npm run update:api-snapshot`).
+5. **At the next major release, remove the old names**: from the selector lists, the header, and the Guidance note. `npm test` fails until the header line is gone.

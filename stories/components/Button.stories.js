@@ -92,6 +92,8 @@ export const PrimaryArrow = {
     const externalClass = external ? ' hds-btn-primary-arrow--external' : '';
     const sizeClass = size && size !== 'default' ? ` hds-btn-primary-arrow--${size}` : '';
     const href = external ? 'https://flickr.com' : '#';
+    // The class can't carry the label in CSS (both pseudo-elements are taken),
+    // so external arrows say it in a span, worded like the USWDS link label.
     const srText = external ? '<span class="usa-sr-only">External. </span>' : '';
     return `<a class="hds-btn-primary-arrow${sizeClass}${externalClass}" href="${href}">${srText}${text}</a>`;
   },
