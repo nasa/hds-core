@@ -48,7 +48,7 @@
 
   // Don't print URL for buttons
   .hds-btn-primary-arrow::after,
-  .hds-btn--primary::after, // deprecated, removed in v1.0.0
+  .hds-btn--primary::after, // deprecated, will be removed in v1.0.0
   .hds-btn-icon::after,
   [class*='usa-button']::after {
     content: none !important;

@@ -13,13 +13,11 @@
 //
 // External links get HDS diagonal arrow (not USWDS launch icon).
 //
-// HDS-only class: .usa-link--internal is an HDS addition to
-// the USWDS link namespace, not a USWDS class.
+// HDS-ONLY CLASSES (not in USWDS)
+//   .usa-link--internal
 //
-// DEPRECATED NAME (v0.11.0, removed in v1.0.0)
+// DEPRECATED NAMES (will be removed in v1.0.0)
 //   .hds-link--internal → .usa-link--internal
-// The old name put an hds- modifier on a usa- component
-// (docs/COMPONENTS.md, "Class naming"). Both share one rule.
 //
 // Restyles: https://designsystem.digital.gov/components/link/
 // ============================================================

@@ -40,12 +40,12 @@ not error, it just will not style.
 | `.hds-blockquote__avatar` | `<img>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__description` | `<cite>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__name` | `<a>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md), [`foundations-typography`](./foundations-typography.md) |
-| `.hds-btn--primary` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow`; for external links, use `.hds-btn-primary-arrow--external` instead of `.usa-link--external` | — not in an example |
-| `.hds-btn--primary--2xl` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--2xl` | — not in an example |
-| `.hds-btn--primary--lg` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--lg` | — not in an example |
-| `.hds-btn--primary--sm` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--sm` | — not in an example |
-| `.hds-btn--primary--xl` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--xl` | — not in an example |
-| `.hds-btn--primary--xs` | — | Deprecated, removed in v1.0.0: use `.hds-btn-primary-arrow--xs` | — not in an example |
+| `.hds-btn--primary` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow`; with `.usa-link--external`, use `.hds-btn-primary-arrow--external` | — not in an example |
+| `.hds-btn--primary--2xl` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--2xl` | — not in an example |
+| `.hds-btn--primary--lg` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--lg` | — not in an example |
+| `.hds-btn--primary--sm` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--sm` | — not in an example |
+| `.hds-btn--primary--xl` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--xl` | — not in an example |
+| `.hds-btn--primary--xs` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--xs` | — not in an example |
 | `.hds-btn-icon` | `<a>`, `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
 | `.hds-btn-icon--2xl` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
 | `.hds-btn-icon--2xs` | `<button>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
@@ -80,12 +80,12 @@ not error, it just will not style.
 | `.hds-h6` | `<h6>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-icon` | `<svg>` | HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
 | `.hds-intro` | — | HDS | — not in an example |
-| `.hds-link--internal` | — | Deprecated, removed in v1.0.0: use `.usa-link--internal` | — not in an example |
+| `.hds-link--internal` | — | Deprecated, will be removed in v1.0.0: use `.usa-link--internal` | — not in an example |
 | `.hds-metadata` | `<p>`, `<span>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-typography`](./foundations-typography.md) |
 | `.hds-overline` | `<p>`, `<span>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-icon-button-guidance`](./components-icon-button-guidance.md) +7 |
 | `.hds-p` | — | HDS | — not in an example |
-| `.hds-pagination__simplified-btn` | — | Deprecated, removed in v1.0.0: use `.usa-pagination__simplified-btn` | — not in an example |
-| `.hds-pagination__simplified-text` | — | Deprecated, removed in v1.0.0: use `.usa-pagination__simplified-text` | — not in an example |
+| `.hds-pagination__simplified-btn` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-btn` | — not in an example |
+| `.hds-pagination__simplified-text` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-text` | — not in an example |
 | `.hds-palette-black` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
 | `.hds-palette-blue` | `<div>`, `<section>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
 | `.hds-palette-dark` | `<div>`, `<footer>`, `<section>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-data-visualization-palettes`](./foundations-data-visualization-palettes.md) +2 |

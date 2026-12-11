@@ -7,17 +7,15 @@
 //
 // Numbered pagination uses standard USWDS markup with HDS
 // theming applied automatically. Simplified pagination adds
-// HDS-only elements to the USWDS namespace
-// (.usa-pagination__simplified-btn, __simplified-text); USWDS
-// has no such classes.
+// two elements to the USWDS block.
 //
-// DEPRECATED NAMES (v0.11.0, removed in v1.0.0)
-//   .hds-pagination__simplified-btn  → .usa-pagination__simplified-btn
+// HDS-ONLY CLASSES (not in USWDS)
+//   .usa-pagination__simplified-btn
+//   .usa-pagination__simplified-text
+//
+// DEPRECATED NAMES (will be removed in v1.0.0)
+//   .hds-pagination__simplified-btn → .usa-pagination__simplified-btn
 //   .hds-pagination__simplified-text → .usa-pagination__simplified-text
-// The old names were elements of an hds-pagination block that
-// does not exist, inside usa-pagination (docs/COMPONENTS.md,
-// "Class naming"). Each old selector shares its rule with the
-// new one.
 //
 // Two markup paths for numbered prev/next arrows:
 //   Recommended: .hds-btn-icon--utility with HDS sprite chevron
