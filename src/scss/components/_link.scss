@@ -13,12 +13,6 @@
 //
 // External links get HDS diagonal arrow (not USWDS launch icon).
 //
-// HDS-ONLY CLASSES (not in USWDS)
-//   .usa-link--internal
-//
-// DEPRECATED NAMES (will be removed in v1.0.0)
-//   .hds-link--internal → .usa-link--internal
-//
 // Restyles: https://designsystem.digital.gov/components/link/
 // ============================================================
 
@@ -94,6 +88,6 @@
 // (e.g., links to nasa.gov subdomains).
 
 .usa-link--internal::after,
-.hds-link--internal::after {
+.hds-link--internal::after { // deprecated, removed in v1.0.0
   display: none;
 }

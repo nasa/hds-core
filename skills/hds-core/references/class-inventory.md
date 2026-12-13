@@ -40,7 +40,7 @@ not error, it just will not style.
 | `.hds-blockquote__avatar` | `<img>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__description` | `<cite>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md) |
 | `.hds-blockquote__name` | `<a>`, `<span>` | HDS | [`components-blockquote-guidance`](./components-blockquote-guidance.md), [`foundations-typography`](./foundations-typography.md) |
-| `.hds-btn--primary` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow`; with `.usa-link--external`, use `.hds-btn-primary-arrow--external` | — not in an example |
+| `.hds-btn--primary` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow`; with `.usa-link--external`, use `.hds-btn-primary-arrow--external` and start the link text with a `.usa-sr-only` "External. " span | — not in an example |
 | `.hds-btn--primary--2xl` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--2xl` | — not in an example |
 | `.hds-btn--primary--lg` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--lg` | — not in an example |
 | `.hds-btn--primary--sm` | — | Deprecated, will be removed in v1.0.0: use `.hds-btn-primary-arrow--sm` | — not in an example |

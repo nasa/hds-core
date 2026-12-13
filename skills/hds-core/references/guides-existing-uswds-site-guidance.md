@@ -153,7 +153,7 @@ This is the component change most likely to affect your site. HDS uses a two-col
 
 If your site uses `.usa-button` for actions that stay on the current page (form submits, toggles, dialogs), those buttons now appear red, which implies navigation. Switch them to `.usa-button--secondary`.
 
-**USWDS button variants HDS does not support.** `.usa-button--accent-cool` and `.usa-button--accent-warm` fall outside the two-color wayfinding system and are not themed. If your site uses them, switch to `.usa-button` (away) or `.usa-button--secondary` (on-page). `.usa-button--base` (neutral) has no direct equivalent; use an [Icon Button](./components-icon-button-guidance.md) utility variant for neutral actions. HDS also adds one button type with no USWDS class, the [Primary Arrow](./components-button-guidance.md) (`.hds-btn--primary`), for editorial CTAs.
+**USWDS button variants HDS does not support.** `.usa-button--accent-cool` and `.usa-button--accent-warm` fall outside the two-color wayfinding system and are not themed. If your site uses them, switch to `.usa-button` (away) or `.usa-button--secondary` (on-page). `.usa-button--base` (neutral) has no direct equivalent; use an [Icon Button](./components-icon-button-guidance.md) utility variant for neutral actions. HDS also adds one button type with no USWDS class, the [Primary Arrow](./components-button-guidance.md) (`.hds-btn-primary-arrow`), for editorial CTAs.
 
 ## For sites with existing Sass customization
 

@@ -9,14 +9,6 @@
 // theming applied automatically. Simplified pagination adds
 // two elements to the USWDS block.
 //
-// HDS-ONLY CLASSES (not in USWDS)
-//   .usa-pagination__simplified-btn
-//   .usa-pagination__simplified-text
-//
-// DEPRECATED NAMES (will be removed in v1.0.0)
-//   .hds-pagination__simplified-btn → .usa-pagination__simplified-btn
-//   .hds-pagination__simplified-text → .usa-pagination__simplified-text
-//
 // Two markup paths for numbered prev/next arrows:
 //   Recommended: .hds-btn-icon--utility with HDS sprite chevron
 //   Legacy USWDS: .usa-pagination__previous-page / __next-page
@@ -221,7 +213,7 @@
 // Used on small screens or touch-heavy contexts.
 
 .usa-pagination__simplified-btn,
-.hds-pagination__simplified-btn {
+.hds-pagination__simplified-btn { // deprecated, removed in v1.0.0
   align-items: center;
   background: none;
   border: $hds-border-width-thin solid transparent; // reserve for focus
@@ -289,7 +281,7 @@
     cursor: not-allowed;
 
     .usa-pagination__simplified-text,
-    .hds-pagination__simplified-text {
+    .hds-pagination__simplified-text { // deprecated, removed in v1.0.0
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
@@ -310,7 +302,7 @@
 
 // Text label inside simplified button
 .usa-pagination__simplified-text,
-.hds-pagination__simplified-text {
+.hds-pagination__simplified-text { // deprecated, removed in v1.0.0
   color: var(--hds-palette-heading, #{$hds-color-carbon-black});
   font-family: family('heading'); // Inter
   font-size: size('heading', 'md');

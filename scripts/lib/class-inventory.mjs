@@ -14,36 +14,41 @@
  * Each row records where the class comes from, so an agent can tell an hds-
  * class from a USWDS class HDS restyles, an HDS-only class in a usa- namespace
  * (which USWDS documents nowhere), and inherited USWDS. Deprecated names say
- * what replaces them. Those two labels come from the SCSS file headers, read
- * by class-status.mjs.
+ * what replaces them. Both labels come from the notes on the snapshot's
+ * selector lines (scripts/check-public-api/lib/annotations.js).
  *
  * Lives here rather than in either generator because the table ships twice:
  * published alongside llms.txt for agents working from the URL, and copied
  * into the Agent Skill payload for agents working offline.
  */
 
-import { readClassStatus } from './class-status.mjs';
+import { SELECTOR_SECTION as SECTION, parseAnnotations } from '../check-public-api/lib/annotations.js';
 
-const SECTION = '## Selectors — HDS Authored';
+/** `.a` → `` `.a` `` in free text, so class names render as code. */
+const codeClasses = (text) => text.replace(/(?<![\w`])(\.[a-z][\w-]*)/g, '`$1`');
 
 /**
  * The Origin column value for one class.
  * @param {string} cls class name, no leading dot
  * @param {Set<string>} authored HDS-authored selectors
- * @param {ReturnType<typeof readClassStatus>} [status] labels from the SCSS headers
+ * @param {ReturnType<typeof parseAnnotations>} notes notes from the snapshot
+ * @param {string} removedIn version deprecated names are removed in
  * @returns {string}
  */
-export function originOf(cls, authored, status = readClassStatus()) {
-  const dep = status.deprecated.get(cls);
+export function originOf(cls, authored, notes, removedIn) {
+  const dep = notes.deprecated.get(cls);
   if (dep) {
-    const uses = [dep.use && `use \`.${dep.use}\``, ...dep.notes].filter(Boolean).join('; ');
-    return `Deprecated, will be removed in v${dep.removedIn}: ${uses}`;
+    const uses = [`use \`.${dep.use}\``, dep.note && codeClasses(dep.note)].filter(Boolean).join('; ');
+    return `Deprecated, will be removed in v${removedIn}: ${uses}`;
   }
   if (!authored.has(cls)) return 'USWDS (inherited)';
   if (cls.startsWith('hds-')) return 'HDS';
-  if (status.hdsOnly.has(cls)) return 'HDS-only, not in USWDS';
+  if (notes.hdsOnly.has(cls)) return 'HDS-only, not in USWDS';
   return 'USWDS, restyled by HDS';
 }
+
+/** The next major version: deprecated names are removed there. */
+export const nextMajor = (version) => `${Number(version.split('.')[0]) + 1}.0.0`;
 
 /**
  * HDS-authored selectors from the public API snapshot.
@@ -59,7 +64,7 @@ export function authoredSelectors(snapshot) {
       ...snapshot
         .split(SECTION)[1]
         .split(/^## /m)[0]
-        .matchAll(/^\.([A-Za-z0-9_-]+)\s*$/gm),
+        .matchAll(/^\.([A-Za-z0-9_-]+)(?:\s+#.*)?$/gm),
     ].map((m) => m[1]),
   );
 }
@@ -111,7 +116,8 @@ export function buildInventory({ pages, snapshot, version, generator, linkBase }
   const authored = authoredSelectors(snapshot);
   const used = classesInExamples(pages);
   const classes = [...new Set([...authored, ...used.keys()])].sort();
-  const status = readClassStatus();
+  const notes = parseAnnotations(snapshot);
+  const removedIn = nextMajor(version);
 
   const pageRef = (slug) => (linkBase ? `[\`${slug}\`](${linkBase}/${slug}.md)` : `\`${slug}\``);
 
@@ -123,7 +129,7 @@ export function buildInventory({ pages, snapshot, version, generator, linkBase }
           .map((e) => `\`<${e}>\``)
           .join(', ')
       : '—';
-    const origin = originOf(cls, authored, status);
+    const origin = originOf(cls, authored, notes, removedIn);
     const where = rec
       ? [...rec.pages].sort().slice(0, 2).map(pageRef).join(', ') +
         (rec.pages.size > 2 ? ` +${rec.pages.size - 2}` : '')

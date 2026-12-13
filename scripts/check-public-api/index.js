@@ -16,9 +16,29 @@ try {
   process.exit(1);
 }
 
-const generated = generateSnapshot();
+let generated;
+try {
+  generated = generateSnapshot({ previous: committed });
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 
-if (generated === committed) {
+// Notes may be typed with any spacing ("# deprecated->.x"); compare them tidied.
+const tidy = (text) =>
+  text
+    .split('\n')
+    .map((l) =>
+      l.startsWith('.')
+        ? l
+            .replace(/\s*#\s*/, ' # ')
+            .replace(/\s*->\s*/, ' -> ')
+            .replace(/\s*;\s*/, '; ')
+        : l,
+    )
+    .join('\n');
+
+if (tidy(generated) === tidy(committed)) {
   console.log('✓ Public API snapshot is up to date.');
   process.exit(0);
 } else {

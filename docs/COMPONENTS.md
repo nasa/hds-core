@@ -52,22 +52,15 @@ Each class HDS Core ships is either part of a component or a utility. That decid
 <a class="usa-link usa-link--internal">…</a>
 ```
 
-**HDS-only `usa-` classes.** A `usa-` class HDS invents isn't in the USWDS documentation, so label it in two places. In the SCSS file header:
+**HDS-only `usa-` classes.** A `usa-` class HDS invents isn't in the USWDS documentation. `npm run update:api-snapshot` marks it `# hds-only` in `public-api.snapshot.txt` automatically, and the class inventory for agents shows it as HDS-only. If a USWDS upgrade adds a class with the same name, the mark disappears and `check:api-snapshot` fails, so the collision gets reviewed.
 
-```scss
-// HDS-ONLY CLASSES (not in USWDS)
-//   .usa-link--internal
-```
-
-And on the Guidance page, after the example that uses it:
+Say so on the Guidance page too, after the example that uses it:
 
 ```mdx
 <Note type="uswds">
   `.usa-link--internal` is an HDS addition, not a USWDS class. It has no effect without HDS Core CSS.
 </Note>
 ```
-
-`npm test` fails if a shipped `usa-` class is neither in USWDS nor labeled, and if a USWDS upgrade adds a class with the same name as a labeled one.
 
 From v1.0, renaming a shipped class is a major change. To rename one, see [Rename a class](#rename-a-class).
 
@@ -230,14 +223,13 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 Keep the old name working until the next major release, so adopters have time to update their markup.
 
 1. **Ship both names in one rule**, as a selector list (`.hds-btn-primary-arrow, .hds-btn--primary { … }`), so they can't drift apart. Check the compiled CSS: a nested `button#{&}` breaks once the parent is a list; use `&:is(button)`.
-2. **List the old name in the SCSS file header:**
+2. **Mark the old name deprecated in the API snapshot.** Run `npm run build && npm run update:api-snapshot`, then add a note to the old name's line in `public-api.snapshot.txt`:
 
-   ```scss
-   // DEPRECATED NAMES (will be removed in v1.0.0)
-   //   .hds-link--internal → .usa-link--internal
+   ```
+   .hds-link--internal # deprecated -> .usa-link--internal
    ```
 
-   This header is the only record. The class inventory for agents reads it, and `npm test` uses it to fail any story that still uses the old name.
+   Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`). This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, removed in v1.0.0` on the old selector is enough.
 
 3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add a short note after the example so adopters searching for the old name find it:
 
@@ -245,5 +237,5 @@ Keep the old name working until the next major release, so adopters have time to
    <Note type="code">`.hds-link--internal` still works but will be removed in v1.0.0. Use `.usa-link--internal`.</Note>
    ```
 
-4. **Add a changeset and update the snapshot** (`npm run build && npm run update:api-snapshot`).
-5. **At the next major release, remove the old names**: from the selector lists, the header, and the Guidance note. `npm test` fails until the header line is gone.
+4. **Add a changeset.**
+5. **At the next major release, remove the old names** from the selector lists and the Guidance note, then run `npm run update:api-snapshot`. The deprecated notes go with the removed lines.

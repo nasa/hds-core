@@ -199,7 +199,7 @@ While the major version is 0, SemVer permits breaking changes in minor releases.
 
 ### Deprecation
 
-Before removing a stable public symbol, deprecate it for at least one minor release cycle. Record the deprecation and its replacement in the symbol's source (a component SCSS file header, or a token's `$description`), in the relevant Storybook page, and in the changeset summary. HDS has no formal deprecation annotation yet, so those are the only signals; be explicit. If a removal ships without a prior deprecation cycle (allowed pre-v1.0), flag it in the changeset summary so adopters can prepare. The step-by-step mechanics are in [docs/COMPONENTS.md](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md) step 9 and [docs/DESIGN_TOKENS.md](https://github.com/nasa/hds-core/blob/main/docs/DESIGN_TOKENS.md) step 8.
+Before removing a stable public symbol, deprecate it for at least one minor release cycle. Record the deprecation and its replacement in the symbol's source (a component SCSS file header, a token's `$description`, or for a class, a `# deprecated -> .new-class` note in `public-api.snapshot.txt`), in the relevant Storybook page, and in the changeset summary. HDS has no formal deprecation annotation yet, so those are the only signals; be explicit. If a removal ships without a prior deprecation cycle (allowed pre-v1.0), flag it in the changeset summary so adopters can prepare. The step-by-step mechanics are in [docs/COMPONENTS.md](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md) step 9 and [docs/DESIGN_TOKENS.md](https://github.com/nasa/hds-core/blob/main/docs/DESIGN_TOKENS.md) step 8.
 
 ### Additional guidance
 
