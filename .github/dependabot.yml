@@ -9,6 +9,25 @@ updates:
       time: '09:00'
       timezone: 'America/New_York'
     open-pull-requests-limit: 10
+    # Skip patch releases of the packages whose bumps trigger a Chromatic
+    # build (the `storybook` group below). Each one costs a full build, and
+    # Storybook ships a patch almost every week. Their patches still land,
+    # rolled into the next minor's PR, which runs Chromatic like any other.
+    # This only affects version updates: security updates still open for
+    # any version, through the `storybook-security` group.
+    ignore:
+      - dependency-name: '@storybook/*'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: '@chromatic-com/*'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'storybook'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'storybook-addon-*'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'storybook-design-token'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'vite'
+        update-types: ['version-update:semver-patch']
     labels:
       - 'dependencies'
     groups:
@@ -21,13 +40,37 @@ updates:
       #
       # Storybook: powers the published documentation site. `build-storybook`
       # succeeding proves it compiled, not that the site renders correctly.
+      #
+      # It also holds every package whose bump triggers a Chromatic build:
+      # scripts/visual-fingerprint.sh hashes the locked versions of the
+      # Storybook packages and Vite. Grouped, those bumps land in one weekly
+      # PR and spend one Chromatic build (about 177 snapshots) instead of
+      # one each, and patch releases are skipped (see `ignore` above).
+      # scripts/__tests__/visual-fingerprint.test.js fails if a hashed
+      # package is missing here or from `ignore`. Vite is not a direct dependency, so
+      # on its own it only arrives as a security update (next group).
       storybook:
         patterns:
           - '@storybook/*'
           - '@chromatic-com/*'
           - 'storybook'
           - 'storybook-addon-*'
+          - 'storybook-design-token'
           - 'eslint-plugin-storybook'
+          - 'vite'
+      # Security updates are not grouped unless a group says so, and they
+      # open when an advisory lands, not on the weekly schedule. Group the
+      # same packages so one advisory batch costs one Chromatic build.
+      storybook-security:
+        applies-to: security-updates
+        patterns:
+          - '@storybook/*'
+          - '@chromatic-com/*'
+          - 'storybook'
+          - 'storybook-addon-*'
+          - 'storybook-design-token'
+          - 'eslint-plugin-storybook'
+          - 'vite'
       # style-dictionary generates the tokens -- a bump can silently change
       # generated output.
       style-dictionary:
