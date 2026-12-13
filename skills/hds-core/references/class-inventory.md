@@ -8,7 +8,7 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
 This table is the union of two sources, because neither is complete on its own:
 
 - **156 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 38 of them appear in no documented example, so their
+  contract. 37 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
 - **23 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
@@ -92,7 +92,7 @@ not error, it just will not style.
 | `.hds-palette-light` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
 | `.hds-palette-midtone` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
 | `.hds-palette-white` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
-| `.hds-print-visible` | — | HDS | — not in an example |
+| `.hds-print-visible` | `<p>` | HDS | [`guides-sass-configuration`](./guides-sass-configuration.md) |
 | `.hds-prose-measure` | — | HDS | — not in an example |
 | `.hds-stat-lg` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-stat-md` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |

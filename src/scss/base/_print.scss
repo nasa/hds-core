@@ -3,6 +3,18 @@
 // @nasa-hds/core
 // ============================================================
 // Forces readable output when printed regardless of palette.
+//
+// .hds-print-visible: print utility, works on any element.
+//   1. Opts an element back in from the hide list below
+//      (.usa-banner, .usa-nav, .usa-footer, .usa-site-alert,
+//      .usa-skipnav, .hds-btn-icon). The element keeps the
+//      display value it has on screen.
+//   2. Shows an element hidden on screen with the `hidden`
+//      attribute, as `display: block`. That is the only
+//      display value it restores; set another one in your own
+//      print styles if the element needs flex, grid, or inline.
+//   It does not undo other screen hiding (`display: none` from
+//   your own CSS, `.usa-sr-only`, `aria-hidden`).
 // ============================================================
 
 @media print {
@@ -54,14 +66,24 @@
     content: none !important;
   }
 
-  // Hide non-essential interactive elements
-  .hds-btn-icon,
-  .usa-banner,
-  .usa-site-alert:not(.hds-print-visible),
-  .usa-nav,
-  .usa-footer,
-  .usa-skipnav {
+  // Hide non-essential interactive elements, unless the element
+  // opts back in with .hds-print-visible.
+  :is(
+      .hds-btn-icon,
+      .usa-banner,
+      .usa-site-alert,
+      .usa-nav,
+      .usa-footer,
+      .usa-skipnav
+    ):not(.hds-print-visible) {
     display: none !important;
+  }
+
+  // Print-only content: hidden on screen with the `hidden`
+  // attribute, shown in print. Not !important, so a site's own
+  // print styles can pick a different display value.
+  .hds-print-visible[hidden] {
+    display: block;
   }
 
   // Prevent images from breaking across pages
