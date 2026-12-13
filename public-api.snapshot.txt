@@ -448,6 +448,7 @@ hds-type-classes
 .hds-palette-light
 .hds-palette-midtone
 .hds-palette-white
+.hds-print-only
 .hds-print-visible
 .hds-prose-measure
 .hds-stat-lg

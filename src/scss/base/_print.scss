@@ -4,17 +4,17 @@
 // ============================================================
 // Forces readable output when printed regardless of palette.
 //
-// .hds-print-visible: print utility, works on any element.
-//   1. Opts an element back in from the hide list below
-//      (.usa-banner, .usa-nav, .usa-footer, .usa-site-alert,
-//      .usa-skipnav, .hds-btn-icon). The element keeps the
-//      display value it has on screen.
-//   2. Shows an element hidden on screen with the `hidden`
-//      attribute, as `display: block`. That is the only
-//      display value it restores; set another one in your own
-//      print styles if the element needs flex, grid, or inline.
-//   It does not undo other screen hiding (`display: none` from
-//   your own CSS, `.usa-sr-only`, `aria-hidden`).
+// Print utilities, both work on any element:
+//
+// .hds-print-visible: keep an element that the hide list below
+//   drops from print (.usa-banner, .usa-nav, .usa-footer,
+//   .usa-site-alert, .usa-skipnav, .hds-btn-icon). The element
+//   keeps the display value it has on screen. No effect on
+//   screen.
+//
+// .hds-print-only: print-only content. Hidden everywhere except
+//   print (display: none, which also hides it from screen
+//   readers); in print it keeps its natural display value.
 // ============================================================
 
 @media print {
@@ -67,7 +67,7 @@
   }
 
   // Hide non-essential interactive elements, unless the element
-  // opts back in with .hds-print-visible.
+  // opts back in with a print utility.
   :is(
       .hds-btn-icon,
       .usa-banner,
@@ -75,15 +75,8 @@
       .usa-nav,
       .usa-footer,
       .usa-skipnav
-    ):not(.hds-print-visible) {
+    ):not(.hds-print-visible, .hds-print-only) {
     display: none !important;
-  }
-
-  // Print-only content: hidden on screen with the `hidden`
-  // attribute, shown in print. Not !important, so a site's own
-  // print styles can pick a different display value.
-  .hds-print-visible[hidden] {
-    display: block;
   }
 
   // Prevent images from breaking across pages
@@ -108,5 +101,13 @@
   * {
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+}
+
+// Print-only content. !important so a component's own display
+// value (in a later layer) can't show it on screen.
+@media not print {
+  .hds-print-only {
+    display: none !important;
   }
 }

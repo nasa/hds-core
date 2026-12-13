@@ -55,14 +55,31 @@ describe('.hds-print-visible', () => {
     expect(await display(withClass(html), 'print')).toBe(screen);
   });
 
-  it('shows an element hidden on screen with the hidden attribute, as block', async () => {
-    const html = '<span class="hds-print-visible" hidden>Printed from www.nasa.gov</span>';
-    expect(await display(html, 'screen')).toBe('none');
-    expect(await display(html, 'print')).toBe('block');
-  });
-
   it('does nothing on screen to an element that is not hidden', async () => {
     expect(await display('<span class="hds-print-visible">Text</span>', 'screen')).toBe('inline');
     expect(await display('<span class="hds-print-visible">Text</span>', 'print')).toBe('inline');
+  });
+});
+
+describe('.hds-print-only', () => {
+  it.each([
+    ['<span class="hds-print-only">Printed from www.nasa.gov</span>', 'inline'],
+    ['<p class="hds-print-only">Printed from www.nasa.gov</p>', 'block'],
+    ['<div class="hds-print-only" style="display: flex">Source</div>', 'flex'],
+  ])('%s is hidden on screen and prints as %s', async (html, printed) => {
+    expect(await display(html, 'screen')).toBe('none');
+    expect(await display(html, 'print')).toBe(printed);
+  });
+
+  it('beats a component display value on screen', async () => {
+    const html = '<a class="usa-button hds-print-only" href="#">Print-only button</a>';
+    expect(await display(html, 'screen')).toBe('none');
+    expect(await display(html, 'print')).not.toBe('none');
+  });
+
+  it.each(hidden)('%s prints when it is print-only', async (_, html) => {
+    const printOnly = html.replace('class="', 'class="hds-print-only ');
+    expect(await display(printOnly, 'screen')).toBe('none');
+    expect(await display(printOnly, 'print')).not.toBe('none');
   });
 });

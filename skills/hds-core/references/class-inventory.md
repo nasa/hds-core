@@ -7,7 +7,7 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
 
 This table is the union of two sources, because neither is complete on its own:
 
-- **156 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
+- **157 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
   contract. 37 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
 - **23 inherited USWDS classes** that documented example markup depends on.
@@ -92,7 +92,8 @@ not error, it just will not style.
 | `.hds-palette-light` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
 | `.hds-palette-midtone` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
 | `.hds-palette-white` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
-| `.hds-print-visible` | `<p>` | HDS | [`guides-sass-configuration`](./guides-sass-configuration.md) |
+| `.hds-print-only` | `<p>` | HDS | [`guides-sass-configuration`](./guides-sass-configuration.md) |
+| `.hds-print-visible` | `<section>` | HDS | [`guides-sass-configuration`](./guides-sass-configuration.md) |
 | `.hds-prose-measure` | — | HDS | — not in an example |
 | `.hds-stat-lg` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-stat-md` | `<span>` | HDS | [`foundations-typography`](./foundations-typography.md) |
@@ -199,8 +200,8 @@ not error, it just will not style.
 | `.usa-sidenav__item` | `<li>` | USWDS, restyled by HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
 | `.usa-sidenav__sublist` | `<ul>` | USWDS, restyled by HDS | [`components-side-navigation-guidance`](./components-side-navigation-guidance.md) |
 | `.usa-sidenav__sublist-item` | — | USWDS, restyled by HDS | — not in an example |
-| `.usa-site-alert` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
-| `.usa-site-alert--emergency` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-site-alert` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md), [`guides-sass-configuration`](./guides-sass-configuration.md) |
+| `.usa-site-alert--emergency` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md), [`guides-sass-configuration`](./guides-sass-configuration.md) |
 | `.usa-site-alert--info` | `<section>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--no-icon` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--slim` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |

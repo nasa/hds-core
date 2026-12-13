@@ -74,7 +74,8 @@ HDS ships a few utility classes beyond USWDS:
 
 | Class                      | Purpose                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `.hds-print-visible`       | Keep an element in print that HDS hides when printing, or show print-only content. See [Print](#print).           |
+| `.hds-print-visible`       | Keep an element in print that HDS hides when printing. See [Print](#print).                                       |
+| `.hds-print-only`          | Show an element only in print, hidden on screen. See [Print](#print).                                             |
 | `.hds-global-styles`       | Opt-in wrapper that styles bare HTML elements inside it. See [Content element styling](#content-element-styling). |
 | `.hds-global-styles-reset` | Reset boundary inside a `.hds-global-styles` or `.usa-prose` scope, returning descendants to unstyled markup.     |
 
@@ -82,16 +83,17 @@ The `hds-visually-hidden` mixin provides screen-reader-only text from your own S
 
 ### Print
 
-When printing, HDS hides the site banner, navigation, footer, site alerts, skip link, and icon buttons. `.hds-print-visible` works on any element and does two things in print:
+When printing, HDS hides the site banner, navigation, footer, site alerts, skip link, and icon buttons. Two utilities control print output, and both work on any element:
 
-- **Opts an element back in.** Add it to one of the hidden components to print it anyway, for example a critical `.usa-site-alert`. The element keeps the `display` value it has on screen.
-- **Shows print-only content.** Hide an element on screen with the `hidden` attribute and add the class, and it prints. It prints as `display: block`; set another `display` value in your own print styles if the element needs flex, grid, or inline layout.
+- **`.hds-print-visible`** keeps an element HDS would otherwise drop from print, for example a critical `.usa-site-alert`. The element keeps the `display` value it has on screen. It has no effect on screen.
+- **`.hds-print-only`** shows content only on paper. The element is hidden everywhere except print, and prints with its natural `display` value.
 
 ```html
-<p class="hds-print-visible" hidden>Printed from www.nasa.gov</p>
+<section class="usa-site-alert usa-site-alert--emergency hds-print-visible">…</section>
+<p class="hds-print-only">Printed from www.nasa.gov</p>
 ```
 
-It does not undo other screen hiding: `display: none` from your own CSS, `.usa-sr-only`, or `aria-hidden`. Elements with `hidden` are also hidden from screen readers, so keep print-only content to things a screen reader user doesn't need, such as a printed source line.
+`.hds-print-only` content is `display: none` on screen, so screen readers skip it too. Keep it to things only a printed page needs, such as a source line or a URL.
 
 All [USWDS utility classes](https://designsystem.digital.gov/utilities/) for layout, spacing, and typography work with HDS Core. USWDS color utilities (`.bg-*`, `.text-*`, `.border-*`) also work, but resolve to USWDS system token values, which approximate HDS colors rather than matching them exactly. For exact HDS colors, use `$hds-color-*` Sass variables or `var(--hds-color-*)` custom properties.
 
