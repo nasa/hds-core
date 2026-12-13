@@ -3,6 +3,18 @@
 // @nasa-hds/core
 // ============================================================
 // Forces readable output when printed regardless of palette.
+//
+// Print utilities, both work on any element:
+//
+// .hds-print-visible: keep an element that the hide list below
+//   drops from print (.usa-banner, .usa-nav, .usa-footer,
+//   .usa-site-alert, .usa-skipnav, .hds-btn-icon). The element
+//   keeps the display value it has on screen. No effect on
+//   screen.
+//
+// .hds-print-only: print-only content. Hidden everywhere except
+//   print (display: none, which also hides it from screen
+//   readers); in print it keeps its natural display value.
 // ============================================================
 
 @media print {
@@ -54,13 +66,16 @@
     content: none !important;
   }
 
-  // Hide non-essential interactive elements
-  .hds-btn-icon,
-  .usa-banner,
-  .usa-site-alert:not(.hds-print-visible),
-  .usa-nav,
-  .usa-footer,
-  .usa-skipnav {
+  // Hide non-essential interactive elements, unless the element
+  // opts back in with a print utility.
+  :is(
+      .hds-btn-icon,
+      .usa-banner,
+      .usa-site-alert,
+      .usa-nav,
+      .usa-footer,
+      .usa-skipnav
+    ):not(.hds-print-visible, .hds-print-only) {
     display: none !important;
   }
 
@@ -86,5 +101,13 @@
   * {
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+}
+
+// Print-only content. !important so a component's own display
+// value (in a later layer) can't show it on screen.
+@media not print {
+  .hds-print-only {
+    display: none !important;
   }
 }

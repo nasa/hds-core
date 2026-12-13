@@ -39,13 +39,6 @@
   overflow-wrap: normal;
 }
 
-// Deprecated: unprefixed name. Only `hds-*` mixins are public surface
-// (see AGENTS.md). Kept for one minor cycle (v0.10.x) per the deprecation
-// policy in CONTRIBUTING.md; remove after the next minor release (v0.11.x).
-@mixin visually-hidden {
-  @include hds-visually-hidden;
-}
-
 // ------------------------------------------------------------
 // Focus
 // ------------------------------------------------------------
