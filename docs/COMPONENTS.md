@@ -25,6 +25,37 @@ export default {
 
 Mirror the status in `Roadmap.mdx` so adopters who read the roadmap, not the sidebar, see it too. For how status affects version bumps, see the [semver rubric](../CONTRIBUTING.md#semver-rubric).
 
+## Class naming
+
+Each class HDS Core ships is either part of a component or a utility. That decides its prefix:
+
+| Kind | Prefix | Examples |
+| --- | --- | --- |
+| A USWDS component, and any part HDS adds to it | `usa-` | `.usa-button`, `.usa-link--internal`, `.usa-pagination__simplified-btn` |
+| A net-new component | `hds-` | `.hds-blockquote__name`, `.hds-btn-icon--utility` |
+| A utility, which works on any element | `hds-` | `.hds-palette-dark`, `.hds-h2` |
+
+- **A part takes its component's block name.** An element or modifier HDS adds to a USWDS component stays in that component's `usa-` block: `.usa-link--internal`, not `.hds-link--internal`.
+- **Components nest, but parts don't mix.** An `hds-` component can sit inside a `usa-` one, and a utility can go on any element. An `hds-` part never goes on a `usa-` component, a `usa-` part never goes on an `hds-` component, and a prefix never appears mid-name (`.usa-identifier__hds-socials`).
+- **A new structure is a new component.** If HDS changes markup that USWDS JavaScript or templates depend on, build it as an `hds-` component and keep the USWDS markup documented as the legacy path.
+- **BEM, one level deep.** A block, `__element`, and `--modifier`. A modifier always goes alongside its block class. Utilities are one class with no `__` or `--`. Inherited USWDS names such as `.usa-table__header__button` keep their upstream form.
+
+```html
+<!-- Yes: an hds- component inside a usa- one, and a utility on a usa- component -->
+<li class="usa-pagination__item">
+  <button class="hds-btn-icon hds-btn-icon--utility" aria-label="Next page">…</button>
+</li>
+<section class="usa-section hds-palette-dark">…</section>
+
+<!-- No: an hds- modifier on a usa- component, then the fix -->
+<a class="usa-link hds-link--internal">…</a>
+<a class="usa-link usa-link--internal">…</a>
+```
+
+**HDS-only `usa-` classes.** A `usa-` class HDS invents isn't in the USWDS documentation. `npm run update:api-snapshot` marks it `# hds-only` in `public-api.snapshot.txt` automatically, and the class inventory for agents shows it as HDS-only. If a USWDS upgrade adds a class with the same name, the mark disappears and `check:api-snapshot` fails, so the collision gets reviewed. The Guidance page doesn't need a Note for it.
+
+From v1.0, renaming a shipped class is a major change. To rename one, see [Rename a class](#rename-a-class).
+
 ## Restyling a USWDS component
 
 This guide assumes a net-new `hds-` component. If yours maps to a USWDS one, you write `usa-` overrides instead of net-new markup, and that carries obligations a net-new component never hits. It is a mode, not a step: it changes what you do in steps 1, 3, 4, and 5. Two things are pure pre-work, do them before you write any SCSS:
@@ -68,7 +99,7 @@ Create `src/scss/components/_my-component.scss`. Match the header-comment style 
 
 ### Authoring rules
 
-- **BEM, `hds-` prefix:** `.hds-my-component`, `.hds-my-component__element`, `.hds-my-component--modifier`. Never mix `hds-` and `usa-` on one component.
+- **BEM, `hds-` prefix:** `.hds-my-component`, `.hds-my-component__element`, `.hds-my-component--modifier`. Never mix prefixes within one component: no `hds-` part on a `usa-` component, and no `usa-` modifier on an `hds-` one. Nesting a whole component inside another is fine. See [Class naming](#class-naming).
 - **No hardcoded values that exist in the token scale.** Colors from the color group only, spacing from the spacing group only. Layout spacing uses whole-number primaries (8, 16, 24, 32). Fractional spacing (4, 12, 20px) is component-internal only.
 - **Palette-aware, never flattened.** Reference palette custom properties with a white-default fallback. Never convert them to static variables:
   ```scss
@@ -78,7 +109,7 @@ Create `src/scss/components/_my-component.scss`. Match the header-comment style 
 - Styles belong only in `hds.min.css`, via this file. Never touch `hds-uswds.min.css`.
 - **Record deviations in the component MDX, not here.** Behavioral or markup differences from USWDS go in a `Differs from USWDS` callout; intentional departures from the Figma spec go in a Figma callout. Keep only a one-line _why_ in the SCSS header.
 
-> [!NOTE] **Restyling a USWDS component.** Name HDS-invented parts in the existing `usa-` namespace, not a parallel `hds-` prefix. When Figma specs an element USWDS has no class for, keep it in the component's namespace (e.g. `.usa-step-indicator__segment-caption`, `--condensed`), the way `.usa-list--top-level` does. Such a net-new selector is still a new public API entry, so it lands on the snapshot (step 6). When a USWDS `$theme-*` setting expresses what you need, prefer it over a direct override, and mirror the change in both `_hds-uswds-theme.scss` and `_hds-uswds-theme-utils.scss`; the two must stay identical.
+> [!NOTE] **Restyling a USWDS component.** Name HDS-invented parts in the existing `usa-` namespace, not a parallel `hds-` prefix ([Class naming](#class-naming), rule 1). When Figma specs an element USWDS has no class for, keep it in the component's namespace (e.g. `.usa-step-indicator__segment-caption`, `--condensed`), the way `.usa-link--internal` does; the API snapshot marks it `# hds-only`. Such a net-new selector is still a new public API entry, so it lands on the snapshot (step 6). When a USWDS `$theme-*` setting expresses what you need, prefer it over a direct override, and mirror the change in both `_hds-uswds-theme.scss` and `_hds-uswds-theme-utils.scss`; the two must stay identical.
 
 For the rationale behind these rules, see [ARCHITECTURE.md](ARCHITECTURE.md) (layers, palette variables, focus ring architecture).
 
@@ -170,7 +201,7 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 
 > [!IMPORTANT] Never delete a public component in one step. [CONTRIBUTING.md](../CONTRIBUTING.md#deprecation) owns the deprecation policy (the grace period and what to record); this is the mechanics.
 
-**Deprecate first.** Set the component to `status:deprecated`, then note the deprecation and its named replacement in the SCSS file header, the Guidance page, and a changeset.
+**Deprecate first.** Set the component to `status:deprecated`, then note the deprecation and its named replacement in the SCSS file header, the Guidance page, and a changeset. Don't mark its classes `# deprecated` in the API snapshot: that note is for a class renamed to a replacement, and its story check would fail on the component's own stories, which stay until removal.
 
 **Then remove**, in a later release:
 
@@ -178,3 +209,27 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 2. Run `npm run build`, then `npm run update:api-snapshot`. Removed selectors and custom properties show as deleted lines.
 3. Set the bump from the [rubric](../CONTRIBUTING.md#semver-rubric).
 4. In the changeset summary, call out any removal that shipped without a prior deprecation cycle.
+
+### Rename a class
+
+Keep the old name working until the next major release, so adopters have time to update their markup.
+
+1. **Ship both names in one rule**, as a selector list (`.hds-btn-primary-arrow, .hds-btn--primary { … }`), so they can't drift apart. Check the compiled CSS: a nested `button#{&}` breaks once the parent is a list; use `&:is(button)`.
+2. **Mark the old name deprecated in the API snapshot.** Run `npm run build && npm run update:api-snapshot`, then add a note to the old name's line in `public-api.snapshot.txt`:
+
+   ```
+   .hds-link--internal # deprecated -> .usa-link--internal
+   ```
+
+   Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`), and it can't contain `#`. If the line already has `# hds-only`, keep it and add yours after it: `.usa-old # hds-only # deprecated -> .usa-new`. This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, will be removed in the next major version` on the old selector is enough.
+
+3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add one Note after the example so adopters searching for the old name find it, in this wording:
+
+   ```mdx
+   <Note type="code">
+     Deprecated, will be removed in the next major version: `.hds-link--internal`. Use `.usa-link--internal`.
+   </Note>
+   ```
+
+4. **Add a changeset.**
+5. **At the next major release, remove the old names** from the selector lists and the Guidance note, then run `npm run update:api-snapshot`. The deprecated notes go with the removed lines.

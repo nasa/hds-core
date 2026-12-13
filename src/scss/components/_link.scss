@@ -45,7 +45,7 @@
 //
 // Pure CSS via ::after + mask-image. Arrow auto-appears on
 // any .usa-link--external and auto-suppresses on
-// .hds-link--internal.
+// .usa-link--internal.
 //
 // display: inline and vertical-align: baseline override
 // USWDS defaults (inline-block, middle) so the arrow flows
@@ -87,6 +87,7 @@
 // For links that look external but shouldn't show the arrow
 // (e.g., links to nasa.gov subdomains).
 
-.hds-link--internal::after {
+.usa-link--internal::after,
+.hds-link--internal::after { // deprecated, will be removed in the next major version
   display: none;
 }
