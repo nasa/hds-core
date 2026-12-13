@@ -77,13 +77,25 @@ updates:
         patterns:
           - 'style-dictionary'
       # postcss/cssnano/autoprefixer transform the CSS on the way to the
-      # published artifact.
+      # published artifact. Minor and patch only: a major (cssnano 9 -> 10
+      # rewrote the minified output) gets its own PR, so it can't block the
+      # rest of the group and gets a deliberate look.
       postcss:
+        update-types:
+          - 'minor'
+          - 'patch'
         patterns:
           - 'postcss'
           - 'postcss-*'
           - 'cssnano'
           - 'autoprefixer'
+      # stylelint and its configs and plugins at every update level, majors
+      # included: the configs peer-depend on one stylelint major, so a
+      # stylelint major bumped on its own fails `npm ci`.
+      stylelint:
+        patterns:
+          - 'stylelint'
+          - 'stylelint-*'
       # Everything else is pure dev tooling fully guarded by CI (linters,
       # vitest, playwright, prettier, remark, etc). One weekly PR for all of
       # their minor + patch bumps -- the single thing to skim-and-merge on
