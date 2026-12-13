@@ -12,6 +12,10 @@
  * working offline get the same table. This script copies and validates; it
  * generates nothing of its own.
  *
+ * One page is left out: the changelog (SKIP_PAGES). The release PR rewrites
+ * CHANGELOG.md without regenerating the skill, so a copy here would always be
+ * a release behind. Agents read CHANGELOG.md in the repo instead.
+ *
  * It also checks SKILL.md against the export: every reference page SKILL.md
  * names must exist, and every class in its example markup must be in the
  * inventory.
@@ -52,9 +56,12 @@ if (!fs.existsSync(llmsDir)) {
   process.exit(1);
 }
 
+// Published pages the skill does not copy. See the header comment.
+const SKIP_PAGES = new Set(['about-changelog.md']);
+
 const pages = fs
   .readdirSync(llmsDir)
-  .filter((f) => f.endsWith('.md'))
+  .filter((f) => f.endsWith('.md') && !SKIP_PAGES.has(f))
   .sort()
   .map((file) => ({
     file,
