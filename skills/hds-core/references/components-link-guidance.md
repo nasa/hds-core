@@ -32,7 +32,7 @@ Add `.usa-link--internal` to suppress the arrow on links to NASA subdomains (e.g
 <p>Explore the latest findings on <a class="usa-link usa-link--external usa-link--internal" href="https://science.nasa.gov/">science.nasa.gov</a>.</p>
 ```
 
-> **How this works:** Deprecated, removed in v1.0.0: `.hds-link--internal`. Use `.usa-link--internal`.
+> **How this works:** Deprecated, will be removed in the next major version: `.hds-link--internal`. Use `.usa-link--internal`.
 
 ## Links in context
 

@@ -221,12 +221,14 @@ Keep the old name working until the next major release, so adopters have time to
    .hds-link--internal # deprecated -> .usa-link--internal
    ```
 
-   Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`), and it can't contain `#`. If the line already has `# hds-only`, keep it and add yours after it: `.usa-old # hds-only # deprecated -> .usa-new`. This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, removed in v1.0.0` on the old selector is enough.
+   Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`), and it can't contain `#`. If the line already has `# hds-only`, keep it and add yours after it: `.usa-old # hds-only # deprecated -> .usa-new`. This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, will be removed in the next major version` on the old selector is enough.
 
 3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add one Note after the example so adopters searching for the old name find it, in this wording:
 
    ```mdx
-   <Note type="code">Deprecated, removed in v1.0.0: `.hds-link--internal`. Use `.usa-link--internal`.</Note>
+   <Note type="code">
+     Deprecated, will be removed in the next major version: `.hds-link--internal`. Use `.usa-link--internal`.
+   </Note>
    ```
 
 4. **Add a changeset.**

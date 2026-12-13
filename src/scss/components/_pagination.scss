@@ -213,7 +213,7 @@
 // Used on small screens or touch-heavy contexts.
 
 .usa-pagination__simplified-btn,
-.hds-pagination__simplified-btn { // deprecated, removed in v1.0.0
+.hds-pagination__simplified-btn { // deprecated, will be removed in the next major version
   align-items: center;
   background: none;
   border: $hds-border-width-thin solid transparent; // reserve for focus
@@ -281,7 +281,7 @@
     cursor: not-allowed;
 
     .usa-pagination__simplified-text,
-    .hds-pagination__simplified-text { // deprecated, removed in v1.0.0
+    .hds-pagination__simplified-text { // deprecated, will be removed in the next major version
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
@@ -302,7 +302,7 @@
 
 // Text label inside simplified button
 .usa-pagination__simplified-text,
-.hds-pagination__simplified-text { // deprecated, removed in v1.0.0
+.hds-pagination__simplified-text { // deprecated, will be removed in the next major version
   color: var(--hds-palette-heading, #{$hds-color-carbon-black});
   font-family: family('heading'); // Inter
   font-size: size('heading', 'md');

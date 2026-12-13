@@ -613,7 +613,7 @@ For mobile viewports or touch-heavy contexts, a simplified Previous/Next pattern
     </nav>
 ```
 
-> **How this works:** Deprecated, removed in v1.0.0: `.hds-pagination__simplified-btn` and `.hds-pagination__simplified-text`. Use the `usa-pagination__` names.
+> **How this works:** Deprecated, will be removed in the next major version: `.hds-pagination__simplified-btn` and `.hds-pagination__simplified-text`. Use the `usa-pagination__` names.
 
 Boundary states — disabled previous on first page, disabled next on last:
 

@@ -14,7 +14,7 @@ Text + animated arrow circle for editorial CTA links in hero sections and conten
 <a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>
 ```
 
-> **How this works:** Deprecated, removed in v1.0.0: `.hds-btn--primary` and its size modifiers. Use `.hds-btn-primary-arrow`, and `--external` instead of `.usa-link--external`.
+> **How this works:** Deprecated, will be removed in the next major version: `.hds-btn--primary` and its size modifiers. Use `.hds-btn-primary-arrow`, and `--external` instead of `.usa-link--external`.
 
 Six sizes are available, aligned with the icon button size scale for the circle container.
 

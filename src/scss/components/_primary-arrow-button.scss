@@ -37,7 +37,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 // ── Base ──────────────────────────────────────────────────────
 
 .hds-btn-primary-arrow,
-.hds-btn--primary { // deprecated, removed in v1.0.0
+.hds-btn--primary { // deprecated, will be removed in the next major version
   align-items: center;
   background-color: transparent;
   border: 0;
@@ -97,7 +97,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 .hds-btn-primary-arrow--external::after,
 .hds-btn-primary-arrow.usa-link--external::after,
-.hds-btn--primary.usa-link--external::after { // deprecated, removed in v1.0.0
+.hds-btn--primary.usa-link--external::after { // deprecated, will be removed in the next major version
   background-image: #{$_arrow-diagonal};
   mask-image: none;
   padding: 0;
@@ -134,7 +134,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 // 14px text / 16px circle
 .hds-btn-primary-arrow--xs,
-.hds-btn--primary--xs { // deprecated, removed in v1.0.0
+.hds-btn--primary--xs { // deprecated, will be removed in the next major version
   font-size: 14px;
 
   &::after {
@@ -145,7 +145,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 // 16px text / 20px circle
 .hds-btn-primary-arrow--sm,
-.hds-btn--primary--sm { // deprecated, removed in v1.0.0
+.hds-btn--primary--sm { // deprecated, will be removed in the next major version
   font-size: 16px;
 
   &::after {
@@ -158,7 +158,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 // 22px text / 28px circle
 .hds-btn-primary-arrow--lg,
-.hds-btn--primary--lg { // deprecated, removed in v1.0.0
+.hds-btn--primary--lg { // deprecated, will be removed in the next major version
   font-size: 22px;
   gap: 8px;
 
@@ -174,7 +174,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 // 29px text / 32px circle
 .hds-btn-primary-arrow--xl,
-.hds-btn--primary--xl { // deprecated, removed in v1.0.0
+.hds-btn--primary--xl { // deprecated, will be removed in the next major version
   font-size: 29px;
   gap: 8px;
 
@@ -190,7 +190,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 // 36px text / 36px circle
 .hds-btn-primary-arrow--2xl,
-.hds-btn--primary--2xl { // deprecated, removed in v1.0.0
+.hds-btn--primary--2xl { // deprecated, will be removed in the next major version
   font-size: 36px;
   gap: 8px;
 

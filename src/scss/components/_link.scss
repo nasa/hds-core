@@ -88,6 +88,6 @@
 // (e.g., links to nasa.gov subdomains).
 
 .usa-link--internal::after,
-.hds-link--internal::after { // deprecated, removed in v1.0.0
+.hds-link--internal::after { // deprecated, will be removed in the next major version
   display: none;
 }
