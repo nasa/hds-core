@@ -220,7 +220,9 @@ import { Note } from '../helpers/Note';
 - 1–3 sentences max — longer content belongs in the main text
 - Main text must stand alone without Notes
 - Only when a developer would be genuinely confused
-- **USWDS notes:** Focus on markup and usage differences, not visual differences. HDS is a visual theme — everything looks different from vanilla USWDS. Only note differences that affect how a developer writes markup. Every HDS-invented `usa-` class gets one, in the wording [COMPONENTS.md](COMPONENTS.md#class-naming) gives (rule 5).
+- Never two Notes in a row. Merge them, or move one next to the example it explains
+- Deprecated class names get one `code` Note, in the wording in [COMPONENTS.md](COMPONENTS.md#rename-a-class), removed with the class. HDS-only `usa-` classes get no Note: the class inventory marks them
+- **USWDS notes:** Focus on markup and usage differences, not visual differences. HDS is a visual theme — everything looks different from vanilla USWDS. Only note differences that affect how a developer writes markup.
 - **Figma notes:** Flag where developers or designers would see a discrepancy between Storybook and Figma. Don't flag maintainer concerns (pending reviews, inferred values) — those belong in code comments or GitHub issues.
 
 ### Future Foundations improvements

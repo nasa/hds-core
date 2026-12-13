@@ -13,4 +13,4 @@
 | `.hds-pagination__simplified-btn`           | `.usa-pagination__simplified-btn`           |
 | `.hds-pagination__simplified-text`          | `.usa-pagination__simplified-text`          |
 
-When you move an external arrow button to `.hds-btn-primary-arrow--external`, start its link text with `<span class="usa-sr-only">External. </span>`. The new class doesn't add a screen reader label the way `.usa-link--external` did.
+`.hds-btn-primary-arrow--external` swaps the arrow and adds the hidden "External." label itself ("External, opens in a new tab." with `target="_blank"`), so drop `.usa-link--external` when you switch. Unlike the old combination, the label is still read while the button has focus.

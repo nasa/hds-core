@@ -92,10 +92,7 @@ export const PrimaryArrow = {
     const externalClass = external ? ' hds-btn-primary-arrow--external' : '';
     const sizeClass = size && size !== 'default' ? ` hds-btn-primary-arrow--${size}` : '';
     const href = external ? 'https://flickr.com' : '#';
-    // The class can't carry the label in CSS (both pseudo-elements are taken),
-    // so external arrows say it in a span, worded like the USWDS link label.
-    const srText = external ? '<span class="usa-sr-only">External. </span>' : '';
-    return `<a class="hds-btn-primary-arrow${sizeClass}${externalClass}" href="${href}">${srText}${text}</a>`;
+    return `<a class="hds-btn-primary-arrow${sizeClass}${externalClass}" href="${href}">${text}</a>`;
   },
 };
 
@@ -164,7 +161,7 @@ export const AllVariants = {
         <div style="margin-top: 0.5rem;">
           ${grid(`
             ${gridItem('Internal', '<a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>')}
-            ${gridItem('External', '<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com"><span class="usa-sr-only">External. </span>View on Flickr</a>')}
+            ${gridItem('External', '<a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com">View on Flickr</a>')}
           `)}
         </div>
       </div>

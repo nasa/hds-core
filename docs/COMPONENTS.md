@@ -52,15 +52,7 @@ Each class HDS Core ships is either part of a component or a utility. That decid
 <a class="usa-link usa-link--internal">…</a>
 ```
 
-**HDS-only `usa-` classes.** A `usa-` class HDS invents isn't in the USWDS documentation. `npm run update:api-snapshot` marks it `# hds-only` in `public-api.snapshot.txt` automatically, and the class inventory for agents shows it as HDS-only. If a USWDS upgrade adds a class with the same name, the mark disappears and `check:api-snapshot` fails, so the collision gets reviewed.
-
-Say so on the Guidance page too, after the example that uses it:
-
-```mdx
-<Note type="uswds">
-  `.usa-link--internal` is an HDS addition, not a USWDS class. It has no effect without HDS Core CSS.
-</Note>
-```
+**HDS-only `usa-` classes.** A `usa-` class HDS invents isn't in the USWDS documentation. `npm run update:api-snapshot` marks it `# hds-only` in `public-api.snapshot.txt` automatically, and the class inventory for agents shows it as HDS-only. If a USWDS upgrade adds a class with the same name, the mark disappears and `check:api-snapshot` fails, so the collision gets reviewed. The Guidance page doesn't need a Note for it.
 
 From v1.0, renaming a shipped class is a major change. To rename one, see [Rename a class](#rename-a-class).
 
@@ -117,7 +109,7 @@ Create `src/scss/components/_my-component.scss`. Match the header-comment style 
 - Styles belong only in `hds.min.css`, via this file. Never touch `hds-uswds.min.css`.
 - **Record deviations in the component MDX, not here.** Behavioral or markup differences from USWDS go in a `Differs from USWDS` callout; intentional departures from the Figma spec go in a Figma callout. Keep only a one-line _why_ in the SCSS header.
 
-> [!NOTE] **Restyling a USWDS component.** Name HDS-invented parts in the existing `usa-` namespace, not a parallel `hds-` prefix ([Class naming](#class-naming), rule 1). When Figma specs an element USWDS has no class for, keep it in the component's namespace (e.g. `.usa-step-indicator__segment-caption`, `--condensed`), the way `.usa-link--internal` does, and label it HDS-only (rule 5). Such a net-new selector is still a new public API entry, so it lands on the snapshot (step 6). When a USWDS `$theme-*` setting expresses what you need, prefer it over a direct override, and mirror the change in both `_hds-uswds-theme.scss` and `_hds-uswds-theme-utils.scss`; the two must stay identical.
+> [!NOTE] **Restyling a USWDS component.** Name HDS-invented parts in the existing `usa-` namespace, not a parallel `hds-` prefix ([Class naming](#class-naming), rule 1). When Figma specs an element USWDS has no class for, keep it in the component's namespace (e.g. `.usa-step-indicator__segment-caption`, `--condensed`), the way `.usa-link--internal` does; the API snapshot marks it `# hds-only`. Such a net-new selector is still a new public API entry, so it lands on the snapshot (step 6). When a USWDS `$theme-*` setting expresses what you need, prefer it over a direct override, and mirror the change in both `_hds-uswds-theme.scss` and `_hds-uswds-theme-utils.scss`; the two must stay identical.
 
 For the rationale behind these rules, see [ARCHITECTURE.md](ARCHITECTURE.md) (layers, palette variables, focus ring architecture).
 
@@ -231,10 +223,10 @@ Keep the old name working until the next major release, so adopters have time to
 
    Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`), and it can't contain `#`. If the line already has `# hds-only`, keep it and add yours after it: `.usa-old # hds-only # deprecated -> .usa-new`. This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, removed in v1.0.0` on the old selector is enough.
 
-3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add a short note after the example so adopters searching for the old name find it:
+3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add one Note after the example so adopters searching for the old name find it, in this wording:
 
    ```mdx
-   <Note type="code">`.hds-link--internal` still works but will be removed in v1.0.0. Use `.usa-link--internal`.</Note>
+   <Note type="code">Deprecated, removed in v1.0.0: `.hds-link--internal`. Use `.usa-link--internal`.</Note>
    ```
 
 4. **Add a changeset.**

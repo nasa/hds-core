@@ -396,7 +396,7 @@ hds-type-classes
 .hds-blockquote__avatar
 .hds-blockquote__description
 .hds-blockquote__name
-.hds-btn--primary # deprecated -> .hds-btn-primary-arrow; with .usa-link--external, use .hds-btn-primary-arrow--external and start the link text with a .usa-sr-only "External. " span
+.hds-btn--primary # deprecated -> .hds-btn-primary-arrow; with .usa-link--external, use .hds-btn-primary-arrow--external
 .hds-btn--primary--2xl # deprecated -> .hds-btn-primary-arrow--2xl
 .hds-btn--primary--lg # deprecated -> .hds-btn-primary-arrow--lg
 .hds-btn--primary--sm # deprecated -> .hds-btn-primary-arrow--sm

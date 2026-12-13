@@ -9,12 +9,12 @@
 // Markup:
 //   <a class="hds-btn-primary-arrow" href="/missions">Explore</a>
 //   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external"
-//      href="https://flickr.com/nasa"><span class="usa-sr-only">External. </span>View on Flickr</a>
+//      href="https://flickr.com/nasa">View on Flickr</a>
 //
-// The external label is a real span, not CSS content, because
-// both pseudo-elements are taken: ::before is the focus ring
-// and ::after is the circle. It matches the "External." label
-// USWDS puts on .usa-link--external.
+// --external also adds the screen reader label USWDS gives
+// .usa-link--external ("External.", or "External, opens in a new
+// tab." with target="_blank"), as alt text on the circle, so no
+// extra markup is needed.
 //
 // SIZE SCALE
 // 6 sizes matching HDS Figma spec, aligned with the icon
@@ -88,18 +88,35 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 // background-image changes, so size modifiers still control
 // the circle.
 //
-// mask-image and padding are needed only by the deprecated
-// .usa-link--external combination: _link.scss's
-// .usa-link--external::after mask would clip the red circle to
-// the arrow shape, and the USWDS external-link() mixin leaks
-// padding-left. They are inert on .hds-btn-primary-arrow--external,
-// and go with the deprecated selector in v1.0.
+// mask-image and padding undo what .usa-link--external adds to
+// ::after (_link.scss's arrow mask, which would clip the circle,
+// and the USWDS external-link() mixin's padding-left). They matter
+// only when .usa-link--external is on the button: the deprecated
+// combination, or a half-migrated one that renamed the block but
+// kept .usa-link--external. Both get their label from USWDS.
 
 .hds-btn-primary-arrow--external::after,
+.hds-btn-primary-arrow.usa-link--external::after,
 .hds-btn--primary.usa-link--external::after { // deprecated, removed in v1.0.0
   background-image: #{$_arrow-diagonal};
   mask-image: none;
   padding: 0;
+}
+
+// Screen reader label, worded like USWDS's .usa-link--external
+// label. ::before is the focus ring, so the label goes on the
+// circle as CSS alt text: the circle shows nothing, and the
+// alt text is read instead. The plain `content: ''` is the
+// fallback for browsers that can't parse alt text.
+
+.hds-btn-primary-arrow--external::after {
+  content: '';
+  content: '' / '#{$theme-external-link-sr-label-tab-same}';
+}
+
+.hds-btn-primary-arrow--external[target='_blank']::after {
+  content: '';
+  content: '' / '#{$theme-external-link-sr-label-tab-new}';
 }
 
 // ── Sizes ─────────────────────────────────────────────────────

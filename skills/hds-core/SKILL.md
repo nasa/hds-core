@@ -128,9 +128,9 @@ Components nest, and utilities go on any element. Parts never cross prefixes: no
 
 ```html
 <section class="usa-section hds-palette-dark">
-  <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://www.flickr.com/photos/nasa2explore/">
-    <span class="usa-sr-only">External. </span>View on Flickr
-  </a>
+  <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://www.flickr.com/photos/nasa2explore/"
+    >View on Flickr</a
+  >
 </section>
 ```
 

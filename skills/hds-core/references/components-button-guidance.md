@@ -8,11 +8,13 @@ A button draws attention to important actions with a large selectable surface. H
 
 ### Primary Arrow
 
-Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary-arrow--external` to links that leave NASA, which swaps the arrow to the diagonal, and start the link text with `<span class="usa-sr-only">External. </span>` so screen reader users hear it too. No SVG markup needed — the arrow is rendered via CSS.
+Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary-arrow--external` to links that leave NASA. It swaps the arrow to the diagonal and adds the same hidden "External." label USWDS gives external links. No SVG markup needed — the arrow is rendered via CSS.
 
 ```html
 <a class="hds-btn-primary-arrow" href="#">Explore the Mission</a>
 ```
+
+> **How this works:** Deprecated, removed in v1.0.0: `.hds-btn--primary` and its size modifiers. Use `.hds-btn-primary-arrow`, and `--external` instead of `.usa-link--external`.
 
 Six sizes are available, aligned with the icon button size scale for the circle container.
 
@@ -68,8 +70,6 @@ Six sizes are available, aligned with the icon button size scale for the circle 
 
 > **Differs from Figma:** The HDS Figma spec labels these sizes 14–36 by font size. HDS Core uses USWDS-style t-shirt naming (xs through 2xl) for consistency with the icon button size scale. Circle containers match the icon button sizes at each step.
 
-> **How this works:** These classes were renamed in v0.11.0 to follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming). The old names still work but will be removed in v1.0.0: `.hds-btn--primary` is now `.hds-btn-primary-arrow`, `.hds-btn--primary--{size}` is now `.hds-btn-primary-arrow--{size}`, and `.hds-btn--primary.usa-link--external` is now `.hds-btn-primary-arrow--external` plus the `External.` span above.
-
 ### Call to Action (CTA)
 
 The default `.usa-button` — NASA Red filled. Use when the action **navigates the user away** from the current page (downloads, applications, key tasks).
@@ -122,6 +122,8 @@ A button that looks like a link (`.usa-button--unstyled`). Use for cancel or dis
 
 All button types in one view, including disabled states. Disabled buttons use distinct colors rather than opacity, so they remain readable on all palette backgrounds.
 
+> **Differs from USWDS:** USWDS uses `opacity` for disabled buttons. HDS Core uses explicit color changes so disabled states are consistent across all six palettes.
+
 ```html
   <div style="display: flex; flex-direction: column; gap: 2rem;">
     <div>
@@ -137,7 +139,7 @@ All button types in one view, including disabled states. Disabled buttons use di
 
 <div style="min-width: 10rem;">
   <span class="hds-overline">External</span>
-  <div style="margin-top: 0.5rem;"><a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com"><span class="usa-sr-only">External. </span>View on Flickr</a></div>
+  <div style="margin-top: 0.5rem;"><a class="hds-btn-primary-arrow hds-btn-primary-arrow--external" href="https://flickr.com">View on Flickr</a></div>
 </div>
 
 </div>
@@ -207,8 +209,6 @@ All button types in one view, including disabled states. Disabled buttons use di
     </div>
   </div>
 ```
-
-> **Differs from USWDS:** USWDS uses `opacity` for disabled buttons. HDS Core uses explicit color changes so disabled states are consistent across all six palettes.
 
 > **Differs from Figma:** The HDS Figma spec does not define a button active state. HDS Core uses the same visual treatment for hover and active, consistent with Apple HIG.
 
