@@ -8,8 +8,8 @@
  *   - the HDS-authored selectors in public-api.snapshot.txt (the adopter
  *     contract, including classes that no example happens to use), and
  *   - every hds- or usa- prefixed class in documented example markup, which
- *     catches the inherited USWDS classes the examples depend on (usa-sr-only
- *     is required by the external-link pattern but is not HDS-authored).
+ *     catches the inherited USWDS classes the examples depend on (such as
+ *     usa-sr-only, which is not HDS-authored).
  *
  * Each row records where the class comes from, so an agent can tell an hds-
  * class from a USWDS class HDS restyles, an HDS-only class in a usa- namespace
@@ -154,7 +154,7 @@ This table is the union of two sources, because neither is complete on its own:
   element column reads \`—\`; they still exist in the shipped CSS.
 - **${inheritedUsed.length} inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
-  without them — \`.usa-sr-only\` is required by the external-link pattern, for instance.
+  without them — \`.usa-sr-only\`, for instance.
 
 The **Origin** column says where each class comes from:
 

@@ -41,7 +41,7 @@ Use heading levels (`<h1>` through `<h6>`) in correct order to reflect the struc
 
 - All interactive elements must be reachable by keyboard (`Tab`, `Enter`, `Space`, arrow keys as appropriate)
 - Define logical tab order — if your page has layered regions, menus, or submenus, define [ARIA landmark roles](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/) to help screen reader users navigate between sections
-- Use `.usa-sr-only` for text that should be read by screen readers but not displayed visually (e.g., "(external)" after external links)
+- Use `.usa-sr-only` for text that should be read by screen readers but not displayed visually (e.g., a "Close" label on an icon-only button)
 
 ### Alternative text for images
 
