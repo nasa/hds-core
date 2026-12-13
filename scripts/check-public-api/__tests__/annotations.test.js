@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { annotateSelectors, parseAnnotations, SELECTOR_SECTION } from '../lib/annotations.js';
+import { annotateSelectors, canonicalize, parseAnnotations, SELECTOR_SECTION } from '../lib/annotations.js';
 import { authoredSelectors, nextMajor, originOf } from '../../lib/class-inventory.mjs';
 
 const repoRoot = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -32,6 +32,21 @@ describe('snapshot notes: parse', () => {
     expect(() => parseAnnotations(section(['.hds-old # deprecated → .hds-new']))).toThrow(/deprecated -> \.new-class/);
     expect(() => parseAnnotations(section(['.hds-old # depreciated -> .hds-new']))).toThrow();
     expect(() => parseAnnotations(section(['.hds-old #']))).toThrow();
+    expect(() => parseAnnotations(section(['.hds-old # deprecated -> .a # deprecated -> .b']))).toThrow();
+  });
+
+  it('reads stacked notes in either order', () => {
+    const notes = parseAnnotations(
+      section(['.usa-old # hds-only # deprecated -> .usa-new', '.usa-x # deprecated -> .usa-y; a note # hds-only']),
+    );
+    expect([...notes.hdsOnly]).toEqual(['usa-old', 'usa-x']);
+    expect([...notes.deprecated.keys()]).toEqual(['usa-old', 'usa-x']);
+  });
+
+  it('compares notes regardless of spacing and order', () => {
+    expect(canonicalize(section(['.usa-x  #deprecated->.usa-y;  a note  #  hds-only']))).toBe(
+      section(['.usa-x # hds-only # deprecated -> .usa-y; a note']),
+    );
   });
 });
 
@@ -50,6 +65,14 @@ describe('snapshot notes: generate', () => {
     expect(annotateSelectors(['.hds-new', '.hds-old'], { previous, uswdsDefines: notInUswds })).toEqual([
       '.hds-new',
       '.hds-old # deprecated -> .hds-new; a note',
+    ]);
+  });
+
+  it('keeps a deprecated note on a class it also marks hds-only', () => {
+    const previous = section(['.usa-old # deprecated -> .usa-new']);
+    expect(annotateSelectors(['.usa-new', '.usa-old'], { previous, uswdsDefines: () => false })).toEqual([
+      '.usa-new # hds-only',
+      '.usa-old # hds-only # deprecated -> .usa-new',
     ]);
   });
 

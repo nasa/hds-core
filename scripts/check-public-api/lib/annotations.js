@@ -4,11 +4,13 @@
  *   .usa-link--internal # hds-only
  *   .hds-link--internal # deprecated -> .usa-link--internal
  *   .hds-btn--primary # deprecated -> .hds-btn-primary-arrow; with .usa-link--external, use ...
+ *   .usa-old--name # hds-only # deprecated -> .usa-new--name
  *
  * `# hds-only` is written by the generator: a usa- class USWDS does not define.
  * `# deprecated -> .new-class` is the one note a person writes, when renaming
  * a class (docs/COMPONENTS.md, "Rename a class"). Anything after "; " is a
- * free-text migration note. The generator keeps a deprecated note while the
+ * free-text migration note, which may not contain "#". The two notes stack on
+ * one line, in either order. The generator keeps a deprecated note while the
  * old selector ships and drops it once the selector is removed.
  */
 
@@ -17,7 +19,6 @@ import { join, resolve, sep } from 'node:path';
 
 export const SELECTOR_SECTION = '## Selectors — HDS Authored';
 
-const NOTE = /^(\.[\w-]+)\s+#\s*(.*)$/;
 const DEPRECATED = /^deprecated\s*->\s*\.([\w-]+)(?:\s*;\s*(.+))?$/;
 
 /** Lines of the selector section of a snapshot. */
@@ -27,8 +28,41 @@ function selectorLines(snapshot) {
 }
 
 /**
- * Read the notes on a snapshot's selector lines.
+ * Read one selector line.
  * Throws on a note it does not recognize, so a typo fails loudly.
+ * @param {string} line
+ * @returns {{selector: string, hdsOnly: boolean, deprecated: {use: string, note: string|null}|null}|null}
+ */
+export function parseLine(line) {
+  const [head, ...notes] = line.trim().split('#');
+  const selector = head.trim();
+  if (!/^\.[\w-]+$/.test(selector)) return null;
+  const parsed = { selector, hdsOnly: false, deprecated: null };
+  for (const raw of notes) {
+    const note = raw.trim();
+    const dep = note.match(DEPRECATED);
+    if (note === 'hds-only' && !parsed.hdsOnly) parsed.hdsOnly = true;
+    else if (dep && !parsed.deprecated) parsed.deprecated = { use: dep[1], note: dep[2]?.trim() || null };
+    else {
+      throw new Error(
+        `public-api.snapshot.txt: cannot read "${line.trim()}". A note is "# hds-only" (generated) or ` +
+          '"# deprecated -> .new-class", optionally followed by "; note" without a "#"',
+      );
+    }
+  }
+  return parsed;
+}
+
+/** A selector line written the way the generator writes it. */
+export function renderLine({ selector, hdsOnly, deprecated }) {
+  let line = selector;
+  if (hdsOnly) line += ' # hds-only';
+  if (deprecated) line += ` # deprecated -> .${deprecated.use}${deprecated.note ? `; ${deprecated.note}` : ''}`;
+  return line;
+}
+
+/**
+ * Read the notes on a snapshot's selector lines.
  * @param {string} snapshot
  * @returns {{hdsOnly: Set<string>, deprecated: Map<string, {use: string, note: string|null}>}}
  */
@@ -36,24 +70,28 @@ export function parseAnnotations(snapshot) {
   const hdsOnly = new Set();
   const deprecated = new Map();
   for (const line of selectorLines(snapshot)) {
-    if (!line.includes('#')) continue;
-    const m = line.trim().match(NOTE);
-    if (!m) throw new Error(`public-api.snapshot.txt: cannot read "${line}"`);
-    const cls = m[1].slice(1);
-    if (m[2] === 'hds-only') {
-      hdsOnly.add(cls);
-      continue;
-    }
-    const dep = m[2].match(DEPRECATED);
-    if (!dep) {
-      throw new Error(
-        `public-api.snapshot.txt: "${line}" must end "# deprecated -> .new-class" ` +
-          '(optionally followed by "; note") or "# hds-only"',
-      );
-    }
-    deprecated.set(cls, { use: dep[1], note: dep[2]?.trim() || null });
+    const parsed = parseLine(line);
+    if (!parsed) continue;
+    const cls = parsed.selector.slice(1);
+    if (parsed.hdsOnly) hdsOnly.add(cls);
+    if (parsed.deprecated) deprecated.set(cls, parsed.deprecated);
   }
   return { hdsOnly, deprecated };
+}
+
+/**
+ * A snapshot with its selector lines rewritten the way the generator writes
+ * them, so the check ignores how a person spaced or ordered a note.
+ * @param {string} snapshot
+ */
+export function canonicalize(snapshot) {
+  return snapshot
+    .split('\n')
+    .map((line) => {
+      const parsed = line.startsWith('.') ? parseLine(line) : null;
+      return parsed ? renderLine(parsed) : line;
+    })
+    .join('\n');
 }
 
 /**
@@ -73,10 +111,11 @@ export function annotateSelectors(selectors, { previous = '', uswdsDefines }) {
   }
   return selectors.map((selector) => {
     const cls = selector.slice(1);
-    const dep = deprecated.get(cls);
-    if (dep) return `${selector} # deprecated -> .${dep.use}${dep.note ? `; ${dep.note}` : ''}`;
-    if (cls.startsWith('usa-') && !uswdsDefines(cls)) return `${selector} # hds-only`;
-    return selector;
+    return renderLine({
+      selector,
+      hdsOnly: cls.startsWith('usa-') && !uswdsDefines(cls),
+      deprecated: deprecated.get(cls) ?? null,
+    });
   });
 }
 

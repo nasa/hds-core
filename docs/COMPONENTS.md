@@ -209,7 +209,7 @@ Push `feature/my-component` and open a PR to `main`. Fill out the template compl
 
 > [!IMPORTANT] Never delete a public component in one step. [CONTRIBUTING.md](../CONTRIBUTING.md#deprecation) owns the deprecation policy (the grace period and what to record); this is the mechanics.
 
-**Deprecate first.** Set the component to `status:deprecated`, then note the deprecation and its named replacement in the SCSS file header, the Guidance page, and a changeset.
+**Deprecate first.** Set the component to `status:deprecated`, then note the deprecation and its named replacement in the SCSS file header, the Guidance page, and a changeset. Don't mark its classes `# deprecated` in the API snapshot: that note is for a class renamed to a replacement, and its story check would fail on the component's own stories, which stay until removal.
 
 **Then remove**, in a later release:
 
@@ -229,7 +229,7 @@ Keep the old name working until the next major release, so adopters have time to
    .hds-link--internal # deprecated -> .usa-link--internal
    ```
 
-   Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`). This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, removed in v1.0.0` on the old selector is enough.
+   Anything after `; ` is a migration note for agents (`# deprecated -> .new-class; with .x, use .y`), and it can't contain `#`. If the line already has `# hds-only`, keep it and add yours after it: `.usa-old # hds-only # deprecated -> .usa-new`. This note is the only record: the class inventory reads it, `npm test` fails any story that still uses the old name, and `check:api-snapshot` fails if the note is malformed or the replacement doesn't ship. `update:api-snapshot` keeps the note from then on. In the SCSS, a trailing `// deprecated, removed in v1.0.0` on the old selector is enough.
 
 3. **Use only the new name everywhere else**: stories, copy-paste markup, and guides. On the Guidance page, add a short note after the example so adopters searching for the old name find it:
 
