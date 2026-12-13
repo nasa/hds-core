@@ -585,7 +585,7 @@ For mobile viewports or touch-heavy contexts, a simplified Previous/Next pattern
       <ul class="usa-pagination__list">
         <li class="usa-pagination__item usa-pagination__arrow">
           <button
-            class="hds-pagination__simplified-btn"
+            class="usa-pagination__simplified-btn"
 
             aria-label="Previous page"
           >
@@ -593,16 +593,16 @@ For mobile viewports or touch-heavy contexts, a simplified Previous/Next pattern
 <svg class="hds-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
-            <span class="hds-pagination__simplified-text">Previous</span>
+            <span class="usa-pagination__simplified-text">Previous</span>
           </button>
         </li>
         <li class="usa-pagination__item usa-pagination__arrow">
           <button
-            class="hds-pagination__simplified-btn"
+            class="usa-pagination__simplified-btn"
 
             aria-label="Next page"
           >
-            <span class="hds-pagination__simplified-text">Next</span>
+            <span class="usa-pagination__simplified-text">Next</span>
 
 <svg class="hds-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
@@ -612,6 +612,8 @@ For mobile viewports or touch-heavy contexts, a simplified Previous/Next pattern
       </ul>
     </nav>
 ```
+
+> **How this works:** Deprecated, will be removed in the next major version: `.hds-pagination__simplified-btn` and `.hds-pagination__simplified-text`. Use the `usa-pagination__` names.
 
 Boundary states — disabled previous on first page, disabled next on last:
 
@@ -624,7 +626,7 @@ Boundary states — disabled previous on first page, disabled next on last:
       <ul class="usa-pagination__list">
         <li class="usa-pagination__item usa-pagination__arrow">
           <button
-            class="hds-pagination__simplified-btn"
+            class="usa-pagination__simplified-btn"
             disabled
             aria-label="Previous page"
           >
@@ -632,16 +634,16 @@ Boundary states — disabled previous on first page, disabled next on last:
 <svg class="hds-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
-            <span class="hds-pagination__simplified-text">Previous</span>
+            <span class="usa-pagination__simplified-text">Previous</span>
           </button>
         </li>
         <li class="usa-pagination__item usa-pagination__arrow">
           <button
-            class="hds-pagination__simplified-btn"
+            class="usa-pagination__simplified-btn"
 
             aria-label="Next page"
           >
-            <span class="hds-pagination__simplified-text">Next</span>
+            <span class="usa-pagination__simplified-text">Next</span>
 
 <svg class="hds-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
@@ -658,7 +660,7 @@ Boundary states — disabled previous on first page, disabled next on last:
       <ul class="usa-pagination__list">
         <li class="usa-pagination__item usa-pagination__arrow">
           <button
-            class="hds-pagination__simplified-btn"
+            class="usa-pagination__simplified-btn"
 
             aria-label="Previous page"
           >
@@ -666,16 +668,16 @@ Boundary states — disabled previous on first page, disabled next on last:
 <svg class="hds-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
 </svg>
-            <span class="hds-pagination__simplified-text">Previous</span>
+            <span class="usa-pagination__simplified-text">Previous</span>
           </button>
         </li>
         <li class="usa-pagination__item usa-pagination__arrow">
           <button
-            class="hds-pagination__simplified-btn"
+            class="usa-pagination__simplified-btn"
             disabled
             aria-label="Next page"
           >
-            <span class="hds-pagination__simplified-text">Next</span>
+            <span class="usa-pagination__simplified-text">Next</span>
 
 <svg class="hds-icon" aria-hidden="true" role="img">
   <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
@@ -866,7 +868,7 @@ All three pagination types at a glance.
         <ul class="usa-pagination__list">
           <li class="usa-pagination__item usa-pagination__arrow">
             <button
-              class="hds-pagination__simplified-btn"
+              class="usa-pagination__simplified-btn"
 
               aria-label="Previous page"
             >
@@ -874,16 +876,16 @@ All three pagination types at a glance.
   <svg class="hds-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg>
-              <span class="hds-pagination__simplified-text">Previous</span>
+              <span class="usa-pagination__simplified-text">Previous</span>
             </button>
           </li>
           <li class="usa-pagination__item usa-pagination__arrow">
             <button
-              class="hds-pagination__simplified-btn"
+              class="usa-pagination__simplified-btn"
 
               aria-label="Next page"
             >
-              <span class="hds-pagination__simplified-text">Next</span>
+              <span class="usa-pagination__simplified-text">Next</span>
 
   <svg class="hds-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
