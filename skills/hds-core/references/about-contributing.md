@@ -205,7 +205,7 @@ While the major version is 0, SemVer permits breaking changes in minor releases.
 
 Before removing a stable public symbol, deprecate it for at least one minor release cycle. Record the deprecation and its replacement where adopters and agents will find it, in the relevant Storybook page, and in the changeset summary:
 
-- **A renamed class:** a `# deprecated -> .new-class` note on its line in `public-api.snapshot.txt`. This is the one formal deprecation annotation HDS has: the class inventory reads it, and checks fail if a story still uses the old name or the replacement doesn't ship.
+- **A renamed class:** a `# deprecated -> .new-class` note on its line in `public-api.snapshot.txt`. A class removed with no replacement gets `# deprecated; note` instead, where the note says what to do. This is the one formal deprecation annotation HDS has: the class inventory reads it, and checks fail if a story still uses the old name or the replacement doesn't ship.
 - **A token:** its `$description` in `tokens.json`.
 - **A whole component:** its `status:deprecated` tag and SCSS file header.
 

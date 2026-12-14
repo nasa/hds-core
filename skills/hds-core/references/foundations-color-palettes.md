@@ -436,6 +436,7 @@ For resolved hex values per palette, see the `color.palette` tier in `tokens.jso
 | `--hds-palette-icon`            | Default [icon](./foundations-icons.md) color                                          |
 | `--hds-palette-marker`          | [List](./components-list-guidance.md) markers, indicators                             |
 | `--hds-palette-blockquote-icon` | [Blockquote](./components-blockquote-guidance.md) decorative icon                     |
+| `--hds-palette-code`            | `<code>` and `<pre>` text color in [Prose](./components-prose-guidance.md)            |
 
 #### Links
 

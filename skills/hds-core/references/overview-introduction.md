@@ -17,7 +17,7 @@ HDS Core v1.0 provides:
 - **Components**: Buttons, links, pagination, breadcrumbs, accordion, forms, tables, and more
 - **Palette system**: Six color palettes that automatically adapt every component
 
-This is a CSS-only package. It does not add any JavaScript. HDS Core assumes that your project includes the standard [USWDS JavaScript](https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript) for interactive components like accordions and banners. Additional interactive components are planned for future releases. See the [Roadmap](./overview-roadmap.md) for details.
+This is a CSS-only package. It does not add any JavaScript. HDS Core assumes that your project includes the standard [USWDS JavaScript](https://designsystem.digital.gov/documentation/developers/#using-uswds-css-and-javascript-in-your-project) for interactive components like accordions and banners. Additional interactive components are planned for future releases. See the [Roadmap](./overview-roadmap.md) for details.
 
 ## Key concepts
 

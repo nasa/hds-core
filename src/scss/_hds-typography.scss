@@ -307,6 +307,9 @@ $_type: (
     @include hds-type('h6');
   }
 
+  // Same type style as .usa-intro, without USWDS's 88ex
+  // max-width. For the intro style on anything other than a
+  // page's opening paragraph.
   .hds-intro {
     @include hds-type('intro');
   }

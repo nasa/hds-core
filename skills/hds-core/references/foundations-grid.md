@@ -168,14 +168,19 @@ Site margins, column gutters, and the content max-width are exposed as `--hds-la
     <div class="grid-col-12 tablet:grid-col-6 desktop:grid-col-3">Card</div>
   </div>
 
-<!-- Reverse column order on mobile (HDS utility) -->
+<!-- Different order on wide screens: write the markup in the order it
+     should be read when stacked, then move a column with a USWDS order utility -->
 <div class="grid-container">
-  <div class="grid-row grid-gap grid-reverse-mobile">
-    <div class="grid-col-8">Appears second on mobile</div>
-    <div class="grid-col-4">Appears first on mobile</div>
+  <div class="grid-row grid-gap">
+    <div class="grid-col-12 tablet:grid-col-4 tablet:order-last">Sidebar: first when stacked, on the right from tablet up</div>
+    <div class="grid-col-12 tablet:grid-col-8">Main content</div>
   </div>
 
 ```
+
+Reordering changes only what people see, not the order screen readers and keyboard users move through the page (WCAG 1.3.2 and 2.4.3). Keep the source order the one that makes sense when read, and reorder only where either order still makes sense.
+
+> **How this works:** Deprecated, will be removed in the next major version: `.grid-reverse-{breakpoint}`. Use source order, and the USWDS `order-first` and `order-last` utilities where a wider layout needs a different order.
 
 For the full USWDS grid API, see the [USWDS Layout Grid documentation](https://designsystem.digital.gov/utilities/layout-grid/).
 

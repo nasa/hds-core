@@ -71,6 +71,8 @@ Use the unstyled variant to remove markers and indentation. Useful for navigatio
 
 > **Differs from USWDS:** **Differs from USWDS:** HDS list item text is one step smaller than body text (14px vs 16px). In vanilla USWDS, list items inherit the body font size. This is an intentional HDS design choice — lists appear more compact and subordinate to surrounding paragraph text.
 
+> **How this works:** Deprecated, will be removed in the next major version: `.usa-list--horizontal` and `.usa-list--top-level`. For a horizontal list, use `.usa-list--unstyled` with the USWDS `display-flex` and `flex-wrap` utilities. `.usa-list--top-level` has no replacement: it hid nested lists from screen readers too, so leave content you don't want shown out of the markup.
+
 ## When to use
 
 - **Unordered list:** Group related items that have no inherent order — feature highlights, requirements, supporting facts.

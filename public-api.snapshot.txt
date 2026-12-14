@@ -510,8 +510,8 @@ hds-type-classes
 .usa-link--external
 .usa-link--internal # hds-only
 .usa-list
-.usa-list--horizontal # hds-only
-.usa-list--top-level # hds-only
+.usa-list--horizontal # hds-only # deprecated -> .usa-list--unstyled; add the display-flex and flex-wrap utilities
+.usa-list--top-level # hds-only # deprecated; no replacement, leave hidden content out of the markup
 .usa-list--unstyled
 .usa-nav
 .usa-pagination
