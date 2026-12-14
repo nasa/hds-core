@@ -232,7 +232,7 @@ Use `.usa-intro` for the opening paragraph of a page or section. See the [Intro 
 </div>
 ```
 
-`.hds-intro` applies the same type style as a utility class, for elements that aren't the intro paragraph of the USWDS component, such as a card summary:
+`.hds-intro` applies the same type style as a utility class. The difference is width: `.usa-intro` keeps the USWDS line-length cap (`max-width: 88ex`, about 88 characters), and `.hds-intro` doesn't, so it fills its container. Use `.usa-intro` for a page or section's opening paragraph, and `.hds-intro` to put the intro style on anything else, such as a card summary:
 
 ```html
 <p class="hds-intro">A short summary set in the intro style.</p>
