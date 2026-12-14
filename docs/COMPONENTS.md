@@ -138,7 +138,7 @@ Themeable icons are drawn with a CSS mask so their color follows the palette. Se
 }
 ```
 
-Forced-colors mode (Windows High Contrast) repaints any `background-color` that is not a system color in the page color, which erases a mask icon. The `@media (forced-colors: active)` block gives it a system color instead. System colors are kept as-is, so `forced-color-adjust: none` is not needed. The same applies to fills and bars that carry state, such as a checked box or a current-page marker.
+Forced-colors mode (Windows High Contrast) repaints any `background-color` that is not a system color in the page color, which erases a mask icon. The `@media (forced-colors: active)` block gives it a system color instead. System colors are kept as-is, so `forced-color-adjust: none` is not needed, unless the pseudo-element holds text (such as `content: '\a0'` on an inline icon): Chromium paints a page-color backplate behind text in this mode, which covers the icon. See `_link.scss`. The same applies to fills and bars that carry state, such as a checked box or a current-page marker.
 
 Precedent: `_accordion.scss`, `_link.scss`, `_table.scss`, `_form.scss`, `_blockquote.scss`. For an icon in markup rather than CSS, use the sprite with USWDS's icon class: `<svg class="usa-icon"><use href="/assets/img/hds-sprite.svg#<name>"></use></svg>`. One gotcha: `mask-image` does not load over `file://`, so a local HTML file shows an empty icon box. Serve over HTTP to check.
 

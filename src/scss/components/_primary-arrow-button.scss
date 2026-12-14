@@ -63,6 +63,18 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
     flex-shrink: 0;
     height: 24px;
     width: 24px;
+
+    // Forced colors repaints the red circle as the page color but keeps
+    // the white arrow image, so on light themes the arrow vanished.
+    // Fill the circle with LinkText, the color of the button's own
+    // label, and cut the arrow out of it, as the checked checkbox does.
+    @media (forced-colors: active) {
+      background-color: LinkText;
+      background-image: none;
+      mask:
+        #{$_arrow-right} center / 55% no-repeat exclude,
+        linear-gradient(#000, #000);
+    }
   }
 
   &:hover {
@@ -101,6 +113,15 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
   background-image: #{$_arrow-diagonal};
   mask-image: none;
   padding: 0;
+
+  // Same cut-out as the base rule, with the diagonal arrow. Restated
+  // here because mask-image: none above would otherwise win.
+  @media (forced-colors: active) {
+    background-color: LinkText;
+    mask:
+      #{$_arrow-diagonal} center / 55% no-repeat exclude,
+      linear-gradient(#000, #000);
+  }
 }
 
 // Screen reader label, worded like USWDS's .usa-link--external
