@@ -28,6 +28,15 @@ describe('snapshot notes: parse', () => {
     });
   });
 
+  it('reads a deprecation with no replacement, which must carry a note', () => {
+    const notes = parseAnnotations(section(['.usa-x # hds-only # deprecated; nest no lists']));
+    expect(notes.deprecated.get('usa-x')).toEqual({ use: null, note: 'nest no lists' });
+    expect(() => parseAnnotations(section(['.usa-x # deprecated']))).toThrow(/deprecated; note/);
+    expect(canonicalize(section(['.usa-x #deprecated;  nest no lists']))).toBe(
+      section(['.usa-x # deprecated; nest no lists']),
+    );
+  });
+
   it('rejects a note it does not recognize, instead of skipping it', () => {
     expect(() => parseAnnotations(section(['.hds-old # deprecated → .hds-new']))).toThrow(/deprecated -> \.new-class/);
     expect(() => parseAnnotations(section(['.hds-old # depreciated -> .hds-new']))).toThrow();
@@ -73,6 +82,13 @@ describe('snapshot notes: generate', () => {
     expect(annotateSelectors(['.usa-new', '.usa-old'], { previous, uswdsDefines: () => false })).toEqual([
       '.usa-new # hds-only',
       '.usa-old # hds-only # deprecated -> .usa-new',
+    ]);
+  });
+
+  it('keeps a deprecation with no replacement', () => {
+    const previous = section(['.usa-old # deprecated; a note']);
+    expect(annotateSelectors(['.usa-old'], { previous, uswdsDefines: () => false })).toEqual([
+      '.usa-old # hds-only # deprecated; a note',
     ]);
   });
 
@@ -123,6 +139,13 @@ describe('class inventory Origin column', () => {
     expect(origin('hds-link--internal')).toBe('Deprecated, will be removed in v1.0.0: use `.usa-link--internal`');
     expect(origin('hds-btn--primary')).toMatch(
       /^Deprecated, will be removed in v1\.0\.0: use `\.hds-btn-primary-arrow`; with `\.usa-link--external`, use `\.hds-btn-primary-arrow--external`/,
+    );
+  });
+
+  it('shows the note alone for a class with no replacement', () => {
+    const notes = parseAnnotations(section(['.usa-x # deprecated; use .usa-y and utilities']));
+    expect(originOf('usa-x', new Set(['usa-x']), notes, '1.0.0')).toBe(
+      'Deprecated, will be removed in v1.0.0: use `.usa-y` and utilities',
     );
   });
 

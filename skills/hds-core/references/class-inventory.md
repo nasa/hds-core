@@ -8,7 +8,7 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
 This table is the union of two sources, because neither is complete on its own:
 
 - **157 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 37 of them appear in no documented example, so their
+  contract. 35 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
 - **23 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
@@ -79,11 +79,11 @@ not error, it just will not style.
 | `.hds-h5` | `<h5>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h6` | `<h6>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-icon` | — | Deprecated, will be removed in v1.0.0: use `.usa-icon` | — not in an example |
-| `.hds-intro` | — | HDS | — not in an example |
+| `.hds-intro` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-link--internal` | — | Deprecated, will be removed in v1.0.0: use `.usa-link--internal` | — not in an example |
 | `.hds-metadata` | `<p>`, `<span>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-typography`](./foundations-typography.md) |
 | `.hds-overline` | `<p>`, `<span>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-icon-button-guidance`](./components-icon-button-guidance.md) +7 |
-| `.hds-p` | — | HDS | — not in an example |
+| `.hds-p` | `<div>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-pagination__simplified-btn` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-btn` | — not in an example |
 | `.hds-pagination__simplified-text` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-text` | — not in an example |
 | `.hds-palette-black` | `<div>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md) |
@@ -170,8 +170,8 @@ not error, it just will not style.
 | `.usa-link--external` | `<a>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-link-guidance`](./components-link-guidance.md) +2 |
 | `.usa-link--internal` | `<a>` | HDS-only, not in USWDS | [`components-link-guidance`](./components-link-guidance.md) |
 | `.usa-list` | `<ol>`, `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
-| `.usa-list--horizontal` | — | HDS-only, not in USWDS | — not in an example |
-| `.usa-list--top-level` | — | HDS-only, not in USWDS | — not in an example |
+| `.usa-list--horizontal` | — | Deprecated, will be removed in v1.0.0: use `.usa-list--unstyled`; add the display-flex and flex-wrap utilities | — not in an example |
+| `.usa-list--top-level` | — | Deprecated, will be removed in v1.0.0: no replacement, leave hidden content out of the markup | — not in an example |
 | `.usa-list--unstyled` | `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
 | `.usa-nav` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-pagination` | `<nav>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |

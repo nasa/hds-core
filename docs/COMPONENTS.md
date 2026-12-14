@@ -233,3 +233,9 @@ Keep the old name working until the next major release, so adopters have time to
 
 4. **Add a changeset.**
 5. **At the next major release, remove the old names** from the selector lists and the Guidance note, then run `npm run update:api-snapshot`. The deprecated notes go with the removed lines.
+
+### Deprecate a class with no replacement
+
+Follow [Rename a class](#rename-a-class), with two differences. The snapshot note has no arrow and must say what to do instead: `.usa-old # hds-only # deprecated; leave hidden content out of the markup`. In the SCSS, the trailing `// deprecated` comment goes on the class's own rule. At the next major release, delete the rule.
+
+A class outside the snapshot (one without an `hds-` or `usa-` prefix, such as `.grid-reverse-*`) can't carry a note. Record its deprecation in the SCSS comment, a Guidance page Note, and the changeset.

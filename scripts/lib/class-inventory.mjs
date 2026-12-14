@@ -38,7 +38,7 @@ const codeClasses = (text) => text.replace(/(?<![\w`])(\.[a-z][\w-]*)/g, '`$1`')
 export function originOf(cls, authored, notes, removedIn) {
   const dep = notes.deprecated.get(cls);
   if (dep) {
-    const uses = [`use \`.${dep.use}\``, dep.note && codeClasses(dep.note)].filter(Boolean).join('; ');
+    const uses = [dep.use && `use \`.${dep.use}\``, dep.note && codeClasses(dep.note)].filter(Boolean).join('; ');
     return `Deprecated, will be removed in v${removedIn}: ${uses}`;
   }
   if (!authored.has(cls)) return 'USWDS (inherited)';

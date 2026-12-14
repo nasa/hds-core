@@ -5,11 +5,13 @@
  *   .hds-link--internal # deprecated -> .usa-link--internal
  *   .hds-btn--primary # deprecated -> .hds-btn-primary-arrow; with .usa-link--external, use ...
  *   .usa-old--name # hds-only # deprecated -> .usa-new--name
+ *   .usa-unused # hds-only # deprecated; no replacement, see the List guide
  *
  * `# hds-only` is written by the generator: a usa- class USWDS does not define.
  * `# deprecated -> .new-class` is the one note a person writes, when renaming
- * a class (docs/COMPONENTS.md, "Rename a class"). Anything after "; " is a
- * free-text migration note, which may not contain "#". The two notes stack on
+ * a class (docs/COMPONENTS.md, "Rename a class"). A class deprecated with no
+ * replacement drops the arrow and must carry a note: `# deprecated; note`.
+ * Anything after "; " is a free-text migration note, which may not contain "#". The two notes stack on
  * one line, in either order. The generator keeps a deprecated note while the
  * old selector ships and drops it once the selector is removed.
  */
@@ -19,7 +21,7 @@ import { join, resolve, sep } from 'node:path';
 
 export const SELECTOR_SECTION = '## Selectors — HDS Authored';
 
-const DEPRECATED = /^deprecated\s*->\s*\.([\w-]+)(?:\s*;\s*(.+))?$/;
+const DEPRECATED = /^deprecated(?:\s*->\s*\.([\w-]+)(?:\s*;\s*(.+))?|\s*;\s*(.+))$/;
 
 /** Lines of the selector section of a snapshot. */
 function selectorLines(snapshot) {
@@ -31,7 +33,7 @@ function selectorLines(snapshot) {
  * Read one selector line.
  * Throws on a note it does not recognize, so a typo fails loudly.
  * @param {string} line
- * @returns {{selector: string, hdsOnly: boolean, deprecated: {use: string, note: string|null}|null}|null}
+ * @returns {{selector: string, hdsOnly: boolean, deprecated: {use: string|null, note: string|null}|null}|null}
  */
 export function parseLine(line) {
   const [head, ...notes] = line.trim().split('#');
@@ -42,11 +44,13 @@ export function parseLine(line) {
     const note = raw.trim();
     const dep = note.match(DEPRECATED);
     if (note === 'hds-only' && !parsed.hdsOnly) parsed.hdsOnly = true;
-    else if (dep && !parsed.deprecated) parsed.deprecated = { use: dep[1], note: dep[2]?.trim() || null };
+    else if (dep && !parsed.deprecated)
+      parsed.deprecated = { use: dep[1] ?? null, note: (dep[2] ?? dep[3])?.trim() || null };
     else {
       throw new Error(
         `public-api.snapshot.txt: cannot read "${line.trim()}". A note is "# hds-only" (generated) or ` +
-          '"# deprecated -> .new-class", optionally followed by "; note" without a "#"',
+          '"# deprecated -> .new-class", optionally followed by "; note" without a "#", ' +
+          'or "# deprecated; note" for a class with no replacement',
       );
     }
   }
@@ -57,14 +61,18 @@ export function parseLine(line) {
 export function renderLine({ selector, hdsOnly, deprecated }) {
   let line = selector;
   if (hdsOnly) line += ' # hds-only';
-  if (deprecated) line += ` # deprecated -> .${deprecated.use}${deprecated.note ? `; ${deprecated.note}` : ''}`;
+  if (deprecated) {
+    line += ' # deprecated';
+    if (deprecated.use) line += ` -> .${deprecated.use}`;
+    if (deprecated.note) line += `; ${deprecated.note}`;
+  }
   return line;
 }
 
 /**
  * Read the notes on a snapshot's selector lines.
  * @param {string} snapshot
- * @returns {{hdsOnly: Set<string>, deprecated: Map<string, {use: string, note: string|null}>}}
+ * @returns {{hdsOnly: Set<string>, deprecated: Map<string, {use: string|null, note: string|null}>}}
  */
 export function parseAnnotations(snapshot) {
   const hdsOnly = new Set();
@@ -105,7 +113,7 @@ export function annotateSelectors(selectors, { previous = '', uswdsDefines }) {
   const { deprecated } = parseAnnotations(previous);
   const shipped = new Set(selectors.map((s) => s.slice(1)));
   for (const [cls, { use }] of deprecated) {
-    if (shipped.has(cls) && !shipped.has(use)) {
+    if (use && shipped.has(cls) && !shipped.has(use)) {
       throw new Error(`public-api.snapshot.txt: .${cls} is deprecated in favor of .${use}, which does not ship`);
     }
   }

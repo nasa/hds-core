@@ -210,6 +210,12 @@ Display typefaces are intended for large sizes, giving emphasis to the most impo
 </div>
 ```
 
+Bare `<p>` elements take this style inside `.usa-prose` or `.hds-global-styles`. To apply it anywhere else, or to an element that isn't a `<p>`, use the `.hds-p` utility class:
+
+```html
+<div class="hds-p">Body text styling on any element.</div>
+```
+
 ## Intro / lead text
 
 Use `.usa-intro` for the opening paragraph of a page or section. See the [Intro Text](./components-intro-text-guidance.md) component for full usage guidance.
@@ -224,6 +230,12 @@ Use `.usa-intro` for the opening paragraph of a page or section. See the [Intro 
     <code>.usa-intro</code> · Public Sans Regular · 18px (sm) · line-height: 1.5
   </p>
 </div>
+```
+
+`.hds-intro` applies the same type style as a utility class, for elements that aren't the intro paragraph of the USWDS component, such as a card summary:
+
+```html
+<p class="hds-intro">A short summary set in the intro style.</p>
 ```
 
 ## Overlines, metadata & captions
