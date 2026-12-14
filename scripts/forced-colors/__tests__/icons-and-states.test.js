@@ -194,6 +194,63 @@ describe.each(['light', 'dark'])('forced colors, %s system palette', (colorSchem
       expect(alpha(result.outlineColor)).toBeGreaterThan(0);
     }
   });
+
+  // In forced colors the box edge is the USWDS high-contrast outline
+  // (2px at a 2px offset), since box-shadow is dropped. A mask clips
+  // outlines, yet getComputedStyle still reports one, so these cases
+  // check painted pixels: the band where the outline sits must differ
+  // from the page color most of the way round (rounded corners miss).
+  // The unchecked box is the control that proves the probe sees a ring.
+  it.each([
+    { name: 'unchecked', attrs: '' },
+    { name: 'checked', attrs: 'checked' },
+    { name: 'checked and focused', attrs: 'checked', focus: true },
+    { name: 'disabled and checked', attrs: 'checked disabled' },
+  ])('$name checkbox paints its box edge', async ({ attrs, focus }) => {
+    await page.setContent(`<style>${css}</style><main style="padding: 40px">${checkbox(attrs)}</main>`);
+    if (focus) await page.keyboard.press('Tab');
+
+    // The box is the label's ::before: 18px square at the label's top left.
+    const { x, y } = await page.$eval('.usa-checkbox__label', (el) => el.getBoundingClientRect().toJSON());
+    const pad = 10;
+    const size = 18;
+    const shot = await page.screenshot({
+      clip: { x: x - pad, y: y - pad, width: size + 2 * pad, height: size + 2 * pad },
+    });
+
+    const coverage = await page.evaluate(
+      async ({ src, pad, size }) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const ctx = Object.assign(document.createElement('canvas'), {
+          width: img.width,
+          height: img.height,
+        }).getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const px = (px, py) => ctx.getImageData(px, py, 1, 1).data.slice(0, 3).join(',');
+        const canvas = px(0, 0);
+        // Sample the middle of the outline band, 3px outside the box.
+        let hits = 0;
+        let total = 0;
+        for (let t = -3; t < size + 3; t++) {
+          for (const [sx, sy] of [
+            [pad + t, pad - 3],
+            [pad + t, pad + size + 2],
+            [pad - 3, pad + t],
+            [pad + size + 2, pad + t],
+          ]) {
+            total++;
+            if (px(sx, sy) !== canvas) hits++;
+          }
+        }
+        return hits / total;
+      },
+      { src: `data:image/png;base64,${shot.toString('base64')}`, pad, size },
+    );
+
+    expect(coverage).toBeGreaterThan(0.6);
+  });
 });
 
 function channels(color) {

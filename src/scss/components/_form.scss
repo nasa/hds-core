@@ -290,11 +290,18 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
   // hides the white check on light themes. Fill with Highlight and cut
   // the check out of it, so the page color shows through as the glyph
   // and contrasts with the fill on every theme, as native checkboxes do.
+  //
+  // A mask clips everything outside the box, including the USWDS
+  // high-contrast outline (2px at a 2px offset) that draws the box edge
+  // in this mode. no-clip and a solid layer 4px larger on each side keep
+  // that edge, so a checked box matches an unchecked one. Browsers
+  // without no-clip drop the edge but keep the fill.
   @media (forced-colors: active) {
     background-color: Highlight;
     mask:
       #{$hds-checkbox-icon} center / 16px auto no-repeat exclude,
-      linear-gradient(#000, #000);
+      linear-gradient(#000, #000) center / calc(100% + 8px) calc(100% + 8px) no-repeat;
+    mask-clip: no-clip;
   }
 }
 
