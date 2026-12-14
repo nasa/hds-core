@@ -15,7 +15,7 @@ const SPRITE = 'assets/img/hds-sprite.svg';
 const USWDS_SPRITE = 'assets/img/sprite.svg';
 
 const icon = (name, size = '1.5rem', sprite = SPRITE) => `
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: ${size}; height: ${size}; fill: currentColor;">
     <use xlink:href="${sprite}#${name}"></use>
   </svg>
@@ -232,12 +232,12 @@ export const TwoLayerDemo = {
         <p class="hds-overline" style="margin-block-end: 0.5rem;">Inline Glyph</p>
         <span>
           Download file
-          <svg class="hds-glyph" aria-hidden="true" focusable="false">
+          <svg class="usa-icon" aria-hidden="true" focusable="false">
             <use xlink:href="${SPRITE}#download"></use>
           </svg>
         </span>
         <p style="font-size: 0.75rem; opacity: 0.7; margin-block-start: 0.5rem;">
-          Bare icon via <code>.hds-glyph</code>.<br>
+          Bare icon via <code>.usa-icon</code>.<br>
           No button container needed.
         </p>
       </div>

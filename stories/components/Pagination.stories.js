@@ -9,7 +9,7 @@
 //
 // Numbered variants use HDS icon buttons for prev/next with
 // HDS sprite chevrons. Simplified variant uses HDS composed
-// buttons (.hds-pagination__simplified-btn).
+// buttons (.usa-pagination__simplified-btn).
 //
 // NOTE: The story helpers generate static HTML snapshots that
 // simulate pagination states for demo purposes. On a real site,
@@ -31,12 +31,12 @@ export default {
 const label = (text) => `<span class="hds-overline">${text}</span>`;
 
 const chevronLeft = `
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-left"></use>
   </svg>`;
 
 const chevronRight = `
-  <svg class="hds-icon" aria-hidden="true" role="img">
+  <svg class="usa-icon" aria-hidden="true" role="img">
     <use href="assets/img/hds-sprite.svg#arrow-chevron-right"></use>
   </svg>`;
 
@@ -59,21 +59,21 @@ const pagination = ({ totalPages = 20, currentPage = 1, simplified = false, unbo
         <ul class="usa-pagination__list">
           <li class="usa-pagination__item usa-pagination__arrow">
             <button
-              class="hds-pagination__simplified-btn"
+              class="usa-pagination__simplified-btn"
               ${isFirst ? 'disabled' : ''}
               aria-label="Previous page"
             >
               ${chevronLeft}
-              <span class="hds-pagination__simplified-text">Previous</span>
+              <span class="usa-pagination__simplified-text">Previous</span>
             </button>
           </li>
           <li class="usa-pagination__item usa-pagination__arrow">
             <button
-              class="hds-pagination__simplified-btn"
+              class="usa-pagination__simplified-btn"
               ${isLast ? 'disabled' : ''}
               aria-label="Next page"
             >
-              <span class="hds-pagination__simplified-text">Next</span>
+              <span class="usa-pagination__simplified-text">Next</span>
               ${chevronRight}
             </button>
           </li>

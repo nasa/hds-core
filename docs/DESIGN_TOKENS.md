@@ -104,7 +104,7 @@ Removing a public token is breaking, so give it a runway. Never delete a public 
 **Deprecate first.** Keep the token at least one minor release cycle before removing it. In that window:
 
 - Migrate every downstream reference (components, `_hds-uswds-theme.scss`, docs) to the replacement, so nothing in the repo still depends on it.
-- Note the deprecation and its replacement in the token's `$description` and in the changeset.
+- Note the deprecation and its replacement in the token's `$description` and in the changeset. The `# deprecated` notes in `public-api.snapshot.txt` are for renamed classes only; tokens are recorded in `tokens.json`.
 
 **Then remove**, in a later release:
 

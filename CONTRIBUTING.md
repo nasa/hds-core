@@ -140,6 +140,8 @@ When your change alters the compiled CSS, CI automatically runs visual-regressio
 
 HDS Core maintains a committed file, `public-api.snapshot.txt`, capturing every public symbol the package promises to keep stable: custom properties, selectors, Sass variables, Sass mixins, entry points, and the adopter layer position. CI regenerates the snapshot on every PR that touches `src/scss/**` and fails if the committed file is stale.
 
+The snapshot is generated: change it by running `npm run update:api-snapshot`, not by hand, with one exception. When you rename a class, add `# deprecated -> .new-class` to the old name's line ([Rename a class](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#rename-a-class)). Regenerating keeps that note. The generator writes the other note itself: `# hds-only` on a `usa-` class USWDS doesn't define. The two can share a line.
+
 ### What counts as public
 
 Two rules define the public Sass surface:
@@ -148,6 +150,8 @@ Two rules define the public Sass surface:
 2. **Location:** only root-level Sass partials are public. Anything in `base/` or `components/` is internal, whatever its name.
 
 The public Sass files are `_hds-tokens.scss`, `_hds-config.scss`, `_hds-mixins.scss`, and `_hds-dataviz-palettes.scss`. Compiled CSS custom properties and selectors are public too and are tracked in the snapshot; the internal Sass that produces them is not. Refactoring internals without changing compiled output needs no changeset.
+
+Class names follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming): which classes take `usa-` and which take `hds-`, and what may combine. Check a new selector against it before it ships, because renaming it afterward is a breaking change. To rename one that has already shipped, follow [Rename a class](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#rename-a-class).
 
 ### When CI fails the snapshot check
 
@@ -158,7 +162,7 @@ If intentional, run `npm run update:api-snapshot` and add a changeset.
 
 To resolve:
 
-1. Run `npm run update:api-snapshot` to regenerate the snapshot.
+1. Run `npm run update:api-snapshot` to regenerate the snapshot. Your `# deprecated` notes are kept. If the check instead reports a note it cannot read, or a replacement class that doesn't ship, fix that line by hand.
 2. Review the diff. Confirm the changes are intentional.
 3. Use the semver rubric below to determine the correct bump level.
 4. Write a changeset: `npx changeset` and follow the prompts.
@@ -172,7 +176,22 @@ When the snapshot changes, use this to pick the bump for your changeset. The sna
 | --- | --- | --- |
 | Public symbol removed or renamed (custom property, variable, mixin, selector, or entry point), or `@layer site` no longer last | major | minor |
 | Public symbol added, or a component promoted to stable | minor | minor |
+| A `# deprecated -> .new-class` note added (a rename also adds the new selector) | minor | minor |
+| A `# hds-only` note added or removed by a USWDS upgrade: USWDS now defines a class HDS invented, or no longer defines one HDS restyles | review the collision; no bump by itself | review the collision; no bump by itself |
 | Only a sort-order fix from a stale snapshot | none | none |
+
+### Changes that ship outside the npm package
+
+`package.json` `files[]` limits the npm package to `dist/` and `src/scss/`, but a release tag carries the whole repository, and the Agent Skill at `skills/hds-core/` is installed from that tag rather than from npm (see the [README](README.md#for-coding-agents)). So the snapshot is not the only arbiter of whether something ships: a change under `skills/**` reaches adopters even though the compiled CSS is identical.
+
+Those changes need a changeset. Releases are Changesets-driven and a `vX.Y.Z` tag is only pushed by the publish job once a version bump lands, so a skill change with no changeset produces no tag and can never reach anyone following the install instructions — including a correction to guidance that is actively wrong.
+
+| What changed                                     | Bump (pre- and post-v1.0) |
+| ------------------------------------------------ | ------------------------- |
+| Skill payload added or removed                   | minor                     |
+| `SKILL.md` or a generated reference page changed | patch                     |
+
+Regenerating `references/` counts as a content change. The committed payload is what adopters install, so if `npm run check:skill` would fail without regenerating, that regeneration ships and needs a changeset.
 
 ### Experimental components
 
@@ -184,7 +203,13 @@ While the major version is 0, SemVer permits breaking changes in minor releases.
 
 ### Deprecation
 
-Before removing a stable public symbol, deprecate it for at least one minor release cycle. Record the deprecation and its replacement in the symbol's source (a component SCSS file header, or a token's `$description`), in the relevant Storybook page, and in the changeset summary. HDS has no formal deprecation annotation yet, so those are the only signals; be explicit. If a removal ships without a prior deprecation cycle (allowed pre-v1.0), flag it in the changeset summary so adopters can prepare. The step-by-step mechanics are in [docs/COMPONENTS.md](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md) step 9 and [docs/DESIGN_TOKENS.md](https://github.com/nasa/hds-core/blob/main/docs/DESIGN_TOKENS.md) step 8.
+Before removing a stable public symbol, deprecate it for at least one minor release cycle. Record the deprecation and its replacement where adopters and agents will find it, in the relevant Storybook page, and in the changeset summary:
+
+- **A renamed class:** a `# deprecated -> .new-class` note on its line in `public-api.snapshot.txt`. A class removed with no replacement gets `# deprecated; note` instead, where the note says what to do. This is the one formal deprecation annotation HDS has: the class inventory reads it, and checks fail if a story still uses the old name or the replacement doesn't ship.
+- **A token:** its `$description` in `tokens.json`.
+- **A whole component:** its `status:deprecated` tag and SCSS file header.
+
+Everything except the class note is free text, so be explicit. If a removal ships without a prior deprecation cycle (allowed pre-v1.0), flag it in the changeset summary so adopters can prepare. The step-by-step mechanics are in [docs/COMPONENTS.md](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md) step 9 and [docs/DESIGN_TOKENS.md](https://github.com/nasa/hds-core/blob/main/docs/DESIGN_TOKENS.md) step 8.
 
 ### Additional guidance
 
@@ -212,7 +237,7 @@ When filing, note in the issue title or description that the root cause is upstr
 ## Code style conventions
 
 - **Sass and PostCSS:** Write styles using Sass, processed with PostCSS. Keep code clean, modular, and lean.
-- **Naming conventions:** Follow BEM (Block Element Modifier) for custom CSS classes (`.hds-block`, `.hds-block__element`, `.hds-block--modifier`). For Sass variables and DTCG tokens, use lowercase kebab-case.
+- **Naming conventions:** Follow BEM (Block Element Modifier) for custom CSS classes (`.hds-block`, `.hds-block__element`, `.hds-block--modifier`), and the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming) for choosing between `usa-` and `hds-`. For Sass variables and DTCG tokens, use lowercase kebab-case.
 - **File organization:** Place component styles in `src/scss/components/`. Foundational updates or tokens belong in `src/scss/base/` or root `src/scss/` files. See [ARCHITECTURE.md](https://github.com/nasa/hds-core/blob/main/docs/ARCHITECTURE.md) for full details.
 
 ## Storybook documentation
