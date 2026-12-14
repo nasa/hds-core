@@ -340,14 +340,12 @@ jobs:
         uses: ./.github/actions/build-storybook
 
       - name: Cache Playwright browsers
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright browser
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         run: npx playwright install chromium
 
       - name: Check docs render
@@ -355,16 +353,17 @@ jobs:
         run: npm run check:docs-render
 
       # Same generator the deploy runs, so a Storybook upgrade or MDX change
-      # that breaks llms.txt fails here instead of after merge.
+      # that breaks llms.txt fails here instead of after merge. It and the
+      # Playwright steps (it launches Chromium) run whenever this job does,
+      # because the skill check below reads its export. Don't give them a
+      # narrower condition: an SCSS-only PR then fails the skill check.
       - name: Generate llms.txt
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         run: npm run docs:llms
 
       # The committed skill payload is generated from the llms.txt export above,
       # so a docs change that is not regenerated into skills/hds-core fails here
       # instead of shipping a stale class inventory to adopters' agents.
       - name: Check Agent Skill payload
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.scss == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.about_pages == 'true' || needs.filter.outputs.skill == 'true' || needs.filter.outputs.toolchain == 'true' }}
         run: npm run check:skill
 
   # -----------------------------------------------------------------------
