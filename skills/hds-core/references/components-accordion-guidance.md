@@ -57,7 +57,7 @@ One section open at a time. Clicking a new heading closes the previously open se
 </h4>
 <div id="default-3" class="usa-accordion__content usa-prose" hidden>
   <p>Yes. Accordions require the standard
-    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript</a>
+    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/developers/#using-uswds-css-and-javascript-in-your-project">USWDS JavaScript</a>
     for expand/collapse toggling. HDS Core does not add any additional JavaScript.</p>
 </div>
 
@@ -152,7 +152,7 @@ Multiple sections can be open at the same time. Add `data-allow-multiple` and th
 </h4>
 <div id="multi-3" class="usa-accordion__content usa-prose" hidden>
   <p>Yes. Accordions require the standard
-    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript">USWDS JavaScript</a>
+    <a class="usa-link usa-link--external" href="https://designsystem.digital.gov/documentation/developers/#using-uswds-css-and-javascript-in-your-project">USWDS JavaScript</a>
     for expand/collapse toggling. HDS Core does not add any additional JavaScript.</p>
 </div>
 
@@ -226,7 +226,7 @@ Multiple sections can be open at the same time. Add `data-allow-multiple` and th
 - Do not manually set the `hidden` attribute on content panels in production — USWDS JavaScript manages visibility based on `aria-expanded`.
 - **Keyboard:** Enter or Space toggles the focused section. Tab / Shift+Tab moves between headings. Down Arrow / Up Arrow navigates directly between accordion headings.
 - **Screen readers:** VoiceOver uses Control+Option+Space or Space. JAWS and NVDA use Enter or Space. Collapsed and expanded states are announced automatically — no additional text alternatives are needed.
-- Accordions require the standard [USWDS JavaScript](https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript) for toggle behavior. HDS Core does not add any additional JavaScript.
+- Accordions require the standard [USWDS JavaScript](https://designsystem.digital.gov/documentation/developers/#using-uswds-css-and-javascript-in-your-project) for toggle behavior. HDS Core does not add any additional JavaScript.
 
 > **How this works:** USWDS JavaScript initializes accordions on page load. If you render accordions dynamically (e.g., in a React or Vue app without [react-uswds](https://github.com/trussworks/react-uswds)), you need to reinitialize after mount — see the [React Setup](./guides-react-setup.md) guide for details.
 
