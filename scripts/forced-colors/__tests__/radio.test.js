@@ -1,17 +1,12 @@
-import { resolve } from 'node:path';
-
 import postcss from 'postcss';
-import { compile } from 'sass';
 import { expect, it } from 'vitest';
 
-const root = resolve(import.meta.dirname, '..', '..', '..');
+import { compileHds } from './compile-hds.js';
+
 const selector = '.usa-radio__input:checked + .usa-radio__label::before';
 
 it('keeps the selected radio perceivable in forced-colors mode', () => {
-  const { css } = compile(resolve(root, 'src/scss/hds.scss'), {
-    loadPaths: [resolve(root, 'node_modules/@uswds/uswds/packages'), resolve(root, 'src/scss')],
-    quietDeps: true,
-  });
+  const css = compileHds();
   const stylesheet = postcss.parse(css);
   let selectedColor;
 
@@ -24,5 +19,6 @@ it('keeps the selected radio perceivable in forced-colors mode', () => {
     });
   });
 
-  expect(selectedColor).toBe('SelectedItem');
+  // Highlight, not SelectedItem: see the comment on this rule in _form.scss.
+  expect(selectedColor).toBe('Highlight');
 }, 15_000);
