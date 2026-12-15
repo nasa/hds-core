@@ -1,5 +1,136 @@
 # @nasa-hds/core
 
+## 0.11.0
+
+### Minor Changes
+
+- a4d5751: **Start moving off six deprecated class names.** They still work, but will be removed in v1.0.0.
+
+  | Deprecated                                  | Use instead                                 |
+  | ------------------------------------------- | ------------------------------------------- |
+  | `.hds-btn--primary`                         | `.hds-btn-primary-arrow`                    |
+  | `.hds-btn--primary--{xs,sm,lg,xl,2xl}`      | `.hds-btn-primary-arrow--{xs,sm,lg,xl,2xl}` |
+  | `.hds-btn--primary` + `.usa-link--external` | `.hds-btn-primary-arrow--external`          |
+  | `.hds-link--internal`                       | `.usa-link--internal`                       |
+  | `.hds-pagination__simplified-btn`           | `.usa-pagination__simplified-btn`           |
+  | `.hds-pagination__simplified-text`          | `.usa-pagination__simplified-text`          |
+
+  `.hds-btn-primary-arrow--external` swaps the arrow and adds the hidden "External." label itself ("External, opens in a new tab." with `target="_blank"`), so drop `.usa-link--external` when you switch. Unlike the old combination, the label is still read while the button has focus.
+
+- dd0e6dc: Ship the HDS Core documentation as an Agent Skill, installed from the release tag.
+
+  **Added:** `skills/hds-core/` — a hand-written `SKILL.md` plus a `references/` directory carrying every documentation page, generated from the llms.txt export by `npm run docs:skill` and held to it in CI by `npm run check:skill`. A coding agent that supports the [Agent Skills](https://agentskills.io/) format loads it on its own when a project uses HDS, so it writes supported HDS markup instead of stock USWDS from memory. It uses only standard `SKILL.md` frontmatter and a `references/` directory, so it is not specific to any one agent.
+
+  **Added:** the class inventory is now published alongside `llms.txt` at `llms/class-inventory.md`, a generated table of every class HDS Core ships. Agents working from the published URL can check whether a class exists instead of inventing one.
+
+  Nothing changes in the published npm package: `files[]` is untouched, so `dist/` and the compiled CSS are byte-for-byte identical. See the README for the install command, which pins the skill to the release whose CSS you build against.
+
+- 6e55613: **Start moving icons to `.usa-icon`.** HDS's own icon classes still work, but will be removed in v1.0.0.
+
+  | Deprecated   | Use instead |
+  | ------------ | ----------- |
+  | `.hds-icon`  | `.usa-icon` |
+  | `.hds-glyph` | `.usa-icon` |
+
+  Icon buttons and simplified pagination size `.usa-icon` the same way, so a find-and-replace leaves them unchanged. On its own, `.usa-icon` is `1em`, where `.hds-icon` had no size and drew at 300×150.
+
+- 3959de6: `.usa-dark-background` now renders on the HDS dark surface, closing the USWDS dark-context family.
+
+  `.usa-hero__callout` and `.usa-section--dark` were bridged onto the HDS dark palette in the previous release. `.usa-dark-background` is the third and last USWDS context that paints its own dark background, and it was still left to the manual `.hds-palette-dark` path. Its surface already looked correct — USWDS uses `base-darker`, which HDS themes to a near-Carbon-90 gray — but USWDS only reverses `<p>`, `<span>`, and `<a>` inside it. Headings and HDS components kept resolving against whatever palette wrapped the page, so on the default white palette a heading came out Carbon Black at 1.22:1 and a `.usa-link` at 1.04:1 against their own background.
+
+  The wrapper now carries the full dark palette, so headings, links, buttons, and focus rings inside it match the surface they sit on. No markup changes are needed. To put one of these blocks on a different surface, add a palette class to the same element (`class="usa-dark-background hds-palette-blue"`).
+
+  Background utility classes (`.bg-base-darker` and friends) and your own dark wrappers are unchanged — those still need an explicit `.hds-palette-dark`.
+
+- 75a01f5: **Print utilities: `.hds-print-visible` now works on any element, and new `.hds-print-only`.**
+
+  - `.hds-print-visible` used to affect only `.usa-site-alert`. It now keeps any element HDS hides when printing (`.usa-banner`, `.usa-nav`, `.usa-footer`, `.usa-site-alert`, `.usa-skipnav`, `.hds-btn-icon`), with its on-screen `display` value. Existing `.usa-site-alert.hds-print-visible` markup prints as before.
+  - `.hds-print-only` (new) shows content only in print: hidden on screen, printed with its natural `display` value.
+
+  See the Print section of the Sass Configuration guide.
+
+- e6a966c: **`visually-hidden` mixin removed; use `hds-visually-hidden`.** The unprefixed alias was deprecated in v0.10.0. Compiled CSS is unchanged.
+- fe2c859: Add 23 social and platform marks to the HDS sprite, plus a `mail` glyph.
+
+  **Added:** `logo-*` marks for the platforms where NASA has official accounts, the share targets used on nasa.gov and NASA+, and the platforms NASA publishes apps, podcasts, and code on. Use them with `.hds-btn-icon--social`. Sources and licenses are listed in `docs/CREDITS.md`.
+
+  **Fixed:** glyphs in `.hds-btn-icon--social` now render at 70% of the button instead of 60%, matching the Figma social spec. Existing social buttons get slightly larger icons; no markup change is needed.
+
+- 30425d3: Upgrade to USWDS 3.14.0 and update breadcrumb guidance.
+
+  The peer dependency moves to `@uswds/uswds ^3.14.0`. No HDS-authored symbol is added or removed. One upstream selector leaves the public API snapshot without a prior deprecation cycle: USWDS 3.14.0 dropped `.usa-breadcrumb--wrap` (wrapping is now the default, so existing markup that uses the class still wraps and the class can be removed). The compiled surface and adopter-facing behavior also change in ways worth calling out:
+
+  - **Accordion icon position.** USWDS 3.14.0 flipped its default expand/collapse icon to the leading (left) edge. HDS pins `$theme-accordion-icon-position: 'end'` in both theme files to keep the circled chevron on the trailing edge, matching the Figma spec. The new USWDS `usa-accordion--icon-start` / `usa-accordion--icon-end` modifier classes are not supported by HDS Core at this time.
+  - **Breadcrumb variant model.** USWDS made wrapping the default and moved single-line truncation to a new `usa-breadcrumb--truncate` class (`usa-breadcrumb--wrap` is now inert). The new wrapping default no longer clips the list, so HDS drops its old overflow override, and the `--truncate` variant now clips only horizontally so the HDS focus ring stays visible. `--truncate` is documented as unsupported for new work.
+  - **Breadcrumb long titles.** The current-page label is capped with an ellipsis (`max-width: min(40ch, 100%)`) as a safety net for long titles. Only the non-link current page is ever clipped; ancestor links are always shown in full.
+  - **Breadcrumb guidance reframed.** The docs no longer recommend hand-authoring each trail. A new "Generating breadcrumbs" section shows producing the HDS pattern from the site tree (Hugo example), plus long-title guidance and a structured-data (RDFa) example.
+  - **Memorable date markup.** The multi-step form guide adopts the USWDS 3.14.0 per-field hint pattern (group hint `aria-hidden`, per-field `usa-hint usa-sr-only` referenced by each field's `aria-describedby`).
+  - **Accessibility fixes reaching adopters through the bundle.** The file input error border changes from blue to red under the HDS theme, the range slider border gains contrast, and modal, character count, banner, and language selector behaviors improve. See `docs/508.md` for the full updated conformance record.
+
+  **Sass consumption path floor.** USWDS 3.14.0 requires Dart Sass >= 1.99.0. Adopters who consume HDS via the `./scss` entry points must be on Dart Sass 1.99.0 or newer; the compiled-CSS path (`./css`) is unaffected.
+
+- d6ff3c3: **Deprecate three undocumented utilities, and document two.** The deprecated classes still work, but will be removed in v1.0.0.
+
+  | Deprecated                   | Use instead                                                                                                                              |
+  | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+  | `.usa-list--horizontal`      | `.usa-list--unstyled` with the USWDS `display-flex` and `flex-wrap` utilities                                                            |
+  | `.usa-list--top-level`       | No replacement. It hid nested lists from screen readers too; leave content you don't want shown out of the markup.                       |
+  | `.grid-reverse-{breakpoint}` | Source order, plus the USWDS `order-first` and `order-last` utilities (`tablet:order-last`) where a wider layout needs a different order |
+
+  `.hds-p` and `.hds-intro` are now documented on the Typography page, and `--hds-palette-code` in the Color Palettes token table. The Form guide no longer lists a Switch field, which USWDS does not provide.
+
+  The API snapshot can now record a class deprecated with no replacement: `# deprecated; note`.
+
+### Patch Changes
+
+- 7d6da02: **If you followed the earlier HDS Link guidance, remove the `<span class="usa-sr-only"> (external)</span>` from your `.usa-link--external` links.** USWDS already gives them a hidden "External." label, which HDS keeps, so the span made screen readers say "External" twice. Plain USWDS external link markup needs no change.
+
+  `.usa-link--internal` now drops that label as well as the arrow. An internal link that opens a new tab is announced "Opens in a new tab."
+
+- 597a18b: Block-level focus rings (buttons, accordion, icon buttons, pagination, side navigation) and link underlines now stay visible in forced-colors mode (Windows High Contrast). Both were drawn with effects the browser drops there; they now fall back to a solid outline and a real `text-decoration` underline. Default rendering is unchanged. Extends the inline-ring fix; refs #176.
+- d3e98e8: More fixes for forced-colors mode (Windows High Contrast), plus two for disabled and clicked form controls in every mode.
+
+  - **Disabled checkboxes and radio buttons** are dimmed with `GrayText`, label and box, as native controls are. Before, they looked the same as enabled ones.
+  - **Disabled, selected radio buttons** keep their dot. Before, the dot was dropped in every mode, so a disabled selected radio looked unselected. It now uses the dimmed colors the disabled checked checkbox uses.
+  - **Clicking a checkbox or radio button** no longer draws USWDS's dashed focus ring around the box. Keyboard focus is unchanged. In forced colors, the box keeps its edge on click.
+  - **Checkbox and radio focus ring:** the dashed ring around the label becomes a solid 2px outline in forced colors, as on other components.
+  - **Primary arrow button:** the arrow stays visible on light contrast themes. The circle is drawn in the link color with the arrow cut out of it.
+  - **External link arrow:** stays visible in Chromium-based browsers, where a backplate drawn behind text could cover it.
+  - **Blockquote:** the quote icon stays visible, in `.hds-blockquote` and in prose.
+
+  Refs #229.
+
+- d33386c: Icons and state indicators now stay visible in forced-colors mode (Windows High Contrast). Forced colors repaints any background color that is not a system color in the page color, which erased icons and fills drawn that way. They now use system colors, which the browser keeps:
+
+  - **Accordion:** the chevron is drawn in `ButtonText`. It replaces the USWDS plus/minus icon in this mode, which shared its pseudo-element with the focus ring and vanished whenever the button had focus.
+  - **Site alert:** the emergency and info icons are drawn in `CanvasText`.
+  - **Error message:** the icon on `.usa-error-message` (checkbox, radio, text input, and select errors) is drawn in `CanvasText`.
+  - **Checkbox:** a checked box is filled with `Highlight` with the check cut out of it, so it shows on light and dark themes; before, it looked unchecked on light themes. Disabled and checked uses `GrayText`. The box outline, which draws the box edge in this mode, no longer disappears on focus or when checked, and the focus fix applies to radio buttons too.
+  - **Text input, textarea, and select:** focus now draws a solid outline, as buttons and pagination do, instead of relying on a border that only gets thicker.
+  - **Side navigation and in-page navigation:** the current-page bar is drawn in `Highlight`, so it reads as a marker instead of a gap in the line.
+
+  Default rendering is unchanged. Refs #229.
+
+- 7ca210f: Keep checked radio buttons visibly selected in forced-colors mode by repainting the selected state with the system `Highlight` color, the same color checked checkboxes and the current-page marker use.
+- 94649ee: Text links and other inline focus targets now show a focus ring in forced-colors mode (Windows High Contrast).
+
+  `hds-focus-ring-inline` draws its dashed ring with four `repeating-linear-gradient` layers and sets `outline: none` first. Forced-colors mode does not paint background images, so all four layers drop out, and because the native outline was already removed there was nothing left to see. Keyboard users on a high-contrast theme had no way to tell which link was focused.
+
+  The mixin now restores an outline inside a `@media (forced-colors: active)` block, using the same `$border-high-contrast` value USWDS uses elsewhere, so the browser repaints it in a system color. Everything that takes the inline ring benefits: links, breadcrumb links, blockquote attribution links, unstyled buttons, and bare links in prose.
+
+  Nothing changes outside forced-colors mode. The gradient ring is untouched, so default rendering is identical.
+
+- eb1fa01: The external-link arrow now stays visible in forced-colors mode (Windows High Contrast), painted in the system `CanvasText` color.
+- 2a9e333: Restore sortable-table icons and keyboard focus outlines in forced-colors mode using the existing USWDS SVG fallback. Normal palette rendering and sorting behavior are unchanged.
+- e0a32f6: The Agent Skill no longer bundles a copy of the changelog, which was always one release behind. Read `CHANGELOG.md` in the repository instead. The skill's copy of the contributing guide is also brought up to date.
+- 51a92cb: Inter now ships subset by Unicode range, cutting the webfont a typical page downloads by about 63%.
+
+  Each Inter weight is now two files. The base file keeps its original name (existing URLs still resolve) and covers Latin-1, punctuation, the scientific and technical set (math operators, arrows, sub/superscripts, units, modern Greek), and common symbols (✓ ✗ ★ ⚠, circled numbers). A new `.extended` file covers Latin Extended, Vietnamese, combining diacritics, and currency signs, and is fetched automatically through `unicode-range` only when a page uses those characters.
+
+  Cyrillic, polytonic Greek, and IPA are no longer bundled. Public Sans (body) never covered them, so headings fall back to the same system font as body text.
+
+  Base is about 41 KB per weight (was 110 KB); extended about 31 KB.
+
 ## 0.10.0
 
 ### Minor Changes
