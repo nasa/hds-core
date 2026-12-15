@@ -9,9 +9,16 @@
  * Output per file:
  *   date           "June 4, 2026"     — NAII 14.3 display format
  *   dateISO        "2026-06-04"       — for <time datetime="...">
- *   authorName     "Abby Bowman"      — from git %aN (honors .mailmap)
+ *   authorName     "Abby Bowman"      — the page editor (see below), from
+ *                                       git %aN (honors .mailmap)
  *   githubUsername "abbybowman"       — resolved from noreply email or
  *                                       GITHUB_USERNAMES fallback map
+ *
+ * Page editor: the author of the file's last commit, unless an automated
+ * author wrote it (Claude, or a GitHub [bot] account). Then it is the
+ * person who merged that commit into main (the author of the merge commit
+ * GitHub records for the PR), or failing that the file's most recent human
+ * author. Last Updated stays the date of the last commit.
  *
  * Note: authorEmail is intentionally excluded from the manifest.
  * docs-meta.json is bundled into the public Storybook static build —
@@ -33,9 +40,10 @@
  *   rather than each file's actual last-edit date.
  */
 
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { writeFileSync, readFileSync, readdirSync, statSync, existsSync } from 'fs';
 import { join, resolve, dirname, relative } from 'path';
+import { pathToFileURL } from 'url';
 
 // ─── GitHub username fallback map ─────────────────────────────────────────────
 // Contributors who commit locally with a real email address (rather than
@@ -47,6 +55,16 @@ import { join, resolve, dirname, relative } from 'path';
 const GITHUB_USERNAMES = {
   'Abby Bowman': 'abbybowman',
 };
+
+// ─── Automated authors ────────────────────────────────────────────────────────
+// Commits by these never make someone a page editor: an agent or bot wrote
+// the change, and the person who merged it is the one responsible for it.
+const AUTOMATED_EMAILS = new Set(['noreply@anthropic.com']);
+
+/** True for an AI agent or a GitHub [bot] account. */
+export function isAutomatedAuthor(name, email) {
+  return AUTOMATED_EMAILS.has(email?.toLowerCase()) || /\[bot\]/i.test(name ?? '') || /\[bot\]@/i.test(email ?? '');
+}
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -121,42 +139,93 @@ function resolveRenderedSource(mdxFile) {
   return relative('.', target).replace(/\\/g, '/');
 }
 
-// ─── Main ─────────────────────────────────────────────────────────────────────
+/** Runs git in `cwd` and returns stdout without the trailing newline. */
+function runGit(args, cwd) {
+  return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trimEnd();
+}
 
-const files = findMdxFiles('stories');
-const manifest = {};
-
-for (const file of files) {
+/** True if commit `a` is an ancestor of commit `b`. */
+function isAncestor(a, b, cwd) {
   try {
-    // Wrapper pages stamp from the .md they render, not the wrapper itself.
-    const gitTarget = resolveRenderedSource(file) ?? file;
-
-    // %at  author Unix timestamp
-    // %aN  author name, honoring .mailmap
-    // %aE  author email, honoring .mailmap
-    // --follow  tracks the file across renames
-    const raw = execSync(`git log --follow -1 --format="%at|%aN|%aE" -- "${gitTarget}"`, {
-      encoding: 'utf8',
-      stdio: ['pipe', 'pipe', 'pipe'],
-    }).trim();
-
-    if (raw) {
-      const [timestamp, authorName, authorEmail] = raw.split('|');
-      const ts = parseInt(timestamp, 10);
-
-      manifest[file] = {
-        date: ts ? formatDate(ts) : null,
-        dateISO: ts ? toISODate(ts) : null,
-        authorName: authorName || null,
-        githubUsername: resolveGitHubUsername(authorEmail, authorName),
-        // authorEmail is intentionally excluded — this manifest is bundled
-        // into the public Storybook build and must not expose email addresses.
-      };
-    }
+    runGit(['merge-base', '--is-ancestor', a, b], cwd);
+    return true;
   } catch {
-    // File has no git history yet. Omit from manifest.
+    return false;
   }
 }
 
-writeFileSync('stories/docs-meta.json', JSON.stringify(manifest, null, 2));
-console.log(`  ✓ docs-meta.json — ${Object.keys(manifest).length} MDX files indexed`);
+/** Parses "a|b|c" lines from a git --format into arrays of fields. */
+function parseLines(out) {
+  return out ? out.split('\n').map((line) => line.split('|')) : [];
+}
+
+/**
+ * Last-edit metadata for one file: the date of its last commit, and its
+ * page editor (see the header). Returns null if the file has no history.
+ *
+ * `cwd` is the repository to read; it defaults to the current directory.
+ */
+export function lastEdit(file, cwd) {
+  // %H commit, %at author Unix timestamp, %aN / %aE author name / email
+  // (both honor .mailmap). --follow tracks the file across renames.
+  const commits = parseLines(runGit(['log', '--follow', '--format=%H|%at|%aN|%aE', '--', file], cwd));
+  if (commits.length === 0) return null;
+
+  const [sha, timestamp, name, email] = commits[0];
+  let editor = { name, email };
+
+  if (isAutomatedAuthor(name, email)) {
+    // The merge commit on main's first-parent line that brought this commit
+    // in: the oldest first-parent merge that has it as an ancestor. GitHub
+    // makes the person who merged the PR that merge commit's author.
+    const merges = parseLines(
+      runGit(['log', '--first-parent', '--merges', '--ancestry-path', '--format=%H|%aN|%aE', `${sha}..HEAD`], cwd),
+    );
+    const [mergeSha, mergeName, mergeEmail] = merges.at(-1) ?? [];
+    // A commit made straight on the first-parent line is already in every
+    // later merge's first parent; no merge brought it in.
+    const merged = mergeSha && !isAncestor(sha, `${mergeSha}^1`, cwd);
+    const human = commits.find(([, , n, e]) => !isAutomatedAuthor(n, e));
+
+    if (merged && !isAutomatedAuthor(mergeName, mergeEmail)) editor = { name: mergeName, email: mergeEmail };
+    else if (human) editor = { name: human[2], email: human[3] };
+    else editor = null;
+  }
+
+  return { timestamp: parseInt(timestamp, 10), editor };
+}
+
+// ─── Main ─────────────────────────────────────────────────────────────────────
+
+function main() {
+  const files = findMdxFiles('stories');
+  const manifest = {};
+
+  for (const file of files) {
+    try {
+      // Wrapper pages stamp from the .md they render, not the wrapper itself.
+      const edit = lastEdit(resolveRenderedSource(file) ?? file);
+
+      if (edit) {
+        const ts = edit.timestamp;
+
+        manifest[file] = {
+          date: ts ? formatDate(ts) : null,
+          dateISO: ts ? toISODate(ts) : null,
+          authorName: edit.editor?.name || null,
+          githubUsername: edit.editor ? resolveGitHubUsername(edit.editor.email, edit.editor.name) : null,
+          // authorEmail is intentionally excluded — this manifest is bundled
+          // into the public Storybook build and must not expose email addresses.
+        };
+      }
+    } catch {
+      // File has no git history yet. Omit from manifest.
+    }
+  }
+
+  writeFileSync('stories/docs-meta.json', JSON.stringify(manifest, null, 2));
+  console.log(`  ✓ docs-meta.json — ${Object.keys(manifest).length} MDX files indexed`);
+}
+
+// Run when called as a script (npm run docs:meta), not when a test imports it.
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
