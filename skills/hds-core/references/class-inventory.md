@@ -3,7 +3,7 @@
 
 # HDS Core class inventory
 
-Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.10.0.
+Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.11.0.
 
 This table is the union of two sources, because neither is complete on its own:
 
