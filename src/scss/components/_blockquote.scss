@@ -84,6 +84,12 @@
 
     // Mobile: in flow, above text
     margin-block-end: units(1);
+
+    // Forced colors repaints the palette color as the page color,
+    // erasing the masked icon. A system color is kept.
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
   }
 
   // Desktop: icon hangs left of text column

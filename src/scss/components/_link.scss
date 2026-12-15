@@ -84,8 +84,14 @@
   // Forced colors overrides palette colors with the page background,
   // which hides the masked arrow. System color keywords are exempt
   // from that override, so use one to keep the arrow visible.
+  //
+  // forced-color-adjust: none as well, unlike block mask icons: this
+  // ::after is a text run (the \a0), and Chromium paints a page-color
+  // backplate behind text in forced colors, which covers the arrow.
+  // Safe because the only color here is already a system color.
   @media (forced-colors: active) {
     background-color: CanvasText;
+    forced-color-adjust: none;
   }
 }
 
