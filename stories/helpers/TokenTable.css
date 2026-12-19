@@ -1,0 +1,150 @@
+/*
+ * Docs-only styles for <TokenTable> (stories/helpers/TokenTable.jsx).
+ * Loaded by Storybook, never shipped in dist/. `sb-unstyled` on the
+ * wrapper keeps Storybook's docs typography off, so the table renders
+ * with HDS's own .usa-table styles.
+ */
+
+.hds-token-block {
+  margin: var(--hds-spacing-3) 0 var(--hds-spacing-4);
+}
+
+.hds-token-block code {
+  font-family: var(--hds-font-family-code);
+  font-size: var(--hds-font-size-2xs);
+}
+
+.hds-token-name {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--hds-spacing-1);
+  overflow-wrap: anywhere;
+}
+
+.hds-token-name code {
+  font-weight: var(--hds-font-weight-semibold);
+}
+
+.hds-token-copy {
+  flex: none;
+}
+
+.hds-token-desc {
+  color: var(--hds-color-carbon-70);
+  font-size: var(--hds-font-size-2xs);
+  line-height: var(--hds-line-height-4);
+  margin: var(--hds-spacing-0-5) 0 0;
+  max-width: none;
+}
+
+.hds-token-value {
+  overflow-wrap: anywhere;
+}
+
+/* ─── Table ─────────────────────────────────────────── */
+
+.hds-token-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.hds-token-table th:nth-child(1) {
+  width: 40%;
+}
+
+.hds-token-table th:nth-child(2) {
+  width: 30%;
+}
+
+.hds-token-table td {
+  vertical-align: top;
+}
+
+.hds-token-table__preview {
+  overflow: hidden;
+}
+
+/* ─── Cards ─────────────────────────────────────────── */
+
+.hds-token-cards {
+  display: grid;
+  gap: var(--hds-spacing-2);
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hds-token-card {
+  border: var(--hds-border-width-thin) solid var(--hds-color-carbon-20);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  max-width: none;
+}
+
+.hds-token-card__body {
+  padding: var(--hds-spacing-1-5);
+}
+
+.hds-token-card .hds-token-value {
+  display: block;
+  margin-top: var(--hds-spacing-0-5);
+}
+
+/* ─── Previews (one modifier per `preview` kind in sd.config.js) ── */
+
+.hds-token-preview {
+  color: var(--hds-color-carbon-black);
+}
+
+.hds-token-preview--color {
+  border-bottom: var(--hds-border-width-thin) solid var(--hds-color-carbon-20);
+  height: var(--hds-spacing-8);
+}
+
+.hds-token-preview--length {
+  background-color: var(--hds-color-nasa-blue);
+  height: var(--hds-spacing-2);
+  max-width: 100%;
+}
+
+.hds-token-preview--border-width {
+  border-top-color: var(--hds-color-carbon-black);
+  border-top-style: solid;
+  margin-top: var(--hds-spacing-1);
+}
+
+.hds-token-preview--border-radius {
+  border: var(--hds-border-width-thick) solid var(--hds-color-carbon-black);
+  height: var(--hds-spacing-6);
+  width: var(--hds-spacing-6);
+}
+
+.hds-token-preview--focus-width,
+.hds-token-preview--focus-style,
+.hds-token-preview--focus-offset {
+  background-color: var(--hds-color-carbon-10);
+  height: var(--hds-spacing-4);
+  margin: var(--hds-spacing-0-5);
+  outline: var(--hds-focus-width) var(--hds-focus-style) var(--hds-color-carbon-black);
+  outline-offset: var(--hds-focus-offset);
+  width: var(--hds-spacing-9);
+}
+
+.hds-token-preview--font-family,
+.hds-token-preview--font-weight,
+.hds-token-preview--letter-spacing {
+  font-size: var(--hds-font-size-sm);
+}
+
+.hds-token-preview--font-size {
+  line-height: var(--hds-line-height-1);
+  white-space: nowrap;
+}
+
+.hds-token-preview--line-height {
+  background-color: var(--hds-color-carbon-10);
+  font-size: var(--hds-font-size-2xs);
+  max-width: 14rem;
+}

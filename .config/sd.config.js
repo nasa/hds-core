@@ -29,50 +29,51 @@ StyleDictionary.registerTransform({
 });
 
 // -------------------------------------------------------
-// Design-token annotations for the storybook-design-token addon.
-// Each domain group is preceded by a loud comment the addon parses
-// (@tokens <label> / @presenter <Presenter>) to render searchable,
-// typed token previews in Storybook. Presenter names must match the
-// addon's enum. These comments live in the Sass source only — they are
-// stripped from the minified CSS, so the public contract is unchanged.
+// Token categories. `label` heads each group in the generated custom
+// properties and is the `category` a <TokenTable> in the Storybook docs
+// selects. `preview` tells TokenTable how to draw the token
+// (stories/helpers/TokenTable.jsx). Group comments live in the Sass
+// source only; they are stripped from the minified CSS, so the public
+// contract is unchanged.
 // -------------------------------------------------------
 const tokenCategory = (token) => {
   const [domain, sub] = token.path;
   switch (domain) {
     case 'color':
-      return { label: 'Colors', presenter: 'Color' };
+      return { label: 'Colors', preview: 'color' };
     case 'border':
       return sub === 'radius'
-        ? { label: 'Border Radius', presenter: 'BorderRadius' }
-        : { label: 'Border Widths', presenter: 'Border' };
+        ? { label: 'Border Radius', preview: 'border-radius' }
+        : { label: 'Border Widths', preview: 'border-width' };
     case 'focus':
-      return { label: 'Focus', presenter: 'Border' };
+      return { label: 'Focus', preview: `focus-${sub}` };
     case 'layout':
-      return { label: 'Layout', presenter: 'Spacing' };
+      return { label: 'Layout', preview: 'length' };
     case 'spacing':
-      return { label: 'Spacing', presenter: 'Spacing' };
+      return { label: 'Spacing', preview: 'length' };
     case 'line-height':
-      return { label: 'Line Heights', presenter: 'LineHeight' };
+      return { label: 'Line Heights', preview: 'line-height' };
     case 'letter-spacing':
-      return { label: 'Letter Spacing', presenter: 'LetterSpacing' };
+      return { label: 'Letter Spacing', preview: 'letter-spacing' };
     case 'font-weight':
-      return { label: 'Font Weights', presenter: 'FontWeight' };
+      return { label: 'Font Weights', preview: 'font-weight' };
     case 'font-size':
-      return { label: 'Font Sizes', presenter: 'FontSize' };
+      return { label: 'Font Sizes', preview: 'font-size' };
     case 'font-family':
-      return { label: 'Font Families', presenter: 'FontFamily' };
+      return { label: 'Font Families', preview: 'font-family' };
     default:
-      return { label: domain, presenter: null };
+      return { label: domain, preview: null };
   }
 };
+
+const tokenDescription = (token) => (token.$description ?? token.description ?? '').replace(/\s+/g, ' ').trim();
 
 // -------------------------------------------------------
 // CSS format: :root { … } with no @layer wrapper. hds.scss loads
 // the base tree inside `@layer hds-base` already; a wrapper here
 // would nest an hds-base sublayer whose declarations lose to any
 // direct hds-base rule, silently reversing source-order semantics.
-// Emits a design-token annotation block before each domain group
-// (see tokenCategory).
+// Emits a comment naming each domain group (see tokenCategory).
 // -------------------------------------------------------
 StyleDictionary.registerFormat({
   name: 'hds/css/custom-properties',
@@ -81,25 +82,42 @@ StyleDictionary.registerFormat({
     const lines = [];
     let currentLabel = null;
     for (const token of dictionary.allTokens) {
-      const { label, presenter } = tokenCategory(token);
+      const { label } = tokenCategory(token);
       if (label !== currentLabel) {
         if (lines.length) lines.push('');
-        lines.push('  /**');
-        lines.push(`   * @tokens ${label}`);
-        if (presenter) lines.push(`   * @presenter ${presenter}`);
-        lines.push('   */');
+        lines.push(`  /* ${label} */`);
         currentLabel = label;
       }
       const value = token.$value ?? token.value;
-      // Append the token's description as an inline comment. The addon reads
-      // a same-line trailing comment as the token's description; sourcing it
-      // from tokens.json keeps usage guidance in one place. Stripped from the
-      // minified CSS, so the public contract is unaffected.
-      const rawDesc = token.$description ?? token.description ?? '';
-      const desc = rawDesc.replace(/\s+/g, ' ').replace(/\*\//g, '* /').trim();
+      // Append the token's description as an inline comment, so the usage
+      // guidance in tokens.json travels with the Sass source. Stripped from
+      // the minified CSS, so the public contract is unaffected.
+      const desc = tokenDescription(token).replace(/\*\//g, '* /');
       lines.push(`  --${token.name}: ${value};` + (desc ? ` /* ${desc} */` : ''));
     }
     return `${header}:root {\n${lines.join('\n')}\n}\n`;
+  },
+});
+
+// -------------------------------------------------------
+// Docs data: one entry per custom property, in output order, for the
+// <TokenTable> doc block and the llms/skill export. Committed like the
+// Sass outputs, so check:tokens catches drift.
+// -------------------------------------------------------
+StyleDictionary.registerFormat({
+  name: 'hds/json/token-docs',
+  format: ({ dictionary }) => {
+    const tokens = dictionary.allTokens.map((token) => {
+      const { label, preview } = tokenCategory(token);
+      return {
+        name: `--${token.name}`,
+        value: String(token.$value ?? token.value),
+        category: label,
+        preview,
+        description: tokenDescription(token),
+      };
+    });
+    return `${JSON.stringify(tokens, null, 2)}\n`;
   },
 });
 
@@ -125,6 +143,13 @@ StyleDictionary.registerTransformGroup({
   name: 'hds/css',
   transforms: hdsTransforms,
 });
+
+// Tokens emitted as custom properties: everything except dataviz,
+// breakpoints (Sass-only) and typography composites.
+const isCustomProperty = (token) => {
+  const domain = token.path[0];
+  return domain !== 'dataviz' && domain !== 'breakpoint' && token.$type !== 'typography';
+};
 
 export default {
   source: ['tokens.json'],
@@ -152,11 +177,19 @@ export default {
         {
           destination: '_custom-properties.scss',
           format: 'hds/css/custom-properties',
-          filter: (token) => {
-            const domain = token.path[0];
-            // Exclude dataviz, breakpoint (Sass-only), and typography composites
-            return domain !== 'dataviz' && domain !== 'breakpoint' && token.$type !== 'typography';
-          },
+          filter: isCustomProperty,
+        },
+      ],
+    },
+    docs: {
+      transformGroup: 'hds/css',
+      prefix: 'hds',
+      buildPath: 'stories/helpers/',
+      files: [
+        {
+          destination: 'design-tokens.json',
+          format: 'hds/json/token-docs',
+          filter: isCustomProperty,
         },
       ],
     },

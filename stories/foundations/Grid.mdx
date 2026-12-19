@@ -1,5 +1,5 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { DesignTokenDocBlock } from 'storybook-design-token/doc-blocks';
+import { TokenTable } from '../helpers/TokenTable';
 import * as GridStories from './Grid.stories';
 import { Note } from '../helpers/Note';
 
@@ -37,7 +37,7 @@ All breakpoints use 12 columns. Gutters increase at wider breakpoints to create 
 
 Site margins, column gutters, and the content max-width are exposed as `--hds-layout-*` custom properties (generated from `tokens.json`). Breakpoints themselves are Sass-only (they drive media queries, which custom properties cannot), so they are not in this table.
 
-<DesignTokenDocBlock categoryName="Layout" viewType="table" />
+<TokenTable category="Layout" />
 
 ## Common layouts
 

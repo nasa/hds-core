@@ -1,5 +1,5 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { DesignTokenDocBlock } from 'storybook-design-token/doc-blocks';
+import { TokenTable } from '../helpers/TokenTable';
 import * as GridStories from './Grid.stories';
 
 <Meta title="Foundations/Spacing" />
@@ -12,9 +12,9 @@ For grid layout and breakpoints, see [Grid](?path=/docs/foundations-grid--docs).
 
 ## Spacing scale
 
-The scale below is generated from `tokens.json`, so it always matches what ships. Whole-number steps are the primary layout scale. Fractional steps (`0-5`, `1-5`, `2-5`) are intermediate values for component-internal spacing only, never for layout. Click on the info icon on any token for its usage guidance.
+The scale below is generated from `tokens.json`, so it always matches what ships. Whole-number steps are the primary layout scale. Fractional steps (`0-5`, `1-5`, `2-5`) are intermediate values for component-internal spacing only, never for layout. Each token is listed with its usage guidance.
 
-<DesignTokenDocBlock categoryName="Spacing" viewType="table" />
+<TokenTable category="Spacing" />
 
 ## Spacing in practice
 
