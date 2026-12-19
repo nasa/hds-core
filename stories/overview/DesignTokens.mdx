@@ -1,54 +1,54 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { DesignTokenDocBlock } from 'storybook-design-token/doc-blocks';
+import { TokenTable } from '../helpers/TokenTable';
 
 <Meta title="Overview/Design Tokens" />
 
 # Design Tokens
 
-The complete HDS Core token reference. Every table on this page is generated from `tokens.json`, so it always matches what ships. Use the search box in any table to filter by token name, and click the info icon on a row for its usage guidance.
+The complete HDS Core token reference. Every table on this page is generated from `tokens.json`, so it always matches what ships. Each token is listed with its value and usage guidance.
 
 These are the primitive values. For how they combine into type styles, see [Typography](?path=/docs/foundations-typography--docs); for usage in context, see [Color](?path=/docs/foundations-color--docs) and [Spacing](?path=/docs/foundations-spacing--docs).
 
 ## Colors
 
-<DesignTokenDocBlock categoryName="Colors" viewType="card" />
+<TokenTable category="Colors" view="cards" />
 
 ## Spacing
 
-<DesignTokenDocBlock categoryName="Spacing" viewType="table" />
+<TokenTable category="Spacing" />
 
 ## Layout
 
-<DesignTokenDocBlock categoryName="Layout" viewType="table" />
+<TokenTable category="Layout" />
 
 ## Border widths
 
-<DesignTokenDocBlock categoryName="Border Widths" viewType="table" />
+<TokenTable category="Border Widths" />
 
 ## Border radius
 
-<DesignTokenDocBlock categoryName="Border Radius" viewType="table" />
+<TokenTable category="Border Radius" />
 
 ## Focus
 
-<DesignTokenDocBlock categoryName="Focus" viewType="table" />
+<TokenTable category="Focus" />
 
 ## Font families
 
-<DesignTokenDocBlock categoryName="Font Families" viewType="table" />
+<TokenTable category="Font Families" />
 
 ## Font sizes
 
-<DesignTokenDocBlock categoryName="Font Sizes" viewType="table" />
+<TokenTable category="Font Sizes" />
 
 ## Font weights
 
-<DesignTokenDocBlock categoryName="Font Weights" viewType="table" />
+<TokenTable category="Font Weights" />
 
 ## Line heights
 
-<DesignTokenDocBlock categoryName="Line Heights" viewType="table" />
+<TokenTable category="Line Heights" />
 
 ## Letter spacing
 
-<DesignTokenDocBlock categoryName="Letter Spacing" viewType="table" />
+<TokenTable category="Letter Spacing" />

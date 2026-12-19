@@ -184,6 +184,32 @@ function rewriteDocLinks(text, knownSlugs, unresolved) {
 }
 
 const CANVAS_RE = /<Canvas\s+of=\{([A-Za-z0-9_$]+)\.([A-Za-z0-9_$]+)\}([^>]*?)\/>/g;
+
+// <TokenTable category="…" [view="cards"] [names={['--hds-…', …]}] /> renders
+// from the same generated data, so the export carries the token values and
+// usage guidance instead of an opaque tag.
+const TOKEN_TABLE_RE = /<TokenTable\b([^>]*?)\/>/g;
+const designTokens = JSON.parse(fs.readFileSync(path.join(repoRoot, 'stories/helpers/design-tokens.json'), 'utf8'));
+const cell = (s) => String(s).replace(/\|/g, '\\|');
+
+function tokenTableToMarkdown(attrs, problems) {
+  const category = attrs.match(/category="([^"]+)"/)?.[1];
+  const names = attrs
+    .match(/names=\{\[([^\]]*)\]\}/)?.[1]
+    .match(/'[^']+'|"[^"]+"/g)
+    ?.map((n) => n.slice(1, -1));
+  const inCategory = designTokens.filter((t) => t.category === category);
+  const rows = names ? names.map((n) => inCategory.find((t) => t.name === n)) : inCategory;
+  if (!inCategory.length || rows.some((t) => !t)) {
+    problems.push(`unresolved TokenTable: ${attrs.trim()}`);
+    return '';
+  }
+  return [
+    '| Token | Value | Usage |',
+    '| --- | --- | --- |',
+    ...rows.map((t) => `| \`${t.name}\` | \`${cell(t.value)}\` | ${cell(t.description)} |`),
+  ].join('\n');
+}
 const isSourceHidden = (attrs) => /sourceState="none"/.test(attrs);
 
 function mdxToMarkdown(source, { mdxPath, storyIdFor, markup, knownSlugs, unresolved, strippedLines, problems }) {
@@ -222,6 +248,8 @@ function mdxToMarkdown(source, { mdxPath, storyIdFor, markup, knownSlugs, unreso
     }
     return `\`\`\`html\n${markup.get(id)}\n\`\`\``;
   });
+
+  text = text.replace(TOKEN_TABLE_RE, (_, attrs) => tokenTableToMarkdown(attrs, problems));
 
   // <Note type="uswds">…</Note> → labelled blockquote. Untyped notes get no label.
   text = text.replace(/<Note(?:\s+type="([a-z]+)")?\s*>([\s\S]*?)<\/Note>/g, (_, type, body) => {

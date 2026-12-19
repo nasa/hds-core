@@ -5,7 +5,7 @@ How a primitive value travels from `tokens.json` to shipped CSS, docs, and the a
 ## Before you start
 
 - **`tokens.json` is the only source of truth** for primitive values (colors, spacing, borders, focus, layout, typography primitives). It follows the [W3C DTCG format](https://www.designtokens.org/tr/2025.10/).
-- **Never hand-edit** `src/scss/_hds-tokens.scss` or `src/scss/base/_custom-properties.scss`. Both are regenerated every build from `tokens.json` and carry a "Do not edit directly" header.
+- **Never hand-edit** `src/scss/_hds-tokens.scss`, `src/scss/base/_custom-properties.scss` or `stories/helpers/design-tokens.json`. All three are regenerated every build from `tokens.json`; the Sass files carry a "Do not edit directly" header.
 - **Propose first if the change is visible.** Anything that shifts NASA's visual identity goes through a Discussion, not a PR. See [Design proposals](../CONTRIBUTING.md#design-proposals). Tokens rarely need creative-director sign-off, but a visible value change still needs agreement first. A purely internal refactor does not. This guide assumes the value is agreed on.
 
 ## 1. Add the token to the right place
@@ -37,8 +37,8 @@ Adding a token to an existing group is covered above. A brand-new top-level grou
 
 1. **Register the group** under `$extensions.gov.nasa.hds.domains.base` in `tokens.json`. Add the group name to that array alongside `color`, `spacing`, and the rest. Nothing fails loudly if you skip this, so it is easy to miss.
 2. **Add a value transform if the type is not already handled.** The shared transforms cover color and the existing dimension and letter-spacing cases. A new type whose raw `$value` does not serialize to valid CSS (for example a motion value needing a `cubicBezier` or an array flattened to a CSS string) needs its own `value/` transform in `sd.config.js`, added to `hdsTransforms`.
-3. **Add a `tokenCategory()` case** in `sd.config.js`. Without one, the group falls through to the `default` branch and lands under a label with no presenter, so its Storybook preview is untyped.
-4. **Add the Storybook block** in `stories/overview/DesignTokens.mdx`: a `## Heading` plus `<DesignTokenDocBlock categoryName="…" />`, where `categoryName` matches the label you set in `tokenCategory()`.
+3. **Add a `tokenCategory()` case** in `sd.config.js`. Without one, the group falls through to the `default` branch and lands under its raw group name with no `preview`, so `<TokenTable>` shows no preview for it. A new kind of preview also needs a case in `Preview` in `stories/helpers/TokenTable.jsx` and a `.hds-token-preview--<kind>` rule in `TokenTable.css`.
+4. **Add the Storybook block** in `stories/overview/DesignTokens.mdx`: a `## Heading` plus `<TokenTable category="…" />`, where `category` matches the label you set in `tokenCategory()`.
 
 ## 2. Regenerate the Sass
 
@@ -46,7 +46,7 @@ Adding a token to an existing group is covered above. A brand-new top-level grou
 npm run build:tokens        # Style Dictionary, sd.config.js
 ```
 
-This rewrites `_hds-tokens.scss` and `base/_custom-properties.scss`. Commit the generated output alongside your `tokens.json` change. Name transforms happen here automatically (`sd.config.js`): prefix `hds`, kebab-case, a trailing `default` segment is dropped (`border.radius.default` becomes `$hds-border-radius`), `0em` letter-spacing normalizes to `0`, and dimensions stay px, not rem.
+This rewrites `_hds-tokens.scss`, `base/_custom-properties.scss`, and `stories/helpers/design-tokens.json` (the data behind the Storybook token tables). Commit the generated output alongside your `tokens.json` change. Name transforms happen here automatically (`sd.config.js`): prefix `hds`, kebab-case, a trailing `default` segment is dropped (`border.radius.default` becomes `$hds-border-radius`), `0em` letter-spacing normalizes to `0`, and dimensions stay px, not rem.
 
 ## 3. Wire it into use
 
@@ -58,7 +58,7 @@ The generated `$hds-*` scalars should be consumed downstream:
 
 ## 4. Update docs (mostly automatic)
 
-`stories/overview/DesignTokens.mdx` renders each category with a `<DesignTokenDocBlock categoryName="…" />` block that reads the annotations `sd.config.js` emits. Adding a token to an **existing** group is automatic: your new row and its description appear with no manual edit. A **new** group does not appear on its own. Add a `## Heading` and a `<DesignTokenDocBlock categoryName="…" />` by hand, where `categoryName` exactly matches the label from `tokenCategory()` in `sd.config.js` (see [Adding a new token group](#adding-a-new-token-group)).
+`stories/overview/DesignTokens.mdx` renders each category with a `<TokenTable category="…" />` block (`stories/helpers/TokenTable.jsx`) that reads the `design-tokens.json` that `sd.config.js` emits. Adding a token to an **existing** group is automatic: your new row and its description appear with no manual edit, on the docs site and in the llms and Agent Skill export. A **new** group does not appear on its own. Add a `## Heading` and a `<TokenTable category="…" />` by hand, where `category` exactly matches the label from `tokenCategory()` in `sd.config.js` (see [Adding a new token group](#adding-a-new-token-group)). Pass `view="cards"` for swatches, and `names={['--hds-…']}` to show only the tokens listed, in that order. Keep the props literal: the llms export reads them from the MDX source.
 
 If your change alters usage guidance, update the prose Foundations pages people actually read: `Color`, `Spacing`, `Typography`. Dataviz tokens do not yet have an auto-generated page and must be documented by hand on `Data Visualization` or `Data Visualization Palettes`.
 

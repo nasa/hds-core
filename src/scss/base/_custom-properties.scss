@@ -3,10 +3,7 @@
  */
 
 :root {
-  /**
-   * @tokens Colors
-   * @presenter Color
-   */
+  /* Colors */
   --hds-color-nasa-red: #f64137; /* Primary NASA brand red. Red means 'go somewhere.' For primary actions navigating to a new page (.usa-button, .hds-btn-primary-arrow) and error/emergency alerts. Never for on-page actions, decorative use, or dataviz. */
   --hds-color-nasa-red-tint: #ff5c52; /* Lighter tint of NASA red. Used for hover states and error highlights. */
   --hds-color-nasa-red-shade: #b60109; /* Darker shade of NASA red. Used for button hover and error dark. */
@@ -28,32 +25,20 @@
   --hds-color-carbon-05: #f6f6f6; /* Lightest carbon neutral. Alternate background for light mode. */
   --hds-color-spacesuit-white: #ffffff; /* Pure white for maximum contrast text and default light backgrounds. */
 
-  /**
-   * @tokens Border Widths
-   * @presenter Border
-   */
+  /* Border Widths */
   --hds-border-width-thin: 1px; /* Role token for single-pixel borders: card, inputs, table. */
   --hds-border-width-thick: 2px; /* Role token for emphasis borders: button outlines, tag/chip outlines. */
 
-  /**
-   * @tokens Border Radius
-   * @presenter BorderRadius
-   */
+  /* Border Radius */
   --hds-border-radius: 0px; /* Default sharp (square) corners for most HDS components: text button, card, modal, header/footer, etc. */
   --hds-border-radius-control: 2px; /* Subtle border radius used only for small interactive controls: checkbox, radio/input tile, select, text field and textarea, tag/chip, etc. */
 
-  /**
-   * @tokens Focus
-   * @presenter Border
-   */
+  /* Focus */
   --hds-focus-width: 1px; /* Dashed stroke width. Standardized across all dashed focus rings. */
   --hds-focus-style: dashed; /* All dashed focus rings use a 2,3 dasharray. */
   --hds-focus-offset: 1px; /* Visual gap between element and ring. May be achieved differently per mechanic (negative inset, outline-offset, etc.) but the visual result is consistent. */
 
-  /**
-   * @tokens Layout
-   * @presenter Spacing
-   */
+  /* Layout */
   --hds-layout-max-width: 1200px; /* Maximum content width. Aligns with desktop-lg breakpoint. */
   --hds-layout-margin-mobile: 16px; /* Site margins below desktop. */
   --hds-layout-margin-desktop: 32px; /* Site margins at desktop+. */
@@ -62,10 +47,7 @@
   --hds-layout-gutter-lg: 24px; /* Used on widescreen breakpoint. */
   --hds-layout-gutter-xl: 32px; /* Grid gutter at TV breakpoint. Not yet implemented in SCSS. */
 
-  /**
-   * @tokens Spacing
-   * @presenter Spacing
-   */
+  /* Spacing */
   --hds-spacing-0: 0px; /* Zero spacing. Use to explicitly collapse gaps. */
   --hds-spacing-1: 8px; /* Tightest content relationship. Use for closely related elements within a single component. */
   --hds-spacing-2: 16px; /* Element stacking. Default for horizontal and vertical spacing between sibling elements. */
@@ -80,10 +62,7 @@
   --hds-spacing-1-5: 12px; /* Intermediate. Table cell padding, button block padding, nav indentation, list marker gaps. Most common component-internal value. */
   --hds-spacing-2-5: 20px; /* Intermediate. List item separation, button inline padding, form label margins, blockquote attribution spacing. */
 
-  /**
-   * @tokens Line Heights
-   * @presenter LineHeight
-   */
+  /* Line Heights */
   --hds-line-height-1: 1; /* 100% used for h1, h2 display, numbers */
   --hds-line-height-2: 1.15; /* 115% used for h3 tight */
   --hds-line-height-3: 1.35; /* 135% used for h4, h6, caption, figcaption */
@@ -91,10 +70,7 @@
   --hds-line-height-5: 1.62; /* 162% used for body paragraph */
   --hds-line-height-6: 1.75; /* 175% used for overline, metadata, label */
 
-  /**
-   * @tokens Letter Spacing
-   * @presenter LetterSpacing
-   */
+  /* Letter Spacing */
   --hds-letter-spacing-1: 0.025em; /* Caption, metadata, nav links */
   --hds-letter-spacing-2: 0.1em; /* Code and pre blocks in prose */
   --hds-letter-spacing-3: 0.15em; /* Reserve to maintain parity with USWDS scale; not currently used in HDS */
@@ -105,20 +81,14 @@
   --hds-letter-spacing-neg-1: -0.01em; /* H6, intro */
   --hds-letter-spacing-auto: 0; /* Normal letter spacing */
 
-  /**
-   * @tokens Font Weights
-   * @presenter FontWeight
-   */
+  /* Font Weights */
   --hds-font-weight-light: 300; /* Light weight used for number display styles */
   --hds-font-weight-normal: 400; /* Normal/regular weight used for body text */
   --hds-font-weight-medium: 500; /* Medium weight used for overline */
   --hds-font-weight-semibold: 600; /* Semibold weight used for h4, h5, h6 */
   --hds-font-weight-bold: 700; /* Bold weight used for h1, h2, h3, display, metadata */
 
-  /**
-   * @tokens Font Sizes
-   * @presenter FontSize
-   */
+  /* Font Sizes */
   --hds-font-size-4xl: 7.5rem; /* H1-2XL and Number-lg. Fluid target (clamp max); 120px at the 16px root. */
   --hds-font-size-3xl: 5rem; /* H1-xl. Fluid target (clamp max); 80px at the 16px root. */
   --hds-font-size-2xl: 3rem; /* H1 and Number-md. Fluid target (clamp max); 48px at the 16px root. */
@@ -130,10 +100,7 @@
   --hds-font-size-2xs: 0.875rem; /* H6 and Label (form). Static; 14px at the 16px root. */
   --hds-font-size-3xs: 0.75rem; /* Label (div), Figcaption, Overline, Caption, and Metadata. Static; 12px at the 16px root. */
 
-  /**
-   * @tokens Font Families
-   * @presenter FontFamily
-   */
+  /* Font Families */
   --hds-font-family-heading: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Heading font family for h1-h6 and display text */
   --hds-font-family-body: 'Public Sans Web', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Body text and default paragraph font */
   --hds-font-family-code: 'DM Mono', 'Consolas', 'Courier', monospace; /* Monospace font for code blocks and inline code */

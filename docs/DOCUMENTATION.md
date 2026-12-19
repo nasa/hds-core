@@ -52,6 +52,7 @@ Component and foundation pages follow a predictable naming convention: `{Name}.m
 | File | Purpose |
 | --- | --- |
 | `helpers/Note.jsx` | Callout component (`uswds`, `figma`, `code` types) used in MDX guidance pages |
+| `helpers/TokenTable.jsx` | Design-token tables and swatches for MDX pages, from the generated `helpers/design-tokens.json` (see DESIGN_TOKENS.md) |
 | `helpers/icons.js` | Single source of truth for icon ID arrays (HDS + USWDS). Used by Icons stories and any story embedding icons. |
 | `helpers/paletteTests.js` | Shared helpers for palette a11y stories (`paletteRender`, `paletteA11yParams`, `pseudoParams`) |
 | `guides/existing-uswds-site/guidance.mdx` | Adopter migration guide for existing USWDS sites |
