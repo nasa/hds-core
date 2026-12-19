@@ -441,7 +441,9 @@ jobs:
   # Dependabot PRs use the Dependabot secret of the same name.
   #
   # TurboSnap is off (it can't trace the CSS Storybook loads from dist/), so
-  # every build is full, ~177 snapshots.
+  # every build is full, ~177 snapshots. Chromatic CLI 19+ turns TurboSnap on
+  # by default, so `"onlyChanged": false` in .config/chromatic.config.json
+  # must stay.
   #
   # Re-run dedupe: if this fingerprint already had a clean build (0 changes,
   # 0 errors) on this PR, mark the commit passing with `skip` instead of
@@ -474,7 +476,7 @@ jobs:
 
       - name: Mark commit passing (already clean at this fingerprint)
         if: steps.clean.outputs.cache-hit == 'true'
-        uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
+        uses: chromaui/action@0d3e4f43ea1ef503ce91c195428961bf55e57300 # v19.0.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           configFile: .config/chromatic.config.json
@@ -493,7 +495,7 @@ jobs:
       - name: Run Chromatic
         id: chromatic
         if: steps.clean.outputs.cache-hit != 'true'
-        uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
+        uses: chromaui/action@0d3e4f43ea1ef503ce91c195428961bf55e57300 # v19.0.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           # The CLI only auto-detects the config at the repo root.

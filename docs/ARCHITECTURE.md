@@ -370,7 +370,7 @@ Uses Chromatic via @chromatic-com/storybook. Snapshots are disabled globally (di
 
 3. **SpriteRegression story:** renders all icons from `hds-sprite.svg` in a flat grid. Catches any glyph changes after sprite tooling updates.
 
-Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. TurboSnap is OFF, because it can't trace the compiled CSS Storybook loads from `dist/`. Every build is full: 177 snapshots, about 28 builds a month on the 5k free tier. Recount when adding snapshot stories or modes.
+Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. TurboSnap is OFF, because it can't trace the compiled CSS Storybook loads from `dist/`. Chromatic CLI 19 made it the default, so `"onlyChanged": false` in `.config/chromatic.config.json` turns it off explicitly. Every build is full: 177 snapshots, about 28 builds a month on the 5k free tier. Recount when adding snapshot stories or modes.
 
 **When Chromatic runs.** Only when a PR changes something a snapshot can see: compiled CSS, built JS or assets, story sources, Storybook config, or the locked version of Storybook, a Storybook addon, or Vite. Edits to `.mdx` and `.md` docs pages never cost a build. Later pushes to the same PR (rebases, doc-only commits, re-runs) are free if nothing visual changed since the last clean build. After you accept changes in Chromatic, the next push pays for one more full build. Fork PRs run once a maintainer approves the workflow. The fingerprint is `scripts/visual-fingerprint.sh`, and the gating logic is in `.github/workflows/ci.yml`.
 
