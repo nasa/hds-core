@@ -67,7 +67,7 @@ Component and foundation pages follow a predictable naming convention: `{Name}.m
 | `.storybook/preview.js` | Palette toolbar, decorators, storySort, a11y test config, code panel, Chromatic global opt-out |
 | `.storybook/preview-head.html` | CSS links to `hds.min.css` and `hds-uswds.min.css`, `uswds-init.min.js` script, docs-only CSS (`.hds-note__icon`) |
 | `.storybook/utils/in-page-nav-init.js` | Re-initializes USWDS in-page navigation per story render. Required because `DOMContentLoaded` has already fired when stories mount — USWDS JS does not auto-initialize dynamically rendered components. |
-| `.config/chromatic.config.json` | Chromatic project link and upload settings (TurboSnap is off; see ARCHITECTURE.md) |
+| `.config/chromatic.config.json` | Chromatic project link and upload settings (`onlyChanged: false` keeps TurboSnap off; see ARCHITECTURE.md) |
 | `vitest.config.js` | Vitest |
 
 Do not add `tags: ['autodocs']` to component meta. The Guidance MDX replaces any auto-generated page.
@@ -605,7 +605,7 @@ Chromatic a11y tests are **OFF** for now. Vitest handles local a11y via axe-core
 
 ### TurboSnap
 
-Off. Storybook loads the compiled CSS from `dist/` through `preview-head.html`, outside the module graph TurboSnap traces, so TurboSnap could only rebuild everything (any Sass change) or copy stale baselines without testing anything (a dependency-only CSS change). Every build is full; CI controls cost by deciding _whether_ to build instead. See [ARCHITECTURE.md → Visual Regression Testing](ARCHITECTURE.md#visual-regression-testing) for the fingerprint gate and the snapshot budget.
+Off. Storybook loads the compiled CSS from `dist/` through `preview-head.html`, outside the module graph TurboSnap traces, so TurboSnap could only rebuild everything (any Sass change) or copy stale baselines without testing anything (a dependency-only CSS change). Chromatic CLI 19 turns TurboSnap on by default, so `.config/chromatic.config.json` sets `"onlyChanged": false` to keep it off; don't remove it. Every build is full; CI controls cost by deciding _whether_ to build instead. See [ARCHITECTURE.md → Visual Regression Testing](ARCHITECTURE.md#visual-regression-testing) for the fingerprint gate and the snapshot budget.
 
 ### Configuration files
 
