@@ -178,7 +178,7 @@ Palette CSS, dataviz tokens, breakpoints, and typography composites are delibera
 
 ### Motion and reduced motion
 
-Components never write a duration or an easing curve literally. They read `var(--hds-motion-duration-*, #{$hds-motion-duration-*})`, usually through the `motion-enter` / `motion-exit` mixins in `_hds-mixins.scss` — enter (blink + snap) on the `:hover` / `:active` rule, exit (fast + default) on the base rule.
+Components never write a duration or an easing curve literally. They read `var(--hds-motion-duration-*, #{$hds-motion-duration-*})`, usually through the `hds-motion-enter` / `hds-motion-exit` mixins in `_hds-mixins.scss` — enter (blink + snap) on the `:hover` / `:active` rule, exit (fast + default) on the base rule.
 
 That indirection exists so `base/_reduced-motion.scss` can hold the entire `prefers-reduced-motion` story in one block: it sets the four duration properties to `0ms`, which neutralizes every HDS transition at once. It loads immediately after the generated custom properties in `base/_index.scss`, so it wins on source order without `!important` — leaving `@layer site` free to override. No component file may contain its own `prefers-reduced-motion` query. See the Storybook Foundations → Motion page (`stories/foundations/Motion.mdx`) for the design rationale.
 
@@ -216,6 +216,8 @@ All defined in `_hds-mixins.scss` (public Sass surface).
 | `hds-focus-ring`        | `($color: 'default', $shape: 'rect', $pseudo: 'before', $circle-size-px: 24)` |
 | `hds-focus-ring-size`   | `($circle-size-px, $pseudo: 'before')`                                        |
 | `hds-focus-ring-inline` | `($color: 'default')`                                                         |
+| `hds-motion-enter`      | `($properties...)`                                                            |
+| `hds-motion-exit`       | `($properties...)`                                                            |
 
 `hds-focus-ring` parameters:
 
@@ -225,6 +227,8 @@ All defined in `_hds-mixins.scss` (public Sass surface).
 - **`$circle-size-px`** — host size in pixels. Only used when `$shape: 'circle'`. The mask SVG is generated at compile time to match exactly, eliminating `calc()`, percentage, and transform-based rounding bugs.
 
 `hds-focus-ring-size` overrides ring geometry on icon button size modifiers (`--xs`, `--lg`, etc.) without re-declaring the full mixin.
+
+`hds-motion-enter` and `hds-motion-exit` write a `transition` for the properties you pass, on fixed token timings: enter is Blink on the Snap curve, for the `:hover` / `:active` rule; exit is Fast on the Default curve, for the base rule the element settles back to. Both read the durations through the custom properties, so the reduced-motion switch covers them (see [Motion and reduced motion](#motion-and-reduced-motion)).
 
 ### Application Methods (Dashed Ring)
 

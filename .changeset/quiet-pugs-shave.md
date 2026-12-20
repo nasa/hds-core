@@ -4,7 +4,7 @@
 
 Add motion tokens and apply them across HDS components.
 
-HDS now has a motion scale: two easing curves and four durations, available as `$hds-motion-*` Sass variables and `--hds-motion-*` custom properties. Each duration pairs with one curve, and the pairing rules live in the token descriptions and on the new Foundations → Motion page.
+HDS now has a motion scale: two easing curves and four durations, available as `$hds-motion-*` Sass variables and `--hds-motion-*` custom properties. Sass users also get two mixins, `hds-motion-enter` and `hds-motion-exit`, which apply the hover-feedback pairing to the properties you name. Each duration pairs with one curve, and the pairing rules live in the token descriptions and on the new Foundations → Motion page.
 
 Components that respond to hover — buttons, icon buttons, the primary arrow button, pagination, breadcrumb, side and in-page navigation links, the accordion chevron, and sortable table headers — now transition instead of switching instantly. States arrive on the shortest duration and settle back on a slower one, so a control feels like it is answering you rather than blinking. Focus rings, error states, disabled toggles, and current-page indicators are deliberately excluded and remain instant.
 

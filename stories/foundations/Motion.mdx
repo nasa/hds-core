@@ -98,6 +98,20 @@ Motion you build yourself gets the same treatment for free, as long as you use t
 
 If you write `500ms` directly, your motion will keep running for people who asked it to stop.
 
+If you build with Sass, the interaction-feedback pairing is packaged as two mixins. Put the exit on the base rule and the enter on the hover rule, and pass the properties that change:
+
+```scss
+@use '@nasa-hds/core/scss' as *;
+
+.my-control {
+  @include hds-motion-exit(background-color, color);
+
+  &:hover {
+    @include hds-motion-enter(background-color, color);
+  }
+}
+```
+
 ### Turning it back on
 
 HDS Core reserves a cascade layer named `site` that always wins, so you can restore the durations if you have to:

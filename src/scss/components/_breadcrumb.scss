@@ -61,7 +61,7 @@
 // `none`, and font-weight is left alone deliberately — animating it would
 // reflow the crumb trail under the pointer.
 .usa-breadcrumb__link {
-  @include motion-exit(color);
+  @include hds-motion-exit(color);
 }
 
 // USWDS underlines the link's inner <span> (present in the RDFa /
@@ -72,7 +72,7 @@
 }
 
 .usa-breadcrumb__link:hover {
-  @include motion-enter(color);
+  @include hds-motion-enter(color);
 
   color: var(--hds-palette-heading, #{$hds-color-carbon-black});
   font-weight: font-weight('semibold');

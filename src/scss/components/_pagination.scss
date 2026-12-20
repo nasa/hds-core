@@ -80,13 +80,13 @@
   // Figma: 2px solid bar at bottom of 32px container.
   // Uses ::after so it coexists with focus ring (which uses
   // border on the element itself).
-  @include motion-exit(color);
+  @include hds-motion-exit(color);
 
   // The bar is a hover affordance on other pages and a current-page indicator
   // on this one. Only the hover affordance animates; the indicator must read
   // as state, not as something arriving.
   &:not(.usa-current)::after {
-    @include motion-exit(background-color);
+    @include hds-motion-exit(background-color);
   }
 
   &::after {
@@ -126,7 +126,7 @@
 
   // Hover — bottom bar slides in (non-current pages)
   &:hover:not(.usa-current) {
-    @include motion-enter(color);
+    @include hds-motion-enter(color);
 
     background-color: transparent;
     border-color: transparent;
@@ -134,7 +134,7 @@
     text-decoration: none;
 
     &::after {
-      @include motion-enter(background-color);
+      @include hds-motion-enter(background-color);
 
       background-color: var(--hds-palette-heading, #{$hds-color-carbon-black});
     }
@@ -171,7 +171,7 @@
   width: 32px;
 
   &:not([aria-disabled='true']) {
-    @include motion-exit(background-color, border-color, color);
+    @include hds-motion-exit(background-color, border-color, color);
   }
 
   .usa-icon {
@@ -183,7 +183,7 @@
 
   // Hover
   &:hover {
-    @include motion-enter(background-color, border-color, color);
+    @include hds-motion-enter(background-color, border-color, color);
 
     background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
     border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});
@@ -261,14 +261,14 @@
   }
 
   &:not([disabled], :disabled) :is(.usa-icon, .hds-icon) {
-    @include motion-exit(background-color, border-color, color);
+    @include hds-motion-exit(background-color, border-color, color);
   }
 
   // Hover — circle gets hover treatment
   &:hover:not([disabled]) {
     .usa-icon,
     .hds-icon { // deprecated, will be removed in the next major version
-      @include motion-enter(background-color, border-color, color);
+      @include hds-motion-enter(background-color, border-color, color);
 
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
       border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});

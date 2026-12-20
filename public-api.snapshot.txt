@@ -393,6 +393,8 @@ hds-focus-ring-inline
 hds-focus-ring-size
 hds-link-appearance
 hds-link-hover
+hds-motion-enter
+hds-motion-exit
 hds-nav-hover-underline
 hds-utility-circle
 hds-vertical-nav-links

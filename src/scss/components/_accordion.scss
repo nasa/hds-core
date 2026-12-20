@@ -135,7 +135,7 @@ $_accordion-guard: ':not(.usa-banner *):not(.usa-nav *)';
 
     // Collapsed = chevron down (default). The rotation answers a click, so it
     // takes the enter timing in both directions rather than easing back out.
-    @include motion-enter(transform);
+    @include hds-motion-enter(transform);
   }
 
   // Expanded = chevron up (rotate)

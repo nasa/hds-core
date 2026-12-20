@@ -37,7 +37,7 @@ Each of your own Sass files needs its own `@use`; `@forward` in your entry point
 
 - **HDS Sass variables** (`$hds-color-*`, `$hds-spacing-*`, `$hds-font-*`, and the rest) return exact HDS values.
 - **USWDS functions** (`family()`, `size()`, `units()`, `color()`) work as documented in the [USWDS documentation](https://designsystem.digital.gov/design-tokens/).
-- **HDS mixins** apply HDS patterns: `hds-focus-ring` (and `hds-focus-ring-inline`, `hds-focus-ring-size`), `hds-link-appearance`, `hds-link-hover`, `hds-visually-hidden`, and `hds-type` (applies a type-ramp step to any element).
+- **HDS mixins** apply HDS patterns: `hds-focus-ring` (and `hds-focus-ring-inline`, `hds-focus-ring-size`), `hds-link-appearance`, `hds-link-hover`, `hds-motion-enter` and `hds-motion-exit` (hover feedback on the HDS motion timings; see [Motion](./foundations-motion.md)), `hds-visually-hidden`, and `hds-type` (applies a type-ramp step to any element).
 - **HDS configuration flags** let you turn on optional behavior at import time. See [Configuration flags](#configuration-flags) below.
 
 `color()` returns USWDS system token values, which are close approximations of HDS Carbon colors but not exact matches. For example, USWDS `gray-90` is `#1b1b1b`, while HDS Carbon 90 is `#17171B`. For exact HDS values, use `$hds-color-*` variables or `var(--hds-color-*)` custom properties.
