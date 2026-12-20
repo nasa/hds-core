@@ -8,12 +8,15 @@
 //
 // USWDS docs:   https://designsystem.digital.gov/components/banner/
 // USWDS styles: packages/usa-banner/src/styles/_usa-banner.scss
-// USWDS JS:     packages/usa-banner/src/index.js and usa-accordion (required)
+// USWDS JS:     packages/usa-banner/src/index.js (required)
 //
 // `banner.init()` always starts closed: it reads a class name as an
 // attribute (`getAttribute("usa-banner__header--expanded")`), which is
-// always null. The expanded stories list `uswds: ['accordion']` alone,
-// because accordion's init honors `aria-expanded`.
+// always null. Accordion's init skips banner buttons, so it can't help.
+// The markup therefore authors each panel's state (`hidden` when
+// collapsed), and stories that show an open banner set `uswds: []` to
+// skip init and keep it. Clicking still toggles: the banner's click
+// handler is delegated from `document.body`.
 //
 // The banner copy is USWDS's published text, which USWDS says not to
 // customize.
@@ -29,19 +32,12 @@ export default {
   parameters: {
     // Opts into the USWDS DOM enhancement decorator in preview.js.
     ...labParams,
-    uswds: ['banner', 'accordion'],
+    uswds: ['banner'],
   },
 };
 
-/**
- * Parameters for stories that author an already-expanded panel.
- *
- * `banner.init()` forces every trigger closed (see the header),
- * so these stories run `accordion.init()` alone, which reads the real
- * `aria-expanded`. The banner's own click handler is delegated from
- * `document.body` by the shipped bundle and still works either way.
- */
-const expandedParams = { ...labParams, uswds: ['accordion'] };
+/** For stories with an open banner: skip init, keep the authored state. See the header. */
+const expandedParams = { ...labParams, uswds: [] };
 
 // --- Helpers ---
 
@@ -132,7 +128,7 @@ const banner = ({
           </button>
         </div>
       </header>
-      <div class="usa-banner__content usa-accordion__content" id="${prefix}-content">
+      <div class="usa-banner__content usa-accordion__content" id="${prefix}-content"${expanded ? '' : ' hidden'}>
         <div class="grid-row grid-gap-lg">
           <div class="usa-banner__guidance tablet:grid-col-6">
             <img
@@ -260,13 +256,13 @@ export const AllVariants = {
 export const PaletteA11y = {
   name: 'Palette a11y',
   tags: ['!dev', '!test'],
-  parameters: { ...labPaletteParams, uswds: ['accordion'] },
+  parameters: { ...labPaletteParams, uswds: [] },
   render: labPaletteRender((palette) => stack(allVariantBlocks(palette))),
 };
 
 export const PaletteA11yHover = {
   name: 'Palette a11y [hover]',
   tags: ['!dev', '!test'],
-  parameters: { ...labPaletteHoverParams, uswds: ['accordion'] },
+  parameters: { ...labPaletteHoverParams, uswds: [] },
   render: labPaletteRender((palette) => stack(allVariantBlocks(`hover-${palette}`))),
 };

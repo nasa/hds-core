@@ -130,7 +130,8 @@ const preview = {
     //
     // Stories that set `parameters.uswds` run the real USWDS init
     // instead (see the last decorator), so this one stands down for
-    // them. Its nav hiding would otherwise hide the desktop nav.
+    // them. Its nav hiding would otherwise hide the desktop nav. An
+    // empty list means "no init, keep the authored state".
     (Story, context) => {
       const html = Story();
 
