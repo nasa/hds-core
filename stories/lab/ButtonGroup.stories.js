@@ -2,67 +2,15 @@
 // Button Group — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_button-group.scss`
-// exists and `grep -rn "usa-button-group" src/scss/` finds no match.
-// The wrapper's flex layout and the segmented negative-margin /
-// separator logic ship untouched inside `@layer uswds`. The buttons
-// placed *inside* the group are fully themed — HDS heavily overrides
-// `.usa-button` in `src/scss/components/_button.scss` (CTA red,
-// secondary blue, outline box-shadow, disabled Carbon-20, focus ring)
-// — so this component is a themed part inside an unthemed container,
-// not an unthemed component outright.
+// HDS styling: none on the group. The buttons inside it are fully themed
+// `.usa-button`s, so this is themed parts in an unthemed container.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/button-group/
 // USWDS styles: packages/usa-button-group/src/styles/_usa-button-group.scss
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The segmented separator is a color compiled once at build time,
-//     not a live token: `.usa-button::before { border-right: 1px solid
-//     color("primary-dark") }` and `.usa-button--secondary::before {
-//     border-right-color: color("secondary-dark") }` resolve
-//     `$theme-color-primary-dark: 'red-60v'` /
-//     `$theme-color-secondary-dark: 'blue-70v'`
-//     (`src/scss/_hds-uswds-theme.scss:103,118`) — a USWDS system
-//     color, not HDS's own `$hds-color-nasa-red-shade: #b60109`
-//     (`src/scss/_hds-tokens.scss:6`) used for the same button's hover
-//     state. Two unrelated "dark" shades exist on one button.
-//   - `.usa-button-group--segmented .usa-button--outline::before {
-//     display: none }` suppresses that separator for outline buttons
-//     because outline buttons draw their own edge via
-//     `box-shadow: $button-stroke color(...)` rather than a real
-//     border, in both stock USWDS
-//     (`node_modules/@uswds/uswds/packages/usa-button/src/styles/_usa-button.scss:107`)
-//     and HDS's override (`src/scss/components/_button.scss`) — this
-//     suppression is inherited behavior that happens to keep working,
-//     not an HDS-specific fix.
-//   - That suppression keys off the literal `.usa-button--outline`
-//     class, not what a button looks like. On the blue palette HDS
-//     repaints `.usa-button--secondary:not(.hds-btn-icon)` to look
-//     like an outline button — transparent background, inset
-//     box-shadow border (`_button.scss`, "Blue Palette — Secondary
-//     Filled → Outline") — without ever adding the `usa-button--outline`
-//     class, so the segmented CSS still paints its static
-//     `secondary-dark` separator line over what now renders as an
-//     outline button. See `SegmentedSecondary` under `PaletteA11y`'s
-//     blue-palette copy.
-//   - `$theme-button-border-radius: hds.$hds-border-radius` is `0px`
-//     (`_hds-uswds-theme.scss:439`, `_hds-tokens.scss:26`), so the
-//     segmented rules that zero corner radii at the group's first and
-//     last child are inert under HDS — buttons are already
-//     square-cornered everywhere, so that part of the USWDS segmented
-//     logic has nothing left to do.
-//   - `[class*="usa-button"]:disabled::before { border-right-color:
-//     color($theme-body-background-color) }` resolves to `'white'`
-//     (`_hds-uswds-theme.scss:200`), designed to blend the separator
-//     into a white page. HDS's own disabled override repaints the
-//     button Carbon-20 with white text (`_button.scss`, "Filled
-//     Disabled") but never touches this separator variable, so on any
-//     non-white palette a disabled segment keeps a hardcoded white
-//     seam next to a Carbon-20 button. See `SegmentedDisabled`.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Button Group".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';

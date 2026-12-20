@@ -2,40 +2,18 @@
 // Tooltip — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_tooltip.scss` exists and
-// no HDS rule targets `.usa-tooltip*`. Everything below is USWDS
-// default styling inside `@layer uswds`, recolored only by the HDS
-// theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/tooltip/
 // USWDS styles: packages/usa-tooltip/src/styles/_usa-tooltip.scss
-// USWDS JS:     packages/usa-tooltip/src/index.js — REQUIRED.
+// USWDS JS:     packages/usa-tooltip/src/index.js (required)
 //
-// This is the reference example for a JS-dependent lab story. USWDS
-// tooltips do not exist in the authored markup at all: `init()` strips
-// the `title` attribute off the trigger, wraps the trigger in a
-// `.usa-tooltip` span, and builds the `.usa-tooltip__body` sibling that
-// carries every tooltip style. Without the re-initialization below, the
-// canvas shows a plain button and the tooltip text is a native browser
-// tooltip on hover — so nothing about the component is actually under
-// test. `parameters.uswds` opts this file into the decorator in
-// `.storybook/preview.js` that runs that pass after Storybook renders.
+// `init()` moves each trigger's `title` into a generated
+// `.usa-tooltip__body`. Without it the tooltip is the browser's native
+// one.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The tooltip body is pinned to `$theme-tooltip-background-color`
-//     (`ink`, i.e. black under the HDS theme) with reverse text. It is
-//     the same black box on all six palettes, including the black
-//     palette where it disappears into its own background.
-//   - `$theme-tooltip-font-size` resolves through the HDS type scale,
-//     so tooltip text is Public Sans at USWDS sizing while HDS body
-//     copy around it is not.
-//   - The body keeps `$theme-tooltip-border-radius`, so it is rounded
-//     against otherwise square HDS surfaces.
-//   - The trigger gets `tabindex="0"` from `init()`, so the USWDS focus
-//     ring — not the HDS dashed ring — is what a keyboard user sees.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Tooltip".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';

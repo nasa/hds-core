@@ -60,7 +60,6 @@ All 27 unthemed components triaged: 9 Unusable, 17 Off-brand, 1 Close.
 - **USWDS docs:** <https://designsystem.digital.gov/components/input-mask/>
 - **USWDS JS:** required (`parameters.uswds: ['inputMask']`)
 - **Severity:** Unusable
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The real control, `.usa-input`, picks up HDS's palette-aware background, border, and focus-visible treatment from `src/scss/components/_form.scss` (e.g. `background-color: var(--hds-palette-input-bg)`, `border-color: var(--hds-palette-border)`), so the underlying field itself looks like an HDS input on every palette. The overlay's border width (`1px solid transparent`, `packages/usa-input-mask/src/styles/_usa-input-mask.scss`) happens to match `$hds-border-width-thin: 1px` (`src/scss/_hds-tokens.scss:24`), so that one dimension does not drift.
 
@@ -103,7 +102,6 @@ Typed characters land 6px right and 6px below the mask glyphs. USWDS gives both 
 - **USWDS docs:** <https://designsystem.digital.gov/components/summary-box/>
 - **USWDS JS:** none
 - **Severity:** Unusable
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Only two settings. `$theme-summary-box-border-radius` and `$theme-summary-box-border-width` are assigned in `_hds-uswds-theme.scss` from `$hds-border-radius` / `$hds-border-width-thin`. Nothing else about the component is themed.
 
@@ -138,7 +136,6 @@ Typed characters land 6px right and 6px below the mask glyphs. USWDS gives both 
 - **USWDS docs:** <https://designsystem.digital.gov/components/combo-box/>
 - **USWDS JS:** required (`parameters.uswds: ['comboBox']`)
 - **Severity:** Unusable
-- **Variants covered:** 7 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Only the label and the focus ring. `.usa-label` in `src/scss/components/_form.scss` (`@include hds-type('h6')`, `color: var(--hds-palette-control-text)`) reaches the authored label and survives enhancement, and the element-keyed rules in `src/scss/base/_focus.scss` (`input:not([disabled]):focus-visible`, `button:not([disabled]):focus-visible`, `[tabindex]:focus-visible`) give the generated input, the toggle/clear buttons and the focused `<li>` the HDS dashed `--hds-palette-focus` ring. Typography is Public Sans via `$theme-form-font-family: 'body'`. Nothing else transfers.
 
@@ -177,7 +174,6 @@ The combo box's visible field is a different control from every other text field
 - **USWDS docs:** <https://designsystem.digital.gov/components/character-count/>
 - **USWDS JS:** required (`parameters.uswds: ['characterCount']`)
 - **Severity:** Unusable
-- **Variants covered:** 3 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The field itself is fully HDS — `.usa-input` / `.usa-textarea` in `src/scss/components/_form.scss` give it `--hds-palette-input-bg`, `$hds-border-radius-control`, `size('body', '2xs')`, 14px/16px padding, the NASA Blue solid focus border and the one-step-darker hover border. The resting counter also reads correctly on all six palettes, but only by accident: `createStatusMessages()` in `node_modules/@uswds/uswds/packages/usa-character-count/src/index.js` adds the `usa-hint` class to the generated status element, and HDS themes `.usa-hint` to `var(--hds-palette-muted)` at `size('body', '3xs')`.
 
@@ -206,7 +202,6 @@ The combo box's visible field is a different control from every other text field
 - **USWDS docs:** <https://designsystem.digital.gov/components/input-prefix-suffix/>
 - **USWDS JS:** none
 - **Severity:** Unusable
-- **Variants covered:** 6 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The `.usa-input-group` wrapper itself is unstyled by HDS (no rule in `src/scss/` targets it), but the `<input>` it wraps carries the shared `.usa-input` class, which `src/scss/components/_form.scss` themes fully — background, border color, border radius, and focus color all come from `--hds-palette-*` tokens, so color/typography read as HDS wherever the layer collision below doesn't erase them.
 
@@ -234,7 +229,6 @@ The combo box's visible field is a different control from every other text field
 - **USWDS docs:** <https://designsystem.digital.gov/components/card/>
 - **USWDS JS:** none
 - **Severity:** Unusable
-- **Variants covered:** 8 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Typography resolves through `$theme-card-font-family` and the HDS type scale, and footer buttons pick up the full HDS button theme (`src/scss/components/_button.scss`).
 
@@ -260,7 +254,6 @@ The combo box's visible field is a different control from every other text field
 - **USWDS docs:** <https://designsystem.digital.gov/components/step-indicator/>
 - **USWDS JS:** none
 - **Severity:** Unusable
-- **Variants covered:** 6 variant stories (Default with labels, Counters, Counters small, No labels, Centered, Progress positions) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The segment colors do resolve through the HDS theme rather than shipping raw USWDS blue: `$theme-step-indicator-segment-color-current: 'primary'` and `$theme-step-indicator-segment-color-complete: 'primary-darker'` (`node_modules/@uswds/uswds/packages/uswds-core/src/styles/settings/_settings-components.scss`) both pick up the HDS primary-family swap to NASA Red in `src/scss/_hds-uswds-theme.scss`, so current = `red-50` and complete = `red-70v`. No `src/scss/components/_step-indicator.scss` exists and no HDS rule touches `.usa-step-indicator*` anywhere in `src/scss/` — confirmed by grep, no match at all, not even a `_palettes.scss`/`_print.scss` mention.
 
@@ -297,7 +290,6 @@ So in `--no-labels` the "completed" / "not completed" text is not merely visuall
 - **USWDS docs:** <https://designsystem.digital.gov/components/file-input/>
 - **USWDS JS:** required (`parameters.uswds: ['fileInput']`)
 - **Severity:** Unusable
-- **Variants covered:** 6 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The red error border survives the cascade layers. `.usa-form-group--error .usa-file-input__target` takes `border-color: color("error-dark")` at 2px (`node_modules/@uswds/uswds/packages/usa-file-input/src/styles/_usa-file-input.scss`), and `$theme-color-error-dark: 'red-60v'` (`src/scss/_hds-uswds-theme.scss` line 154) resolves to `#b50909` — matching the value already recorded in `docs/508.md` §1.4.1. The one HDS rule that touches `.usa-form-group--error` (`src/scss/components/_form.scss` line 442, `@layer hds-components`) only zeroes `border-left` / `padding-left` / `margin-left`, so the `hds-components` > `uswds` layer ordering does **not** erase the fix. Label, hint, and error message pick up the full HDS form theme (`_form.scss` lines 169, 187, 451), so the text around the control is on-brand. Font size on the target is `size("body", "2xs")`, the same step HDS gives `.usa-input`.
 
@@ -331,7 +323,6 @@ One mismatch the source reading does not surface: in the same error story the ad
 - **USWDS docs:** <https://designsystem.digital.gov/components/modal/>
 - **USWDS JS:** required (`parameters.uswds: ['modal']`)
 - **Severity:** Unusable
-- **Variants covered:** 3 variant stories (Default, Large, Forced action) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The buttons inside the modal (trigger, footer confirm/cancel, close icon button) are `.usa-button`, which `src/scss/components/_button.scss` themes fully in `@layer hds-components` — NASA Red fills, HDS hover/active states, and the HDS dashed focus ring (`base/_focus.scss` line 25, `button:not([disabled]):focus-visible`). That is the only part of this component HDS actually touches.
 
@@ -357,9 +348,8 @@ One mismatch the source reading does not surface: in the same error story the ad
 
 - **File:** `stories/lab/Search.stories.js`
 - **USWDS docs:** <https://designsystem.digital.gov/components/search/>
-- **USWDS JS:** required (`parameters.uswds: ['search']`) — but a no-op against this markup; see file header for why.
+- **USWDS JS:** not needed here. Its init only drives the collapsible search button in the extended header.
 - **Severity:** Off-brand
-- **Variants covered:** 3 variant stories (Default, Big, Small) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The submit `<button class="usa-button">` is fully themed — square corners via `$theme-button-border-radius: hds.$hds-border-radius` (`src/scss/_hds-uswds-theme.scss:439`) and the standard HDS button focus ring (`button-interactive-states`, `src/scss/_hds-mixins.scss`). `.usa-input` also picks up HDS's palette-aware border color and background (`src/scss/components/_form.scss`).
 
@@ -400,7 +390,6 @@ The 2px content box is confirmed exactly as described, and it is a genuine anoma
 - **USWDS docs:** <https://designsystem.digital.gov/components/date-picker/>
 - **USWDS JS:** required (`parameters.uswds: ['datePicker']`)
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The dashed HDS `:focus-visible` ring in `src/scss/base/_focus.scss:22-28` targets bare `input:not([disabled])`, so the external input `enhanceDatePicker()` builds (`usa-date-picker/src/index.js:929-930`, keeps `.usa-date-picker__external-input` + `.usa-input`) gets the HDS ring, not USWDS's own. Selected-date colors (`primary-vivid`, `blue-10v` in `_usa-date-picker.scss:295-341`) also pick up the HDS theme's NASA-Blue remap of those tokens.
 
@@ -444,7 +433,6 @@ They are identical. USWDS's fixed `height: units(5)` is 40px, which is also what
 - **USWDS docs:** <https://designsystem.digital.gov/components/time-picker/>
 - **USWDS JS:** required (`parameters.uswds: ['timePicker']`)
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Nothing distinctive — it inherits exactly what any unthemed USWDS component inherits: NASA-theme colors via `$theme-*` settings in `_hds-uswds-theme.scss` (confirmed no time-picker- or combo-box-specific settings exist there) and the base HDS type/color primitives that reach all USWDS defaults inside `@layer uswds`.
 
@@ -483,7 +471,6 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 - **USWDS docs:** <https://designsystem.digital.gov/components/date-range-picker/>
 - **USWDS JS:** required (`parameters.uswds: ['datePicker', 'dateRangePicker']`)
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories (Default range, Min/max bounds, Pre-filled range, Disabled) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Both visible `<input>` elements keep the plain `.usa-input` class after USWDS clones them (`node_modules/@uswds/uswds/packages/usa-date-picker/src/index.js` `enhanceDatePicker`), so they get the full HDS text-field treatment — palette-aware background/border, hover, and the solid-blue focus highlight — from `src/scss/components/_form.scss:108-150`. `grep -rn "usa-date-range-picker\|usa-date-picker" src/scss/` returns nothing, confirming no dedicated HDS rule exists; this input theming is inherited only because the picker reuses the generic `.usa-input` selector.
 
@@ -511,7 +498,6 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 - **USWDS docs:** <https://designsystem.digital.gov/components/banner/>
 - **USWDS JS:** required (`parameters.uswds: ['banner', 'accordion']`)
 - **Severity:** Off-brand
-- **Variants covered:** 7 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Layout, grid, and the media-block guidance columns come through unchanged from `node_modules/@uswds/uswds/packages/usa-banner/src/styles/_usa-banner.scss`, and the text/link colours resolve cleanly to HDS ink because `$theme-banner-link-color` is left at `default` and `_hds-uswds-theme.scss:203` sets `$theme-link-color: 'ink'`. The surface bridge at `src/scss/base/_palettes.scss:326` keeps that ink readable on every palette, so there is no contrast failure to report.
 
@@ -540,13 +526,11 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 - **USWDS docs:** <https://designsystem.digital.gov/components/header/>
 - **USWDS JS:** required (`parameters.uswds: ['navigation']`)
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories (Basic, Basic + megamenu, Extended, Extended + megamenu) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Type sizing along `$theme-header-min-width`/`$theme-header-max-width` (`_hds-uswds-theme.scss:386-387`) and the font-role mapping (`$theme-header-font-family`) flow through the shared HDS type scale, and the whole surface is pinned to a readable white-on-white presentation by the surface bridge (`base/_palettes.scss:326`, `_scheme-light`), so text/link contrast holds on every palette even though the palette itself is ignored.
 
 **Breaks or reads as foreign:**
 
-- The accordion initial-state decorator (`.storybook/preview.js`) does set `hidden` on `.usa-nav:not(.is-visible)`, but it does **not** hide the nav. Measured at 1200px: `.usa-nav` computes `display: flex` — USWDS's own rule out-cascades `[hidden]`'s UA `display: none` — and renders 53.9px tall, with `.usa-nav__primary` at 45.9px and all three top-level items visible. Screenshotting the story shows the complete header: site title, Missions / News & Events / About NASA with dropdown chevrons, search field and submit button. The only zero-height links are those inside `.usa-nav__submenu`, which the decorator correctly collapses because their trigger carries `aria-expanded="false"`. These stories are visually reviewable as they stand.
 - Search input/`​.usa-input` picks up the global HDS text-field override (`components/_form.scss:111-117`) — different padding/background/radius than USWDS's own compact search field.
 - Search submit `.usa-button` gets the full NASA-Red CTA button treatment (`components/_button.scss:68-92`) — a wide red button where USWDS ships a small icon-only affordance.
 - Primary nav link color is hardcoded to `color($nav-link-color)` (`base-dark`, `usa-nav/src/styles/_usa-nav.scss`), not a `--hds-palette-*` custom property.
@@ -554,7 +538,7 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 
 **Palette behaviour:** Pinned to the white palette by the surface bridge (`base/_palettes.scss:326`, shared with `.usa-banner`/`.usa-footer`); all six `PaletteA11y` copies render near-identically — expected, not a bug, per the same pattern documented in `Footer.stories.js`/`Banner.stories.js`.
 
-**Accessibility risk today:** Beyond the Storybook-only nav-visibility artifact above, none identified from source: `base/_focus.scss:25`'s bare `button:not([disabled]):focus-visible` reaches `.usa-menu-btn`, `.usa-nav__close`, and the submenu-trigger buttons (none carry `.usa-button`), giving them the HDS ring; the search submit button is `.usa-button`-classed, so it gets `components/_button.scss`'s own `:focus-visible` in the later `hds-components` layer instead — both paths resolve to a visible ring, just two different ones. USWDS's own accessibility-tests page (fetched) reports 19/26 passed, 1 passed-with-exceptions (mobile search tab order, standard variant only — resolved in extended), 6 conditional/implementation-dependent, 0 failed.
+**Accessibility risk today:** None identified from source: `base/_focus.scss:25`'s bare `button:not([disabled]):focus-visible` reaches `.usa-menu-btn`, `.usa-nav__close`, and the submenu-trigger buttons (none carry `.usa-button`), giving them the HDS ring; the search submit button is `.usa-button`-classed, so it gets `components/_button.scss`'s own `:focus-visible` in the later `hds-components` layer instead — both paths resolve to a visible ring, just two different ones. USWDS's own accessibility-tests page (fetched) reports 19/26 passed, 1 passed-with-exceptions (mobile search tab order, standard variant only — resolved in extended), 6 conditional/implementation-dependent, 0 failed.
 
 **Correction after browser verification.** An earlier reading of this component claimed the decorator made the entire nav invisible at every width, and rated it `Unusable` on that basis. Measurement disproves it (see the first bullet above); severity lowered to `Off-brand`. A real defect did turn up in the same pass, though — the search submit icon pointed at `assets/img/usa-icons/search--white.svg`, which 404s. That file lives in `usa-icons-bg/`, not `usa-icons/`. Fixed in the story, and the story now loads with no 404s.
 
@@ -571,7 +555,6 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 - **USWDS docs:** <https://designsystem.digital.gov/components/footer/>
 - **USWDS JS:** required (`parameters.uswds: ['footer']`)
 - **Severity:** Off-brand
-- **Variants covered:** 3 variant stories (Slim, Medium, Big) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The surface bridge in `base/_palettes.scss:326-333` pins `.usa-footer` to the full `_scheme-light` custom-property set (not just a background), so the big footer's sign-up `.usa-input` (`components/_form.scss:111-117`) always gets a defined `--hds-palette-input-bg`/`-border`/`-control-text`, regardless of what palette (if any) wraps the page — contrast holds. `.usa-label` and `.usa-button` inside that same form are also global HDS overrides (`_form.scss:169-174`, `components/_button.scss:68-73`), so the sign-up form is the one part of this component that is substantially HDS-styled already, not stock USWDS.
 
@@ -599,7 +582,6 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 - **USWDS docs:** <https://designsystem.digital.gov/components/identifier/>
 - **USWDS JS:** none
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories (Default, No logos, Multiple parents and logos, Taxpayer disclaimer) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The black background (`#000`) and its white/gray text (`#fff`, `#e6e6e6`) all resolve through HDS's remapped `base-darkest`/`base-light`/`base-ink` tokens (`src/scss/_hds-uswds-theme.scss:78,86,88`) rather than raw USWDS defaults, and every color combination passes contrast comfortably — verified against the compiled selectors in `dist/css/hds.min.css`.
 
@@ -633,7 +615,6 @@ The practical gap is thickness and consistency: identifier links get a 1px dashe
 - **USWDS docs:** <https://designsystem.digital.gov/components/language-selector/>
 - **USWDS JS:** required (`parameters.uswds: ['languageSelector']`)
 - **Severity:** Off-brand
-- **Variants covered:** 5 variant stories (Two languages, Three or more, Small, Unstyled, Open) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The trigger button (`.usa-language__link.usa-button`) is a real `.usa-button` and gets the full HDS button theme from `src/scss/components/_button.scss` — square corners, Inter type, NASA Red fill, and the HDS focus-ring override in `button-interactive-states`.
 
@@ -661,7 +642,6 @@ The practical gap is thickness and consistency: identifier links get a 1px dashe
 - **USWDS docs:** <https://designsystem.digital.gov/components/icon-list/>
 - **USWDS JS:** none
 - **Severity:** Off-brand
-- **Variants covered:** 5 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The list's typography is not stranded. `base/_elements.scss`'s "always active" palette wiring (`color: var(--hds-palette-text)` on every element inside a `.hds-palette-*` container, `color: var(--hds-palette-heading)` on `h1`–`h6`) reaches `.usa-icon-list__content` and `.usa-icon-list__title` because neither sets its own `color` in `packages/usa-icon-list/src/styles/_usa-icon-list.scss`. An _uncolored_ icon also inherits `--hds-palette-text` correctly, since `.usa-icon` is only `fill: currentColor` (`packages/usa-icon/src/styles/_usa-icon.scss`). `$theme-icon-list-font-family: 'body'` / `$theme-icon-list-title-font-family: 'heading'` (unset, default) both resolve through HDS's own role mapping to Public Sans and Inter — the same faces HDS uses everywhere else.
 
@@ -700,7 +680,6 @@ So the static icon color is not merely off-brand: on the blue palette it drops b
 - **USWDS docs:** <https://designsystem.digital.gov/components/range-slider/>
 - **USWDS JS:** required (`parameters.uswds: ['range']`)
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The value readout span (`.usa-range__value`, built by `init()`) extends `%block-input-general`, so its typography follows the HDS input font stack. Track/thumb colors (`base-lightest` fill, `base-darker` border) run through the USWDS neutral-gray settings that `_hds-uswds-theme.scss` leaves mapped to the standard gray scale, so the component reads as a neutral gray control rather than clashing with NASA blue/red.
 
@@ -734,7 +713,6 @@ So on keyboard focus the control shows **a dashed HDS rectangle around the whole
 - **USWDS docs:** <https://designsystem.digital.gov/components/tag/>
 - **USWDS JS:** none
 - **Severity:** Off-brand
-- **Variants covered:** 5 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Essentially nothing, and there is no hook to inherit through — `.usa-tag` has no `_usa-tag-settings.scss` and consumes no `$theme-tag-*` setting at all.
 
@@ -762,7 +740,6 @@ So on keyboard focus the control shows **a dashed HDS rectangle around the whole
 - **USWDS docs:** <https://designsystem.digital.gov/components/collection/>
 - **USWDS JS:** none
 - **Severity:** Off-brand
-- **Variants covered:** 7 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Heading links are the one fully on-brand part — `.usa-link` is themed globally in `src/scss/components/_link.scss` regardless of container, so dashed underline, hover, and `hds-focus-ring-inline` all apply. The calendar-date block's month/day colors resolve through `color("primary")` to NASA Red, on-brand by coincidence.
 
@@ -789,7 +766,6 @@ So on keyboard focus the control shows **a dashed HDS rectangle around the whole
 - **USWDS docs:** <https://designsystem.digital.gov/components/process-list/>
 - **USWDS JS:** none
 - **Severity:** Off-brand
-- **Variants covered:** 5 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Links placed inside a step's body content pick up the always-on HDS `:focus-visible` ring (`src/scss/base/_focus.scss` matches bare `a:focus-visible` globally, independent of component theming) — this is the one part of the component that already reads as HDS rather than USWDS.
 
@@ -817,7 +793,6 @@ So on keyboard focus the control shows **a dashed HDS rectangle around the whole
 - **USWDS docs:** <https://designsystem.digital.gov/components/button-group/>
 - **USWDS JS:** none
 - **Severity:** Off-brand
-- **Variants covered:** 5 variant stories (Default; Segmented current/non-current; Segmented all-outline; Segmented secondary/blue; Segmented disabled item) + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The buttons placed inside the group are fully themed — `src/scss/components/_button.scss` overrides `.usa-button`, `.usa-button--secondary`, and `.usa-button--outline` with NASA Red/Blue, HDS focus ring, and Carbon-20 disabled styling — so the _contents_ of a button group look correct. `$theme-button-border-radius: hds.$hds-border-radius` (`0px`, `_hds-uswds-theme.scss:439`) also means the segmented rules that zero corner radii at the group's edges are simply redundant, not wrong, under HDS.
 
@@ -844,7 +819,6 @@ So on keyboard focus the control shows **a dashed HDS rectangle around the whole
 - **USWDS docs:** <https://designsystem.digital.gov/components/tooltip/>
 - **USWDS JS:** required (`parameters.uswds: ['tooltip']`)
 - **Severity:** Off-brand
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Font family and size resolve through `$theme-tooltip-font-family` / `$theme-tooltip-font-size` and the HDS type scale.
 
@@ -870,7 +844,6 @@ So on keyboard focus the control shows **a dashed HDS rectangle around the whole
 - **USWDS docs:** <https://designsystem.digital.gov/components/validation/>
 - **USWDS JS:** required (`parameters.uswds: ['validator']`)
 - **Severity:** Off-brand
-- **Variants covered:** 3 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** The surrounding `.usa-alert--validation` wrapper is fully HDS-themed (`src/scss/components/_alert.scss`), so the info-alert surface, icon, and heading read as HDS. The `usa-input` and `usa-button` inside the form are themed too (`_form.scss`, `_button.scss`), including the HDS solid-blue focus treatment on the input.
 
@@ -904,7 +877,6 @@ Worth stating plainly because it is the useful negative result in this set: **Va
 - **USWDS docs:** <https://designsystem.digital.gov/components/memorable-date/>
 - **USWDS JS:** none
 - **Severity:** Close
-- **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
 **Inherits correctly from the HDS theme:** Almost everything, by composition rather than by any rule of its own. `.usa-input`, `.usa-select`, `.usa-label`, `.usa-legend`, and `.usa-hint` all resolve through `src/scss/components/_form.scss` — themed color, border, `$hds-border-radius-control`, HDS type sizes, the solid blue focus ring, hover. The error state is fully themed too: `.usa-input--error`, `.usa-form-group--error`, and `.usa-error-message` make an invalid month field read exactly like any other HDS error field. This is the only lab component whose typography, color, and focus treatment already read as HDS on all six palettes.
 

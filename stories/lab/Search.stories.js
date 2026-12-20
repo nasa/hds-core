@@ -2,83 +2,23 @@
 // Search — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_search.scss` exists and
-// `grep -rn "usa-search" src/scss/` returns zero matches anywhere in
-// the theme — not even a `base/_palettes.scss` surface bridge.
-// Everything below is USWDS default styling inside `@layer uswds`,
-// composed from two components that ARE themed (`.usa-input`,
-// `.usa-button`) joined by an unthemed `.usa-search` wrapper.
+// HDS styling: none on `.usa-search`. Its input and button are themed
+// `.usa-input` and `.usa-button`, joined by an unthemed wrapper.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/search/
 // USWDS styles: packages/usa-search/src/styles/_usa-search.scss
-// USWDS JS:     packages/usa-search/src/index.js — opted in below,
-//               but a no-op against every variant on this page.
+// USWDS JS:     none needed here. Its init only drives the collapsible search
+//               button in the extended header, which these stories don't use.
 //
-// `init()` implements the collapsible small-screen search used by
-// USWDS's extended header: it looks for a `.js-search-button` inside
-// a `header` ancestor (falling back to `document`), and on click hides
-// that button, un-hides the sibling `.js-search-form`, focuses its
-// `[type=search]` input, and attaches a one-shot `document.body` click
-// listener that re-collapses the form the moment a click lands outside
-// it. None of the markup on this page contains a `.js-search-button`
-// trigger — the USWDS docs page for Search itself never shows one,
-// only the extended-header pattern does — so `select()` finds nothing
-// and `init()` runs harmlessly to completion. `parameters.uswds` is
-// still set for spec parity with other JS-listed components and so
-// this behavior is documented accurately rather than assumed absent.
-//
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `.usa-search` itself sets no color or shape, only
-//     `@include typeset($theme-search-font-family)`, and HDS never
-//     assigns `$theme-search-font-family` — it resolves to the USWDS
-//     default `"ui"` (`uswds-core/.../settings-components.scss:170`),
-//     not the HDS/Public Sans type used by every themed component.
-//   - Cascade-layer trap (confirmed a sixth time on this branch): HDS's
-//     `.usa-input` rule (`src/scss/components/_form.scss`) sets an
-//     unconditional `border: 1px solid var(--hds-palette-border);
-//     border-radius: 2px;` in `@layer hds-components`. Unthemed
-//     `[type="search"]` (`@layer uswds`) zeroes `border-right` and the
-//     two right corners so the input reads as one shape with the
-//     button beside it. `hds-components` outranks `uswds` regardless
-//     of specificity, so HDS's shorthand wins on every side — the
-//     right border and right-side radius come back, leaving a rounded,
-//     bordered right edge butted against the button's square
-//     (`$theme-button-border-radius: 0`) left edge. A visible seam
-//     where USWDS's markup intended a continuous control.
-//   - Padding/height collision, independent of the layer trap: HDS's
-//     `.usa-input` sets `padding: 14px 16px` (border-box, from the
-//     unthemed `[type="search"]` rule) with no explicit height, while
-//     `.usa-search [type="search"]` pins `height: units(4)` = 32px.
-//     28px of vertical padding plus a 1–2px border leaves roughly 2px
-//     of content box for the input's own line box — search input text
-//     will clip inside the default and `--small` variants.
-//     `usa-search--big` raises the fixed height to `units(6)` = 48px
-//     at `mobile-lg`+, which has enough room; the smaller variants do
-//     not.
-//   - Focus makes the seam worse: `.usa-input:focus` thickens the
-//     border to `$hds-border-width-thick` (2px, solid blue — the
-//     non-dashed input focus system, AGENTS.md → Focus rings) on all
-//     four sides, so the leaked right border in the point above grows
-//     by another pixel against the button on focus.
-//   - The button half of the seam is correct: `.usa-button`'s
-//     border-radius is themed to `$theme-button-border-radius:
-//     hds.$hds-border-radius` (0, `_hds-uswds-theme.scss:439`) and it
-//     gets the full HDS button focus ring
-//     (`button-interactive-states`, `_hds-mixins.scss`). The mismatch
-//     documented above is entirely on the input side.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Search".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
 
 export default {
   title: 'Components/Search',
-  parameters: {
-    ...labParams,
-    uswds: ['search'],
-  },
+  parameters: labParams,
 };
 
 // --- Helpers ---

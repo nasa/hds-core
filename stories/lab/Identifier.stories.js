@@ -2,102 +2,16 @@
 // Identifier — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. `grep -rn "usa-identifier" src/scss/` returns one
-// match: `base/_palettes.scss:335`, the surface bridge (see below).
-// No `src/scss/components/_identifier.scss` exists. Everything below
-// is USWDS default styling inside `@layer uswds`, recolored only by
-// the shared settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. The surface bridge in `base/_palettes.scss` keeps it
+// readable on every palette (docs/ARCHITECTURE.md → "USWDS surface
+// bridges"), so the six palette copies should look the same.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/identifier/
 // USWDS styles: packages/usa-identifier/src/styles/_usa-identifier.scss
-// USWDS JS:     none — `identifier` is not a key in
-//               `uswds-core/src/js/index.js`; the component is static
-//               markup with no `init()` pass.
+// USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `.usa-identifier` calls `set-text-and-bg($theme-identifier-background-color)`
-//     where `$theme-identifier-background-color` stays the USWDS default
-//     `"base-darkest"` (uswds-core `_settings-components.scss:110`), and
-//     HDS remaps `$theme-color-base-darkest: 'black'`
-//     (`_hds-uswds-theme.scss:86`). Compiled:
-//     `.usa-identifier{color:#fff;background-color:#000}`
-//     (`dist/css/hds.min.css`). That happens to agree with the surface
-//     bridge below, which independently pins `--hds-palette-bg` to
-//     `$hds-color-carbon-black` — two separately-derived blacks, not one
-//     source of truth, so a future change to `$theme-color-base-darkest`
-//     could make them disagree.
-//   - The bar typesets in the wrong family. `$theme-identifier-font-family`
-//     is the USWDS default `"ui"`, and HDS maps
-//     `$theme-font-role-ui: 'serif'` → `$theme-font-type-serif: 'inter'`
-//     (`_hds-uswds-theme.scss:232,235`), so the identifier renders in
-//     Inter while HDS body copy is Public Sans
-//     (`$theme-font-role-body: 'sans'`) — the same mismatch already
-//     flagged for Banner.
-//   - The masthead and USA.gov links are not a distinct link color.
-//     `$theme-identifier-primary-link-color: default` resolves through
-//     `set-link-from-bg`'s WCAG token search rather than a literal
-//     value; compiled output shows `color:#fff` for both
-//     `.usa-identifier__identity-disclaimer a` and
-//     `.usa-identifier__section--usagov a` (`dist/css/hds.min.css`) —
-//     identical to the surrounding body text color. `$theme-link-color:
-//     'ink'` (`_hds-uswds-theme.scss:203`, mapping to
-//     `$theme-color-base-ink: 'black'`) can't pass contrast on this
-//     black surface, so the algorithm substitutes white; the links are
-//     legible but distinguishable only by their underline, not by hue.
-//   - The domain line and required-links text both stay the USWDS
-//     default `"base-light"` (`$theme-identifier-identity-domain-color`,
-//     `$theme-identifier-secondary-link-color`), and HDS remaps
-//     `$theme-color-base-light: 'gray-10'` (`_hds-uswds-theme.scss:78`)
-//     → compiled `#e6e6e6`. Against `#000` that is comfortably high
-//     contrast, but it is incidental — `gray-10` was not chosen for
-//     this component.
-//   - No interactive element gets an HDS focus ring. Every clickable
-//     thing in the identifier is a plain `<a>` with no `tabindex`, and
-//     `base/_focus.scss`'s `:focus-visible` selector list —
-//     `[contenteditable='true']`, `[tabindex]`, `iframe`, `button`,
-//     `input`, `select`, `textarea` (lines 21–28) — never matches a
-//     bare anchor, so `hds-focus-ring` never applies. USWDS doesn't
-//     fill the gap either: `set-link-from-bg`
-//     (`uswds-core/src/styles/mixins/helpers/set-link-from-bg.scss`)
-//     only defines base/`:visited`/`:hover`/`:active`, and the
-//     `typeset-link` mixin that does add `:focus { @include focus-outline }`
-//     (`uswds-core/src/styles/mixins/typography/typeset.scss:92-94`) is
-//     never invoked here — `.usa-identifier` calls the plain `typeset()`
-//     mixin, which only sets family/size/line-height. Keyboard focus on
-//     every identifier link falls through to the bare browser default
-//     outline.
-//   - It does not vary across palettes, on purpose, and it is pinned
-//     BLACK, not white. `base/_palettes.scss:335-342` pins
-//     `:where(.usa-identifier)` to `_scheme-dark` with
-//     `--hds-palette-bg: $hds-color-carbon-black` — unlike the banner,
-//     header, and footer bridges just above it, which pin to
-//     `_scheme-light` / white (`_palettes.scss:326-333`). That is
-//     because the identifier is the one surface bridge whose real
-//     background is dark (docs/ARCHITECTURE.md → "USWDS surface
-//     bridges"). It is a readability guardrail, not
-//     theming, so the six palette copies below are expected to be
-//     near-identical — a difference between them would be the bug.
-//
-// Content note: NASA is an independent civil agency with no parent
-// department, so the masthead names NASA itself as the "official
-// website of" entity — the pattern the 2024-11-07 USWDS guidance
-// update describes for a site that is its own agency's primary site.
-// The "multiple parents and logos" variant instead pairs NASA with the
-// Jet Propulsion Laboratory (jpl.nasa.gov), a real NASA field
-// installation with its own public site. Required-link URLs
-// (nasa.gov/about, /accessibility, /foia, /no-fear-act,
-// oig.nasa.gov, and the NASA web privacy policy page) and the
-// USA.gov link are the real, currently published destinations,
-// confirmed against nasa.gov in this session. The USWDS docs page
-// explicitly does not document a "required links only" stripped-down
-// variant — its usage guidance reads "if you use the identifier,
-// include the entire identifier... don't delete sections or required
-// links" — so the minimal variant covered below is the documented
-// "No logos" example (masthead text with no logo images), not a
-// links-only fragment.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Identifier".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';
@@ -259,9 +173,9 @@ export const AllVariants = {
 //
 // Plain `paletteRender`, not the id-prefixed variant: nothing in this
 // markup carries an `id`, `for`, or `aria-controls`. The identifier is
-// pinned to the BLACK palette by the surface bridge in
-// `base/_palettes.scss` (dark, unlike banner/header/footer's white
-// pin — see the header comment), so these six copies are expected to
+// pinned to the black palette by the surface bridge in
+// `base/_palettes.scss` (unlike the white pin on banner, header and
+// footer), so these six copies are expected to
 // render near-identically; a difference between them would be the bug.
 
 export const PaletteA11y = {

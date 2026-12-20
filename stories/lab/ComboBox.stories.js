@@ -2,120 +2,22 @@
 // Combo Box — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_combo-box.scss` exists
-// and `grep -rn "combo-box" src/scss/` returns nothing — not a palette
-// bridge, not a print rule, nothing. Every `.usa-combo-box*` selector
-// in `dist/css/hds.min.css` is a USWDS default inside `@layer uswds`,
-// recolored only by the theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. `components/_form.scss` themes the authored
+// `.usa-select`, but init hides it and builds a `.usa-combo-box__input`
+// that no HDS rule targets.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/combo-box/
 // USWDS styles: packages/usa-combo-box/src/styles/_usa-combo-box.scss
-// USWDS JS:     packages/usa-combo-box/src/index.js — REQUIRED.
+// USWDS JS:     packages/usa-combo-box/src/index.js (required)
 //
-// This is the most JS-dependent component in the lab set. The author
-// writes a `<label>` and a `<select class="usa-select">` inside a
-// `.usa-combo-box` div; `enhanceComboBox()` then replaces essentially
-// all of it. It moves the label's `for` target onto a new element,
-// stamps the label with `id="{selectId}-label"`, hides the authored
-// `<select>` with `usa-sr-only` + `aria-hidden` + `tabindex="-1"`,
-// blanks its `id` and value, and appends: a `<input type="text"
-// role="combobox" class="usa-combo-box__input">` that inherits the
-// select's old `id`, a clear-input button, a 1px separator span, a
-// toggle-list button, a `<ul role="listbox" id="{selectId}--list">`,
-// and a `role="status"` sr-only region. `displayList()` builds the
-// `<li role="option">` children on demand with `aria-setsize`,
-// `aria-posinset` and the `--focused` / `--selected` classes.
+// `init()` replaces almost all of the authored markup: it hides the
+// select and adds the text input, clear and toggle buttons, listbox and
+// status region. The `OpenList` story hand-writes that enhanced DOM with
+// the list open and sets `data-enhanced`, so init skips it and the option
+// states stay visible without a play function.
 //
-// Without that pass the canvas is a bare `<select>` — which is exactly
-// what `docs/DOCUMENTATION.md` ("USWDS JS-dependent components") and
-// `docs/ARCHITECTURE.md` record as a known Storybook limitation for
-// this component. `parameters.uswds` opts this file into the
-// re-initialization decorator in `.storybook/preview.js`, which closes
-// that gap: these stories render the real enhanced combo box, not the
-// native select fallback, and a `<select>` is the one thing the
-// baseline must NOT be measured on.
-//
-// `enhanceComboBox()` guards itself with `if (comboBoxEl.dataset.enhanced)
-// return;` and sets `data-enhanced = "true"` when it finishes. The
-// `OpenList` story below uses that guard the same way
-// `stories/lab/CharacterCount.stories.js` does — it hand-writes the
-// post-enhancement DOM with the listbox open so the option states are
-// visible in a static baseline, and `data-enhanced` makes `init()`
-// skip it. The delegated listeners on `document.body` still reach it.
-//
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The visible control is not a themed control. HDS themes
-//     `.usa-input`, `.usa-textarea` and `.usa-select` in
-//     `src/scss/components/_form.scss`; the field a user actually sees
-//     and types into is `.usa-combo-box__input`, which matches none of
-//     those selectors. It takes `%block-input-general` +
-//     `%block-input-styles` instead
-//     (`uswds-core/src/styles/placeholders/_forms.scss`), compiled as
-//     `border-color:#2e2e2e` (`$theme-color-base-dark: 'gray-80'`),
-//     `border-radius:0`, `color:#000`, `height:2.5rem`, `padding:.5rem`
-//     and `font-size:1rem` (`$theme-body-font-size: 'xs'` → 16px).
-//     HDS inputs are `var(--hds-palette-border)`,
-//     `$hds-border-radius-control`, `var(--hds-palette-control-text)`,
-//     `height:auto`, `14px 16px` padding and `size('body','2xs')`
-//     (14px). Same form, two different fields.
-//   - No background token reaches it. HDS sets
-//     `background-color: var(--hds-palette-input-bg)` on
-//     `.usa-input/.usa-textarea/.usa-select`; the compiled
-//     `.usa-combo-box__input` rule sets none at all, so the field falls
-//     back to the browser's `field` colour while its text is pinned to
-//     the hardcoded `color:#000` from `%block-input-styles`. The HDS
-//     placeholder rule (`.usa-input::placeholder`) does not reach it
-//     either, so `data-placeholder` text is browser-default grey.
-//   - The listbox is an unthemed white sheet. `.usa-combo-box__list`
-//     hardcodes `background-color: color("white")` and
-//     `@include u-border(1px, "base-dark")`, and
-//     `.usa-combo-box__list-option` hardcodes
-//     `border-bottom: 1px solid color("base-lighter")` (`#f0f0f0`).
-//     None of those are palette custom properties, so a themed field
-//     opens an untouched white panel on all six palettes.
-//   - `--selected` is the wrong red for the job.
-//     `.usa-combo-box__list-option--selected` compiles to
-//     `background-color:#d83933` from `color("primary")`
-//     (`$theme-color-primary: 'red-50'`) — USWDS system red, not even
-//     NASA Red `#f64137`. `_hds-tokens.scss` states the wayfinding
-//     rule directly: red means "go somewhere", never on-page actions;
-//     HDS paints on-page selection with `--hds-palette-control-fill`
-//     (NASA Blue), which is what `.usa-checkbox`/`.usa-radio` use in
-//     `_form.scss`.
-//   - ⚠️ Cascade-layer collision on the focused option.
-//     `.usa-combo-box__list-option--focused` sets
-//     `outline: 2px dashed #162e51` (hardcoded `blue-warm-80v`, not
-//     `$theme-focus-color`) in `@layer uswds`. The generated options
-//     carry `tabindex`, so `[tabindex]:focus-visible` in
-//     `src/scss/base/_focus.scss` matches them and applies
-//     `hds-focus-ring`, whose first two declarations are
-//     `position: relative; outline: none` — in `@layer hds-base`, which
-//     outranks `uswds` regardless of specificity. The result is a
-//     split indicator: `displayList()` marks the first (or selected)
-//     option `--focused` with `skipFocus: true`, so at list-open the
-//     USWDS navy outline shows; the moment `highlightOption()` actually
-//     calls `.focus()` the outline is erased and the HDS dashed
-//     `--hds-palette-focus` ring replaces it. Two different "current
-//     option" treatments inside one keyboard interaction.
-//   - The field gets half of the HDS focus treatment. The same
-//     element-keyed `input:not([disabled]):focus-visible` rule in
-//     `base/_focus.scss` gives `.usa-combo-box__input` the dashed ring,
-//     but the solid 2px `var(--hds-palette-btn-secondary-bg)` border
-//     highlight in `_form.scss` is class-keyed to
-//     `.usa-input/.usa-textarea/.usa-select` and never fires. docs/ARCHITECTURE.md
-//     (focus rings) records that solid-blue border as the deliberate treatment for
-//     form text inputs (Issue #20) — the combo box is the one text
-//     field in the system that does not get it.
-//   - Everything else is hardcoded USWDS chrome: the separator is
-//     `color("gray-cool-20")` (`#c6cace`), the toggle and clear glyphs
-//     are `add-background-svg("usa-icons/expand_more" / "close")` at
-//     `opacity: .6`, and the disabled state is `u-disabled` —
-//     `color:#454545` on `background-color:#c9c9c9`, ignoring
-//     `--hds-palette-disabled` / `--hds-palette-disabled-bg` that
-//     `.usa-select:disabled` uses two elements away.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Combo Box".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';

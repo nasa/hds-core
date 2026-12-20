@@ -2,63 +2,14 @@
 // Process List — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_process-list.scss`
-// exists and no HDS rule targets `.usa-process-list*` (`grep -rn
-// "usa-process-list" src/scss/` returns nothing). Everything below is
-// USWDS default styling inside `@layer uswds`, recolored only by the
-// HDS theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/process-list/
 // USWDS styles: packages/usa-process-list/src/styles/_usa-process-list.scss
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - No `$theme-process-list-counter-*` setting is overridden in
-//     `_hds-uswds-theme.scss` (zero matches for "process-list"). The
-//     counter's border and numeral color (`-border-color` /
-//     `-text-color`, both `"ink"` by default — `uswds-core/src/styles/
-//     settings/_settings-components.scss:149,156`) resolve to true
-//     Carbon Black only because HDS repoints the *global*
-//     `$theme-color-base-ink` from USWDS's own `"gray-90"` to `'black'`
-//     (`_hds-uswds-theme.scss:88`) — an incidental effect of an
-//     unrelated remap, not process-list theming.
-//   - `$theme-process-list-connector-color` is left at its USWDS
-//     default, `"primary-lighter"` (`_settings-components.scss:157`).
-//     Because HDS repoints the whole `primary` family to NASA Red
-//     (`$theme-color-primary-lighter: 'red-10'`,
-//     `_hds-uswds-theme.scss:99`), the vertical line joining each step
-//     resolves to `#f8e1de` — NASA Red at its lightest tint
-//     (`uswds-core/src/styles/tokens/color/_red.scss:4`). This is the
-//     one NASA color in the component, and it is hardcoded rather than
-//     palette-aware.
-//   - `$theme-process-list-counter-background-color` and `-gap-color`
-//     are both the literal system color `"white"`
-//     (`_settings-components.scss:148,153`), not a `--hds-palette-*`
-//     custom property. Every numbered circle is a fixed white disc
-//     with a white halo on all six palettes — the same hardcoded-
-//     white-surface pattern already flagged for Card
-//     (`stories/lab/Card.stories.js`) — so on the dark, blue, and
-//     black palettes the numbers read as bright cutouts, not part of
-//     the surface.
-//   - HDS's own ordered-list numerals (`ol.usa-list > li::before` in
-//     `src/scss/components/_list.scss`) do NOT reach this component:
-//     every selector there is scoped to the `.usa-list` class, and
-//     `usa-process-list` markup carries no `usa-list` class (confirmed
-//     in `usa-process-list/src/usa-process-list.twig`). No collision —
-//     but also none of the DM Mono, NASA-Blue numeral treatment HDS
-//     gives its own ordered lists elsewhere.
-//   - `src/scss/base/_palettes.scss` has no bridge or dark-context
-//     entry for `.usa-process-list` (no match for the class), so
-//     nothing in the component reads `--hds-palette-*` — it does not
-//     adapt across the six-palette system by design, not oversight.
-//   - Links inside a step's body content (`.usa-process-list__item p
-//     a`) DO inherit the always-on HDS focus treatment: `src/scss/
-//     base/_focus.scss` matches bare `a:focus-visible` globally,
-//     independent of component theming. This is the one part of the
-//     component that already reads as HDS.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Process List".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';

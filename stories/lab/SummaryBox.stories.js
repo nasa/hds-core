@@ -2,64 +2,16 @@
 // Summary Box — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_summary-box.scss` exists
-// and no HDS rule targets `.usa-summary-box*`. `base/_component-properties.scss`
-// exposes `--hds-summary-border-radius` / `--hds-summary-border-width` as
-// `:root` custom-property hooks, but nothing applies them to
-// `.usa-summary-box` — they just mirror the two theme settings below.
-// Everything else below is USWDS default styling inside `@layer uswds`,
-// recolored only by the HDS theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. `base/_component-properties.scss` defines
+// `--hds-summary-border-radius` and `--hds-summary-border-width`, but
+// nothing applies them to `.usa-summary-box`.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/summary-box/
 // USWDS styles: packages/usa-summary-box/src/styles/_usa-summary-box.scss
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `$theme-summary-box-background-color` / `$theme-summary-box-border-color`
-//     are left at their USWDS defaults (`info-lighter` / `info-light`).
-//     `_hds-uswds-theme.scss` maps those to bare USWDS swatches
-//     (`$theme-color-info-lighter: 'cyan-5'`, `$theme-color-info-light:
-//     'cyan-20'`) — not a `--hds-palette-*` token. The box is the same
-//     pale-cyan surface on all six palettes: the same non-adapting-surface
-//     problem as Card, just a themed-looking swatch instead of raw white.
-//   - The only two settings HDS actually sets for this component are
-//     `$theme-summary-box-border-radius` and `$theme-summary-box-border-width`
-//     (`_hds-uswds-theme.scss`), pulling `hds.$hds-border-radius` /
-//     `hds.$hds-border-width-thin`. Nothing else about the component is
-//     themed.
-//   - `$theme-summary-box-font-family: 'ui'` (USWDS default, unset by HDS)
-//     resolves through `$theme-font-role-ui: 'serif'` → `'inter'`, so the
-//     heading and body text render in Inter, HDS's heading face — but at
-//     USWDS's own `typeset('ui', 'lg', 2)` size/line-height, not the HDS
-//     type ramp (`hds-type()`). It reads as HDS type at the wrong scale
-//     rather than as USWDS type.
-//   - Contrast risk: `.usa-summary-box__link` computes an accessible color
-//     against the pinned `cyan-5` background via USWDS's own
-//     `set-link-from-bg` mixin. That computed color is overridden the
-//     moment the box sits inside `.usa-prose` — the exact placement
-//     USWDS's own docs recommend ("surface critical details from a longer
-//     article"). `base/_content-rules.scss`'s bare `a:not(:has(> img, >
-//     svg))` rule is always active inside `.usa-prose` via the `@scope`
-//     block in `base/_elements.scss`, and it compiles into the
-//     `hds-base` layer, which outranks `uswds` regardless of selector
-//     specificity (`AGENTS.md` → Cascade layer order). That rule repaints
-//     the link from `var(--hds-palette-link-text)` — the surrounding
-//     palette's link color, not a color chosen for the fixed cyan-5
-//     surface. On the `dark`, `black`, and `blue` palettes that token is
-//     spacesuit white: white link text on the same pale-cyan box. Same
-//     problem `_table.scss` solves with a fixed-surface override — a
-//     palette-aware link painted onto a surface whose background does not
-//     move with the palette. See the "Within .usa-prose" variant below,
-//     stacked across all six palettes in `PaletteA11y`.
-//   - `.usa-summary-box__link` is a bare `<a>`, not `.usa-link`, so
-//     `components/_link.scss`'s themed dashed focus ring never applies to
-//     it. `base/_focus.scss`'s always-active `hds-focus-ring` list covers
-//     `button` / `input` / `select` / `textarea` / `[tabindex]` / etc.,
-//     but not bare `<a>` — outside `.usa-prose` this link keeps whatever
-//     default focus indication the browser/USWDS gives a plain anchor.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Summary Box".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
@@ -117,8 +69,8 @@ const summaryBox = ({ prefix = 'summary', heading = 'Europa Clipper — key fact
 /**
  * Summary box embedded mid-article inside `.usa-prose`, matching the
  * USWDS docs' own guidance for the component ("surface critical details
- * from a longer article"). This is the placement that triggers the
- * `.usa-prose` link-color override described in the header comment above.
+ * from a longer article"). This is the placement where `.usa-prose`
+ * overrides the link color; see the inventory entry.
  */
 const inProse = ({ prefix = 'prose' } = {}) => `
   <div class="usa-prose">

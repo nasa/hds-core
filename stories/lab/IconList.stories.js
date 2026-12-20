@@ -2,66 +2,14 @@
 // Icon List — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_icon-list.scss` exists
-// and `grep -rn "usa-icon-list" src/scss/` returns nothing at all —
-// not even a surface-bridge or print match. Everything below is
-// USWDS default styling inside `@layer uswds`, recolored only by the
-// HDS theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/icon-list/
 // USWDS styles: packages/usa-icon-list/src/styles/_usa-icon-list.scss
-//               (also packages/usa-icon/src/styles/_usa-icon.scss for
-//               the `.usa-icon` base rules the list depends on)
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - Unlike most lab components, the *text* here is not stranded: the
-//     "always active" palette wiring in `base/_elements.scss` sets
-//     `color: var(--hds-palette-text)` on every element inside a
-//     `.hds-palette-*` container and `color: var(--hds-palette-heading)`
-//     on `h1`–`h6`. Since `.usa-icon-list__content` and
-//     `.usa-icon-list__title` set no color of their own
-//     (`_usa-icon-list.scss` only sets `font-size`/`padding`/`margin`
-//     on them), the list's body copy and rich-content headings inherit
-//     the correct HDS palette color on all six palettes.
-//   - The icon glyph is a different story. `.usa-icon` sets
-//     `fill: currentColor` (`packages/usa-icon/src/styles/_usa-icon.scss`),
-//     so an *uncolored* icon (no `.usa-icon-list--{color}` modifier, no
-//     `text-{color}` utility on `.usa-icon-list__icon`) also inherits
-//     `--hds-palette-text` correctly. The moment a color is applied —
-//     which is how the USWDS docs page demonstrates the component in
-//     every example but one — `_usa-icon-list.scss`'s `@each $color,
-//     $grades in $all-project-colors` loop sets `color: color($prefix)`,
-//     a static USWDS system color (e.g. `$theme-color-primary: 'red-50'`,
-//     `$theme-color-success: 'green-cool-30v'`). That color is fixed on
-//     every palette; it never reads `--hds-palette-*`.
-//   - `.usa-icon-list` and its `<li>` items are NOT reached by HDS's own
-//     `.usa-list` rules in `src/scss/components/_list.scss` — the
-//     USWDS icon-list markup never carries the `.usa-list` class (only
-//     `.usa-icon-list`, `.usa-icon-list__item`, etc.), so the smaller
-//     (14px) list-item type, the NASA Blue `::marker`, and the DM Mono
-//     `::before` ordered-numeral treatment documented there do not
-//     apply here at all — not because of a specificity loss, but
-//     because the selectors simply never match. This component is
-//     genuinely untouched, not partially double-themed.
-//   - `$theme-icon-list-font-family: 'body'` and
-//     `$theme-icon-list-title-font-family: 'heading'`
-//     (`uswds-core/.../_settings-components.scss`, un-overridden) both
-//     happen to resolve through HDS's own role mapping
-//     (`$theme-font-role-body: 'sans'` → Public Sans,
-//     `$theme-font-role-heading: 'serif'` → Inter) to the same
-//     typefaces HDS uses for body copy and headings — so, unlike Tag's
-//     `'ui'` role (which resolves to Inter for label text), icon-list
-//     typography does not read as foreign.
-//   - Icon *size*, however, is untouched by any HDS token: `$icon-size:
-//     px-to-rem($theme-body-font-size)` times a hardcoded `1.5` factor,
-//     and each `.usa-icon-list--size-{token}` responsive variant reads
-//     raw `$all-type-scale` values with no HDS override — this is the
-//     stock USWDS type scale, not the `-1 step` HDS applies to
-//     `.usa-list` items.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Icon List".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';

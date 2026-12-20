@@ -2,54 +2,14 @@
 // Collection — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_collection.scss` exists
-// and no HDS rule targets `.usa-collection*` or `.usa-tag*` anywhere
-// in `src/scss/` (confirmed by grep). Everything below is USWDS
-// default styling inside `@layer uswds`, recolored only where its own
-// `$theme-*` settings happen to resolve through the HDS theme.
+// HDS styling: none, including the metadata tags (`.usa-tag`).
 //
 // USWDS docs:   https://designsystem.digital.gov/components/collection/
 // USWDS styles: packages/usa-collection/src/styles/_usa-collection.scss
-//               packages/usa-tag/src/styles/_usa-tag.scss (metadata tags)
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - Heading links (`.usa-link`) DO inherit the full HDS link theme —
-//     dashed underline, hover state, and `hds-focus-ring-inline` on
-//     `:focus-visible` — via `src/scss/components/_link.scss`, which
-//     themes `.usa-link` globally regardless of container. This is the
-//     one part of the component that is fully on-brand.
-//   - Body and heading text render in the wrong typeface. USWDS sets
-//     `$theme-collection-font-family: "ui"` and
-//     `$theme-collection-header-typeset: "ui", "md", 3` (component
-//     settings, unmodified by HDS). `_hds-uswds-theme.scss` remaps
-//     `$theme-font-role-ui: 'serif'` -> `$theme-font-type-serif: 'inter'`,
-//     so collection text renders in Inter — not the Public Sans that
-//     `$theme-body-font-family: 'body'` (-> `sans` -> `public-sans`)
-//     gives the rest of HDS body copy.
-//   - A bare `.usa-collection__meta-item` tag (`.usa-tag` with no
-//     modifier) hardcodes `background-color: color("base-dark")`
-//     (`gray-80` under the HDS theme) with reverse text. There is no
-//     `$theme-tag-*` setting at all to intercept this — confirmed no
-//     such file exists next to `packages/usa-tag/src/styles/`. It reads
-//     as a dark, unbranded gray badge on every palette.
-//   - `.usa-tag--new` is hardcoded to `u-bg("accent-warm-dark")`
-//     (`orange-50v` under the HDS theme) with white text — an orange
-//     accent outside HDS's NASA Red/Blue role colors, and, like the
-//     plain tag, static regardless of the surrounding palette.
-//   - The calendar-date block's month/day colors resolve through
-//     `color("primary")` (`red-50`, NASA Red, under the HDS theme), so
-//     that part is on-brand by coincidence. But its corners use
-//     `radius("sm")` directly with no `$theme-collection-*` radius
-//     setting to catch — squarely against HDS's
-//     `$hds-border-radius: 0px` convention (`src/scss/_hds-tokens.scss`).
-//   - Nothing in `_usa-collection.scss` or `_usa-tag.scss` references
-//     `--hds-palette-*`. Meta text, tag backgrounds, and calendar-date
-//     colors are identical on all six palettes; only the heading link
-//     recolors per palette.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Collection".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';
