@@ -218,32 +218,25 @@ Everything except the class note is free text, so be explicit. If a removal ship
 
 ### Visual breaking change
 
-A visual change is breaking when it can break an adopter's layout, override, or accessibility, not when it is merely visible. Rendered values change in most releases, which is what a theme layer is for. [GOV.UK Frontend takes the same position](https://github.com/alphagov/govuk-frontend/blob/main/docs/contributing/versioning.md): it follows SemVer while treating visual spacing changes as subjective, and reserves breaking changes for barriers to users, accessibility, security, and performance.
+A visual change is breaking when it can break an adopter's layout or overrides, not just because it looks different. Any of these makes it breaking:
 
-Any one of these makes a change breaking. Each has a check that confirms it, so the call does not rest on taste.
-
-| Trigger | Threshold | How to confirm |
+| Change | Breaking when | How to check |
 | --- | --- | --- |
-| Reflow | Text wraps onto an additional line, truncates, clips, or overlaps at a viewport where it previously fit | Chromatic diff |
-| Inline geometry | Inline size, inline padding, inline margin, or border width moves more than 4px or 5% | Computed styles, before or after |
-| Constrained block geometry | Block size changes on anything carrying a fixed `height`, `min-height`, `max-height`, `aspect-ratio`, or a constrained grid or flex track | Computed styles, before or after |
-| Contrast | Text falls below 4.5:1, or large text and non-text below 3:1, in any palette | `npm test` (axe) |
-| Target size | An interactive target falls below 24x24px | `npm test` (axe) |
-| Focus visibility | A focus indicator loses area, or contrast against the colors adjacent to it | Chromatic focus stories |
-| Stacking | `z-index`, `position`, or scroll containment changes such that content can be occluded | Chromatic, plus a manual pass |
-| Override contract | A selector adopters target changes layer or specificity, or a documented custom property is renamed or removed | `npm run check:api-snapshot` |
-| Palette semantics | A role token changes hue family, or crosses a light or dark surface boundary | Palette a11y stories |
+| Size | An element's width, padding, margin, or border width changes by more than 4px or 5% | Compare computed styles in browser dev tools, before and after |
+| Fixed height | The height changes on an element with a set `height`, `min-height`, `max-height`, or `aspect-ratio` | Compare computed styles, before and after |
+| Layering | A `z-index` or `position` change lets an element cover other content | Chromatic, plus a manual check |
+| Palette colors | A palette color changes to a different hue (for example blue to red), or from light to dark | Palette stories in Chromatic |
+| Override strength | A selector moves to a different cascade layer or becomes more specific, so adopter CSS that used to win no longer does | Compare the compiled selector and its `@layer`, before and after |
 
-None of the following is breaking on its own:
+These are not breaking on their own:
 
-- **Vertical growth in normal document flow.** A taller page scrolls. Adopters' layouts absorb it, and treating it as breaking would make every type refinement a major.
-- **Shifts that cause no reflow**, such as a paragraph line-height moving from 25.6px to 25.92px.
-- **`box-shadow`, `border-radius`, `transition`, or `opacity`** changes that leave geometry and contrast intact.
-- **A new opt-in class or variant** that no existing markup selects.
+- Content getting taller, or text wrapping differently
+- `box-shadow`, `border-radius`, `transition`, or `opacity` changes
+- A new class or variant that existing markup doesn't use
 
-The two thresholds come from the system itself. 4px is the smallest step on the [spacing scale](https://nasa.github.io/hds-core/?path=/docs/foundations-spacing--docs), so a change below it cannot disturb the grid a layout is built on. 5% covers components sized proportionally, where a fixed pixel figure means nothing.
+Renaming or removing a class, variable, or custom property is covered by the [semver rubric](#semver-rubric) and the [deprecation policy](#deprecation), not by this table.
 
-When a trigger fires, say which one in the changeset and give the measured before and after. "Pages get taller" is not actionable; "`.usa-card` inline padding goes from 16px to 24px, so three-column card rows reflow to two at tablet" is.
+If a change is breaking, say which row applies in your changeset and give the before and after values.
 
 ## Adding components and tokens
 
