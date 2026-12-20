@@ -1,5 +1,72 @@
 # @nasa-hds/core
 
+## 0.11.0
+
+### Upgrade notes
+
+- **USWDS [3.14.0](https://github.com/uswds/uswds/releases/tag/v3.14.0) is now the peer dependency** (`@uswds/uswds ^3.14.0`). If you compile HDS from Sass (`./scss`), you need Dart Sass 1.99.0 or newer. The compiled CSS (`./css`) is unaffected. USWDS dropped `.usa-breadcrumb--wrap`: wrapping is now the default, so you can delete the class.
+- **Remove the extra `(external)` span from external links.** If you followed the earlier HDS Link guidance, delete `<span class="usa-sr-only"> (external)</span>` from your `.usa-link--external` links. USWDS already adds a hidden "External." label, so screen readers were saying it twice. Plain USWDS external-link markup needs no change. See [External link](https://nasa.github.io/hds-core/?path=/docs/components-link-guidance--docs#external-link).
+- **`.usa-dark-background` now uses the HDS dark palette** (thanks [@suthat](https://github.com/suthat)!). Headings, links, buttons, and focus rings inside it now match the dark surface; before, they used the page's palette (a heading on the white palette was 1.22:1). No markup change is needed. To use a different surface, add a [palette class](https://nasa.github.io/hds-core/?path=/docs/foundations-color-palettes--docs#how-to-apply-a-palette) to the same element. See [USWDS dark contexts](https://nasa.github.io/hds-core/?path=/docs/guides-existing-uswds-site-guidance--docs#palettes-required-for-dark-and-alternate-contexts).
+- **The `visually-hidden` mixin is removed** (deprecated in 0.10.0). Use [`hds-visually-hidden`](https://nasa.github.io/hds-core/?path=/docs/guides-sass-configuration--docs#screen-reader-only-text).
+
+### Deprecated classes
+
+These still work, but will be removed in v1.0.0.
+
+| Deprecated | Use instead |
+| --- | --- |
+| `.hds-btn--primary` | [`.hds-btn-primary-arrow`](https://nasa.github.io/hds-core/?path=/docs/components-button-guidance--docs#primary-arrow) |
+| `.hds-btn--primary--{xs,sm,lg,xl,2xl}` | `.hds-btn-primary-arrow--{xs,sm,lg,xl,2xl}` |
+| `.hds-btn--primary` + `.usa-link--external` | `.hds-btn-primary-arrow--external` |
+| `.hds-link--internal` | [`.usa-link--internal`](https://nasa.github.io/hds-core/?path=/docs/components-link-guidance--docs#internal-link) |
+| `.hds-pagination__simplified-btn` | [`.usa-pagination__simplified-btn`](https://nasa.github.io/hds-core/?path=/docs/components-pagination-guidance--docs) |
+| `.hds-pagination__simplified-text` | `.usa-pagination__simplified-text` |
+| `.hds-icon`, `.hds-glyph` | [`.usa-icon`](https://nasa.github.io/hds-core/?path=/docs/foundations-icons--docs#using-icons-in-code) |
+| `.usa-list--horizontal` | [`.usa-list--unstyled`](https://nasa.github.io/hds-core/?path=/docs/components-list-guidance--docs#unstyled-list) with the `display-flex` and `flex-wrap` utilities |
+| `.usa-list--top-level` | No replacement. It also hid nested lists from screen readers, so leave out of the markup any content you don't want shown. |
+| `.grid-reverse-{breakpoint}` | Source order, plus `order-first` / `order-last` (for example, `tablet:order-last`). See [Using the grid](https://nasa.github.io/hds-core/?path=/docs/foundations-grid--docs#using-the-grid). |
+
+- `.hds-btn-primary-arrow--external` adds its own hidden "External." label, so drop `.usa-link--external` when you switch.
+- `.usa-icon` is `1em` on its own, where `.hds-icon` drew at 300×150. Inside icon buttons and simplified pagination, a find-and-replace changes nothing.
+
+### Added
+
+- **An [Agent Skill](https://github.com/nasa/hds-core/tree/v0.11.0/skills/hds-core) for HDS Core**, installed from the release tag. It helps coding agents write supported HDS markup instead of stock USWDS. A generated [class inventory](https://nasa.github.io/hds-core/llms/class-inventory.md) is also published alongside `llms.txt`. See [For coding agents](https://github.com/nasa/hds-core#for-coding-agents) to install it.
+- **[23 social and platform icons](https://nasa.github.io/hds-core/?path=/docs/foundations-icons--docs#logos)** (`logo-*`) and a `mail` glyph in the sprite, for use with [`.hds-btn-icon--social`](https://nasa.github.io/hds-core/?path=/docs/components-icon-button-guidance--docs#social).
+- **[Print utilities](https://nasa.github.io/hds-core/?path=/docs/guides-sass-configuration--docs#print):** `.hds-print-visible` now works on any element HDS hides in print, not just `.usa-site-alert`. The new `.hds-print-only` shows content only when printed.
+
+### Changed
+
+- **Inter webfonts are subset by Unicode range**, so a typical page downloads about 63% less font data. Existing font URLs still work. Cyrillic, polytonic Greek, and IPA characters are no longer bundled and fall back to the system font, the same as body text. See [Language coverage](https://nasa.github.io/hds-core/?path=/docs/foundations-typography--docs#language-coverage).
+- **USWDS 3.14.0 changes:**
+  - The [accordion](https://nasa.github.io/hds-core/?path=/docs/components-accordion-guidance--docs) icon stays on the trailing edge. The new `usa-accordion--icon-start` and `--icon-end` modifiers are not supported.
+  - [Breadcrumbs](https://nasa.github.io/hds-core/?path=/docs/components-breadcrumb-guidance--docs) wrap by default, and [long current-page titles](https://nasa.github.io/hds-core/?path=/docs/components-breadcrumb-guidance--docs#long-page-titles) are cut off with an ellipsis. `usa-breadcrumb--truncate` is not recommended for new work.
+  - Fixes from USWDS also reach HDS: file input errors now show a red border, the range slider has more contrast, and modal, character count, banner, and language selector behave better. See [Section 508 Conformance](https://nasa.github.io/hds-core/?path=/docs/about-section-508-conformance--docs).
+- **Social icons are slightly larger**: glyphs in `.hds-btn-icon--social` now fill 70% of the button, up from 60%.
+- `.usa-link--internal` now also removes USWDS's hidden "External." label. An internal link that opens in a new tab is announced as "Opens in a new tab."
+
+### Fixed
+
+- **Disabled radio buttons** that are selected keep their dot. Before, it was dropped, so they looked unselected.
+- **Clicking a checkbox or radio button** no longer draws a dashed focus ring around the box. Keyboard focus is unchanged.
+
+### Fixed: Windows High Contrast (forced colors)
+
+Default rendering is unchanged. See [#229](https://github.com/nasa/hds-core/issues/229).
+
+- **Focus rings** show again on text links and other inline targets (thanks [@ppcvote](https://github.com/ppcvote)!), and on buttons, accordion, icon buttons, pagination, and side navigation. Link underlines show again too. Checkbox and radio focus rings are now a solid outline, as on other components.
+- **Icons and state indicators** stay visible: the accordion chevron, site alert and error message icons, checked checkboxes, focus outlines on form fields, and the current-page bar in side and in-page navigation (thanks [@suthat](https://github.com/suthat)!). The primary arrow button's arrow and the blockquote quote icon stay visible too.
+- **Checked radio buttons** stay visibly selected (thanks [@Rayan-and-beyond](https://github.com/Rayan-and-beyond)!).
+- **Disabled checkboxes and radio buttons** are dimmed, as native controls are.
+- **The external-link arrow** stays visible, including in Chromium-based browsers (thanks [@nulluid](https://github.com/nulluid)!).
+- **Sortable tables** show their icons and focus outlines again (thanks [@sylvesterkaczmarek](https://github.com/sylvesterkaczmarek)!).
+
+### Docs
+
+- [`.hds-p`](https://nasa.github.io/hds-core/?path=/docs/foundations-typography--docs#body-text), [`.hds-intro`](https://nasa.github.io/hds-core/?path=/docs/foundations-typography--docs#intro--lead-text), and [`--hds-palette-code`](https://nasa.github.io/hds-core/?path=/docs/foundations-color-palettes--docs#token-reference) are now documented.
+- The Breadcrumb page shows how to [generate breadcrumbs from your site tree](https://nasa.github.io/hds-core/?path=/docs/components-breadcrumb-guidance--docs#generating-breadcrumbs).
+- The [multi-step form](https://nasa.github.io/hds-core/?path=/docs/components-form-guidance--docs#multi-step-form) guide uses the USWDS 3.14.0 per-field hint pattern for memorable dates.
+
 ## 0.10.0
 
 ### Minor Changes

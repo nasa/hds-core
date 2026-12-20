@@ -39,13 +39,6 @@
   overflow-wrap: normal;
 }
 
-// Deprecated: unprefixed name. Only `hds-*` mixins are public surface
-// (see AGENTS.md). Kept for one minor cycle (v0.10.x) per the deprecation
-// policy in CONTRIBUTING.md; remove after the next minor release (v0.11.x).
-@mixin visually-hidden {
-  @include hds-visually-hidden;
-}
-
 // ------------------------------------------------------------
 // Focus
 // ------------------------------------------------------------
@@ -133,6 +126,18 @@ $_focus-ring-rect-svg: "data:image/svg+xml,%3Csvg width='100%25' height='100%25'
       mask-size: 100% 100%;
     }
   }
+
+  // Forced-colors keeps the masked dash (too faint for 1.4.11) painting
+  // in a system color. Hide it and draw a solid outline the UA repaints
+  // instead, matching hds-focus-ring-inline.
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 0;
+
+    &::#{$pseudo} {
+      display: none;
+    }
+  }
 }
 
 // Overrides circle ring geometry for icon button size modifiers
@@ -211,6 +216,16 @@ $_focus-ring-rect-svg: "data:image/svg+xml,%3Csvg width='100%25' height='100%25'
     0 0,
     100% 0;
   background-repeat: no-repeat;
+
+  // Forced-colors mode does not paint background images, so all four
+  // gradient layers drop out. `outline: none` above has already removed the
+  // native ring, which leaves the element with no focus indicator at all.
+  // Restore an outline there, using the USWDS high-contrast border the UA
+  // repaints in a system color.
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 0;
+  }
 }
 
 // ------------------------------------------------------------
@@ -250,7 +265,7 @@ $_focus-ring-rect-svg: "data:image/svg+xml,%3Csvg width='100%25' height='100%25'
 @mixin button-interactive-states {
   &:hover:not(:disabled, [aria-disabled='true']),
   &:active:not(:disabled, [aria-disabled='true']) {
-    background-color: $hds-color-nasa-red-shade;
+    background-color: var(--hds-palette-btn-primary-bg-hover, #{$hds-color-nasa-red-shade});
     text-decoration-line: none;
   }
 
@@ -335,6 +350,13 @@ $_focus-ring-rect-svg: "data:image/svg+xml,%3Csvg width='100%25' height='100%25'
   background-size: calc(100% - 8px) 1px;
   background-position: center 100%;
   background-repeat: no-repeat;
+
+  // Forced-colors drops the gradient underline. Restore it as a real
+  // text-decoration underline the UA keeps and repaints.
+  @media (forced-colors: active) {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
 }
 
 @mixin hds-link-hover {
@@ -425,6 +447,13 @@ $_focus-ring-rect-svg: "data:image/svg+xml,%3Csvg width='100%25' height='100%25'
 
       // Note: components must handle top/bottom/left positioning
       // of this pseudo-element according to their specific layout.
+
+      // Forced colors repaints the bar as the page color, so where it
+      // overlaps the nav's border line it reads as a gap. Highlight is
+      // kept, and marks the current page the way selection is marked.
+      @media (forced-colors: active) {
+        background-color: Highlight;
+      }
     }
   }
 }

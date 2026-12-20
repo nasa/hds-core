@@ -43,7 +43,6 @@
 // HDS Core Proposal: primary = NASA Red, secondary = NASA Blue.
 // This file swaps the families so that USWDS components like
 // .usa-button automatically render with HDS brand colors.
-// See docs/DESIGN.md Class Naming Convention for rationale.
 // ============================================================
 
 @use 'hds-tokens' as hds;
@@ -453,13 +452,7 @@
   $theme-pagination-button-border-width: hds.$hds-border-width-thin,
   $theme-summary-box-border-width: hds.$hds-border-width-thin,
 
-  // Accordion
-  // USWDS 3.14.0 moved the expand/collapse icon to the start (left) side by
-  // default. HDS renders its own circled chevron as an ::after on a flex row,
-  // so the upstream default only relocates the padding it reserves -- the
-  // label would indent 56px for an icon we do not draw there, and our chevron
-  // would sit 20px from the trailing edge instead of 56px. Pinning to "end"
-  // keeps the Figma treatment. See docs/DESIGN.md.
+  // Keep the chevron on the trailing edge (see components/_accordion.scss).
   $theme-accordion-icon-position: 'end',
 
   // Button typography

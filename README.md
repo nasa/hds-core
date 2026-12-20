@@ -26,7 +26,24 @@ Full documentation, component examples, and integration guides are published in 
 
 - [Getting Started](https://nasa.github.io/hds-core/?path=/docs/overview-getting-started--docs): Figure out whether HDS Core is the right tool for your project
 - [Installation](https://nasa.github.io/hds-core/?path=/docs/overview-installation--docs): Technical setup for teams adopting HDS Core
-- Guides for [existing USWDS sites](https://nasa.github.io/hds-core/?path=/docs/guides-existing-uswds-site-guidance--docs), [React](https://nasa.github.io/hds-core/?path=/docs/guides-react-guidance--docs), [no-build environments](https://nasa.github.io/hds-core/?path=/docs/guides-no-build-environments--docs) and [Sass configuration](https://nasa.github.io/hds-core/?path=/docs/guides-sass-configuration--docs)
+- Guides for [existing USWDS sites](https://nasa.github.io/hds-core/?path=/docs/guides-existing-uswds-site-guidance--docs), [React](https://nasa.github.io/hds-core/?path=/docs/guides-react-setup--docs), [no-build environments](https://nasa.github.io/hds-core/?path=/docs/guides-no-build-environments--docs) and [Sass configuration](https://nasa.github.io/hds-core/?path=/docs/guides-sass-configuration--docs)
+
+### For coding agents
+
+The same documentation is published as Markdown for LLMs and coding agents, indexed at <https://nasa.github.io/hds-core/llms.txt>, including a [class inventory](https://nasa.github.io/hds-core/llms/class-inventory.md) of every class HDS Core ships. Each page includes the markup for every example, plus guidance on tokens and class prefixes. Point your agent at the index so it writes supported HDS markup instead of falling back to stock USWDS from memory.
+
+The same content also ships as an [Agent Skill](https://agentskills.io/) that loads itself when a project uses HDS, so you don't have to remember to point at anything. It uses only standard `SKILL.md` frontmatter and a `references/` directory, with no vendor-specific fields, so any agent that supports the format can read it.
+
+Install it into the skills directory your agent reads. `.agents/skills/` is the cross-client convention; use `~/.agents/skills/` to cover every project, or your tool's own location, such as `.claude/skills/`:
+
+```bash
+V=v0.11.0
+mkdir -p .agents/skills
+curl -sL "https://github.com/nasa/hds-core/archive/refs/tags/$V.tar.gz" \
+  | tar -xz --strip-components=2 -C .agents/skills "hds-core-${V#v}/skills/hds-core"
+```
+
+Pin to the release you build against, as above, so the markup your agent copies matches the CSS you installed. The skill carries every documented example offline and needs no network access.
 
 ## Installation
 

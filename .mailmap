@@ -1,0 +1,3 @@
+# Canonical author names for git log %aN, which the docs footer's Page
+# Editor uses (scripts/generate-docs-meta.mjs). Format: Name <email>.
+Abby Bowman <112519849+abbybowman@users.noreply.github.com>

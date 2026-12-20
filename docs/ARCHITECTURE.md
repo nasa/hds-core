@@ -2,7 +2,7 @@
 
 Technical decisions by maintainers and conventions for contributors.
 
-Last updated: 2026-07-27
+Last updated: 2026-09-09
 
 ## Package Overview
 
@@ -80,14 +80,14 @@ hds-core/
 │           ├── usa-icons/              ← Copied from USWDS
 │           ├── sprite.svg              ← USWDS icon sprite
 │           └── us_flag*.{png,svg}      ← USWDS banner assets
-├── postcss.config.mjs                  ← PostCSS pipeline (imports .config/postcss-hds-stamp.mjs)
 ├── vitest.config.js
 └── .config/                            # Tool configs not required at the repo root
     ├── sd.config.js                    ← Style Dictionary config (generates token Sass)
     ├── svg-sprite.config.json
     ├── chromatic.config.json
+    ├── postcss.config.mjs              ← PostCSS pipeline
     ├── postcss-hds-stamp.mjs           ← Stamps HDS/USWDS versions into compiled bundles
-    └── ...                             ← Prettier, remark, and stylelint configs
+    └── ...                             ← ESLint, Prettier, remark, and stylelint configs
 ```
 
 The browserslist targets live in `package.json` (`browserslist` key), not a `.browserslistrc` file.
@@ -116,6 +116,8 @@ Intermediate `.css` files are generated during the build and cleaned up automati
 Load order does not matter. All styles use CSS cascade layers.
 
 ## Sass Architecture
+
+Authoring rules for component and token work (naming, token usage, palette custom properties, mask icons, asset paths) live in [COMPONENTS.md](COMPONENTS.md) and [DESIGN_TOKENS.md](DESIGN_TOKENS.md). The Sass value APIs they build on: HDS brand and Carbon colors are `$hds-color-*`; USWDS values come through USWDS functions (`color("error")`, `color("primary")` → NASA Red, `family("heading")`, `size("body", "xs")`, `units(3)`); CSS and JS consumers read `var(--hds-color-*)`.
 
 ### Entry points and layer structure
 
@@ -158,15 +160,9 @@ First declaration wins. Subsequent declarations in other bundles are ignored.
 
 USWDS version is pinned and hash-verified. Run `npm run check:uswds` after any USWDS version bump. Run `npm run check:uswds-core` to verify `uswds-core` still emits zero CSS (a regression here would break the token flow above).
 
-### Module singleton rule
-
-`_hds-uswds-theme.scss` must be the first file to `@use "uswds-core" with (...)`. Sass module singletons ensure USWDS is configured once and shared everywhere.
-
-Note that `_hds-tokens.scss` cannot `@use "uswds-core"`; it loads before the theme and would trigger an unconfigured load. It is generated from `tokens.json` as flat `$hds-*` scalars (no maps, no `@use`); configuration flags live in `_hds-config.scss`.
-
 ### Token flow
 
-`_hds-tokens.scss` and `base/_custom-properties.scss` are generated from `tokens.json` by Style Dictionary (`npm run build:tokens`, config in `.config/sd.config.js`); `npm run check:tokens` fails CI if they drift from the source. The Sass module flow:
+`_hds-tokens.scss` and `base/_custom-properties.scss` are generated from `tokens.json` by Style Dictionary (config in `.config/sd.config.js`). The authoring workflow (regenerate, wire in, drift gate) is in [DESIGN_TOKENS.md](DESIGN_TOKENS.md). The Sass module flow:
 
 ```
 tokens.json
@@ -178,46 +174,22 @@ _hds-uswds-theme.scss (feeds tokens into USWDS config)
 Everything else (receives configured USWDS)
 ```
 
-Palette CSS, dataviz tokens, breakpoints, and typography composites are deliberately excluded from generation (see AGENTS.md → Token flow for why).
+Palette CSS, dataviz tokens, breakpoints, and typography composites are deliberately excluded from generation: palettes and dataviz values are hand-authored contracts, breakpoints cannot drive media or container queries from CSS custom properties, and typography composites are assembled in Sass from generated primitives.
 
 Each component file can have its own `@use` statements for what it needs. Multiple `@use` of the same module doesn't re-emit CSS.
 
-## Conventions
+### Module singleton rule
 
-### Colors
+`_hds-uswds-theme.scss` must be the first file to `@use "uswds-core" with (...)`. Sass module singletons ensure USWDS is configured once and shared everywhere.
 
-| Context                 | Use                                                             |
-| ----------------------- | --------------------------------------------------------------- |
-| HDS brand/Carbon colors | `$hds-color-*`                                                  |
-| USWDS state colors      | `color("error")`                                                |
-| USWDS theme colors      | `color("primary")` → NASA Red, `color("secondary")` → NASA Blue |
-| Typography              | `family("heading")`, `size("body", "xs")`                       |
-| Spacing                 | `units(3)`                                                      |
-| CSS/JS consumers        | `var(--hds-color-*)`                                            |
+Note that `_hds-tokens.scss` cannot `@use "uswds-core"`; it loads before the theme and would trigger an unconfigured load. It is generated from `tokens.json` as flat `$hds-*` scalars (no maps, no `@use`); configuration flags live in `_hds-config.scss`.
 
-### Palette variables
+### Upgrading USWDS (maintainer)
 
-Always include fallbacks so styles work with or without palette wrappers:
+When bumping the `@uswds/uswds` dependency in `package.json`, CI runs two blocking checks:
 
-```scss
-color: var(--hds-palette-link-text, #{$hds-color-carbon-90});
-```
-
-### SVG icon coloring
-
-Always set **both** `color` and `fill` on icon containers. `<path fill="currentColor">` inherits from the CSS `color` property, but some SVG structures inherit from `fill` instead. Setting both covers all paths.
-
-```scss
-// ✅ Both — covers all SVG inheritance paths
-.icon {
-  color: var(--hds-palette-utility-icon);
-  fill: var(--hds-palette-utility-icon);
-}
-```
-
-### Asset paths
-
-Always use `../assets/img/` in component styles. Configured in `_hds-uswds-theme.scss` via `$theme-image-path` and `$theme-font-path`.
+1. **`npm run check:uswds-core` (architectural gate):** the CSS layer cascade relies on `@use 'uswds-core'` emitting zero CSS selectors. If this fails, USWDS introduced CSS into their core package, breaking the layer specificity strategy. Do not merge the upgrade until the architecture is updated.
+2. **`npm run check:uswds` (component tracker):** monitors the USWDS components that HDS themes. Fails if upstream Sass source for those components changed, as a reminder to check for visual regressions. To resolve: review the USWDS release notes, verify overrides in Storybook, and regenerate the baseline with `rm scripts/uswds-package-hashes.txt && npm run check:uswds`.
 
 ## Focus Ring Architecture
 
@@ -225,9 +197,9 @@ HDS focus rings target a 1px dashed Figma spec (`2,3` dasharray) while sidestepp
 
 ### Three Focus Systems
 
-1. **Hybrid Dashed Ring** — most interactive components (links, buttons, accordion, pagination, in-page nav, breadcrumb, checkbox, radio). Palette-aware via `--hds-palette-focus-*` tokens. Four adaptive treatments (`default`, `bold`, `subtle`, `minimal`) plus one fixed exemption. See DESIGN.md for treatment rationale and Figma deviations.
-2. **Solid Blue Element Highlight** — text inputs, textareas, selects. Border thickens to 2px in `--hds-palette-btn-secondary-bg`. Intentionally separate from the dashed system. See `components/_form.scss` and Issue #20.
-3. **Surface-inverse Ring** — table cells. Ring color is calculated as the inverse of the cell fill. **Not yet implemented** — currently inherits the global default ring. Tracked as Phase 2 work in DESIGN.md.
+1. **Hybrid Dashed Ring** — most interactive components (links, buttons, accordion, pagination, in-page nav, breadcrumb, checkbox, radio). Palette-aware via `--hds-palette-focus-*` tokens. Four adaptive treatments (`default`, `bold`, `subtle`, `minimal`) plus one fixed exemption. Treatment rationale is in `_hds-mixins.scss`; the bold-on-light 1.4.11 shortfall is documented in docs/508.md. In forced-colors mode every hybrid ring becomes a solid 2px outline the browser repaints in a system color, through the mixins or, for the checkbox and radio label row, in `components/_form.scss`.
+2. **Solid Blue Element Highlight** — text inputs, textareas, selects. Border thickens to 2px in `--hds-palette-btn-secondary-bg`. Intentionally separate from the dashed system. In forced-colors mode, where the blue is repainted, the global focus outline paints as well. See `components/_form.scss` and Issue #20.
+3. **Surface-inverse Ring** — table cells. Ring color is calculated as the inverse of the cell fill. **Not yet implemented** — currently inherits the global default ring. Tracked as Phase 2 work in the `_table.scss` FOCUS RING comment.
 
 ### Mixins
 
@@ -262,7 +234,7 @@ The mixin you call depends on the host element's layout:
 
 ### Tokens and Global Fallback
 
-Semantic tokens (`--hds-palette-focus`, `-bold`, `-subtle`, `-minimal`) are defined in `base/_palettes.scss`. That file also contains the midtone-and-blue palette swap logic that prevents contrast failures (see DESIGN.md "Figma Deviations").
+Semantic tokens (`--hds-palette-focus`, `-bold`, `-subtle`, `-minimal`) are defined in `base/_palettes.scss`. That file also contains the midtone-and-blue palette swap logic that prevents contrast failures, documented in its inline comments.
 
 `base/_focus.scss` applies `hds-focus-ring()` with default treatment and rect shape to all natively focusable elements (`button`, `input`, `select`, `textarea`, `[tabindex]`, `[contenteditable]`, `iframe`). Component selectors override this baseline. The baseline is what gives stock USWDS markup an HDS focus ring out of the box — see `stories/guides/USWDSDocumentation.stories.js` for the integration scenario this protects.
 
@@ -274,9 +246,18 @@ Semantic tokens (`--hds-palette-focus`, `-bold`, `-subtle`, `-minimal`) are defi
 
 **Naming prefixes:** `arrow-*` (directional), `tag-*` (category markers), `logo-*` (third-party marks).
 
-**Inline glyphs:** `.hds-glyph` renders icons inline with text. Uses `vertical-align: baseline` — do not change to `middle`.
+**Icon class:** sprite icons in markup use USWDS's `.usa-icon`: `1em` with `currentColor` on its own, and sized by the container inside HDS components (`.hds-btn-icon`, simplified pagination). HDS has no icon class of its own. `.hds-icon` and `.hds-glyph` are deprecated aliases that will be removed in the next major version.
 
 **USWDS icons:** USWDS's icon sprite (`sprite.svg`) and individual icons (`usa-icons/`) are copied to `dist/assets/img/` for components that reference them. See the UswdsIconDemo story under Foundations/Icons.
+
+**Coloring inline and sprite SVGs:** For icons drawn with a CSS mask, see [COMPONENTS.md → Icons](COMPONENTS.md#icons). For an SVG rendered inline (sprite `<use>` or embedded markup), set **both** `color` and `fill` on the container. `<path fill="currentColor">` inherits from the CSS `color` property, but some SVG structures inherit from `fill` instead, so setting both covers all paths.
+
+```scss
+.icon {
+  color: var(--hds-palette-utility-icon);
+  fill: var(--hds-palette-utility-icon);
+}
+```
 
 ## Component Files
 
@@ -287,7 +268,7 @@ Components are organized by category in `components/_index.scss`:
 | **Text styles** | `_text-styles.scss` | `.hds-overline`, `.hds-metadata`, `.hds-caption` |
 | **Foundational** | `_link.scss` | Loaded before button (unstyled button depends on link appearance) |
 |  | `_button.scss` | CTA, secondary, outline, unstyled, blue palette override |
-|  | `_icon-button.scss` | 6 roles, 8 sizes, inline glyph |
+|  | `_icon-button.scss` | 6 roles, 8 sizes, `.usa-icon` sizing inside the button |
 |  | `_primary-arrow-button.scss` | Text + red circle arrow, 6 sizes |
 | **Form controls** | `_form.scss` | Text inputs, selects, checkbox, radio, labels, help text, errors, file input |
 | **Content** | `_intro-text.scss` |  |
@@ -302,7 +283,7 @@ Components are organized by category in `components/_index.scss`:
 |  | `_alert.scss` | Minimal override. Pure USWDS, not in HDS Figma. |
 | **Layout** | `_grid-utilities.scss` | Responsive reverse, horizontal lists, section spacing |
 
-Each component file has detailed code comments covering palette behavior, hover/disabled states, and USWDS override rationale. See DESIGN.md for design decisions.
+Each component file's header comments cover its palette behavior, states, USWDS override rationale, and design decisions. To add, update, or remove a component, follow [COMPONENTS.md](COMPONENTS.md).
 
 ### USWDS surface bridges
 
@@ -325,53 +306,28 @@ These are a stopgap. Remove them when the components get real HDS theming.
 
 ### USWDS dark context surfaces
 
-USWDS paints two layout contexts dark on their own: the hero callout and `.usa-section--dark` (the surface the graphic list sits on in the landing page template). Both use `color("primary-darker")`, which the HDS theme maps to NASA Red, and both color their headings `color("accent-cool")`, a family HDS never themes. A palette wrapper cannot reach either value — the red is a `background-color` on the component, not a custom property.
+USWDS paints three contexts dark on their own: the hero callout, `.usa-section--dark` (the surface the graphic list sits on in the landing page template), and the `.usa-dark-background` typography wrapper. The first two use `color("primary-darker")`, which the HDS theme maps to NASA Red, and color their headings `color("accent-cool")`, a family HDS never themes. `.usa-dark-background` uses `color("base-darker")` (`gray-90`), which is close enough to Carbon 90 to look correct, but it only reverses `<p>`, `<span>`, and `<a>`. A palette wrapper cannot reach any of it — the background is a `background-color` on the component, not a custom property.
 
-`base/_palettes.scss` maps both onto palette 4 (dark, Carbon 90):
+`base/_palettes.scss` maps all three onto palette 4 (dark, Carbon 90):
 
 | Selector | Palette applied | What it corrects |
 | --- | --- | --- |
 | `.usa-hero__callout` | Dark | Red callout box, cyan heading, red CTA on red |
 | `.usa-section--dark` | Dark | Red section band, cyan headings, light-palette components inside |
+| `.usa-dark-background` | Dark | Carbon Black headings and Carbon 90 links on a `#1b1b1b` surface (1.2:1 and 1.0:1 on light palettes) |
 | `.usa-hero__heading--alt` | — | Takes `--hds-palette-muted` so the eyebrow stays distinct from the heading |
 
 Applying the full dark scheme, not just a background, is what makes components inside the section correct: `.usa-link`, `.usa-button--outline`, and focus rings all read `--hds-palette-*` values, which previously resolved against whatever palette wrapped the page.
 
 Selectors use `:where()`, so specificity stays at zero and `.hds-palette-*` on the same element still wins — the same contract as the surface bridges above. These rules override USWDS by cascade layer, not specificity: `hds-base` outranks `uswds` regardless of how the two selectors compare.
 
-`base/_print.scss` lists both selectors alongside the palette containers. Browsers drop background colors when printing, so a dark surface that keeps its white text prints as blank paper. The print reset also has to override USWDS's white `<p>` and `<a>` inside `.usa-section--dark` directly, because those are set on the children and only reached by inheritance otherwise.
+`base/_print.scss` lists all three selectors alongside the palette containers. Browsers drop background colors when printing, so a dark surface that keeps its white text prints as blank paper. The print reset also has to override USWDS's white `<p>`, `<span>`, and `<a>` inside `.usa-section--dark` and `.usa-dark-background` directly, because those are set on the children and only reached by inheritance otherwise.
 
-Unlike the surface bridges, these are not a stopgap for missing theming. They stay in place unless the design direction for dark sections changes. See DESIGN.md for the color decisions and contrast figures.
+Unlike the surface bridges, these are not a stopgap for missing theming. They stay in place unless the design direction for dark sections changes. The color decisions are documented in `base/_palettes.scss`, and are tracked for review in Issues #148 and #177.
 
 ### USWDS accordion-class guard
 
 USWDS reuses the `.usa-accordion*` classes outside real accordions — for the banner's "Here's how you know" toggle and the primary nav's dropdown behavior. The HDS accordion restyle (circled chevron, heading treatment) leaked into both, misplacing the toggle icon. The overrides in `components/_accordion.scss` are therefore guarded with `:not(.usa-banner *):not(.usa-nav *)` so the HDS treatment applies only to genuine accordions and leaves the banner and nav toggles as bare USWDS. Remove the guard once those components get real HDS theming.
-
-## Testing
-
-| Script                | Purpose                                     |
-| --------------------- | ------------------------------------------- |
-| `npm test`            | Run all tests once (CI mode)                |
-| `npm run test:watch`  | Watch mode (development)                    |
-| `npm run test:visual` | Visual regression via Chromatic (on demand) |
-
-Vitest runs every exported story in headless Chromium via @storybook/addon-vitest/vitest-plugin (story discovery) and Playwright. Each story gets a render check and an axe-core accessibility check (WCAG 2.1 A + AA). Palette-aware components have hidden PaletteA11y stories that render all six palettes via paletteRender — Vitest axe-core checks contrast across all palettes in one pass. FocusTest stories include play-function assertions that validate tab order and :focus-visible activation; Vitest runs these against the default palette.
-
-**Watch mode ignores non-component files** (`vitest.config.js`): Markdown docs, `package.json`, config files, and raw Sass source (`src/`) do not trigger reruns. Tests rerun when `dist/css/` changes (Sass output) or when story files change. This keeps the feedback loop fast during documentation and config edits.
-
-**Test results are CLI-only.** The `@storybook/addon-vitest` Storybook UI addon is not used — it requires Vitest to run as a sidecar process connected to Storybook, which adds significant latency to the Storybook UI for all users. Test output lives in the terminal via `npm test` or `npm run test:watch`. The `@storybook/addon-a11y` panel in Storybook still provides per-story accessibility inspection in the browser.
-
-### Visual Regression Testing
-
-Uses Chromatic via @chromatic-com/storybook. Snapshots are disabled globally (disableSnapshot: true in preview.js) and enabled per-story via parameters. Two snapshot strategies:
-
-1. **PaletteA11y stories** — stacked paletteRender (all 6 palettes in one image). Used for default-state and hover visual regression. One snapshot per story.
-
-2. **FocusTest stories** — Chromatic modes (one palette per snapshot via real toolbar decorator). Used for :focus-visible ring regression. Play functions trigger real keyboard focus via userEvent.tab(). 6 snapshots per story. Modes defined in `.storybook/modes.js` — imported in story files, not `preview.js`, to avoid TurboSnap full rebuilds.
-
-3. **SpriteRegression story** — renders all icons from `hds-sprite.svg` in a flat grid. Catches any glyph changes after sprite tooling updates.
-
-Chromatic accessibility tests are OFF — Vitest handles local a11y via axe-core. TurboSnap enabled via `.config/chromatic.config.json` (`onlyChanged: true`). External Sass and asset files declared via `externals` — any change triggers a full rebuild. Budget: ~100–120 snapshots per build (~40+ builds/month at 5k free tier).
 
 ## Storybook
 
@@ -394,6 +350,38 @@ Chromatic accessibility tests are OFF — Vitest handles local a11y via axe-core
 
 For story model, branding, viewport presets, sidebar sort, and all documentation conventions, see DOCUMENTATION.md.
 
+## Testing
+
+Test commands are in [Quick Start](#quick-start) above.
+
+Vitest runs every exported story in headless Chromium via @storybook/addon-vitest/vitest-plugin (story discovery) and Playwright. Each story gets a render check and an axe-core accessibility check (WCAG 2.1 A + AA). Palette-aware components have hidden PaletteA11y stories that render all six palettes via paletteRender — Vitest axe-core checks contrast across all palettes in one pass. FocusTest stories include play-function assertions that validate tab order and :focus-visible activation; Vitest runs these against the default palette.
+
+**Watch mode ignores non-component files** (`vitest.config.js`): Markdown docs, `package.json`, config files, and raw Sass source (`src/`) do not trigger reruns. Tests rerun when `dist/css/` changes (Sass output) or when story files change. This keeps the feedback loop fast during documentation and config edits.
+
+**Test results are CLI-only.** The `@storybook/addon-vitest` Storybook UI addon is not used — it requires Vitest to run as a sidecar process connected to Storybook, which adds significant latency to the Storybook UI for all users. Test output lives in the terminal via `npm test` or `npm run test:watch`. The `@storybook/addon-a11y` panel in Storybook still provides per-story accessibility inspection in the browser.
+
+### Visual Regression Testing
+
+Uses Chromatic via @chromatic-com/storybook. Snapshots are disabled globally (disableSnapshot: true in preview.js) and enabled per-story via parameters. Two snapshot strategies:
+
+1. **PaletteA11y stories:** stacked paletteRender (all 6 palettes in one image). Used for default-state and hover visual regression. One snapshot per story.
+
+2. **FocusTest stories:** Chromatic modes (one palette per snapshot via real toolbar decorator). Used for :focus-visible ring regression. Play functions trigger real keyboard focus via userEvent.tab(). 6 snapshots per story. Modes defined in `.storybook/modes.js` and imported by the story files that use them.
+
+3. **SpriteRegression story:** renders all icons from `hds-sprite.svg` in a flat grid. Catches any glyph changes after sprite tooling updates.
+
+Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. TurboSnap is OFF, because it can't trace the compiled CSS Storybook loads from `dist/`. Chromatic CLI 19 made it the default, so `"onlyChanged": false` in `.config/chromatic.config.json` turns it off explicitly. Every build is full: 177 snapshots, about 28 builds a month on the 5k free tier. Recount when adding snapshot stories or modes.
+
+**When Chromatic runs.** Only when a PR changes something a snapshot can see: compiled CSS, built JS or assets, story sources, Storybook config, or the locked version of Storybook, a Storybook addon, or Vite. Edits to `.mdx` and `.md` docs pages never cost a build. Later pushes to the same PR (rebases, doc-only commits, re-runs) are free if nothing visual changed since the last clean build. After you accept changes in Chromatic, the next push pays for one more full build. Fork PRs run once a maintainer approves the workflow. The fingerprint is `scripts/visual-fingerprint.sh`, and the gating logic is in `.github/workflows/ci.yml`.
+
+**Where to look on a PR.** The **Chromatic upload** check only reports that the build uploaded, and goes green even with visual changes pending. The review verdict is the **UI Tests** status, which Chromatic updates as you accept or deny changes. Don't run `npm run test:visual` against a PR commit: it spends a full build and posts a second set of statuses.
+
+**Secret.** `CHROMATIC_PROJECT_TOKEN` is stored twice: as an Actions secret, and as a Dependabot secret (Settings → Secrets and variables → Dependabot), because Dependabot PRs can't read Actions secrets. Rotate both together.
+
+### Dependency and Toolchain Changes
+
+Any change to `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too. So does every Storybook, Storybook addon, or Vite bump, even with identical output. To keep that affordable, Dependabot groups those packages into one `storybook` PR (and one `storybook-security` PR for advisories) and skips their patch releases, which arrive rolled into the next minor's PR. Security updates still open at any version. A unit test fails if `scripts/visual-fingerprint.sh` hashes a package the groups or the patch-ignore rules miss.
+
 ## Codespaces
 
 The devcontainer (`.devcontainer/devcontainer.json`) automates the full setup:
@@ -405,22 +393,9 @@ The intended Codespace experience: open → wait for build → Storybook auto-op
 
 ## Pending Work
 
-Bugs tracked in [GitHub Issues](https://github.com/nasa/hds-core/issues).
+Bugs and enhancements are tracked in [GitHub Issues](https://github.com/nasa/hds-core/issues). A few maintainer-facing items not yet filed:
 
-### Bugs (pre-1.0)
-
-- [ ] Table blue palette: links inside white table body have white text on white background — link color assumes palette background instead of table cell background
-- [ ] Form error: red outline on error fields lost on hover — hover state overrides error border color
-- [ ] Table: Sort button focus ring clipped by mask-image — invisible in all palettes (see FocusSortButton Chromatic baseline)
-
-### Post-1.0
-
-- [ ] Framework-specific setup guides (Vite, Next.js, webpack) for Sass load paths
-- [ ] Re-evaluate Chromatic a11y tests when independent a11y/visual toggle ships
-- [ ] Grid overlay toolbar toggle for verifying component alignment
-- [ ] USWDS JS re-initialization: Date picker, time picker, combo box, character count, and file input fall back to native elements in Storybook due to DOMContentLoaded timing. Works correctly in production. See `test-uswds-js.html`.
-- [ ] Migrate remaining pending work into GitHub Issues and Discussions
-
-## Contributing
-
-This package is maintained by the NASA HDS team. For conventions on adding new components, formatting code and submitting PRs, please see [CONTRIBUTING.md](../CONTRIBUTING.md).
+- Framework-specific setup guides (Vite, Next.js, webpack) for Sass load paths
+- Re-evaluate Chromatic a11y tests when an independent a11y/visual toggle ships
+- Grid overlay toolbar toggle for verifying component alignment
+- USWDS JS re-initialization: date picker, time picker, combo box, character count, and file input fall back to native elements in Storybook due to DOMContentLoaded timing. Works correctly in production. See `scripts/manual-tests/uswds-js.html`.
