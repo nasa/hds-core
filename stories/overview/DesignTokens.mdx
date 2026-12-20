@@ -1,54 +1,12 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { TokenTable } from '../helpers/TokenTable';
+import { TokenIndex } from '../helpers/TokenTable';
 
 <Meta title="Overview/Design Tokens" />
 
 # Design Tokens
 
-The complete HDS Core token reference. Every table on this page is generated from `tokens.json`, so it always matches what ships. Each token is listed with its value and usage guidance.
+The complete HDS Core token reference. Every table on this page is generated from `tokens.json`, so it always matches what ships. Each token is listed with its value, a one-line usage summary, and a live preview; use the filter to find a token by name, value, or usage.
 
 These are the primitive values. For how they combine into type styles, see [Typography](?path=/docs/foundations-typography--docs); for usage in context, see [Color](?path=/docs/foundations-color--docs) and [Spacing](?path=/docs/foundations-spacing--docs).
 
-## Colors
-
-<TokenTable category="Colors" view="cards" />
-
-## Spacing
-
-<TokenTable category="Spacing" />
-
-## Layout
-
-<TokenTable category="Layout" />
-
-## Border widths
-
-<TokenTable category="Border Widths" />
-
-## Border radius
-
-<TokenTable category="Border Radius" />
-
-## Focus
-
-<TokenTable category="Focus" />
-
-## Font families
-
-<TokenTable category="Font Families" />
-
-## Font sizes
-
-<TokenTable category="Font Sizes" />
-
-## Font weights
-
-<TokenTable category="Font Weights" />
-
-## Line heights
-
-<TokenTable category="Line Heights" />
-
-## Letter spacing
-
-<TokenTable category="Letter Spacing" />
+<TokenIndex />

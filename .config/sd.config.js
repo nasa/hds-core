@@ -61,6 +61,10 @@ const tokenCategory = (token) => {
       return { label: 'Font Sizes', preview: 'font-size' };
     case 'font-family':
       return { label: 'Font Families', preview: 'font-family' };
+    case 'motion':
+      return sub === 'easing'
+        ? { label: 'Motion Easing', preview: 'easing' }
+        : { label: 'Motion Duration', preview: 'duration' };
     default:
       return { label: domain, preview: null };
   }
@@ -107,19 +111,64 @@ StyleDictionary.registerFormat({
 StyleDictionary.registerFormat({
   name: 'hds/json/token-docs',
   format: ({ dictionary }) => {
+    const names = new Set(dictionary.allTokens.map((t) => `--${t.name}`));
     const tokens = dictionary.allTokens.map((token) => {
       const { label, preview } = tokenCategory(token);
-      return {
-        name: `--${token.name}`,
-        value: String(token.$value ?? token.value),
-        category: label,
-        preview,
-        description: tokenDescription(token),
-      };
+      const name = `--${token.name}`;
+      const value = String(token.$value ?? token.value);
+      const description = tokenDescription(token);
+      const [summary, details = ''] = splitSummary(description);
+      if (summary.length > SUMMARY_MAX) {
+        throw new Error(
+          `${name}: the first sentence of its $description is ${summary.length} characters (max ${SUMMARY_MAX}). ` +
+            'Docs show only that sentence until expanded, so it must stand alone: shorten it and move detail into later sentences.',
+        );
+      }
+      const entry = { name, value, category: label, preview, description, summary, details };
+      if (preview === 'color') entry.contrast = contrastPair(value, name);
+      if (preview === 'duration') {
+        entry.easing = DURATION_EASING[token.path.at(-1)] ?? '--hds-motion-easing';
+        if (!names.has(entry.easing)) throw new Error(`${name}: paired easing ${entry.easing} is not a token.`);
+      }
+      return entry;
     });
     return `${JSON.stringify(tokens, null, 2)}\n`;
   },
 });
+
+// The docs show a description's first sentence and put the rest behind a
+// "More" control, so that sentence is the token's one-line summary. Split
+// at a sentence end followed by a capital (".usa-button" mid-sentence is
+// not a sentence end).
+const SUMMARY_MAX = 100;
+const splitSummary = (text) => {
+  const m = text.match(/^(.*?[.!?])\s+(?=[A-Z(])(.*)$/);
+  return m ? [m[1], m[2]] : [text, ''];
+};
+
+// Each duration is used with one easing curve (see the motion group's
+// $description). Blink pairs with Snap; every other duration with Default.
+// The docs preview plays each duration on its curve.
+const DURATION_EASING = { blink: '--hds-motion-easing-snap' };
+
+// WCAG 2.x contrast ratio of a color token against white and black, the
+// two surfaces HDS text sits on. Shown on color swatches in the docs.
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  // Rounded down, so a ratio just under a WCAG threshold never displays as passing it.
+  return Math.floor(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+};
+const contrastPair = (value, name) => {
+  if (!/^#[0-9a-f]{6}$/i.test(value)) throw new Error(`${name}: contrast needs a #rrggbb value, got ${value}.`);
+  return { white: ratio(value, '#ffffff'), black: ratio(value, '#000000') };
+};
 
 // -------------------------------------------------------
 // Shared transform list for both platforms.

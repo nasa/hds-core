@@ -16,8 +16,8 @@ The primary brand colors carry the NASA visual identity across all HDS component
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--hds-color-nasa-red` | `#f64137` | Primary NASA brand red. Red means 'go somewhere.' For primary actions navigating to a new page (.usa-button, .hds-btn-primary-arrow) and error/emergency alerts. Never for on-page actions, decorative use, or dataviz. |
-| `--hds-color-nasa-blue` | `#1c67e3` | Primary NASA brand blue. Blue means 'do something here.' For on-page interactions (.usa-button--secondary, .usa-button--outline), controls, list markers, table headers, info alerts. Never for navigation CTAs or dataviz. |
+| `--hds-color-nasa-red` | `#f64137` | Primary NASA brand red, for actions that navigate to a new page and for error alerts. Red means 'go somewhere.' Used on .usa-button, .hds-btn-primary-arrow, and error/emergency alerts. Never for on-page actions, decorative use, or dataviz. |
+| `--hds-color-nasa-blue` | `#1c67e3` | Primary NASA brand blue, for on-page interactions, controls, and info alerts. Blue means 'do something here.' Used on .usa-button--secondary, .usa-button--outline, controls, list markers, table headers, and info alerts. Never for navigation CTAs or dataviz. |
 | `--hds-color-carbon-black` | `#000000` | Pure black for maximum contrast text and outlines. |
 | `--hds-color-spacesuit-white` | `#ffffff` | Pure white for maximum contrast text and default light backgrounds. |
 
@@ -29,10 +29,10 @@ Tints and shades of the primary brand colors provide accessible alternatives for
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--hds-color-nasa-red-tint` | `#ff5c52` | Lighter tint of NASA red. Used for hover states and error highlights. |
-| `--hds-color-nasa-red-shade` | `#b60109` | Darker shade of NASA red. Used for button hover and error dark. |
-| `--hds-color-nasa-blue-tint` | `#288bff` | Lighter tint of NASA blue. Used for active elements and dark palette buttons. |
-| `--hds-color-nasa-blue-shade` | `#0b3d91` | Darker shade of NASA blue. Used for blue palette background. |
+| `--hds-color-nasa-red-tint` | `#ff5c52` | Lighter tint of NASA red, for hover states and error highlights. |
+| `--hds-color-nasa-red-shade` | `#b60109` | Darker shade of NASA red, for button hover and dark error states. |
+| `--hds-color-nasa-blue-tint` | `#288bff` | Lighter tint of NASA blue, for active elements and dark palette buttons. |
+| `--hds-color-nasa-blue-shade` | `#0b3d91` | Darker shade of NASA blue, for the blue palette background. |
 
 ## Neutrals: Carbon scale
 
@@ -40,7 +40,7 @@ The Carbon scale provides appropriate levels of contrast for text, borders, and 
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--hds-color-carbon-90` | `#17171b` | Darkest carbon neutral. Default background for dark mode. |
+| `--hds-color-carbon-90` | `#17171b` | Darkest carbon neutral, the default background for dark mode. |
 | `--hds-color-carbon-80` | `#2e2e32` | Very dark carbon neutral. |
 | `--hds-color-carbon-70` | `#444447` | Dark carbon neutral. |
 | `--hds-color-carbon-60` | `#58585b` | Medium-dark carbon neutral. |
@@ -49,7 +49,7 @@ The Carbon scale provides appropriate levels of contrast for text, borders, and 
 | `--hds-color-carbon-30` | `#b9b9bb` | Light carbon neutral. |
 | `--hds-color-carbon-20` | `#d1d1d1` | Very light carbon neutral. |
 | `--hds-color-carbon-10` | `#e3e3e3` | Off-white carbon neutral. |
-| `--hds-color-carbon-05` | `#f6f6f6` | Lightest carbon neutral. Alternate background for light mode. |
+| `--hds-color-carbon-05` | `#f6f6f6` | Lightest carbon neutral, an alternate background for light mode. |
 
 All neutrals use the token pattern `$hds-color-carbon-{step}` (Sass) or `var(--hds-color-carbon-{step})` (CSS).
 
@@ -59,8 +59,8 @@ International Orange and Active Green are used sparingly and intentionally.
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--hds-color-international-orange` | `#ea6f24` | Secondary brand accent. For status emphasis or decorative markers (blockquote icons). Never for primary actions. Decorative uses exempt from 3:1 contrast minimum. |
-| `--hds-color-active-green` | `#47da84` | Semantic brand green. For active mission status and confirmation states. Never for branding, decorative backgrounds, or dataviz. |
+| `--hds-color-international-orange` | `#ea6f24` | Secondary brand accent, for status emphasis and decorative markers. Examples include blockquote icons. Never for primary actions. Decorative uses are exempt from the 3:1 contrast minimum. |
+| `--hds-color-active-green` | `#47da84` | Semantic brand green, for active mission status and confirmation states. Never for branding, decorative backgrounds, or dataviz. |
 
 ## Accessibility
 
