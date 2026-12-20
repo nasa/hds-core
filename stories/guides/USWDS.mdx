@@ -8,13 +8,13 @@ HDS Core adopts onto an existing USWDS 3.x site. Your markup works unchanged: no
 
 Expect three layers of work, in order:
 
-1. **Install.** Swap the stylesheet reference. Your site still renders and nothing crashes.
+1. **Install.** Swap the stylesheet reference and replace your assets folder. Your site still renders and nothing crashes.
 2. **Visual alignment.** Add HDS palette classes where your site uses USWDS dark or light context markup, and check your custom CSS against HDS's cascade layers.
 3. **Brand compliance.** Review button intent, component variants, and any USWDS patterns HDS renders differently.
 
 ## Install
 
-Swap the stylesheet reference. USWDS JavaScript is unmodified.
+Swap the stylesheet reference, then replace your assets folder. USWDS JavaScript is unmodified.
 
 ```html
 <!-- Before -->
@@ -37,6 +37,23 @@ Swap the stylesheet reference. USWDS JavaScript is unmodified.
 ```
 
 The order you link these stylesheets does not matter. HDS Core uses CSS cascade layers, so priority is determined by layer order, not link order. Not sure if your site uses utility classes? Search your templates for classes not prefixed with `usa-` or `hds-`. Classes like `.padding-2` or `.margin-top-3` are utilities.
+
+### Replace your assets folder
+
+`hds.min.css` loads fonts and icons from `../assets/`, relative to the stylesheet. That folder must be HDS Core's copy (`dist/assets/` in the package), not the one you copied from USWDS. HDS adds Inter, DM Mono and its own icons.
+
+```
+public/
+├── css/
+│   └── hds.min.css
+├── js/
+│   └── uswds.min.js
+└── assets/        ← copy of @nasa-hds/core/dist/assets/
+    ├── fonts/
+    └── img/
+```
+
+**If you keep your old USWDS assets folder, nothing warns you.** The page loads and looks mostly right, but HDS icons disappear (the accordion chevron, the external-link arrow, the error-message icon, the table sort arrow, the blockquote mark, and every `hds-sprite.svg` icon) and Inter falls back to a system font. Some of those icons carry meaning, so this is an accessibility problem too. After switching, check your browser's network panel for 404s under `assets/`.
 
 For full setup options (Sass integration, load paths, tokens), see [Installation](?path=/docs/overview-installation--docs).
 
@@ -195,7 +212,7 @@ USWDS projects usually set `$theme-image-path` and `$theme-font-path` so the com
 );
 ```
 
-HDS passes it to both USWDS settings for you, and it also moves the HDS icons, which the USWDS settings never covered. Point it at a copy of HDS Core's `dist/assets/` folder, not your old USWDS `assets/` folder: HDS adds Inter, DM Mono and its own icons. See [Asset paths](?path=/docs/guides-sass-configuration--docs#asset-paths) for `$hds-image-path` and `$hds-font-path`, which split images and fonts across locations.
+HDS passes it to both USWDS settings for you, and it also moves the HDS icons, which the USWDS settings never covered. Point it at a copy of HDS Core's `dist/assets/` folder (see [Replace your assets folder](#replace-your-assets-folder)). See [Asset paths](?path=/docs/guides-sass-configuration--docs#asset-paths) for `$hds-image-path` and `$hds-font-path`, which split images and fonts across locations.
 
 ### Customizing beyond the HDS theme
 
