@@ -38,7 +38,7 @@ The order you link these stylesheets does not matter. HDS Core uses CSS cascade 
 
 ### Replace your assets folder
 
-`hds.min.css` loads fonts and icons from `../assets/`, relative to the stylesheet. That folder must be HDS Core's copy (`dist/assets/` in the package), not the one you copied from USWDS. HDS adds Inter, DM Mono and its own icons.
+`hds.min.css` loads fonts and icons from an `assets/` folder one level up from the stylesheet. USWDS's CSS uses a different layout (`fonts/` and `img/` next to `css/`), and its files don't include Inter, DM Mono or the HDS icons. So copy HDS Core's `dist/assets/` folder into place, whatever you had before:
 
 ```
 public/
@@ -51,7 +51,12 @@ public/
     └── img/
 ```
 
-**If you keep your old USWDS assets folder, nothing warns you.** The page loads and looks mostly right, but HDS icons disappear (the accordion chevron, the external-link arrow, the error-message icon, the table sort arrow, the blockquote mark, and every `hds-sprite.svg` icon) and Inter falls back to a system font. Some of those icons carry meaning, so this is an accessibility problem too. After switching, check your browser's network panel for 404s under `assets/`.
+**If you skip this step, nothing warns you.** The page still loads, but it fails silently:
+
+- **USWDS layout (`fonts/` and `img/` next to `css/`):** every font falls back to a system font, every HDS icon disappears, and the select loses its arrow.
+- **A USWDS `assets/` folder:** Public Sans loads, but Inter falls back to a system font and every HDS icon disappears.
+
+The missing icons include the error-message icon and the table sort arrow, which carry meaning, so this is an accessibility problem too. After switching, check your browser's network panel for 404s under `assets/`.
 
 For full setup options (Sass integration, load paths, tokens), see [Installation](./overview-installation.md).
 
