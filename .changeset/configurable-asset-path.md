@@ -8,7 +8,7 @@ Every `url()` HDS emits used a hardcoded `../assets` path, so a site compiling f
 
 ```scss
 @use '@nasa-hds/core/scss' as * with (
-  $hds-asset-path: '/static/hds'
+  $hds-asset-path: '/hds-core/assets'
 );
 ```
 

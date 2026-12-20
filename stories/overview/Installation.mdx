@@ -22,7 +22,7 @@ That is all the pre-compiled path needs: the CSS is self-contained and the USWDS
 
 ### Option 2: Download the dist zip
 
-Download from the [Releases page](https://github.com/nasa/hds-core/releases). You get the same `dist/` directory to copy onto your server. Because npm's integrity check does not apply, verify the download yourself before extracting:
+Download from the [Releases page](https://github.com/nasa/hds-core/releases). The zip holds the same files as the npm package's `dist/` folder, with `css/`, `js/` and `assets/` at its top level. Because npm's integrity check does not apply, verify the download yourself before extracting:
 
 ```sh
 sha256sum hds-core-*-dist.zip
@@ -59,18 +59,24 @@ If you're evaluating HDS Core, working on a content site, or don't have a build 
 
 ### Assets
 
-Both approaches end up the same way: every HDS stylesheet resolves its fonts and icons with relative paths (`url('../assets/...')`), so the deployed `assets/` directory must sit one directory up from the stylesheet, as a sibling of the `css/` folder. If you compile from Sass and serve assets from somewhere else, set [`$hds-asset-path`](?path=/docs/guides-sass-configuration--docs#asset-paths) instead:
+For pre-compiled CSS, keep HDS Core's files together in a folder of their own, such as `/hds-core/`. Copy the release zip (or `node_modules/@nasa-hds/core/dist/`) there unchanged:
 
 ```
 public/
-├── css/
-│   └── hds.min.css
-└── assets/
-    ├── fonts/
-    └── img/
+└── hds-core/
+    ├── css/
+    │   └── hds.min.css
+    ├── js/
+    └── assets/
+        ├── fonts/
+        └── img/
 ```
 
-If the stylesheet cannot find `assets/` one directory up, fonts and icons will 404. Copy `assets/` whole rather than picking out individual files. The two approaches differ only in how the files get there: with pre-compiled CSS you copy them yourself; with Sass your build tool copies them (see each section below).
+The stylesheet loads fonts and icons from `../assets/`, so `assets/` must stay next to `css/`. A folder of its own also makes upgrades one step: replace the whole folder. Don't put your own files inside it; keep your site's images and icons in a folder your site owns.
+
+If the stylesheet can't find `assets/`, nothing errors: fonts fall back to system fonts and icons disappear. After installing, check your browser's network panel for 404s.
+
+With Sass, your build tool copies `assets/` instead (see [Copy the assets](#copy-the-assets)). Place it one directory up from your compiled CSS, or set [`$hds-asset-path`](?path=/docs/guides-sass-configuration--docs#asset-paths) to wherever you serve it, such as `'/hds-core/assets'`.
 
 ## Pre-compiled CSS
 
@@ -80,22 +86,22 @@ Adopting HDS on an existing CMS, static HTML, or legacy site? The [No-Build Envi
 
 ```html
 <head>
-  <script src="path/to/hds-core/dist/js/uswds-init.min.js"></script>
-  <link rel="stylesheet" href="path/to/hds-core/dist/css/hds.min.css" />
+  <script src="/hds-core/js/uswds-init.min.js"></script>
+  <link rel="stylesheet" href="/hds-core/css/hds.min.css" />
 </head>
 <body>
   <!-- your content -->
-  <script src="path/to/hds-core/dist/js/uswds.min.js" defer></script>
+  <script src="/hds-core/js/uswds.min.js" defer></script>
 </body>
 ```
 
 Two scripts, loaded differently. `uswds-init.min.js` runs early in `<head>`, before the page paints, so interactive components (accordions, modals, the mobile menu) do not flash in an un-initialized state. `uswds.min.js` carries the component behavior and loads `defer` at the end of `<body>`. Both are the unmodified USWDS scripts. If your site has no interactive USWDS components, you can omit them.
 
-`hds.min.css` is self-contained. It includes all USWDS components (themed and unthemed), HDS overrides, and all foundation styles (typography, grid, layout). No other CSS file is required. Copy the `assets/` directory to sit beside your CSS (see [Assets](#assets)).
+`hds.min.css` is self-contained. It includes all USWDS components (themed and unthemed), HDS overrides, and all foundation styles (typography, grid, layout). No other CSS file is required. Keep `assets/` next to `css/` (see [Assets](#assets)).
 
 ### Existing USWDS site
 
-Replace your current USWDS stylesheet with `hds.min.css`:
+Add HDS Core in its own folder alongside your USWDS files (see [Assets](#assets)), then point your stylesheet link at it:
 
 ```html
 <!-- Before -->
@@ -103,17 +109,17 @@ Replace your current USWDS stylesheet with `hds.min.css`:
 <script src="/js/uswds.min.js" defer></script>
 
 <!-- After -->
-<link rel="stylesheet" href="/css/hds.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds.min.css" />
 <script src="/js/uswds.min.js" defer></script>
 ```
 
-This diff shows only the stylesheet change; your existing USWDS script setup, including `uswds-init.min.js`, stays as-is. Your site renders in the HDS visual identity with no markup changes. See the [Existing USWDS Site guide](?path=/docs/guides-existing-uswds-site-guidance--docs) for what to review after switching.
+Your existing USWDS script setup, including `uswds-init.min.js`, stays as it is. Your site renders in the HDS visual identity with no markup changes. HDS's stylesheet doesn't use your old USWDS `fonts/` and `img/` folders; once nothing on your site references them, you can delete them. The [Existing USWDS Site guide](?path=/docs/guides-existing-uswds-site-guidance--docs) covers that cleanup and what to review after switching.
 
 If your site uses [USWDS utility classes](https://designsystem.digital.gov/utilities/) (`.padding-2`, `.margin-top-3`, `.text-primary`, etc.), also load the optional utilities bundle:
 
 ```html
-<link rel="stylesheet" href="/css/hds.min.css" />
-<link rel="stylesheet" href="/css/hds-uswds.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds-uswds.min.css" />
 <script src="/js/uswds.min.js" defer></script>
 ```
 
@@ -126,7 +132,7 @@ Not sure if your site uses utility classes? Search your templates for classes th
 For sites rendering charts or graphs, an optional bundle provides CSS custom properties for HDS dataviz color scales:
 
 ```html
-<link rel="stylesheet" href="path/to/hds-core/dist/css/hds-dataviz.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds-dataviz.min.css" />
 ```
 
 This bundle can be loaded standalone without `hds.min.css`, making it suitable for embedded chart contexts (such as an iframe or a visualization-only page that inherits other styles from a CMS theme).

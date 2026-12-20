@@ -72,7 +72,7 @@ By default, the compiled CSS expects the `assets/` folder one directory up from 
 
 ```scss
 @use '@nasa-hds/core/scss' as * with (
-  $hds-asset-path: '/static/hds'
+  $hds-asset-path: '/hds-core/assets'
 );
 ```
 
