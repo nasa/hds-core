@@ -50,7 +50,7 @@
 //     palette's link color, not a color chosen for the fixed cyan-5
 //     surface. On the `dark`, `black`, and `blue` palettes that token is
 //     spacesuit white: white link text on the same pale-cyan box. Same
-//     shape as the "Table blue palette" bug in `AGENTS.md` — a
+//     problem `_table.scss` solves with a fixed-surface override — a
 //     palette-aware link painted onto a surface whose background does not
 //     move with the palette. See the "Within .usa-prose" variant below,
 //     stacked across all six palettes in `PaletteA11y`.

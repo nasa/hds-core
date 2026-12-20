@@ -105,8 +105,8 @@
 //     `base/_focus.scss` gives `.usa-combo-box__input` the dashed ring,
 //     but the solid 2px `var(--hds-palette-btn-secondary-bg)` border
 //     highlight in `_form.scss` is class-keyed to
-//     `.usa-input/.usa-textarea/.usa-select` and never fires. AGENTS.md
-//     records that solid-blue border as the deliberate treatment for
+//     `.usa-input/.usa-textarea/.usa-select` and never fires. docs/ARCHITECTURE.md
+//     (focus rings) records that solid-blue border as the deliberate treatment for
 //     form text inputs (Issue #20) — the combo box is the one text
 //     field in the system that does not get it.
 //   - Everything else is hardcoded USWDS chrome: the separator is

@@ -109,7 +109,7 @@ Typed characters land 6px right and 6px below the mask glyphs. USWDS gives both 
 
 **Breaks or reads as foreign:**
 
-- **Contrast failure inside `.usa-prose`.** `.usa-summary-box__link` normally gets an accessible color computed against the pinned background by USWDS's `set-link-from-bg`. That computed color is overridden the moment the box sits inside `.usa-prose` — the exact placement USWDS's own docs recommend. `base/_content-rules.scss`'s bare `a:not(:has(> img, > svg))` rule is always active inside `.usa-prose` via the `@scope` block in `base/_elements.scss`, and compiles into the `hds-base` layer, which outranks `uswds` regardless of specificity. It repaints the link from `var(--hds-palette-link-text)` — the surrounding palette's link color, not one chosen for the fixed cyan-5 surface. On the dark, black, and blue palettes that token is spacesuit white: **white link text on a pale-cyan box.** This is the same shape as the "Table blue palette" known bug in `AGENTS.md`.
+- **Contrast failure inside `.usa-prose`.** `.usa-summary-box__link` normally gets an accessible color computed against the pinned background by USWDS's `set-link-from-bg`. That computed color is overridden the moment the box sits inside `.usa-prose` — the exact placement USWDS's own docs recommend. `base/_content-rules.scss`'s bare `a:not(:has(> img, > svg))` rule is always active inside `.usa-prose` via the `@scope` block in `base/_elements.scss`, and compiles into the `hds-base` layer, which outranks `uswds` regardless of specificity. It repaints the link from `var(--hds-palette-link-text)` — the surrounding palette's link color, not one chosen for the fixed cyan-5 surface. On the dark, black, and blue palettes that token is spacesuit white: **white link text on a pale-cyan box.** This is the same problem `_table.scss` solves with a fixed-surface override for its dark and blue palettes.
 - The surface is pinned. `$theme-summary-box-background-color` / `-border-color` are left at USWDS defaults (`info-lighter` / `info-light`), which `_hds-uswds-theme.scss` maps to bare USWDS swatches (`cyan-5` / `cyan-20`), not a `--hds-palette-*` token. Same non-adapting-surface problem as Card.
 - `$theme-summary-box-font-family: 'ui'` resolves through `$theme-font-role-ui: 'serif'` → Inter, so text renders in HDS's heading face but at USWDS's `typeset('ui','lg',2)` scale rather than the HDS type ramp.
 - `.usa-summary-box__link` is a bare `<a>`, not `.usa-link`, so the themed dashed focus ring never applies. `base/_focus.scss`'s always-active list covers `button` / `input` / `select` / `textarea` / `[tabindex]` but not bare anchors — outside `.usa-prose` this link keeps browser/USWDS default focus indication.
@@ -148,7 +148,7 @@ Typed characters land 6px right and 6px below the mask glyphs. USWDS gives both 
 - **The listbox is a hardcoded white sheet.** `.usa-combo-box__list` sets `background-color: color("white")` and `u-border(1px, "base-dark")`; `.usa-combo-box__list-option` sets `border-bottom: 1px solid color("base-lighter")` (`#f0f0f0`). No palette custom property anywhere in `_usa-combo-box.scss`.
 - **`--selected` uses the wrong red.** `.usa-combo-box__list-option--selected` compiles to `background-color:#d83933` from `color("primary")` (`$theme-color-primary: 'red-50'` in `src/scss/_hds-uswds-theme.scss`) — USWDS system red, not even NASA Red `#f64137`. `_hds-tokens.scss` states the wayfinding rule on `$hds-color-nasa-red`: red means "go somewhere", "never for on-page actions". HDS paints on-page selection with `--hds-palette-control-fill` (NASA Blue), as `.usa-checkbox` / `.usa-radio` do.
 - **⚠️ Cascade-layer collision on the focused option.** `.usa-combo-box__list-option--focused` sets `outline: 2px dashed #162e51` (hardcoded `blue-warm-80v`, ignoring `$theme-focus-color: 'gray-60'`) in `@layer uswds`. The generated `<li>`s carry `tabindex`, so `[tabindex]:focus-visible` in `src/scss/base/_focus.scss` matches and applies `hds-focus-ring`, whose first declarations are `position: relative; outline: none` — `@layer hds-base` beats `@layer uswds` regardless of specificity. `displayList()` marks the first (or selected) option `--focused` with `skipFocus: true`, so at list-open the navy USWDS outline shows; the instant `highlightOption()` calls `.focus()` it is erased and replaced by the HDS ring. The "current option" indicator changes style mid-keyboard-interaction. Unlike character count's `.usa-hint` case the USWDS state is not permanently erased, but it is unreliable.
-- **The field gets half the HDS focus treatment.** The dashed ring arrives from `base/_focus.scss` (element-keyed), but the solid 2px `var(--hds-palette-btn-secondary-bg)` border highlight in `_form.scss` is class-keyed to `.usa-input/.usa-textarea/.usa-select` and never fires. AGENTS.md records that solid-blue border as the deliberate treatment for form text inputs (Issue #20); combo box is the only text field in the system without it.
+- **The field gets half the HDS focus treatment.** The dashed ring arrives from `base/_focus.scss` (element-keyed), but the solid 2px `var(--hds-palette-btn-secondary-bg)` border highlight in `_form.scss` is class-keyed to `.usa-input/.usa-textarea/.usa-select` and never fires. `docs/ARCHITECTURE.md` (focus rings, "Solid Blue Element Highlight") records that solid-blue border as the deliberate treatment for form text inputs (Issue #20); combo box is the only text field in the system without it.
 - **Disabled state ignores the disabled tokens.** `u-disabled` compiles to `color:#454545` on `background-color:#c9c9c9`, while `.usa-select:disabled` two elements away uses `--hds-palette-disabled` / `--hds-palette-disabled-bg`. The separator is `color("gray-cool-20")` (`#c6cace`) and the chevron/close glyphs sit at `opacity: .6`.
 
 **Palette behaviour:** It does not adapt. Nothing in `_usa-combo-box.scss` reads a `--hds-palette-*` property, and `grep -rn "combo-box" src/scss/` returns nothing — no theme file, no surface bridge in `base/_palettes.scss`, no print rule. White, light and midtone are survivable because the hardcoded values assume a light surface. Dark (Carbon 90), blue (NASA Blue Shade) and black (Carbon Black) all fail: a `#fff` listbox with a `#2e2e2e` border and a `#d83933` selected row is dropped onto a dark surface, and the input's `color:#000` text sits on no declared background at all — it resolves to the browser's `field` colour, which follows the OS light/dark setting rather than the palette wrapper. Midtone additionally loses the `--selected` row's distinctness against the surrounding red-adjacent chrome.
@@ -197,7 +197,7 @@ The combo box's visible field is a different control from every other text field
 
 - Add `src/scss/components/_character-count.scss` and re-assert the invalid state inside `@layer hds-components` so it outranks the HDS `.usa-hint` rule: `.usa-character-count__status--invalid { color: var(--hds-palette-error-text); font-weight: font-weight('bold'); }`.
 - Give the invalid counter the same `error.svg` mask treatment as `.usa-error-message::before`, so the two error messages in a form read as one system and the over-limit state is not colour-only.
-- Decide whether `.usa-label--error` should keep bold under HDS type — if yes, re-declare it in `hds-components` alongside `.usa-label`; if no, record the deviation in `docs/DESIGN.md`.
+- Decide whether `.usa-label--error` should keep bold under HDS type — if yes, re-declare it in `hds-components` alongside `.usa-label`; if no, record the deviation in the component's SCSS header and Guidance page.
 - Give the status element HDS spacing (`units(1)` gap consistent with `.usa-error-message`) rather than the hardcoded `padding-top: units(0.5)`, and check that it is not visually orphaned from the field group it describes.
 
 ## Input Prefix and Suffix
@@ -246,7 +246,7 @@ The combo box's visible field is a different control from every other text field
 
 **Palette behaviour:** Does not adapt. The card stays white on all six palettes; on dark, blue, and black it reads as a bright cutout. `--hds-palette-*` values used inside the card resolve against the ancestor palette, not the white card surface.
 
-**Accessibility risk today:** Any palette-aware link or text placed inside a card resolves its colour against the outer palette while sitting on white — the same class of contrast failure as the Table blue-palette bug in `AGENTS.md` → Known bugs.
+**Accessibility risk today:** Any palette-aware link or text placed inside a card resolves its colour against the outer palette while sitting on white — the same class of contrast failure `_table.scss` solves with a fixed-surface override.
 
 **What theming would need to do:**
 
@@ -481,7 +481,7 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 
 - **File:** `stories/lab/DateRangePicker.stories.js`
 - **USWDS docs:** <https://designsystem.digital.gov/components/date-range-picker/>
-- **USWDS JS:** required (`parameters.uswds: ['dateRangePicker', 'datePicker']`)
+- **USWDS JS:** required (`parameters.uswds: ['datePicker', 'dateRangePicker']`)
 - **Severity:** Off-brand
 - **Variants covered:** 4 variant stories (Default range, Min/max bounds, Pre-filled range, Disabled) + All Variants + 2 palette tests
 
@@ -523,14 +523,14 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 - **⚠️ Focus-ring / positioning collision below `tablet` (source-derived, not rendered).** `src/scss/base/_focus.scss` applies `hds-focus-ring` to `button:not([disabled]):focus-visible`; the mixin (`src/scss/_hds-mixins.scss:96–135`) sets `position: relative` and a masked `::before` on the host. At mobile widths `.usa-banner__button` is `u-pin("left")` + `u-pin("y")` (i.e. `position: absolute`, `_usa-banner.scss`) and, when `aria-expanded="true"`, paints its own `base-lighter` close swatch in `::before`. `hds-base` outranks `uswds`, so keyboard focus there should both reposition the trigger and erase the close swatch.
 - **⚠️ Upstream `init()` bug worth knowing about.** `node_modules/@uswds/uswds/packages/usa-banner/src/index.js` reads `button.getAttribute(EXPANDED_CLASS)` where `EXPANDED_CLASS = "usa-banner__header--expanded"` — a class name used as an attribute name, always `null`. `banner.init()` therefore forces every banner closed regardless of authored `aria-expanded`. The expanded stories declare `uswds: ['accordion']` alone (accordion's `init()` reads the real attribute) so there is a baseline of the open state at all.
 
-**Palette behaviour:** It deliberately does not adapt. `src/scss/base/_palettes.scss:326` pins `:where(.usa-banner, .usa-header, .usa-footer)` to `_scheme-universal` + `_scheme-light` with `--hds-palette-bg: $hds-color-spacesuit-white`. That is a surface bridge, not theming (AGENTS.md → "USWDS surface bridges"; docs/DESIGN.md:30–36), so all six palette copies render near-identically and none of them fails. A visible difference between the six would be the defect, not the sameness.
+**Palette behaviour:** It deliberately does not adapt. `src/scss/base/_palettes.scss:326` pins `:where(.usa-banner, .usa-header, .usa-footer)` to `_scheme-universal` + `_scheme-light` with `--hds-palette-bg: $hds-color-spacesuit-white`. That is a surface bridge, not theming (`docs/ARCHITECTURE.md` → "USWDS surface bridges"), so all six palette copies render near-identically and none of them fails. A visible difference between the six would be the defect, not the sameness.
 
 **Accessibility risk today:** None identified beyond USWDS defaults on contrast — ink on white passes on every palette because of the bridge. Two caveats: the ⚠️ mobile focus-ring collision above, and the fact that a borderless white-on-white bar has no non-text boundary, which weakens the "recognise this as an official government banner" affordance the component exists for. `lang="es"` is added to the Spanish stories (WCAG 3.1.2); the published USWDS markup omits it.
 
 **What theming would need to do:**
 
 - Set `$theme-banner-background-color` in both `src/scss/_hds-uswds-theme.scss` and `src/scss/_hds-uswds-theme-utils.scss` to a token that separates the bar from a white page, or give `.usa-banner` an explicit bottom border in a new `src/scss/components/_banner.scss` — and retire the `--hds-palette-bg` half of the bridge at `src/scss/base/_palettes.scss:326` at the same time, since it currently re-forces `#ffffff` from a higher layer.
-- Decide the banner's type role: either set `$theme-banner-font-family` to `'body'` so it matches HDS body copy, or accept Inter as the deliberate "system chrome" voice and record it in docs/DESIGN.md.
+- Decide the banner's type role: either set `$theme-banner-font-family` to `'body'` so it matches HDS body copy, or accept Inter as the deliberate "system chrome" voice and record it in the banner's SCSS header and Guidance page.
 - Decide whether the HDS accordion chevron should reach the banner toggle, and either narrow `$_accordion-guard` in `src/scss/components/_accordion.scss:39` or style `.usa-banner__button` directly.
 - Verify the mobile (`< tablet`) focus state on a real device width before shipping any banner theming, and if the collision is real, give `.usa-banner__button` an explicit `hds-focus-ring` call that does not fight `u-pin` or the expanded-state `::before`.
 
@@ -560,7 +560,7 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 
 **What theming would need to do:**
 
-- Decide whether the header/nav get a real HDS surface (removing the white-palette bridge) or stay pinned per `docs/DESIGN.md` → "Header, Footer, and Banner: untouched until Phase 2".
+- Decide whether the header/nav get a real HDS surface (removing the white-palette bridge) or stay pinned by the surface bridge, which `docs/ARCHITECTURE.md` → "USWDS surface bridges" calls a stopgap until real theming.
 - Route nav link color and the search input/button through `--hds-palette-*` custom properties instead of USWDS's hardcoded `base-dark`/CTA-red.
 - Reconcile the site title's type scale with HDS headings.
 - Give the mobile "Menu"/close/submenu-trigger buttons the same focus treatment intentionally, rather than as a byproduct of the bare `button:focus-visible` rule.
@@ -653,7 +653,7 @@ The practical gap is thickness and consistency: identifier links get a 1px dashe
 - Wire `.usa-language__submenu` background/text to `--hds-palette-*` (surface + link-text) so the panel matches its ancestor palette instead of always painting NASA Red.
 - Give submenu links a real focus treatment — likely `hds-focus-ring-inline` via a `.usa-language__submenu-item a` rule, since the bare-selector/base-layer approach doesn't cover plain anchors.
 - Decide whether `$theme-navigation-font-family` should be set explicitly (to `'body'` or a dedicated slot) rather than left at USWDS's `"ui"` default.
-- Confirm the small/header variant's type and min-width against the real header component once header theming is scoped (currently out of theming scope per AGENTS.md "Components without HDS theming").
+- Confirm the small/header variant's type and min-width against the real header component once header theming is scoped (currently out of theming scope per AGENTS.md "Components with no HDS theming yet").
 
 ## Icon List
 

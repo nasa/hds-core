@@ -77,8 +77,8 @@
 //   - It does not vary across palettes, on purpose. `base/_palettes.scss:326`
 //     pins `:where(.usa-banner, .usa-header, .usa-footer)` to
 //     `_scheme-light` with `--hds-palette-bg: $hds-color-spacesuit-white`.
-//     That is a readability guardrail, not theming (AGENTS.md → "USWDS
-//     surface bridges"), so the six palette copies below are expected to
+//     That is a readability guardrail, not theming (docs/ARCHITECTURE.md →
+//     "USWDS surface bridges"), so the six palette copies below are expected to
 //     be near-identical. A difference between them would be the bug.
 //
 // Content note: the banner's copy is fixed by policy — USWDS usability

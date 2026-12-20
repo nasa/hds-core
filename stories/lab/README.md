@@ -12,7 +12,7 @@ These are a triage instrument, not documentation. They exist so that:
 
 One `{Name}.stories.js` per unthemed component, plus `labHelpers.js`. No MDX: guidance pages are written when the theming lands, against the real design.
 
-Selection rule: a component is here if it appears on the [USWDS components list](https://designsystem.digital.gov/components/overview/), has markup of its own, and no rule in `src/scss/components/` targets its classes. Components that only appear in `base/_palettes.scss` — banner, header, footer, identifier — are in scope: those entries are contrast bridges, not theming. See "USWDS surface bridges" in `AGENTS.md`.
+Selection rule: a component is here if it appears on the [USWDS components list](https://designsystem.digital.gov/components/overview/), has markup of its own, and no rule in `src/scss/components/` targets its classes. Components that only appear in `base/_palettes.scss` — banner, header, footer, identifier — are in scope: those entries are contrast bridges, not theming. See "USWDS surface bridges" in `docs/ARCHITECTURE.md`.
 
 ## Why they are hidden
 
@@ -25,7 +25,7 @@ Every story is tagged `tags: ['!dev', '!test']`:
 
 Chromatic snapshots are off as well — `labParams` repeats the global `disableSnapshot: true` from `preview.js`. Baselining 27 components nobody is reviewing yet would spend snapshot budget for no signal.
 
-Tags are literal arrays on every export. Storybook's static indexer cannot resolve tags through an import or a spread, so they cannot be hoisted into `labHelpers.js` — see "Storybook / MDX rules" in `AGENTS.md`.
+Tags are literal arrays on every export. Storybook's static indexer cannot resolve tags through an import or a spread, so they cannot be hoisted into `labHelpers.js` — see "Silent-failure gotchas (Storybook and MDX)" in `AGENTS.md` and "Tag visibility" in `docs/DOCUMENTATION.md`.
 
 ### Viewing a lab story
 

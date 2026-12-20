@@ -51,8 +51,8 @@
 //     `$theme-color-base-lightest`/`base-lighter` remaps, which the
 //     surface bridge then overrides again with a flat
 //     `$hds-color-spacesuit-white` background
-//     (`base/_palettes.scss:326-333`, `docs/DESIGN.md` → "Header,
-//     Footer, and Banner: untouched until Phase 2"). The three visual
+//     (`base/_palettes.scss:326-333`; docs/ARCHITECTURE.md → "USWDS
+//     surface bridges" calls it a stopgap until real theming). The three visual
 //     bands (primary/secondary/return-to-top) collapse into one white
 //     panel with only a 1px `base-light` rule between them.
 //   - ⚠️ Non-obvious finding, verified: the big footer's sign-up form is

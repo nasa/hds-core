@@ -41,7 +41,7 @@
 //     `units()` function in `_usa-memorable-date.scss`, never an HDS
 //     token: month/day inputs `width: units(6)`, the month select
 //     `width: units(card-lg)`, the year input `width: units(9)`. HDS's
-//     spacing scale (`AGENTS.md` → Spacing usage) is never consulted.
+//     spacing scale (`docs/DESIGN_TOKENS.md` → spacing note) is never consulted.
 //   - The same file sets `.usa-memorable-date { display: flex;
 //     flex-wrap: wrap; }`, `margin-right: units(2)` on each field
 //     wrapper, and `margin-top: units(2)` on `.usa-form-group` for the

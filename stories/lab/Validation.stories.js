@@ -83,7 +83,7 @@
 //     or `[data-validation-element]` — `grep -rn` for both returned no
 //     matches in `src/scss/`.
 //   - The "Form error hover" known bug (`.usa-input--error` border lost
-//     on hover, see AGENTS.md → Known bugs) does not apply: neither
+//     on hover, fixed in `_form.scss:166-168`) does not apply: neither
 //     `validate-input.js` nor `usa-validation.twig` ever applies
 //     `usa-input--error` to the text input — the component's only
 //     error-adjacent behavior is the checklist item toggle above.

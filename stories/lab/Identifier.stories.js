@@ -76,8 +76,8 @@
 //     header, and footer bridges just above it, which pin to
 //     `_scheme-light` / white (`_palettes.scss:326-333`). That is
 //     because the identifier is the one surface bridge whose real
-//     background is dark (AGENTS.md → "USWDS surface bridges";
-//     docs/DESIGN.md line 36). It is a readability guardrail, not
+//     background is dark (docs/ARCHITECTURE.md → "USWDS surface
+//     bridges"). It is a readability guardrail, not
 //     theming, so the six palette copies below are expected to be
 //     near-identical — a difference between them would be the bug.
 //
