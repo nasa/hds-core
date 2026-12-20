@@ -2,90 +2,24 @@
 // Banner — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_banner.scss` exists.
-// `grep -rn "usa-banner" src/scss/` returns four matches and none of
-// them theme the component: `base/_palettes.scss:326` is the surface
-// bridge (see below), `base/_print.scss:56` hides the bar in print,
-// `components/_site-alert.scss:10` is a comment, and
-// `components/_accordion.scss:39` is the HDS accordion's scope guard
-// (`$_accordion-guard: ':not(.usa-banner *):not(.usa-nav *)'`) which
-// deliberately keeps the themed accordion OUT of the banner. So the
-// banner and its toggle are USWDS defaults inside `@layer uswds`,
-// recolored only by the shared settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. The surface bridge in `base/_palettes.scss` pins it
+// to the white palette (docs/ARCHITECTURE.md → "USWDS surface bridges"),
+// so the six palette copies should look the same.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/banner/
 // USWDS styles: packages/usa-banner/src/styles/_usa-banner.scss
-//               packages/usa-accordion/src/styles/_usa-accordion.scss
-// USWDS JS:     packages/usa-banner/src/index.js — REQUIRED
-//               packages/usa-accordion/src/index.js — REQUIRED
+// USWDS JS:     packages/usa-banner/src/index.js and usa-accordion (required)
 //
-// The banner is an accordion in disguise. `banner.init()` walks
-// `.usa-banner__header [aria-controls]` and calls the shared `toggle`
-// util, which sets `aria-expanded` on the trigger and adds or removes
-// `hidden` on the `#id` it controls; the delegated CLICK handler then
-// toggles both that attribute and the `.usa-banner__header--expanded`
-// class that drives the mobile close button. Without that pass the
-// authored markup renders with the guidance panel permanently open and
-// no initial state at all, so `parameters.uswds` opts this file into
-// the decorator in `.storybook/preview.js`.
+// `banner.init()` always starts closed: it reads a class name as an
+// attribute (`getAttribute("usa-banner__header--expanded")`), which is
+// always null. The expanded stories list `uswds: ['accordion']` alone,
+// because accordion's init honors `aria-expanded`.
 //
-// ⚠️ `banner.init()` reads `button.getAttribute(EXPANDED_CLASS)` where
-// `EXPANDED_CLASS = "usa-banner__header--expanded"` — a class name used
-// as an attribute name, so it is always `null` and `expanded` is always
-// `false`. Every banner it touches is forced closed no matter what the
-// markup authored. `accordion.init()` reads the real `aria-expanded`
-// and honours it, so the expanded stories below declare
-// `uswds: ['accordion']` alone to get a baseline of the open state.
-// The older accordion decorator in `.storybook/preview.js` only
-// collapses panels whose trigger is `aria-expanded="false"`; it never
-// opens one, so it agrees with both.
+// The banner copy is USWDS's published text, which USWDS says not to
+// customize.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The bar has no tonal separation from the page. HDS leaves
-//     `$theme-banner-background-color` at the USWDS default
-//     `"base-lightest"` (uswds-core `_settings-components.scss:40`) but
-//     remaps `$theme-color-base-lightest: 'white'`
-//     (`_hds-uswds-theme.scss:74`) where stock USWDS ships `gray-5`. The
-//     surface bridge then repaints it `$hds-color-spacesuit-white`
-//     (#ffffff) from the higher `hds-base` layer. A borderless white bar
-//     on a white page is invisible until it is expanded.
-//   - The banner typesets in the wrong family. `$theme-banner-font-family`
-//     is the USWDS default `"ui"`, and HDS maps
-//     `$theme-font-role-ui: 'serif'` → `$theme-font-type-serif: 'inter'`
-//     (`_hds-uswds-theme.scss:233–235`), so the compliance bar renders in
-//     Inter while HDS body copy around it is Public Sans
-//     (`$theme-font-role-body: 'sans'`).
-//   - The "Here's how you know" trigger is not a link colour.
-//     `.usa-banner__button` and `.usa-banner__header-action` both run
-//     `set-link-from-bg($theme-banner-background-color, $theme-banner-link-color)`
-//     with `$theme-banner-link-color` left at `default`, which resolves
-//     against HDS's `$theme-link-color: 'ink'`
-//     (`_hds-uswds-theme.scss:203`) — black underlined text, with the
-//     chevron `::after` tinted from the same token.
-//   - ⚠️ Focus-ring collision at mobile widths (source-derived, not
-//     rendered). `base/_focus.scss` gives every enabled button
-//     `hds-focus-ring`, and that mixin (`_hds-mixins.scss:96–135`) sets
-//     `position: relative` plus a masked `::before` on the host. Below
-//     `tablet` `.usa-banner__button` is `u-pin("left")` + `u-pin("y")`
-//     (i.e. `position: absolute`) and, when expanded, paints its own
-//     `base-lighter` close swatch in `::before`. `hds-base` outranks
-//     `uswds`, so keyboard focus there should both re-position the
-//     trigger and erase the close swatch.
-//   - It does not vary across palettes, on purpose. `base/_palettes.scss:326`
-//     pins `:where(.usa-banner, .usa-header, .usa-footer)` to
-//     `_scheme-light` with `--hds-palette-bg: $hds-color-spacesuit-white`.
-//     That is a readability guardrail, not theming (docs/ARCHITECTURE.md →
-//     "USWDS surface bridges"), so the six palette copies below are expected to
-//     be near-identical. A difference between them would be the bug.
-//
-// Content note: the banner's copy is fixed by policy — USWDS usability
-// guidance says not to customise it — so the strings below are the
-// published USWDS text verbatim rather than NASA subject matter. NASA is
-// a civil agency on a `.gov` domain; the `.mil` variants are included
-// for coverage of the documented markup only.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Banner".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
@@ -102,7 +36,7 @@ export default {
 /**
  * Parameters for stories that author an already-expanded panel.
  *
- * `banner.init()` forces every trigger closed (see the ⚠️ note above),
+ * `banner.init()` forces every trigger closed (see the header),
  * so these stories run `accordion.init()` alone, which reads the real
  * `aria-expanded`. The banner's own click handler is delegated from
  * `document.body` by the shipped bundle and still works either way.
@@ -235,15 +169,6 @@ const banner = ({
 // arrays"). No key is named `label` — the `<section>` name is
 // `regionName` for the same reason.
 
-const dotMilContent = {
-  regionName: 'Official website of the United States government,',
-  domainHeading: 'Official websites use .mil',
-  domainBody: 'A <strong>.mil</strong> website belongs to an official U.S. Department of Defense organization.',
-  httpsHeading: 'Secure .mil websites use HTTPS',
-  httpsPosttext:
-    ') or <strong>https://</strong> means you’ve safely connected to the .mil website. Share sensitive information only on official, secure websites.',
-};
-
 const spanishContent = {
   lang: 'es',
   regionName: 'Un sitio oficial del Gobierno de Estados Unidos',
@@ -257,17 +182,6 @@ const spanishContent = {
     ') o <strong>https://</strong> significa que usted se conectó de forma segura a un sitio web .gov. Comparta información sensible sólo en sitios web oficiales y seguros.',
 };
 
-const spanishDotMilContent = {
-  ...spanishContent,
-  regionName: 'Un sitio oficial del Gobierno de Estados Unidos,',
-  domainHeading: 'Los sitios web oficiales usan .mil',
-  domainBody:
-    'Un sitio web <strong>.mil</strong> pertenece a una organización oficial del Departamento de Defensa de EE. UU.',
-  httpsHeading: 'Los sitios web seguros .mil usan HTTPS',
-  httpsPosttext:
-    ') o <strong>https://</strong> significa que usted se conectó de forma segura a un sitio web .mil. Comparta información sensible sólo en sitios web oficiales y seguros.',
-};
-
 const contentArgTypes = {
   headerText: { control: 'text', name: 'Bar text' },
   actionText: { control: 'text', name: 'Trigger text' },
@@ -279,10 +193,8 @@ const contentArgTypes = {
 const allVariantBlocks = (prefix) => [
   block('Default — .gov, collapsed', banner({ prefix: `${prefix}-default` })),
   block('Default — .gov, expanded', banner({ prefix: `${prefix}-expanded`, expanded: true })),
-  block('.mil domain, collapsed', banner({ prefix: `${prefix}-mil`, ...dotMilContent })),
   block('Spanish — .gov, collapsed', banner({ prefix: `${prefix}-es`, ...spanishContent })),
   block('Spanish — .gov, expanded', banner({ prefix: `${prefix}-es-expanded`, ...spanishContent, expanded: true })),
-  block('Spanish — .mil, collapsed', banner({ prefix: `${prefix}-es-mil`, ...spanishDotMilContent })),
 ];
 
 // --- Variants ---
@@ -314,19 +226,6 @@ export const Expanded = {
   render: (args = {}) => banner({ ...args, prefix: 'lab-expanded', expanded: true }),
 };
 
-export const DotMil = {
-  name: '.mil domain',
-  tags: ['!dev', '!test'],
-  render: () => banner({ prefix: 'lab-mil', ...dotMilContent }),
-};
-
-export const DotMilExpanded = {
-  name: '.mil domain, expanded',
-  tags: ['!dev', '!test'],
-  parameters: expandedParams,
-  render: () => banner({ prefix: 'lab-mil-expanded', ...dotMilContent, expanded: true }),
-};
-
 export const Spanish = {
   name: 'Spanish (.gov)',
   tags: ['!dev', '!test'],
@@ -338,12 +237,6 @@ export const SpanishExpanded = {
   tags: ['!dev', '!test'],
   parameters: expandedParams,
   render: () => banner({ prefix: 'lab-es-expanded', ...spanishContent, expanded: true }),
-};
-
-export const SpanishDotMil = {
-  name: 'Spanish (.mil)',
-  tags: ['!dev', '!test'],
-  render: () => banner({ prefix: 'lab-es-mil', ...spanishDotMilContent }),
 };
 
 export const AllVariants = {

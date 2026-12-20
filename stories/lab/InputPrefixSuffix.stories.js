@@ -16,7 +16,15 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  block,
+  disabledAttr,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/Input Prefix and Suffix',
@@ -41,6 +49,7 @@ const icon = (name) =>
  * @param {string} options.suffixIcon  USWDS icon id for an icon suffix
  * @param {boolean} options.error      Apply `usa-input-group--error`
  * @param {string} options.groupClass  Extra `.usa-input-group` modifiers (e.g. width)
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const inputGroup = ({
   prefixId = 'ips',
@@ -51,6 +60,7 @@ const inputGroup = ({
   suffixIcon = '',
   error = false,
   groupClass = '',
+  disabledState = '',
 } = {}) => {
   const groupClasses = ['usa-input-group', error ? 'usa-input-group--error' : '', groupClass].filter(Boolean).join(' ');
   const prefix = prefixIcon
@@ -69,7 +79,7 @@ const inputGroup = ({
       <label class="usa-label" for="${inputId}">${fieldLabel}</label>
       <div class="${groupClasses}">
         ${prefix}
-        <input type="text" id="${inputId}" class="usa-input" />
+        <input type="text" id="${inputId}" class="usa-input"${disabledAttr(disabledState)} />
         ${suffix}
       </div>
     </div>`;
@@ -188,6 +198,24 @@ const allVariantsStack = (prefix) =>
         label: 'Credit card number',
         prefixIcon: 'credit_card',
         error: true,
+      }),
+    ),
+    block(
+      'Disabled',
+      inputGroup({
+        prefixId: `${prefix}-disabled`,
+        label: 'Credit card number',
+        prefixIcon: 'credit_card',
+        disabledState: 'disabled',
+      }),
+    ),
+    block(
+      'aria-disabled',
+      inputGroup({
+        prefixId: `${prefix}-aria-disabled`,
+        label: 'Payload mass, in kilograms',
+        suffixText: 'kg',
+        disabledState: 'aria-disabled',
       }),
     ),
   ]);

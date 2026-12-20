@@ -18,7 +18,15 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  block,
+  disabledAttr,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/Character Count',
@@ -46,6 +54,7 @@ export default {
  * @param {number} options.maxlength  Character limit
  * @param {boolean} options.multiline Render a textarea instead of an input
  * @param {number} options.rows       Textarea rows
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const characterCount = ({
   prefix = 'cc',
@@ -54,6 +63,7 @@ const characterCount = ({
   maxlength = 25,
   multiline = false,
   rows = 5,
+  disabledState = '',
 } = {}) => {
   const field = multiline
     ? `<textarea
@@ -62,14 +72,14 @@ const characterCount = ({
         name="${prefix}-field"
         rows="${rows}"
         maxlength="${maxlength}"
-        aria-describedby="${prefix}-info ${prefix}-hint"
+        aria-describedby="${prefix}-info ${prefix}-hint"${disabledAttr(disabledState)}
       ></textarea>`
     : `<input
         class="usa-input usa-character-count__field"
         id="${prefix}-field"
         name="${prefix}-field"
         maxlength="${maxlength}"
-        aria-describedby="${prefix}-info ${prefix}-hint"
+        aria-describedby="${prefix}-info ${prefix}-hint"${disabledAttr(disabledState)}
       />`;
 
   return `
@@ -181,24 +191,29 @@ export const OverLimit = {
   render: () => overLimitCount({ prefix: 'over' }),
 };
 
+/** Every variant, shared by All Variants and the palette tests. */
+const allVariants = (prefix) =>
+  stack([
+    block('Text input', characterCount({ prefix: `${prefix}-input` })),
+    block(
+      'Textarea',
+      characterCount({
+        prefix: `${prefix}-textarea`,
+        labelText: 'Observation notes',
+        hint: 'Describe the target and the observing conditions.',
+        maxlength: 200,
+        multiline: true,
+      }),
+    ),
+    block('Over limit', overLimitCount({ prefix: `${prefix}-over` })),
+    block('Disabled', characterCount({ prefix: `${prefix}-disabled`, disabledState: 'disabled' })),
+    block('aria-disabled', characterCount({ prefix: `${prefix}-aria-disabled`, disabledState: 'aria-disabled' })),
+  ]);
+
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () =>
-    stack([
-      block('Text input', characterCount({ prefix: 'all-input' })),
-      block(
-        'Textarea',
-        characterCount({
-          prefix: 'all-textarea',
-          labelText: 'Observation notes',
-          hint: 'Describe the target and the observing conditions.',
-          maxlength: 200,
-          multiline: true,
-        }),
-      ),
-      block('Over limit', overLimitCount({ prefix: 'all-over' })),
-    ]),
+  render: () => allVariants('all'),
 };
 
 // --- Palette accessibility tests ---
@@ -207,42 +222,12 @@ export const PaletteA11y = {
   name: 'Palette a11y',
   tags: ['!dev', '!test'],
   parameters: labPaletteParams,
-  render: labPaletteRender((palette) =>
-    stack([
-      block('Text input', characterCount({ prefix: `${palette}-input` })),
-      block(
-        'Textarea',
-        characterCount({
-          prefix: `${palette}-textarea`,
-          labelText: 'Observation notes',
-          hint: 'Describe the target and the observing conditions.',
-          maxlength: 200,
-          multiline: true,
-        }),
-      ),
-      block('Over limit', overLimitCount({ prefix: `${palette}-over` })),
-    ]),
-  ),
+  render: labPaletteRender((palette) => allVariants(palette)),
 };
 
 export const PaletteA11yHover = {
   name: 'Palette a11y [hover]',
   tags: ['!dev', '!test'],
   parameters: labPaletteHoverParams,
-  render: labPaletteRender((palette) =>
-    stack([
-      block('Text input', characterCount({ prefix: `${palette}-hover-input` })),
-      block(
-        'Textarea',
-        characterCount({
-          prefix: `${palette}-hover-textarea`,
-          labelText: 'Observation notes',
-          hint: 'Describe the target and the observing conditions.',
-          maxlength: 200,
-          multiline: true,
-        }),
-      ),
-      block('Over limit', overLimitCount({ prefix: `${palette}-hover-over` })),
-    ]),
-  ),
+  render: labPaletteRender((palette) => allVariants(`${palette}-hover`)),
 };

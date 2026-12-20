@@ -17,7 +17,15 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  block,
+  disabledAttr,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/Memorable Date',
@@ -48,8 +56,8 @@ const monthOptions = (selected = '') =>
 
 /**
  * Month select plus day and year text inputs. `hints`
- * toggles the per-field `usa-hint usa-sr-only` markup
- * (see header comment) — off by default so the plain field-only
+ * toggles the per-field `usa-hint usa-sr-only` markup,
+ * off by default so the plain field-only
  * layout is visible on its own.
  *
  * Every id is namespaced by `prefix` so six stacked palette copies
@@ -63,6 +71,7 @@ const monthOptions = (selected = '') =>
  * @param {string} options.month  Selected month value, '1'-'12'
  * @param {string} options.day    Day value
  * @param {string} options.year   Year value
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled', on all three fields
  */
 const memorableDate = ({
   prefix = 'md',
@@ -71,7 +80,9 @@ const memorableDate = ({
   month = '7',
   day = '16',
   year = '1969',
+  disabledState = '',
 } = {}) => {
+  const dis = disabledAttr(disabledState);
   const groupHintId = `${prefix}-hint`;
   const monthId = `${prefix}-month`;
   const dayId = `${prefix}-day`;
@@ -94,7 +105,7 @@ const memorableDate = ({
       <div class="usa-form-group usa-form-group--month usa-form-group--select">
         <label class="usa-label" for="${monthId}">Month</label>
         ${hints ? `<span class="usa-hint usa-sr-only" id="${monthHintId}">Select a month from the dropdown.</span>` : ''}
-        <select class="usa-select" id="${monthId}" name="${monthId}"${hints ? ` aria-describedby="${monthHintId}"` : ''}>
+        <select class="usa-select" id="${monthId}" name="${monthId}"${hints ? ` aria-describedby="${monthHintId}"` : ''}${dis}>
           <option value>- Select -</option>
           ${monthOptions(month)}
         </select>
@@ -110,7 +121,7 @@ const memorableDate = ({
           maxlength="2"
           pattern="[0-9]*"
           inputmode="numeric"
-          value="${day}"
+          value="${day}"${dis}
         />
       </div>
       <div class="usa-form-group usa-form-group--year">
@@ -125,7 +136,7 @@ const memorableDate = ({
           maxlength="4"
           pattern="[0-9]*"
           inputmode="numeric"
-          value="${year}"
+          value="${year}"${dis}
         />
       </div>
     </div>
@@ -237,46 +248,37 @@ export const ErrorState = {
   render: () => memorableDateError({ prefix: 'error' }),
 };
 
+/** Every variant, shared by All Variants and the palette tests. */
+const allVariants = (prefix) =>
+  stack([
+    block('Default', memorableDate({ prefix: `${prefix}-default` })),
+    block('With hint text', memorableDate({ prefix: `${prefix}-hint`, hints: true })),
+    block('Error state', memorableDateError({ prefix: `${prefix}-error` })),
+    block('Disabled', memorableDate({ prefix: `${prefix}-disabled`, disabledState: 'disabled' })),
+    block('aria-disabled', memorableDate({ prefix: `${prefix}-aria-disabled`, disabledState: 'aria-disabled' })),
+  ]);
+
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () =>
-    stack([
-      block('Default', memorableDate({ prefix: 'all-default' })),
-      block('With hint text', memorableDate({ prefix: 'all-hint', hints: true })),
-      block('Error state', memorableDateError({ prefix: 'all-error' })),
-    ]),
+  render: () => allVariants('all'),
 };
 
 // --- Palette accessibility tests ---
 //
-// Uses `labPaletteRender`, not the shared `paletteRender`, because
-// every field here carries `id` / `for` / `aria-describedby` — six
-// stacked copies with the same ids would collide. See
+// `labPaletteRender` gives each palette copy its own ids; see
 // stories/lab/labHelpers.js.
 
 export const PaletteA11y = {
   name: 'Palette a11y',
   tags: ['!dev', '!test'],
   parameters: labPaletteParams,
-  render: labPaletteRender((palette) =>
-    stack([
-      block('Default', memorableDate({ prefix: `${palette}-default` })),
-      block('With hint text', memorableDate({ prefix: `${palette}-hint`, hints: true })),
-      block('Error state', memorableDateError({ prefix: `${palette}-error` })),
-    ]),
-  ),
+  render: labPaletteRender((palette) => allVariants(palette)),
 };
 
 export const PaletteA11yHover = {
   name: 'Palette a11y [hover]',
   tags: ['!dev', '!test'],
   parameters: labPaletteHoverParams,
-  render: labPaletteRender((palette) =>
-    stack([
-      block('Default', memorableDate({ prefix: `${palette}-default` })),
-      block('With hint text', memorableDate({ prefix: `${palette}-hint`, hints: true })),
-      block('Error state', memorableDateError({ prefix: `${palette}-error` })),
-    ]),
-  ),
+  render: labPaletteRender((palette) => allVariants(palette)),
 };

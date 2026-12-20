@@ -104,3 +104,12 @@ export const block = (labelText, content) => `
     ${label(labelText)}
     <div style="margin-top: 0.5rem;">${content}</div>
   </div>`;
+
+/**
+ * The disabled attribute for a form field, in either form USWDS documents.
+ * `aria-disabled` keeps the field focusable, so the two can render differently.
+ *
+ * @param {'' | 'disabled' | 'aria-disabled'} state
+ */
+export const disabledAttr = (state) =>
+  ({ disabled: ' disabled', 'aria-disabled': ' aria-disabled="true"' })[state] || '';

@@ -2,72 +2,31 @@
 // Input Mask — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_input-mask.scss` exists
-// and no HDS rule targets `.usa-input-mask*` or `.usa-masked`
-// (`grep -rn "usa-input-mask\|usa-masked" src/scss/` — no matches).
-// But the control it decorates, `.usa-input`, IS themed by HDS
-// (`src/scss/components/_form.scss`) — see the cascade-layer trap
-// below, which is the real defect this component has.
+// HDS styling: none on the mask. The input it decorates keeps
+// `.usa-input`, which `components/_form.scss` themes, and that collision
+// is this component's main defect.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/input-mask/
 // USWDS styles: packages/usa-input-mask/src/styles/_usa-input-mask.scss
-// USWDS JS:     packages/usa-input-mask/src/index.js — REQUIRED.
+// USWDS JS:     packages/usa-input-mask/src/index.js (required)
 //
-// This is a JS-dependent lab story. The authored markup is a plain
-// `<input class="usa-input usa-masked" placeholder="___-___-____">` —
-// USWDS input masks do not exist until `init()` runs. It reads the
-// `placeholder` attribute off each `.usa-masked` input, moves it to
-// `data-placeholder` (and sets `maxlength`), wraps the input in a new
-// `.usa-input-mask` span, and inserts a sibling `.usa-input-mask--content`
-// span — `aria-hidden`, `id="${input.id}Mask"` — that renders the
-// placeholder characters as a positioned overlay sitting on top of the
-// real input. A `keyup` handler then rewrites the input's value against
-// the mask on every keystroke. Without the re-init decorator below, the
-// story shows a bare input whose `placeholder` was never migrated: no
-// `.usa-input-mask` shell, no overlay, no reformatting — nothing about
-// the component that gives it its name is present, so the story would
-// be indistinguishable from a plain `.usa-input`. `parameters.uswds`
-// opts this file into the decorator in `.storybook/preview.js` that
-// runs that pass after Storybook renders.
+// `init()` moves each input's `placeholder` into a positioned overlay
+// and reformats the value as you type. Without it this is a plain
+// `.usa-input`.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - Cascade-layer trap (the sixth time on this branch): the overlay
-//     span, `.usa-input-mask--content`, assumes the default USWDS
-//     `.usa-input` box — `padding: units(1)` (8px, all sides), per
-//     `%block-input-general`/`%block-input-styles` in
-//     `packages/uswds-core/src/styles/placeholders/_forms.scss` — and
-//     is itself built with `padding: units(1)` plus `left: 2px` to line
-//     up with it (`packages/usa-input-mask/src/styles/_usa-input-mask.scss`).
-//     HDS repads the real input to `padding: 14px 16px`
-//     (`src/scss/components/_form.scss:117`) in `@layer hds-components`,
-//     which outranks `@layer uswds` regardless of selector specificity
-//     (see AGENTS.md → cascade layer order). The `.usa-masked` padding
-//     rule loses that layer contest, so the live input gets 14px/16px
-//     while the untouched overlay keeps 8px + a 2px left offset — the
-//     placeholder text renders roughly 6px too high and 5px too far
-//     left of where typed characters actually land, on every palette.
-//   - The overlay's visible text color is hardcoded `color("gray-50")`
-//     (USWDS gray), not `--hds-palette-*` anything, so it does not
-//     adapt with the six HDS palettes the way `--hds-palette-input-bg`
-//     and `--hds-palette-control-text` do on the real input underneath.
-//   - `.usa-input` gets its font size from an HDS override,
-//     `font-size: size('body', '2xs')` (`src/scss/components/_form.scss:114`),
-//     while `.usa-input-mask--content` sets no font of its own and
-//     simply inherits from its ancestor — so the overlay glyphs are
-//     only guaranteed to match the real input's type size by
-//     coincidence of ambient context, not by any shared rule.
-//   - The one dimension that does line up: the overlay's
-//     `border: 1px solid transparent` matches HDS's
-//     `$hds-border-width-thin: 1px` (`src/scss/_hds-tokens.scss:24`),
-//     which is also what `.usa-input`'s themed border resolves to
-//     (`src/scss/components/_form.scss:112`) — so border width is not
-//     part of the misalignment, only padding and color are.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Input Mask".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  block,
+  disabledAttr,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/Input Mask',
@@ -99,6 +58,7 @@ export default {
  * @param {string} options.placeholder The mask template, e.g. `___-___-____`
  * @param {string} options.pattern     Validation pattern
  * @param {string} options.dataCharset Wildcard charset for non-numeric masks
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const maskedInput = ({
   prefix = 'mask',
@@ -109,6 +69,7 @@ const maskedInput = ({
   placeholder = '___-___-____',
   pattern = '\\d{3}-\\d{3}-\\d{4}',
   dataCharset = '',
+  disabledState = '',
 } = {}) => {
   const inputId = `${prefix}-input`;
   const hintId = `${prefix}-hint`;
@@ -125,7 +86,7 @@ const maskedInput = ({
       pattern="${pattern}"
       class="usa-input usa-masked"
       aria-describedby="${hintId}"
-      ${dataCharset ? `data-charset="${dataCharset}"` : ''}
+      ${dataCharset ? `data-charset="${dataCharset}"` : ''}${disabledAttr(disabledState)}
     />
   </div>`;
 };
@@ -189,6 +150,8 @@ const allMaskPatterns = (prefix) =>
         dataCharset: 'A#A #A#',
       }),
     ),
+    block('Disabled', maskedInput({ prefix: `${prefix}-disabled`, disabledState: 'disabled' })),
+    block('aria-disabled', maskedInput({ prefix: `${prefix}-aria-disabled`, disabledState: 'aria-disabled' })),
   ]);
 
 // --- Variants ---

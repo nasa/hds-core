@@ -19,7 +19,15 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  disabledAttr,
+  block,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/File Input',
@@ -53,7 +61,7 @@ export default {
  * @param {string} options.errorMessage `data-errormessage` override for the
  *   rejected-file-type string `preventInvalidFiles()` inserts
  * @param {boolean} options.multiple Accept more than one file
- * @param {boolean} options.disabled Render the input disabled
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const fileInput = ({
   prefix = 'fi',
@@ -63,7 +71,7 @@ const fileInput = ({
   errorText = '',
   errorMessage = '',
   multiple = false,
-  disabled = false,
+  disabledState = '',
 } = {}) => {
   const inputId = `${prefix}-input`;
   const hintId = `${prefix}-hint`;
@@ -83,7 +91,7 @@ const fileInput = ({
       ${accept ? `accept="${accept}"` : ''}
       ${errorMessage ? `data-errormessage="${errorMessage}"` : ''}
       ${multiple ? 'multiple="multiple"' : ''}
-      ${disabled ? 'disabled' : ''}
+      ${disabledAttr(disabledState)}
     />
   </div>`;
 };
@@ -142,7 +150,16 @@ function allVariants(prefix) {
         prefix: `${prefix}-disabled`,
         text: 'Upload mission telemetry',
         hint: 'Uploads open once the launch window is confirmed.',
-        disabled: true,
+        disabledState: 'disabled',
+      }),
+    ),
+    block(
+      'aria-disabled',
+      fileInput({
+        prefix: `${prefix}-aria-disabled`,
+        text: 'Upload mission telemetry',
+        hint: 'Uploads open once the launch window is confirmed.',
+        disabledState: 'aria-disabled',
       }),
     ),
   ]);
@@ -225,12 +242,26 @@ export const Disabled = {
   tags: ['!dev', '!test'],
   render: () =>
     wrap(
-      fileInput({
-        prefix: 'disabled',
-        text: 'Upload mission telemetry',
-        hint: 'Uploads open once the launch window is confirmed.',
-        disabled: true,
-      }),
+      stack([
+        block(
+          'Disabled',
+          fileInput({
+            prefix: 'disabled',
+            text: 'Upload mission telemetry',
+            hint: 'Uploads open once the launch window is confirmed.',
+            disabledState: 'disabled',
+          }),
+        ),
+        block(
+          'aria-disabled',
+          fileInput({
+            prefix: 'aria-disabled',
+            text: 'Upload mission telemetry',
+            hint: 'Uploads open once the launch window is confirmed.',
+            disabledState: 'aria-disabled',
+          }),
+        ),
+      ]),
     ),
 };
 

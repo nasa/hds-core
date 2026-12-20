@@ -2,90 +2,31 @@
 // Date Range Picker — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_date-range-picker.scss`
-// or `_date-picker.scss` exists and `grep -rn "usa-date-range-picker\|
-// usa-date-picker" src/scss/` matches nothing at all — not even a
-// palette bridge. The only HDS styling either component receives is
-// incidental: both pickers' visible `<input>` elements carry the plain
-// `.usa-input` class, which `src/scss/components/_form.scss:108-150`
-// themes like any other text field (palette-aware background/border,
-// the solid-blue focus highlight, hover). Everything else — the
-// calendar toggle button and the popup calendar itself — is USWDS
-// default styling inside `@layer uswds`, recolored only by the HDS
-// theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. Both visible inputs keep `.usa-input`, so they pick
+// up `components/_form.scss`; the buttons and calendars are stock USWDS.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/date-range-picker/
-// USWDS styles: packages/usa-date-range-picker/_index.scss (forwards
-//               to usa-date-picker — the range picker package ships
-//               no styles of its own) and
-//               packages/usa-date-picker/src/styles/_usa-date-picker.scss
+// USWDS styles: packages/usa-date-picker/src/styles/_usa-date-picker.scss
+//               (the range picker ships no styles of its own)
 // USWDS JS:     packages/usa-date-range-picker/src/index.js and
-//               packages/usa-date-picker/src/index.js — REQUIRED.
+//               usa-date-picker (both required)
 //
-// `usa-date-range-picker`'s `init()` finds the two child `.usa-date-picker`
-// elements, tags them `__range-start` / `__range-end`, copies the
-// range picker's `data-min-date` / `data-max-date` onto both, and wires
-// an `input change` handler: picking a start date writes it as the end
-// picker's `data-min-date` + `data-range-date` + `data-default-date`
-// (and the reverse for end → start), then calls
-// `updateCalendarIfVisible`. `usa-date-picker`'s `init()` does the real
-// per-input build (`enhanceDatePicker`,
-// packages/usa-date-picker/src/index.js): it clones the authored input
-// into a visible `.usa-date-picker__external-input`, hides the
-// original as `.usa-date-picker__internal-input`, and appends a
-// calendar-toggle `.usa-date-picker__button` plus a `hidden`
-// `.usa-date-picker__calendar`. Both `enhanceDatePicker` (line 898) and
-// `enhanceDateRangePicker` guard nothing themselves against
-// re-running, but `enhanceDatePicker` checks
-// `if (datePickerEl.dataset.enhanced) return;` (index.js:898) before
-// doing any work, so this file only needs `init()` to run once per
-// canvas. Without `parameters.uswds` the story would show two bare
-// `<input>` elements with no calendar affordance at all, and the
-// min/max linking between the pair — this component's entire reason
-// to exist over two independent date pickers — would never fire.
+// `datePicker` builds each input; `dateRangePicker` then links the pair,
+// so a start date becomes the end picker's minimum and the reverse.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The range picker package has no `styles/` directory of its own
-//     (`packages/usa-date-range-picker/_index.scss` only
-//     `@forward`s `usa-date-picker`) and neither USWDS nor HDS gives
-//     `.usa-date-range-picker` a layout rule. The two `.usa-form-group`
-//     children stack vertically with plain USWDS
-//     `margin-top: units(3)` between them
-//     (`packages/usa-form-group/src/styles/_usa-form-group.scss:3-4`) —
-//     USWDS never lays them out side by side.
-//   - Each `.usa-date-picker__wrapper` is capped at
-//     `max-width: units($theme-input-max-width)`
-//     (`usa-date-picker/src/styles/_usa-date-picker.scss:57`), and
-//     `$theme-input-max-width` is not set in `_hds-uswds-theme.scss`,
-//     so both pickers take the USWDS default width rather than an
-//     HDS one.
-//   - The calendar popup's selected/range fills are hardcoded to
-//     `color("primary-vivid")` and the in-between days to
-//     `color("blue-10v")`
-//     (`usa-date-picker/src/styles/_usa-date-picker.scss:262-311`) —
-//     literal USWDS palette colors, not `$theme-*` settings, so they
-//     do not adapt to any of the six HDS palettes. On the blue
-//     palette this is a saturated blue calendar floating over a blue
-//     page; on black it is untested against the palette's own blues.
-//   - The calendar's focused-date outline is a hardcoded
-//     `focus-outline($width: 2px, $offset: -2px, $color:
-//     "blue-warm-80v")` (`_usa-date-picker.scss:230,343,404,462`) —
-//     the USWDS ring, never the HDS `hds-focus-ring` mixin
-//     (`src/scss/_hds-mixins.scss`, `src/scss/base/_focus.scss`).
-//   - The two visible `<input>` elements ARE themed: both keep the
-//     plain `.usa-input` class after cloning
-//     (`usa-date-picker/src/index.js` `enhanceDatePicker`), so they
-//     get the same palette-aware border/background and solid-blue
-//     focus highlight as any HDS text field
-//     (`src/scss/components/_form.scss:108-150`). The mismatch is
-//     entirely between that themed chrome and the unthemed calendar
-//     button/popup it opens.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Date Range Picker".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  disabledAttr,
+  block,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/Date Range Picker',
@@ -110,9 +51,9 @@ export default {
  * @param {string} options.text         Label text
  * @param {string} options.defaultValue `data-default-value` on the
  *   `.usa-date-picker` wrapper (`YYYY-MM-DD`) — pre-fills the picker.
- * @param {boolean} options.disabled    Native `disabled` on the input
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
-const datePickerField = ({ id = 'date', text = 'Date', defaultValue = '', disabled = false } = {}) => `
+const datePickerField = ({ id = 'date', text = 'Date', defaultValue = '', disabledState = '' } = {}) => `
   <div class="usa-form-group">
     <label class="usa-label" id="${id}-label" for="${id}">${text}</label>
     <div class="usa-hint" id="${id}-hint">mm/dd/yyyy</div>
@@ -123,7 +64,7 @@ const datePickerField = ({ id = 'date', text = 'Date', defaultValue = '', disabl
         name="${id}"
         aria-labelledby="${id}-label"
         aria-describedby="${id}-hint"
-        ${disabled ? 'disabled' : ''}
+        ${disabledAttr(disabledState)}
       />
     </div>
   </div>`;
@@ -139,7 +80,7 @@ const datePickerField = ({ id = 'date', text = 'Date', defaultValue = '', disabl
  * @param {string} options.maxDate       `data-max-date` on the wrapper (`YYYY-MM-DD`)
  * @param {string} options.startDefault  `data-default-value` for the start picker
  * @param {string} options.endDefault    `data-default-value` for the end picker
- * @param {boolean} options.disabled     Disable both inputs
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const dateRangePicker = ({
   prefix = 'range',
@@ -149,15 +90,15 @@ const dateRangePicker = ({
   maxDate = '',
   startDefault = '',
   endDefault = '',
-  disabled = false,
+  disabledState = '',
 } = {}) => `
   <div
     class="usa-date-range-picker"
     ${minDate ? ` data-min-date="${minDate}"` : ''}
     ${maxDate ? ` data-max-date="${maxDate}"` : ''}
   >
-    ${datePickerField({ id: `${prefix}-start`, text: startLabel, defaultValue: startDefault, disabled })}
-    ${datePickerField({ id: `${prefix}-end`, text: endLabel, defaultValue: endDefault, disabled })}
+    ${datePickerField({ id: `${prefix}-start`, text: startLabel, defaultValue: startDefault, disabledState })}
+    ${datePickerField({ id: `${prefix}-end`, text: endLabel, defaultValue: endDefault, disabledState })}
   </div>`;
 
 const rangeArgTypes = {
@@ -210,14 +151,30 @@ export const Disabled = {
   name: 'Disabled',
   tags: ['!dev', '!test'],
   render: () =>
-    dateRangePicker({
-      prefix: 'disabled',
-      startLabel: 'Artemis II crewed flight window start',
-      endLabel: 'Artemis II crewed flight window end',
-      startDefault: '2026-02-05',
-      endDefault: '2026-02-05',
-      disabled: true,
-    }),
+    stack([
+      block(
+        'Disabled',
+        dateRangePicker({
+          prefix: 'disabled',
+          startLabel: 'Artemis II crewed flight window start',
+          endLabel: 'Artemis II crewed flight window end',
+          startDefault: '2026-02-05',
+          endDefault: '2026-02-05',
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        dateRangePicker({
+          prefix: 'aria-disabled',
+          startLabel: 'Artemis II crewed flight window start',
+          endLabel: 'Artemis II crewed flight window end',
+          startDefault: '2026-02-05',
+          endDefault: '2026-02-05',
+          disabledState: 'aria-disabled',
+        }),
+      ),
+    ]),
 };
 
 export const AllVariants = {
@@ -256,7 +213,18 @@ export const AllVariants = {
           endLabel: 'Artemis II crewed flight window end',
           startDefault: '2026-02-05',
           endDefault: '2026-02-05',
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        dateRangePicker({
+          prefix: 'all-aria-disabled',
+          startLabel: 'Artemis II crewed flight window start',
+          endLabel: 'Artemis II crewed flight window end',
+          startDefault: '2026-02-05',
+          endDefault: '2026-02-05',
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),
@@ -312,7 +280,18 @@ export const PaletteA11y = {
           endLabel: 'Artemis II crewed flight window end',
           startDefault: '2026-02-05',
           endDefault: '2026-02-05',
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        dateRangePicker({
+          prefix: `${palette}-aria-disabled`,
+          startLabel: 'Artemis II crewed flight window start',
+          endLabel: 'Artemis II crewed flight window end',
+          startDefault: '2026-02-05',
+          endDefault: '2026-02-05',
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),
@@ -356,7 +335,18 @@ export const PaletteA11yHover = {
           endLabel: 'Artemis II crewed flight window end',
           startDefault: '2026-02-05',
           endDefault: '2026-02-05',
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        dateRangePicker({
+          prefix: `${palette}-hover-aria-disabled`,
+          startLabel: 'Artemis II crewed flight window start',
+          endLabel: 'Artemis II crewed flight window end',
+          startDefault: '2026-02-05',
+          endDefault: '2026-02-05',
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),

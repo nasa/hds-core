@@ -18,7 +18,15 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, stack, labPaletteRender } from './labHelpers';
+import {
+  disabledAttr,
+  block,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  stack,
+  labPaletteRender,
+} from './labHelpers';
 
 export default {
   title: 'Components/Date Picker',
@@ -47,7 +55,7 @@ export default {
  * @param {string} options.minDate      `data-min-date`, YYYY-MM-DD
  * @param {string} options.maxDate      `data-max-date`, YYYY-MM-DD
  * @param {string} options.defaultValue `data-default-value`, YYYY-MM-DD
- * @param {boolean} options.disabled    Disables the inner input
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const datePicker = ({
   prefix = 'dp',
@@ -56,7 +64,7 @@ const datePicker = ({
   minDate = '',
   maxDate = '',
   defaultValue = '',
-  disabled = false,
+  disabledState = '',
 } = {}) => {
   const wrapperAttrs = [
     minDate ? `data-min-date="${minDate}"` : '',
@@ -77,7 +85,7 @@ const datePicker = ({
           name="${prefix}-input"
           aria-labelledby="${prefix}-label"
           aria-describedby="${prefix}-hint"
-          ${disabled ? 'disabled' : ''}
+          ${disabledAttr(disabledState)}
         />
       </div>
     </div>`;
@@ -134,12 +142,26 @@ export const Disabled = {
   name: 'Disabled',
   tags: ['!dev', '!test'],
   render: () =>
-    datePicker({
-      prefix: 'disabled',
-      label: 'Appointment date',
-      hint: 'mm/dd/yyyy',
-      disabled: true,
-    }),
+    stack([
+      block(
+        'Disabled',
+        datePicker({
+          prefix: 'disabled',
+          label: 'Appointment date',
+          hint: 'mm/dd/yyyy',
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        datePicker({
+          prefix: 'aria-disabled',
+          label: 'Appointment date',
+          hint: 'mm/dd/yyyy',
+          disabledState: 'aria-disabled',
+        }),
+      ),
+    ]),
 };
 
 export const AllVariants = {
@@ -170,7 +192,14 @@ export const AllVariants = {
         'Disabled',
         datePicker({
           prefix: 'all-disabled',
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        datePicker({
+          prefix: 'all-aria-disabled',
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),
@@ -207,7 +236,14 @@ export const PaletteA11y = {
         'Disabled',
         datePicker({
           prefix: `${palette}-disabled`,
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        datePicker({
+          prefix: `${palette}-aria-disabled`,
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),

@@ -19,14 +19,21 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
+import {
+  disabledAttr,
+  block,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  labPaletteRender,
+  stack,
+} from './labHelpers';
 
 export default {
   title: 'Components/Time Picker',
   parameters: {
     ...labParams,
     // Opts into the USWDS DOM enhancement decorator in preview.js.
-    // Order matters — see the header comment above.
     uswds: ['timePicker'],
   },
 };
@@ -38,8 +45,7 @@ export default {
  *
  * `init()` reads `data-min-time` / `data-max-time` / `data-step` off the
  * `.usa-time-picker` wrapper, replaces the inner `<input>` with a
- * generated `<select>`, and hands off to `enhanceComboBox()` — see the
- * header comment. `minTime` / `maxTime` are `hh:mm` 24-hour strings;
+ * generated `<select>`, and hands off to `enhanceComboBox()`. `minTime` / `maxTime` are `hh:mm` 24-hour strings;
  * `value`, if given, must match a generated option's text exactly
  * (`h:mm` + lowercase `am`/`pm`, no space) to be pre-selected.
  *
@@ -51,7 +57,7 @@ export default {
  * @param {string} options.minTime   `data-min-time` (`hh:mm`, 24-hour)
  * @param {string} options.maxTime   `data-max-time` (`hh:mm`, 24-hour)
  * @param {string} options.step      `data-step`, in minutes
- * @param {boolean} options.disabled Disable the field
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const timePicker = ({
   prefix = 'time',
@@ -61,7 +67,7 @@ const timePicker = ({
   minTime = '',
   maxTime = '',
   step = '',
-  disabled = false,
+  disabledState = '',
 } = {}) => `
   <div class="usa-form-group">
     <label class="usa-label" id="${prefix}-label" for="${prefix}-input">${labelText}</label>
@@ -79,7 +85,7 @@ const timePicker = ({
         type="text"
         aria-describedby="${prefix}-label ${prefix}-hint"
         ${value ? `value="${value}"` : ''}
-        ${disabled ? 'disabled' : ''}
+        ${disabledAttr(disabledState)}
       />
     </div>
   </div>`;
@@ -128,7 +134,17 @@ const variants = (prefix) =>
         labelText: 'Launch time (UTC) — window closed',
         hint: 'This launch window has closed and cannot be edited.',
         value: '11:00pm',
-        disabled: true,
+        disabledState: 'disabled',
+      }),
+    ),
+    block(
+      'aria-disabled',
+      timePicker({
+        prefix: `${prefix}-aria-disabled`,
+        labelText: 'Launch time (UTC) — window closed',
+        hint: 'This launch window has closed and cannot be edited.',
+        value: '11:00pm',
+        disabledState: 'aria-disabled',
       }),
     ),
   ]);
@@ -179,14 +195,30 @@ export const Disabled = {
   name: 'Disabled',
   tags: ['!dev', '!test'],
   render: (args = {}) =>
-    timePicker({
-      ...args,
-      prefix: 'disabled',
-      labelText: 'Launch time (UTC) — window closed',
-      hint: 'This launch window has closed and cannot be edited.',
-      value: '11:00pm',
-      disabled: true,
-    }),
+    stack([
+      block(
+        'Disabled',
+        timePicker({
+          ...args,
+          prefix: 'disabled',
+          labelText: 'Launch time (UTC) — window closed',
+          hint: 'This launch window has closed and cannot be edited.',
+          value: '11:00pm',
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        timePicker({
+          ...args,
+          prefix: 'aria-disabled',
+          labelText: 'Launch time (UTC) — window closed',
+          hint: 'This launch window has closed and cannot be edited.',
+          value: '11:00pm',
+          disabledState: 'aria-disabled',
+        }),
+      ),
+    ]),
 };
 
 export const AllVariants = {

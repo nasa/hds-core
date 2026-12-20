@@ -2,30 +2,14 @@
 // Card — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_card.scss` exists and
-// no HDS rule targets `.usa-card*`. Everything below is USWDS default
-// styling inside `@layer uswds`, recolored only by the HDS theme
-// settings in `_hds-uswds-theme.scss`.
+// HDS styling: none.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/card/
 // USWDS styles: packages/usa-card/src/styles/_usa-card.scss
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `.usa-card__container` hardcodes `set-text-and-bg("white")`, so a
-//     card stays a white box with ink text on every HDS palette. On the
-//     dark, blue, and black palettes it reads as a bright cutout rather
-//     than a surface, and any `--hds-palette-*` value inside it resolves
-//     against the surrounding palette, not the white card.
-//   - `$theme-card-border-radius` resolves through the HDS theme, so
-//     cards keep a rounded border while every themed HDS component is
-//     square-cornered.
-//   - Footer buttons pick up the full HDS button theme, so a themed
-//     button sits inside an unthemed container — the most visible
-//     mismatch in this component.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Card".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';
@@ -52,6 +36,7 @@ const media = (modifier = '') => `
  * @param {string} options.cardClass  Extra `.usa-card` modifiers
  * @param {string} options.mediaClass `.usa-card__media` modifier
  * @param {boolean} options.withMedia Render the media block
+ * @param {string} options.sectionClass Modifier suffix for header, body and footer, e.g. `exdent`
  */
 const card = ({
   heading = 'Artemis II',
@@ -60,24 +45,28 @@ const card = ({
   cardClass = '',
   mediaClass = '',
   withMedia = false,
-} = {}) => `
+  sectionClass = '',
+} = {}) => {
+  const mod = (part) => (sectionClass ? ` usa-card__${part}--${sectionClass}` : '');
+  return `
   <ul class="usa-card-group">
     <li class="usa-card ${cardClass}">
       <div class="usa-card__container">
-        <div class="usa-card__header">
+        <div class="usa-card__header${mod('header')}">
           <h4 class="usa-card__heading">${heading}</h4>
         </div>
         ${withMedia ? media(mediaClass) : ''}
-        <div class="usa-card__body">
+        <div class="usa-card__body${mod('body')}">
           <p>${body}</p>
         </div>
-        <div class="usa-card__footer">
+        <div class="usa-card__footer${mod('footer')}">
           <a href="#" class="usa-button">${action}</a>
         </div>
       </div>
     </li>
   </ul>
 `;
+};
 
 /** Card group with three cards, the way cards are used in production. */
 const cardGroup = () => `
@@ -215,6 +204,19 @@ export const MediaExdent = {
     }),
 };
 
+export const AllExdent = {
+  name: 'All sections exdent',
+  tags: ['!dev', '!test'],
+  render: (args = {}) =>
+    card({
+      ...args,
+      heading: 'Chandra X-ray Observatory',
+      mediaClass: 'usa-card__media--exdent',
+      sectionClass: 'exdent',
+      withMedia: true,
+    }),
+};
+
 export const CardGroup = {
   name: 'Card group',
   tags: ['!dev', '!test'],
@@ -253,6 +255,15 @@ export const AllVariants = {
       block(
         'Media exdent',
         card({ heading: 'Hubble Space Telescope', mediaClass: 'usa-card__media--exdent', withMedia: true }),
+      ),
+      block(
+        'All sections exdent',
+        card({
+          heading: 'Chandra X-ray Observatory',
+          mediaClass: 'usa-card__media--exdent',
+          sectionClass: 'exdent',
+          withMedia: true,
+        }),
       ),
       block('Card group', cardGroup()),
     ]),

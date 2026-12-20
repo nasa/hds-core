@@ -16,7 +16,15 @@
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
-import { block, labParams, labPaletteHoverParams, labPaletteParams, stack, labPaletteRender } from './labHelpers';
+import {
+  disabledAttr,
+  block,
+  labParams,
+  labPaletteHoverParams,
+  labPaletteParams,
+  stack,
+  labPaletteRender,
+} from './labHelpers';
 
 export default {
   title: 'Components/Range Slider',
@@ -46,7 +54,7 @@ export default {
  * @param {number|string} options.value `value` attribute
  * @param {string} options.unit        `data-text-unit` for the aria-valuetext callout
  * @param {string} options.preposition `data-text-preposition` (default "of")
- * @param {boolean} options.disabled   Render `disabled`
+ * @param {string} options.disabledState '', 'disabled' or 'aria-disabled'
  */
 const range = ({
   prefix = 'range',
@@ -58,7 +66,7 @@ const range = ({
   value = 50,
   unit = '',
   preposition = '',
-  disabled = false,
+  disabledState = '',
 } = {}) => {
   const hintId = `${prefix}-hint`;
   return `
@@ -76,7 +84,7 @@ const range = ({
       ${hint ? `aria-describedby="${hintId}"` : ''}
       ${unit ? `data-text-unit="${unit}"` : ''}
       ${preposition ? `data-text-preposition="${preposition}"` : ''}
-      ${disabled ? 'disabled' : ''}
+      ${disabledAttr(disabledState)}
     />
   </form>`;
 };
@@ -143,16 +151,34 @@ export const Disabled = {
   name: 'Disabled',
   tags: ['!dev', '!test'],
   render: () =>
-    range({
-      prefix: 'disabled',
-      labelText: 'Thruster throttle (locked)',
-      hint: 'This control is locked during ascent',
-      min: 0,
-      max: 100,
-      step: 1,
-      value: 100,
-      disabled: true,
-    }),
+    stack([
+      block(
+        'Disabled',
+        range({
+          prefix: 'disabled',
+          labelText: 'Thruster throttle (locked)',
+          hint: 'This control is locked during ascent',
+          min: 0,
+          max: 100,
+          step: 1,
+          value: 100,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        range({
+          prefix: 'aria-disabled',
+          labelText: 'Thruster throttle (locked)',
+          hint: 'This control is locked during ascent',
+          min: 0,
+          max: 100,
+          step: 1,
+          value: 100,
+          disabledState: 'aria-disabled',
+        }),
+      ),
+    ]),
 };
 
 export const AllVariants = {
@@ -197,7 +223,20 @@ export const AllVariants = {
           max: 100,
           step: 1,
           value: 100,
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        range({
+          prefix: 'all-aria-disabled',
+          labelText: 'Thruster throttle (locked)',
+          hint: 'This control is locked during ascent',
+          min: 0,
+          max: 100,
+          step: 1,
+          value: 100,
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),
@@ -248,7 +287,20 @@ export const PaletteA11y = {
           max: 100,
           step: 1,
           value: 100,
-          disabled: true,
+          disabledState: 'disabled',
+        }),
+      ),
+      block(
+        'aria-disabled',
+        range({
+          prefix: `${palette}-aria-disabled`,
+          labelText: 'Thruster throttle (locked)',
+          hint: 'This control is locked during ascent',
+          min: 0,
+          max: 100,
+          step: 1,
+          value: 100,
+          disabledState: 'aria-disabled',
         }),
       ),
     ]),
