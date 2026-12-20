@@ -76,11 +76,11 @@ By default, the compiled CSS expects the `assets/` folder one directory up from 
 );
 ```
 
-| Setting | Default | When to change |
-| --- | --- | --- |
-| `$hds-asset-path` | `'../assets'` | Your compiled CSS is not one directory above the `assets/` folder. |
-| `$hds-image-path` | `'#{$hds-asset-path}/img'` | Images are served from somewhere other than `<asset path>/img`. |
-| `$hds-font-path` | `'#{$hds-asset-path}/fonts'` | Webfonts are served from somewhere other than `<asset path>/fonts`, such as a CDN. |
+| Setting           | Default                      | When to change                                                                     |
+| ----------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| `$hds-asset-path` | `'../assets'`                | Your compiled CSS is not one directory above the `assets/` folder.                 |
+| `$hds-image-path` | `'#{$hds-asset-path}/img'`   | Images are served from somewhere other than `<asset path>/img`.                    |
+| `$hds-font-path`  | `'#{$hds-asset-path}/fonts'` | Webfonts are served from somewhere other than `<asset path>/fonts`, such as a CDN. |
 
 Setting `$hds-asset-path` moves every `url()` HDS emits: webfonts, USWDS images and HDS icons. HDS passes these values to USWDS for you. Sass writes the value into your CSS as is, so it must resolve relative to the final stylesheet, or be root-relative or absolute.
 
