@@ -182,6 +182,18 @@ Review these against your current theme file. HDS Core overrides all of them:
 
 If any of these are intentional deviations your project needs to keep, raise them with the HDS team. Some can be accommodated; others are part of the HDS visual identity and will not change.
 
+### Asset paths
+
+USWDS projects usually set `$theme-image-path` and `$theme-font-path` so the compiled CSS can find fonts and images. With HDS Core you can't set those (see the singleton rule above), but you don't need to. Set `$hds-asset-path` when you load HDS Core instead:
+
+```scss
+@forward '@nasa-hds/core/scss' with (
+  $hds-asset-path: '/static/hds'
+);
+```
+
+HDS passes it to both USWDS settings for you, and it also moves the HDS icons, which the USWDS settings never covered. Point it at a copy of HDS Core's `dist/assets/` folder, not your old USWDS `assets/` folder: HDS adds Inter, DM Mono and its own icons. See [Asset paths](./guides-sass-configuration.md#asset-paths) for `$hds-image-path` and `$hds-font-path`, which split images and fonts across locations.
+
 ### Customizing beyond the HDS theme
 
 Because HDS Core configures `uswds-core` first, you cannot change any `$theme-*` setting from your own Sass, including the ones USWDS docs present as project-level knobs. For project-specific styling, write CSS in the `site` cascade layer or use your own Sass variables and CSS custom properties. See the [Sass Configuration guide](./guides-sass-configuration.md) for what HDS Core seals and what you can build with.

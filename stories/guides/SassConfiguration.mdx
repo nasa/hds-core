@@ -151,6 +151,8 @@ Inside either scope, add `.hds-global-styles-reset` to an element to return it a
 
 USWDS Sass settings (`$theme-*` variables) cannot be overridden from consumer stylesheets. HDS Core calls `@use 'uswds-core' with (...)` internally before your entry point runs, and in Sass's module system a module can only be configured the first time it loads. A second `@use 'uswds-core' with (...)` in your own Sass throws a compile error, so do not add `@use 'uswds-core'` to your project stylesheets.
 
+The one USWDS setting HDS Core gives you a replacement for is the asset location. Instead of `$theme-image-path` and `$theme-font-path`, set [`$hds-asset-path`](#asset-paths).
+
 This is why `@use` and `@forward` order matters on the Sass path: forward HDS Core before any of your own Sass that touches USWDS, so HDS configures `uswds-core` first. (Compiled-CSS link order is separate and does not matter; HDS manages that with cascade layers.)
 
 This seals the NASA visual identity: colors, fonts, the type scale, the grid, focus treatment, and component shapes are all set by HDS and are not consumer knobs.
