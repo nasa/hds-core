@@ -97,7 +97,7 @@ export default {
     // .usa-date-picker elements, so datePicker's own init() must have
     // already run (uswds-components.js runs them in the order given
     // when a story asks for both).
-    uswds: ['dateRangePicker', 'datePicker'],
+    uswds: ['datePicker', 'dateRangePicker'],
   },
 };
 

@@ -83,16 +83,22 @@ export default function initUswdsComponents(names, root) {
 
   if (names.includes('modal')) cleanUpStaleModals(scope);
 
-  names.forEach((name) => {
-    const component = components[name];
-
-    if (!component) {
+  names
+    .filter((name) => !components[name])
+    .forEach((name) => {
       console.warn(
         `initUswdsComponents: unknown USWDS component "${name}". ` +
           `Expected one of: ${uswdsComponentNames.join(', ')}.`,
       );
-      return;
-    }
+    });
+
+  // Run in the USWDS index order, not the order the story lists them.
+  // That is the order `behavior.on()` uses on a real page, and some
+  // inits depend on it: `dateRangePicker` reads the external inputs
+  // that `datePicker` creates, and throws if it runs first.
+  uswdsComponentNames.forEach((name) => {
+    if (!names.includes(name)) return;
+    const component = components[name];
 
     // `init` is optional — a few components (button, skipnav, password)
     // are delegation-only and need nothing beyond the listeners the
