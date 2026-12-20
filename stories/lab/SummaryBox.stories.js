@@ -147,7 +147,7 @@ export const AllVariants = {
       block(
         'List of links',
         summaryBox({
-          prefix: 'all-list',
+          prefix: 'summary-box-list',
           heading: args.heading || 'Europa Clipper — key facts',
           items: europaClipperFacts,
         }),
@@ -155,12 +155,12 @@ export const AllVariants = {
       block(
         'Heading and text only',
         summaryBox({
-          prefix: 'all-text',
+          prefix: 'summary-box-text',
           heading: 'Artemis II — quick facts',
           body: artemisBody,
         }),
       ),
-      block('Within .usa-prose', inProse({ prefix: 'all-prose' })),
+      block('Within .usa-prose', inProse({ prefix: 'summary-box-prose' })),
     ]),
 };
 

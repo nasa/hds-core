@@ -182,11 +182,11 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: (args = {}) =>
     stack([
-      block('Default range', dateRangePicker({ ...args, prefix: 'all-default' })),
+      block('Default range', dateRangePicker({ ...args, prefix: 'date-range-picker-default' })),
       block(
         'Min/max bounds',
         dateRangePicker({
-          prefix: 'all-bounds',
+          prefix: 'date-range-picker-bounds',
           startLabel: 'TESS sector 1 start date',
           endLabel: 'TESS sector 1 end date',
           minDate: '2018-07-25',
@@ -196,7 +196,7 @@ export const AllVariants = {
       block(
         'Pre-filled range',
         dateRangePicker({
-          prefix: 'all-prefilled',
+          prefix: 'date-range-picker-prefilled',
           startLabel: 'OSIRIS-REx sample return window start',
           endLabel: 'OSIRIS-REx sample return window end',
           minDate: '2023-01-01',
@@ -208,7 +208,7 @@ export const AllVariants = {
       block(
         'Disabled',
         dateRangePicker({
-          prefix: 'all-disabled',
+          prefix: 'date-range-picker-disabled',
           startLabel: 'Artemis II crewed flight window start',
           endLabel: 'Artemis II crewed flight window end',
           startDefault: '2026-02-05',
@@ -219,7 +219,7 @@ export const AllVariants = {
       block(
         'aria-disabled',
         dateRangePicker({
-          prefix: 'all-aria-disabled',
+          prefix: 'date-range-picker-aria-disabled',
           startLabel: 'Artemis II crewed flight window start',
           endLabel: 'Artemis II crewed flight window end',
           startDefault: '2026-02-05',

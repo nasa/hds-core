@@ -96,12 +96,12 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: () =>
     stack([
-      block('Default', search({ prefix: 'all-default', placeholder: 'Search NASA.gov' })),
+      block('Default', search({ prefix: 'search-default', placeholder: 'Search NASA.gov' })),
       block(
         'Big',
-        search({ prefix: 'all-big', placeholder: 'Search missions, data, and imagery', variant: 'usa-search--big' }),
+        search({ prefix: 'search-big', placeholder: 'Search missions, data, and imagery', variant: 'usa-search--big' }),
       ),
-      block('Small (icon only)', search({ prefix: 'all-small', variant: 'usa-search--small' })),
+      block('Small (icon only)', search({ prefix: 'search-small', variant: 'usa-search--small' })),
     ]),
 };
 

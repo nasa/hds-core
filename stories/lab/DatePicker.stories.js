@@ -169,11 +169,11 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: () =>
     stack([
-      block('Default', datePicker({ prefix: 'all-default' })),
+      block('Default', datePicker({ prefix: 'date-picker-default' })),
       block(
         'Min/max range',
         datePicker({
-          prefix: 'all-minmax',
+          prefix: 'date-picker-minmax',
           label: 'Launch window date',
           hint: 'mm/dd/yyyy — 2026 only',
           minDate: '2026-01-01',
@@ -183,7 +183,7 @@ export const AllVariants = {
       block(
         'Pre-filled',
         datePicker({
-          prefix: 'all-prefilled',
+          prefix: 'date-picker-prefilled',
           label: 'Landing date',
           defaultValue: '2026-06-15',
         }),
@@ -191,14 +191,14 @@ export const AllVariants = {
       block(
         'Disabled',
         datePicker({
-          prefix: 'all-disabled',
+          prefix: 'date-picker-disabled',
           disabledState: 'disabled',
         }),
       ),
       block(
         'aria-disabled',
         datePicker({
-          prefix: 'all-aria-disabled',
+          prefix: 'date-picker-aria-disabled',
           disabledState: 'aria-disabled',
         }),
       ),

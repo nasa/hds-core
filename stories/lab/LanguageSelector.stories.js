@@ -167,10 +167,10 @@ export const AllVariants = {
   render: () =>
     stack([
       block('Two languages', twoLanguageToggle()),
-      block('Three or more (closed)', languageDropdown({ prefix: 'all-three' })),
-      block('Small (header size)', languageDropdown({ prefix: 'all-small', small: true })),
-      block('Unstyled', languageDropdown({ prefix: 'all-unstyled', unstyled: true })),
-      block('Open (authored, no interaction)', languageDropdown({ prefix: 'all-open', open: true })),
+      block('Three or more (closed)', languageDropdown({ prefix: 'language-selector-three' })),
+      block('Small (header size)', languageDropdown({ prefix: 'language-selector-small', small: true })),
+      block('Unstyled', languageDropdown({ prefix: 'language-selector-unstyled', unstyled: true })),
+      block('Open (authored, no interaction)', languageDropdown({ prefix: 'language-selector-open', open: true })),
     ]),
 };
 

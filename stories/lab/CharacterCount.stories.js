@@ -213,7 +213,7 @@ const allVariants = (prefix) =>
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => allVariants('all'),
+  render: () => allVariants('character-count'),
 };
 
 // --- Palette accessibility tests ---

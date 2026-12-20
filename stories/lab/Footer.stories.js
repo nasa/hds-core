@@ -348,7 +348,7 @@ export const Big = {
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => stack(allVariantBlocks('all')),
+  render: () => stack(allVariantBlocks('footer')),
 };
 
 // --- Palette accessibility tests ---

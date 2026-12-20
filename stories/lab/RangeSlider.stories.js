@@ -188,12 +188,12 @@ export const AllVariants = {
     stack([
       block(
         'Default',
-        range({ prefix: 'all-default', labelText: 'Thruster throttle', min: 0, max: 100, step: 1, value: 50 }),
+        range({ prefix: 'range-slider-default', labelText: 'Thruster throttle', min: 0, max: 100, step: 1, value: 50 }),
       ),
       block(
         'Min/max/step',
         range({
-          prefix: 'all-min-max-step',
+          prefix: 'range-slider-min-max-step',
           labelText: 'Orbital altitude (km)',
           min: 160,
           max: 400,
@@ -204,7 +204,7 @@ export const AllVariants = {
       block(
         'With aria-valuetext callout',
         range({
-          prefix: 'all-valuetext',
+          prefix: 'range-slider-valuetext',
           labelText: 'Thruster throttle',
           min: 0,
           max: 100,
@@ -216,7 +216,7 @@ export const AllVariants = {
       block(
         'Disabled',
         range({
-          prefix: 'all-disabled',
+          prefix: 'range-slider-disabled',
           labelText: 'Thruster throttle (locked)',
           hint: 'This control is locked during ascent',
           min: 0,
@@ -229,7 +229,7 @@ export const AllVariants = {
       block(
         'aria-disabled',
         range({
-          prefix: 'all-aria-disabled',
+          prefix: 'range-slider-aria-disabled',
           labelText: 'Thruster throttle (locked)',
           hint: 'This control is locked during ascent',
           min: 0,

@@ -269,10 +269,10 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: () =>
     stack([
-      block('Basic header', basicHeader({ prefix: 'all-basic' })),
-      block('Basic header with megamenu', basicHeader({ prefix: 'all-basic-mega', megamenu: true })),
-      block('Extended header', extendedHeader({ prefix: 'all-extended' })),
-      block('Extended header with megamenu', extendedHeader({ prefix: 'all-extended-mega', megamenu: true })),
+      block('Basic header', basicHeader({ prefix: 'header-basic' })),
+      block('Basic header with megamenu', basicHeader({ prefix: 'header-basic-mega', megamenu: true })),
+      block('Extended header', extendedHeader({ prefix: 'header-extended' })),
+      block('Extended header with megamenu', extendedHeader({ prefix: 'header-extended-mega', megamenu: true })),
     ]),
 };
 

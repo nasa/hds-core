@@ -224,7 +224,7 @@ export const CustomCharset = {
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => allMaskPatterns('all'),
+  render: () => allMaskPatterns('input-mask'),
 };
 
 // --- Palette accessibility tests ---

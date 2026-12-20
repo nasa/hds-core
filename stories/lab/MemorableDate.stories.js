@@ -261,7 +261,7 @@ const allVariants = (prefix) =>
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => allVariants('all'),
+  render: () => allVariants('memorable-date'),
 };
 
 // --- Palette accessibility tests ---

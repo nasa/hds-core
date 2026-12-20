@@ -137,8 +137,12 @@ const preview = {
       if (context.parameters?.uswds) return html;
 
       setTimeout(() => {
+        // Scoped to this story's canvas, so one embed on a docs page
+        // cannot hide another embed's nav.
+        const root = context.canvasElement || document;
+
         // Collapse accordion panels whose button starts closed
-        document.querySelectorAll('.usa-accordion__button[aria-expanded="false"]').forEach((btn) => {
+        root.querySelectorAll('.usa-accordion__button[aria-expanded="false"]').forEach((btn) => {
           const id = btn.getAttribute('aria-controls');
           if (!id) return;
           const content = document.getElementById(id);
@@ -146,7 +150,7 @@ const preview = {
         });
 
         // Hide mobile nav (USWDS shows via .is-visible on toggle)
-        document.querySelectorAll('.usa-nav:not(.is-visible)').forEach((nav) => {
+        root.querySelectorAll('.usa-nav:not(.is-visible)').forEach((nav) => {
           nav.setAttribute('hidden', '');
         });
       }, 0);

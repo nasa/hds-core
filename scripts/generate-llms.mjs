@@ -244,7 +244,12 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const entries = Object.values(JSON.parse(fs.readFileSync(indexPath, 'utf8')).entries);
-const docsEntries = entries.filter((e) => e.type === 'docs');
+// Docs pages left out of the export, and so out of the Agent Skill and its
+// class inventory. The unstyled components page shows USWDS markup HDS has
+// not themed, which an agent should not copy as HDS markup.
+const SKIP_DOCS = new Set(['guides-existing-uswds-site-unstyled-components--docs']);
+
+const docsEntries = entries.filter((e) => e.type === 'docs' && !SKIP_DOCS.has(e.id));
 const storyEntries = entries.filter((e) => e.type === 'story');
 const slugOf = (entry) => entry.id.replace(/--docs$/, '');
 const knownSlugs = new Set(docsEntries.map(slugOf));

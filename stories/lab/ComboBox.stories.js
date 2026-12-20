@@ -320,16 +320,21 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: () =>
     stack([
-      block('Default', comboBox({ prefix: 'all-default' })),
-      block('Pre-selected value', comboBox({ prefix: 'all-value', defaultValue: 'jpl' })),
-      block('Placeholder', comboBox({ prefix: 'all-placeholder', placeholder: 'Start typing a center name' })),
-      block('Disabled', comboBox({ prefix: 'all-disabled', disabled: true })),
-      block('Aria-disabled', comboBox({ prefix: 'all-aria-disabled', ariaDisabled: true })),
+      block('Default', comboBox({ prefix: 'combo-box-default' })),
+      block('Pre-selected value', comboBox({ prefix: 'combo-box-value', defaultValue: 'jpl' })),
+      block('Placeholder', comboBox({ prefix: 'combo-box-placeholder', placeholder: 'Start typing a center name' })),
+      block('Disabled', comboBox({ prefix: 'combo-box-disabled', disabled: true })),
+      block('Aria-disabled', comboBox({ prefix: 'combo-box-aria-disabled', ariaDisabled: true })),
       block(
         'Many options',
-        comboBox({ prefix: 'all-many', labelText: 'Target body', items: bodyOptions, firstOption: 'Select a body' }),
+        comboBox({
+          prefix: 'combo-box-many',
+          labelText: 'Target body',
+          items: bodyOptions,
+          firstOption: 'Select a body',
+        }),
       ),
-      block('Open listbox', openComboBox({ prefix: 'all-open' })),
+      block('Open listbox', openComboBox({ prefix: 'combo-box-open' })),
     ]),
 };
 

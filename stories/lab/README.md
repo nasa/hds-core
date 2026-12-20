@@ -29,7 +29,9 @@ Tags are literal arrays on every export. Storybook's static indexer cannot resol
 
 ### Viewing a lab story
 
-Either open it by URL — `?path=/story/components-card--all-variants` — or drop the `'!dev'` tag from the exports you want in the sidebar. To unhide everything at once, temporarily:
+Every component's All Variants story is on one page, Guides → Existing USWDS Site → Unstyled Components (`stories/guides/USWDSUnstyled.mdx`). That page is left out of `llms.txt` and the Agent Skill (`SKIP_DOCS` in `scripts/generate-llms.mjs`), so agents never copy unthemed markup as HDS markup.
+
+To see a single story, either open it by URL — `?path=/story/components-card--all-variants` — or drop the `'!dev'` tag from the exports you want in the sidebar. To unhide everything at once, temporarily:
 
 ```sh
 sed -i "s/tags: \['!dev', '!test'\]/tags: ['!test']/" stories/lab/*.stories.js
@@ -61,6 +63,6 @@ When HDS styling lands:
 3. Swap `labParams` / `labPaletteParams` for `paletteA11yParams` and `pseudoParams` from `stories/helpers/paletteTests.js`, which turn Chromatic snapshots on and `a11y.test` back to blocking.
 4. Add focus tests. Lab stories have none: there is no HDS `:focus-visible` treatment to capture until the component is themed, and USWDS's default ring is not a thing HDS wants a baseline of.
 5. Write `{Name}.mdx` to the Component Guidance page structure in `docs/DOCUMENTATION.md`, embedding the existing stories with `<Canvas of={} />`.
-6. Remove the component's row from `docs/UNSTYLED-USWDS-INVENTORY.md`.
+6. Remove the component's entry from `docs/UNSTYLED-USWDS-INVENTORY.md`, and its section and import from `stories/guides/USWDSUnstyled.mdx`. The move in step 1 breaks that import, so the Storybook build fails until you do.
 
 Story titles are already the final `Components/{Name}`, so story IDs do not change when a file moves and existing MDX imports keep resolving.

@@ -138,14 +138,14 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: () =>
     stack([
-      block('Default (unmet)', validationForm({ prefix: 'all-default', checkedList: [false, false, false] })),
+      block('Default (unmet)', validationForm({ prefix: 'validation-default', checkedList: [false, false, false] })),
       block(
         'All requirements met',
-        validationForm({ prefix: 'all-allmet', value: 'Europa9', checkedList: [true, true, true] }),
+        validationForm({ prefix: 'validation-allmet', value: 'Europa9', checkedList: [true, true, true] }),
       ),
       block(
         'Some requirements met',
-        validationForm({ prefix: 'all-somemet', value: 'europa', checkedList: [false, false, true] }),
+        validationForm({ prefix: 'validation-somemet', value: 'europa', checkedList: [false, false, true] }),
       ),
     ]),
 };

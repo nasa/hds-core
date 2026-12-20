@@ -245,7 +245,7 @@ export const AllVariants = {
   // `accordion` alone, so the two expanded blocks stay open — see the
   // `banner.init()` note in the header comment.
   parameters: expandedParams,
-  render: () => stack(allVariantBlocks('all')),
+  render: () => stack(allVariantBlocks('banner')),
 };
 
 // --- Palette accessibility tests ---

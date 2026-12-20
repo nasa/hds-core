@@ -165,12 +165,12 @@ export const AllVariants = {
   tags: ['!dev', '!test'],
   render: () =>
     stack([
-      block('Default', modal({ prefix: 'all-default' })),
-      block('Large (usa-modal--lg)', modal({ prefix: 'all-large', modalClass: 'usa-modal--lg' })),
+      block('Default', modal({ prefix: 'modal-default' })),
+      block('Large (usa-modal--lg)', modal({ prefix: 'modal-large', modalClass: 'usa-modal--lg' })),
       block(
         'Forced action (data-force-action)',
         modal({
-          prefix: 'all-forced',
+          prefix: 'modal-forced',
           triggerText: 'Open forced-action modal',
           heading: 'Your session will end soon',
           description:

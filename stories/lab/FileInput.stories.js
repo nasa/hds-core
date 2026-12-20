@@ -268,7 +268,7 @@ export const Disabled = {
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => allVariants('all'),
+  render: () => allVariants('file-input'),
 };
 
 // --- Palette accessibility tests ---

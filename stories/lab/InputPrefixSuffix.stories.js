@@ -223,7 +223,7 @@ const allVariantsStack = (prefix) =>
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => allVariantsStack('all'),
+  render: () => allVariantsStack('input-prefix-and-suffix'),
 };
 
 // --- Palette accessibility tests ---

@@ -224,7 +224,7 @@ export const Disabled = {
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  render: () => variants('all'),
+  render: () => variants('time-picker'),
 };
 
 // --- Palette accessibility tests ---
