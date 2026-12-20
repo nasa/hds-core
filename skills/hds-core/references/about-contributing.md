@@ -213,8 +213,27 @@ Everything except the class note is free text, so be explicit. If a removal ship
 
 ### Additional guidance
 
-- If your PR is a visual restyling that does not change the snapshot but will meaningfully affect adopter layouts, apply the `visual-breaking-change` label and bump one notch above what the rubric otherwise suggests.
+- If your PR changes how something looks, check [Visual breaking change](#visual-breaking-change) below.
 - When in doubt, bump more severely. A minor that could have been a patch is fine; a patch that should have been a minor can break someone.
+
+### Visual breaking change
+
+A visual change is breaking when it can break an adopter's layout or overrides, not just because it looks different. If any row below applies, add the `visual-breaking-change` label, bump one notch above what the rubric suggests (for example, a patch becomes a minor), and say in your changeset which row applies, with the before and after values.
+
+| Change | Breaking when | How to check |
+| --- | --- | --- |
+| Size | An element's width, padding, margin, or border width changes by more than 4px or 5% | Compare computed styles in browser dev tools, before and after |
+| Fixed height | The height changes on an element with a set `height`, `min-height`, `max-height`, or `aspect-ratio` | Compare computed styles, before and after |
+| Layering | A `z-index` or `position` change lets an element cover other content | Chromatic, plus a manual check |
+| Palette colors | A palette color changes to a different hue (for example blue to red), or from light to dark | Palette stories in Chromatic |
+| Override strength | A selector moves to a different cascade layer or becomes more specific, so adopter CSS that used to win no longer does | Compare the compiled selector and its `@layer`, before and after |
+
+Not covered by this table:
+
+- Content getting taller, or text wrapping differently: not breaking
+- `box-shadow`, `border-radius`, `transition`, or `opacity` changes: not breaking
+- A new class or variant that existing markup doesn't use: not breaking
+- Renaming or removing a class, variable, or custom property: follow the [semver rubric](#semver-rubric) and the [deprecation policy](#deprecation)
 
 ## Adding components and tokens
 

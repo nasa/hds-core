@@ -6,13 +6,13 @@ HDS Core adopts onto an existing USWDS 3.x site. Your markup works unchanged: no
 
 Expect three layers of work, in order:
 
-1. **Install.** Swap the stylesheet reference. Your site still renders and nothing crashes.
+1. **Install.** Add HDS Core in its own folder and swap the stylesheet reference. Your site still renders and nothing crashes.
 2. **Visual alignment.** Add HDS palette classes where your site uses USWDS dark or light context markup, and check your custom CSS against HDS's cascade layers.
 3. **Brand compliance.** Review button intent, component variants, and any USWDS patterns HDS renders differently.
 
 ## Install
 
-Swap the stylesheet reference. USWDS JavaScript is unmodified.
+Add HDS Core in its own folder next to your USWDS files (see [Where the files go](#where-the-files-go)), then swap the stylesheet reference. USWDS JavaScript is unmodified.
 
 ```html
 <!-- Before -->
@@ -20,7 +20,7 @@ Swap the stylesheet reference. USWDS JavaScript is unmodified.
 <script src="/js/uswds.min.js" defer></script>
 
 <!-- After -->
-<link rel="stylesheet" href="/css/hds.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds.min.css" />
 <script src="/js/uswds.min.js" defer></script>
 ```
 
@@ -29,12 +29,39 @@ Swap the stylesheet reference. USWDS JavaScript is unmodified.
 **If your site uses USWDS utility classes** (`.padding-2`, `.margin-top-3`, `.text-primary`, etc.), you must also load the utilities bundle:
 
 ```html
-<link rel="stylesheet" href="/css/hds.min.css" />
-<link rel="stylesheet" href="/css/hds-uswds.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds.min.css" />
+<link rel="stylesheet" href="/hds-core/css/hds-uswds.min.css" />
 <script src="/js/uswds.min.js" defer></script>
 ```
 
 The order you link these stylesheets does not matter. HDS Core uses CSS cascade layers, so priority is determined by layer order, not link order. Not sure if your site uses utility classes? Search your templates for classes not prefixed with `usa-` or `hds-`. Classes like `.padding-2` or `.margin-top-3` are utilities.
+
+### Where the files go
+
+Copy the HDS Core release into a new folder, such as `/hds-core/`, and leave your USWDS files where they are for now:
+
+```
+public/
+├── css/          ← your USWDS files, untouched
+├── fonts/
+├── img/
+├── js/
+└── hds-core/     ← new
+    ├── css/
+    │   └── hds.min.css
+    ├── js/
+    └── assets/
+```
+
+Your `fonts/` and `img/` folders don't have HDS's fonts or icons, so swapping the link without adding the folder fails silently: fonts fall back and icons disappear, including the error and table sort icons. See [Assets](./overview-installation.md#assets) for how to check and how to upgrade.
+
+### Clean up old USWDS files (later)
+
+Once your site works on HDS, you can remove the USWDS copies:
+
+1. **Repoint references to the old folders.** Search your templates and CSS for paths like `/img/sprite.svg` in `<use href>`, banner images such as `/img/us_flag_small.png`, favicons, and `url(../fonts/...)` in your own CSS. Point each one at the same file under `/hds-core/assets/`, which has the USWDS 3.14 images under the same names.
+2. **Find files your site added.** Compare your old `fonts/` and `img/` folders with a stock USWDS release. Anything that isn't in stock USWDS was added by your site. Move it to a folder your site owns, outside `/hds-core/`. Custom fonts also need a brand review, since HDS sets the typefaces.
+3. **Delete the old USWDS CSS, fonts and images** once nothing references them.
 
 For full setup options (Sass integration, load paths, tokens), see [Installation](./overview-installation.md).
 
@@ -181,6 +208,18 @@ Review these against your current theme file. HDS Core overrides all of them:
 | Custom border radii / input styles | Sets HDS-specific values                                   | Form controls and buttons change shape  |
 
 If any of these are intentional deviations your project needs to keep, raise them with the HDS team. Some can be accommodated; others are part of the HDS visual identity and will not change.
+
+### Asset paths
+
+You can't set `$theme-image-path` or `$theme-font-path` (see the singleton rule above). Set `$hds-asset-path` instead, pointed at HDS Core's `assets/` folder:
+
+```scss
+@forward '@nasa-hds/core/scss' with (
+  $hds-asset-path: '/hds-core/assets'
+);
+```
+
+It covers USWDS's fonts and images and the HDS icons. See [Asset paths](./guides-sass-configuration.md#asset-paths) for the other settings.
 
 ### Customizing beyond the HDS theme
 
