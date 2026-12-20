@@ -2,89 +2,21 @@
 // Time Picker — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_time-picker.scss` exists
-// and no HDS rule targets `.usa-time-picker*` (confirmed by grep across
-// `src/scss/`). The rendered field is a combo box under the hood, and
-// `src/scss/components/_form.scss:108-118` themes `.usa-input,
-// .usa-textarea, .usa-select` — it does not list `.usa-combo-box__input`,
-// so nothing HDS authored ever reaches the enhanced field. See Baseline
-// observations below.
+// HDS styling: none. The field is an enhanced combo box, and
+// `components/_form.scss` does not target `.usa-combo-box__input`, so no
+// HDS form styling reaches it.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/time-picker/
 // USWDS styles: packages/usa-time-picker/src/styles/_usa-time-picker.scss
-//               (one rule, `width: 10em`; everything else is
-//               packages/usa-combo-box/src/styles/_usa-combo-box.scss)
-// USWDS JS:     packages/usa-time-picker/src/index.js — REQUIRED.
+//               (one width rule; the rest is usa-combo-box)
+// USWDS JS:     packages/usa-time-picker/src/index.js (required)
 //
-// Time picker has no combo box markup of its own — it generates one.
-// `init()` (packages/usa-time-picker/src/index.js:141-149) reads the
-// authored `<input>` plus `data-min-time` / `data-max-time` / `data-step`
-// off `.usa-time-picker`, builds a `<select>` of `hh:mmam/pm` `<option>`s
-// at the requested step, removes the original input, adds the
-// `usa-combo-box` class, and then calls `enhanceComboBox()` — imported
-// directly from `usa-combo-box/src/index.js` — on its own element
-// (line 144). From that point the DOM is an ordinary enhanced combo box.
-// Without the re-init decorator below, none of this runs and the story
-// would show a bare `<input type="text">` with no dropdown, no
-// filtering, and no generated options — the component would not exist,
-// the same native-input fallback `docs/508.md:165` and
-// `docs/USWDS-3.14.0-IMPACT.md:30` document for file input, and the
-// general mechanism `stories/lab/README.md:38-53` and this repo's own
-// `Tooltip.stories.js` exemplar already establish for JS-dependent lab
-// stories.
+// `init()` builds a `<select>` of times from `data-min-time`,
+// `data-max-time` and `data-step`, then calls `enhanceComboBox()` itself,
+// so `comboBox` does not need to be listed in `parameters.uswds`.
 //
-// Order matters in `parameters.uswds`: `timePicker` must run before
-// `comboBox`. `timePicker`'s own `init()` performs the entire build
-// itself — the markup transform *and* the direct `enhanceComboBox()`
-// call above — so it does not depend on `comboBox`'s init running at
-// all. `comboBox`'s exported `init(root)`
-// (packages/usa-combo-box/src/index.js:886-890) only re-scans `root`
-// for elements that already carry the `usa-combo-box` class and enhances
-// any not yet marked `dataset.enhanced`. Before `timePicker` runs, this
-// element is still a bare `.usa-time-picker` with no `usa-combo-box`
-// class, so a `comboBox` pass at that point finds nothing and silently
-// no-ops; listing `timePicker` first guarantees the real work happens
-// on this story's first (and only) init pass. Reversing the order would
-// not break this story — `enhanceComboBox()`'s `dataset.enhanced` guard
-// makes a second, later `comboBox` pass a no-op either way — but it
-// would make the listed dependency meaningless, so `['timePicker',
-// 'comboBox']` is kept as the order that documents the real one.
-//
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - Same defect the Combo Box lab triage found, not a distinct one:
-//     `enhanceComboBox()` builds `.usa-combo-box__input`
-//     (usa-combo-box/src/index.js:221-230) and hides the generated
-//     `<select>` with `usa-sr-only`. `.usa-combo-box__input` is not in
-//     the `.usa-input, .usa-textarea, .usa-select` selector list in
-//     `_form.scss:108-118`, so the visible field gets none of
-//     `var(--hds-palette-border)` / `$hds-border-radius-control` and
-//     falls back to USWDS's own border/radius defaults — because
-//     `usa-time-picker`'s `init()` hands off to the exact same
-//     `enhanceComboBox()` function, it inherits this exactly.
-//   - Focus and hover follow the same gap: `_form.scss:141-161` styles
-//     `.usa-input:focus`/`:hover`, never `.usa-combo-box__input:focus`/
-//     `:hover`, so the field keeps USWDS's own combo-box focus/hover
-//     treatment rather than the HDS solid-blue highlight.
-//   - Disabled state: `.usa-combo-box__input:disabled` is styled by
-//     USWDS's own `u-disabled` / `u-disabled-high-contrast-border`
-//     mixins in `_usa-combo-box.scss`, not by `_form.scss:400`'s
-//     `.usa-input:disabled` rule — another consequence of the same
-//     selector gap.
-//   - `.usa-combo-box`'s width is capped by `max-width:
-//     units($theme-input-max-width)` (`_usa-combo-box.scss`);
-//     `_hds-uswds-theme.scss` never sets `$theme-input-max-width`, so
-//     that is an unmodified USWDS default, and
-//     `usa-time-picker/src/styles/_usa-time-picker.scss` layers a
-//     hardcoded `width: 10em` on top — a fixed width no themed HDS
-//     input carries.
-//   - No HDS rule targets `usa-time-picker` or `usa-combo-box` anywhere
-//     in `src/scss/` (confirmed by grep), and `_hds-uswds-theme.scss`
-//     sets no time-picker- or combo-box-specific `$theme-*` setting —
-//     the dropdown list, options, and generated `<select>` are as
-//     unthemed as the visible field.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Time Picker".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
@@ -95,7 +27,7 @@ export default {
     ...labParams,
     // Opts into the USWDS DOM enhancement decorator in preview.js.
     // Order matters — see the header comment above.
-    uswds: ['timePicker', 'comboBox'],
+    uswds: ['timePicker'],
   },
 };
 

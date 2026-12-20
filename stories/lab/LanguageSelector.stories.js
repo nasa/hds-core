@@ -2,84 +2,20 @@
 // Language Selector — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_language-selector.scss`
-// exists and no HDS rule anywhere in `src/scss/` targets
-// `.usa-language*` — not even a palette bridge or dark-context mapping
-// in `base/_palettes.scss`. Confirmed via `grep -rn "usa-language"
-// src/scss/` (zero matches). Everything below is USWDS default
-// styling inside `@layer uswds`, recolored only by the HDS theme
-// settings in `_hds-uswds-theme.scss` that the component happens to
-// consume (mostly button settings — see observations below).
+// HDS styling: none on the selector. Its trigger is a `.usa-button`, so
+// it gets the HDS button theme; the dropdown does not.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/language-selector/
 // USWDS styles: packages/usa-language-selector/src/styles/_usa-language-selector.scss
-// USWDS JS:     packages/usa-language-selector/src/index.js — REQUIRED
-//               for the three-or-more dropdown variant.
+// USWDS JS:     packages/usa-language-selector/src/index.js (required for
+//               the three-or-more dropdown)
 //
-// init() wires a click handler on `.usa-language__link` that toggles
-// `aria-expanded` and the submenu's `hidden` attribute
-// (uswds-core/src/js/utils/toggle.js), builds a FocusTrap over
-// `.usa-language__submenu`, and binds an Escape-key handler — fixed in
-// USWDS 3.14 (see docs/USWDS-3.14.0-IMPACT.md, "Language selector —
-// the Escape key handler was fixed") — that closes the dropdown and
-// refocuses the trigger. Without it the trigger button does nothing on
-// click. `parameters.uswds: ['languageSelector']` opts this file into
-// the decorator in `.storybook/preview.js` that runs that pass, so the
-// toggle, focus trap, and Escape close are live in the canvas. The
-// `Open` story below is authored directly with the open-state
-// attributes (`aria-expanded="true"`, no `hidden`) rather than reached
-// by a click, since lab stories carry no play function — closing it,
-// Escape, outside-click, and the focus trap are therefore a coverage
-// limit of this file, not something these stories exercise.
+// `init()` wires the toggle, a focus trap and Escape to close. The `Open`
+// story sets the open-state attributes directly because lab stories have
+// no play functions, so closing, Escape and the focus trap are not shown.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `.usa-language__submenu` hardcodes `background-color:
-//     color("primary-darker")` — NASA Red 70v under the HDS theme
-//     (`$theme-color-primary-darker: 'red-70v'` in
-//     `_hds-uswds-theme.scss`) — instead of a `--hds-palette-*` custom
-//     property. The dropdown panel is a fixed NASA-Red-Shade box on
-//     every HDS palette, including blue, dark, and black, where a red
-//     panel is the surface an author would least expect.
-//   - The same rule hardcodes submenu link and hover color to
-//     `color("white")` rather than `--hds-palette-link-text`. Text
-//     stays legible only because the fixed red panel happens to
-//     contrast against white — an accidental pairing, not a themed
-//     one, and it will not adapt if the panel background is ever
-//     re-themed without also touching this rule.
-//   - The trigger is `.usa-language__link.usa-button`, so it inherits
-//     the full HDS button theme from `components/_button.scss`: square
-//     corners (`$theme-button-border-radius` → `$hds-border-radius:
-//     0`), Inter type (`$theme-button-font-family: 'heading'`), NASA
-//     Red fill, and the HDS focus-ring override in
-//     `button-interactive-states`. The panel it opens gets none of
-//     this — a themed trigger over an unthemed panel.
-//   - No `$theme-navigation-font-family` override exists in
-//     `_hds-uswds-theme.scss` (unlike `$theme-body-font-family: 'body'`
-//     and `$theme-button-font-family: 'heading'`), so the submenu
-//     list's `font-size`/`line-height` resolve against USWDS's own
-//     un-overridden `"ui"` default rather than an HDS type slot.
-//   - Cascade-layer trap, checked selector by selector: `base/_focus.scss`'s
-//     bare `button:not([disabled]):focus-visible` lives in `@layer
-//     hds-base`, but never reaches the trigger in practice — the more
-//     specific `.usa-button` override in `@layer hds-components`
-//     (`components/_button.scss`) wins regardless, since later layers
-//     beat earlier ones at any specificity. The dropdown's plain `<a>`
-//     submenu items match *no* HDS selector at all: `_focus.scss` has
-//     no bare `a:focus-visible` rule, and `hds-link-appearance`
-//     (`components/_link.scss`) is scoped to `.usa-link`. Keyboard
-//     focus on a submenu item therefore falls through to the browser's
-//     native outline — USWDS's own rule only sets `outline-offset`,
-//     never a color or width — while `_focus.scss`'s
-//     `a:focus:not(:focus-visible) { outline: none; }` *does* reach
-//     the same links and suppresses that outline on mouse click.
-//   - `.usa-language--small .usa-button` keys off
-//     `$theme-header-font-family` and `$theme-button-small-width`,
-//     neither of which `_hds-uswds-theme.scss` sets, so the
-//     header-sized trigger's type and minimum width are USWDS
-//     defaults too.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Language Selector".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';

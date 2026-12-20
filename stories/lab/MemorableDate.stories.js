@@ -2,60 +2,19 @@
 // Memorable Date — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE for `.usa-memorable-date*` itself — no
-// `src/scss/components/_memorable-date.scss` exists and
-// `grep -rn "usa-memorable-date" src/scss/` returns nothing. But the
-// fields it composes — `.usa-form-group`, `.usa-label`, `.usa-hint`,
-// `.usa-select`, `.usa-input` — are ALL themed in
-// `src/scss/components/_form.scss`, so this component is themed
-// almost entirely by composition rather than by any rule of its own.
-// See Baseline observations below for exactly which parts that
-// covers and which parts are still raw USWDS geometry.
+// HDS styling: none on `.usa-memorable-date`. Its label, hints, select
+// and inputs are all themed by `components/_form.scss`, so it already
+// reads mostly as HDS; only the field widths and gaps are USWDS's.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/memorable-date/
 // USWDS styles: packages/usa-memorable-date/src/styles/_usa-memorable-date.scss
 // USWDS JS:     none
 //
-// USWDS 3.14 changed this component's markup: the single shared group
-// hint (one `aria-describedby` on all three fields) became per-field
-// `usa-hint usa-sr-only` spans, each wired to its own field via its
-// own `aria-describedby` (docs/USWDS-3.14.0-IMPACT.md, "Memorable
-// date moves from one shared hint to per-field hints"). The verified
-// 3.14 markup for both the default and error patterns below is taken
-// from `stories/guides/USWDSForm.stories.js` (lines ~222-278 and
-// ~875-929), cross-checked against the live docs page and against
-// `packages/usa-memorable-date/src/test/template.html`.
+// The markup uses USWDS's per-field `usa-hint usa-sr-only` hints, matching
+// the pattern in `stories/guides/USWDSForm.stories.js`.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `.usa-input`, `.usa-select`, `.usa-label`, `.usa-legend`, and
-//     `.usa-hint` all resolve through `_form.scss`: themed color,
-//     border, `$hds-border-radius-control`, HDS type sizes, the solid
-//     blue `.usa-input:focus`/`.usa-select:focus` ring, and hover —
-//     identical to every other themed HDS text field. This is the
-//     only lab component whose typography, color, and focus treatment
-//     already read as HDS on all six palettes.
-//   - Field geometry is entirely USWDS's own, hardcoded via the
-//     `units()` function in `_usa-memorable-date.scss`, never an HDS
-//     token: month/day inputs `width: units(6)`, the month select
-//     `width: units(card-lg)`, the year input `width: units(9)`. HDS's
-//     spacing scale (`docs/DESIGN_TOKENS.md` → spacing note) is never consulted.
-//   - The same file sets `.usa-memorable-date { display: flex;
-//     flex-wrap: wrap; }`, `margin-right: units(2)` on each field
-//     wrapper, and `margin-top: units(2)` on `.usa-form-group` for the
-//     wrapped-row case — all unthemed layout, though visually
-//     unobtrusive.
-//   - The error state is fully themed and matches the verified
-//     pattern in `stories/guides/USWDSForm.stories.js`: `.usa-input--error`,
-//     `.usa-form-group--error`, and `.usa-error-message` all resolve
-//     through `_form.scss`, so an invalid month field reads exactly
-//     like any other HDS error field, not a USWDS default.
-//   - The 3.14 per-field `usa-hint usa-sr-only` spans inherit the same
-//     themed `.usa-hint` color/size/letter-spacing as the visible
-//     group hint, so the accessibility fix and the HDS visual theme
-//     do not conflict.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Memorable Date".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
@@ -88,8 +47,8 @@ const monthOptions = (selected = '') =>
     .join('\n          ');
 
 /**
- * The 3.14 baseline: month select + day/year text inputs. `hints`
- * toggles the per-field `usa-hint usa-sr-only` markup 3.14 introduced
+ * Month select plus day and year text inputs. `hints`
+ * toggles the per-field `usa-hint usa-sr-only` markup
  * (see header comment) — off by default so the plain field-only
  * layout is visible on its own.
  *
@@ -100,7 +59,7 @@ const monthOptions = (selected = '') =>
  * @param {object} options
  * @param {string} options.prefix Unique id prefix
  * @param {string} options.legend Fieldset legend text
- * @param {boolean} options.hints Render the 3.14 per-field hint spans
+ * @param {boolean} options.hints Render the per-field hint spans
  * @param {string} options.month  Selected month value, '1'-'12'
  * @param {string} options.day    Day value
  * @param {string} options.year   Year value
@@ -174,7 +133,7 @@ const memorableDate = ({
 };
 
 /**
- * The verified 3.14 error pattern from `stories/guides/USWDSForm.stories.js`
+ * The error pattern from `stories/guides/USWDSForm.stories.js`
  * (lines ~875-929): only the field that failed validation carries
  * `usa-input--error` / `aria-invalid`, with `aria-describedby`
  * pointing at both the group hint and the error message. Day and

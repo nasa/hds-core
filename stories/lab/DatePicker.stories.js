@@ -2,86 +2,20 @@
 // Date Picker — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_date-picker.scss` exists
-// and `grep -rn "usa-date-picker" src/scss/` matches nothing at all —
-// not even a print or palette-bridge entry. Everything below is USWDS
-// default styling inside `@layer uswds`, recolored only by the HDS
-// theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. The visible input keeps `.usa-input`, so it picks
+// up `components/_form.scss`; the button and calendar are stock USWDS.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/date-picker/
 // USWDS styles: packages/usa-date-picker/src/styles/_usa-date-picker.scss
-// USWDS JS:     packages/usa-date-picker/src/index.js — REQUIRED.
+// USWDS JS:     packages/usa-date-picker/src/index.js (required)
 //
-// This is a JS-dependent lab story. The authored markup is a plain
-// `.usa-date-picker` wrapper around one `<input class="usa-input">`.
-// `enhanceDatePicker()` (index.js:896) clones that input into an
-// external, visible text input (`.usa-date-picker__external-input`,
-// which keeps the `.usa-input` class), hides the original as a
-// screen-reader-only value store (`.usa-date-picker__internal-input`),
-// and appends a calendar-toggle `<button class="usa-date-picker__button">`
-// plus a `.usa-date-picker__calendar[role="application"][hidden]` that
-// is only populated once the button is opened. Without the
-// re-initialization below the canvas shows a bare native
-// `<input class="usa-input">` with no toggle button and no calendar —
-// docs/508.md and docs/USWDS-3.14.0-IMPACT.md record this exact
-// native-input fallback as a known Storybook coverage gap for
-// JS-enhanced components; `parameters.uswds: ['datePicker']` plus the
-// decorator in `.storybook/preview.js` closes it for this file by
-// running `init()` against the story's own canvas after render.
+// `init()` clones the input into the visible external input, hides the
+// original, and adds the calendar button and a hidden calendar. The
+// calendar opens only on click, and lab stories have no play functions,
+// so no story here shows it open.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The external input HDS actually paints is the clone, and it
-//     keeps `.usa-input`. HDS's own `.usa-input` rule
-//     (`src/scss/components/_form.scss:108-118`) lives in
-//     `@layer hds-components`, which outranks `@layer uswds` by layer
-//     order alone (`AGENTS.md` → Cascade layer order) — so its
-//     `padding: 14px 16px` (`_form.scss:117`) wins over USWDS's own
-//     `padding: units(1)` (8px, per
-//     `uswds-core/src/styles/tokens/units/spacing.scss`) without
-//     touching `height`. USWDS's `%block-input-general`/
-//     `%block-input-styles` placeholders
-//     (`uswds-core/src/styles/placeholders/_forms.scss:9-30`) still set
-//     a fixed `height: units(5)` = 40px. At
-//     `$theme-input-line-height: 2` (`_hds-uswds-theme.scss:349`), a
-//     40px box with 28px of vertical padding leaves ~12px for a line
-//     of text sized for a ~32px line box — the same fixed-height-vs.
-//     -enlarged-padding mismatch already confirmed for Search. Expect
-//     clipped or overflowing input text, not a color mismatch.
-//   - `background-color: var(--hds-palette-input-bg)`
-//     (`_form.scss:111`) also reaches the external input, same layer
-//     mechanism — an opaque, palette-driven fill rather than USWDS's
-//     own `color("base-dark")`-bordered white box.
-//   - The calendar-toggle button (`.usa-date-picker__button`) and the
-//     calendar itself (`.usa-date-picker__calendar*`) are untouched:
-//     no selector in `src/scss/` matches them, so the button keeps its
-//     `add-background-svg("usa-icons/calendar_today")` icon
-//     (`_usa-date-picker.scss:132`) and the calendar keeps its
-//     `color("base-lightest")` fill and `z-index(100)`
-//     (`_usa-date-picker.scss:169-176`) — nothing paints over or
-//     mis-sizes it.
-//   - The generic HDS `:focus-visible` ring in `base/_focus.scss:22-28`
-//     targets bare `input:not([disabled])`, so the external input gets
-//     the dashed HDS ring, not a component-specific one — the one
-//     piece of this component that already reads as HDS.
-//   - Selected/range calendar dates are hardcoded to
-//     `color("primary-vivid")` / `color("blue-10v")`
-//     (`_usa-date-picker.scss:295-341`), which the HDS theme
-//     recolors toward NASA Blue but which no `hds-focus-ring` mixin
-//     or palette variable ever reaches — see Palette behaviour below.
-//   - Coverage limit: `enhanceDatePicker()` guards on
-//     `datePickerEl.dataset.enhanced` (index.js:898, set true at
-//     index.js:967) the same way combo box and character count do, so
-//     re-running `init()` per Storybook render is safe. But the
-//     calendar node is built `hidden` and only shown by a click
-//     handler inside `datePickerEvents` (index.js ~2260) — there is no
-//     markup-only way to render it open. Per the lab story rules, no
-//     play function is added here, so every variant below snapshots
-//     as input + toggle button only; the open calendar grid, month/
-//     year pickers, and range-selection classes are not exercised by
-//     any story in this file.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Date Picker".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, stack, labPaletteRender } from './labHelpers';

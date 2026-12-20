@@ -55,8 +55,7 @@
 //     children stack vertically with plain USWDS
 //     `margin-top: units(3)` between them
 //     (`packages/usa-form-group/src/styles/_usa-form-group.scss:3-4`) —
-//     there is no side-by-side arrangement to go wrong, because 3.14
-//     never attempts one.
+//     USWDS never lays them out side by side.
 //   - Each `.usa-date-picker__wrapper` is capped at
 //     `max-width: units($theme-input-max-width)`
 //     (`usa-date-picker/src/styles/_usa-date-picker.scss:57`), and

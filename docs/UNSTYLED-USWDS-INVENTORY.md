@@ -29,7 +29,7 @@ Findings are derived from the USWDS 3.14 source in `node_modules/@uswds/uswds/pa
 | [Input Prefix and Suffix](#input-prefix-and-suffix) | `Unusable` | HDS input border reappears nested inside the group border; focus outline stripped from error states. |
 | [Card](#card) | `Unusable` | Container hardcodes a white surface, so palette-aware content resolves against the wrong background. |
 | [Step Indicator](#step-indicator) | `Unusable` | Upstream USWDS: `--no-labels` hides the sr-only state text from the a11y tree. |
-| [File Input](#file-input) | `Unusable` | Rejected file types announce in blue on an orange border — the bug 3.14 fixed, one code path over. |
+| [File Input](#file-input) | `Unusable` | Rejected file types are reported in blue text on an orange border. |
 | [Modal](#modal) | `Unusable` | No HDS theming at all; `init()` relocates the dialog out of the canvas. |
 | [Search](#search) | `Off-brand` | A 2px content box where every other HDS field has 10px — crowded, though it does not clip. |
 | [Date Picker](#date-picker) | `Off-brand` | Calendar wholly unthemed; hardcoded selected-date fills cannot follow a palette. |
@@ -184,14 +184,14 @@ The combo box's visible field is a different control from every other text field
 **Breaks or reads as foreign:**
 
 - The over-limit status message has no visual change at all. `.usa-character-count__status--invalid` sets `color: color("error-dark")` (`$theme-color-error-dark: 'red-60v'`, `src/scss/_hds-uswds-theme.scss:154`) and `font-weight('bold')` in `node_modules/@uswds/uswds/packages/usa-character-count/src/styles/_usa-character-count.scss`, which compiles into `@layer uswds`. The HDS `.usa-hint` rule sets both `color` and `font-weight` in `@layer hds-components` (`src/scss/components/_form.scss:187`), and `src/scss/hds.scss:48` declares `hds-components` after `uswds`, so the layer wins regardless of specificity. The counter is the same muted grey, normal weight, under limit and over.
-- Same mechanism defeats the label. `.usa-label--error` in 3.14 only adds `font-weight('bold')` (`packages/usa-label/src/styles/_usa-label.scss`); HDS `.usa-label` re-declares weight as semibold via `@include hds-type('h6')` in `hds-components`. The label's error emphasis never renders.
+- Same mechanism defeats the label. `.usa-label--error` only adds `font-weight('bold')` (`packages/usa-label/src/styles/_usa-label.scss`); HDS `.usa-label` re-declares weight as semibold via `@include hds-type('h6')` in `hds-components`. The label's error emphasis never renders.
 - Net effect: the only surviving over-limit signal is the red border from `.usa-input--error` → `var(--hds-palette-error-indicator)`. That is colour alone, with no text, weight or icon change.
 - `.usa-character-count__status` hardcodes `display: inline-block` and `padding-top: units(0.5)` (4px), and `createStatusMessages()` appends it to the `.usa-character-count` root, outside `.usa-form-group` — so no HDS form spacing reaches the counter and it sits tighter to the field than `.usa-error-message` does.
 - The counter has no icon, while every other HDS error message in the same form draws the `error.svg` mask from `.usa-error-message::before`. Two different error languages inside one form.
 
 **Palette behaviour:** The resting counter adapts on all six palettes via `--hds-palette-muted` (`base/_palettes.scss`: carbon-60 on white/light, carbon-80 on midtone, carbon-30 on dark/black, carbon-10 on blue). The over-limit state does not — but not because `red-60v` fails on dark surfaces; it is that `red-60v` never paints at all, so every palette shows the identical grey counter. The field beneath it is palette-correct everywhere.
 
-**Accessibility risk today:** The USWDS accessibility-tests page requires "visible and audible feedback about character count errors" (WCAG 3.3.3) and that "readers announce when character limits are exceeded" (3.3.1). The audible half survives — the `__sr-status` live region is generated and switches to `aria-live="assertive"` with "Character limit exceeded." The visible half does not: under HDS CSS the over-limit message is indistinguishable from the resting message, leaving a red border as the sole indicator, which is a colour-only cue (WCAG 1.4.1). **Measured in a browser** against the compiled CSS (not just read off the cascade): the resting status (`usa-character-count__status usa-hint`) computes to `rgb(88, 88, 91)` at `font-weight: 400`, and the over-limit status (`usa-character-count__status usa-hint usa-character-count__status--invalid`) computes to **exactly the same** `rgb(88, 88, 91)` at `font-weight: 400`. USWDS intends `error-dark` plus bold; both are lost, so the two states are pixel-identical. Also note `docs/USWDS-3.14.0-IMPACT.md:324`: our 508 record says HDS Core v1.0 components generate no status messages, and this one does.
+**Accessibility risk today:** USWDS requires "visible and audible feedback about character count errors". The audible half works: the `__sr-status` live region announces "Character limit exceeded." The visible half does not. Measured in a browser, the resting and over-limit status both compute to `rgb(88, 88, 91)` at weight 400, so the red border is the only visible cue (colour only, WCAG 1.4.1).
 
 **What theming would need to do:**
 
@@ -299,11 +299,11 @@ So in `--no-labels` the "completed" / "not completed" text is not merely visuall
 - **Severity:** Unusable
 - **Variants covered:** 6 variant stories + All Variants + 2 palette tests
 
-**Inherits correctly from the HDS theme:** The USWDS 3.14.0 blue-to-red error fix lands, and it survives the cascade layers. `.usa-form-group--error .usa-file-input__target` takes `border-color: color("error-dark")` at 2px (`node_modules/@uswds/uswds/packages/usa-file-input/src/styles/_usa-file-input.scss`), and `$theme-color-error-dark: 'red-60v'` (`src/scss/_hds-uswds-theme.scss` line 154) resolves to `#b50909` — matching the value already recorded in `docs/508.md` §1.4.1. The one HDS rule that touches `.usa-form-group--error` (`src/scss/components/_form.scss` line 442, `@layer hds-components`) only zeroes `border-left` / `padding-left` / `margin-left`, so the `hds-components` > `uswds` layer ordering does **not** erase the fix. Label, hint, and error message pick up the full HDS form theme (`_form.scss` lines 169, 187, 451), so the text around the control is on-brand. Font size on the target is `size("body", "2xs")`, the same step HDS gives `.usa-input`.
+**Inherits correctly from the HDS theme:** The red error border survives the cascade layers. `.usa-form-group--error .usa-file-input__target` takes `border-color: color("error-dark")` at 2px (`node_modules/@uswds/uswds/packages/usa-file-input/src/styles/_usa-file-input.scss`), and `$theme-color-error-dark: 'red-60v'` (`src/scss/_hds-uswds-theme.scss` line 154) resolves to `#b50909` — matching the value already recorded in `docs/508.md` §1.4.1. The one HDS rule that touches `.usa-form-group--error` (`src/scss/components/_form.scss` line 442, `@layer hds-components`) only zeroes `border-left` / `padding-left` / `margin-left`, so the `hds-components` > `uswds` layer ordering does **not** erase the fix. Label, hint, and error message pick up the full HDS form theme (`_form.scss` lines 169, 187, 451), so the text around the control is on-brand. Font size on the target is `size("body", "2xs")`, the same step HDS gives `.usa-input`.
 
 **Breaks or reads as foreign:**
 
-- **The blue-error bug 3.14.0 fixed is still live on the runtime state.** `preventInvalidFiles()` (`packages/usa-file-input/src/index.js`) adds `.has-invalid-file` and inserts `.usa-file-input__accepted-files-message`. The SCSS colours that message `color("secondary-dark")` → `$theme-color-secondary-dark: 'blue-70v'` (`_hds-uswds-theme.scss` line 118) and the border `color("accent-warm")` → `$theme-color-accent-warm: 'orange-40v'` (line 135). A rejected file type therefore reports itself as **blue text on an orange border** — the exact 1.4.1 failure `docs/USWDS-3.14.0-IMPACT.md` §2.1 calls the most consequential a11y change in the release, untouched on this code path.
+- **A rejected file type is reported as blue text on an orange border.** `preventInvalidFiles()` (`packages/usa-file-input/src/index.js`) adds `.has-invalid-file` and inserts `.usa-file-input__accepted-files-message`, which the SCSS colours `secondary-dark` (`blue-70v`) with an `accent-warm` (`orange-40v`) border. That is a colour-only error cue (WCAG 1.4.1). USWDS moved the static error border to red, but not this path.
 - **The drop zone's only boundary is invisible.** `.usa-file-input__target { border: 1px dashed color("base-light"); }` → `$theme-color-base-light: 'gray-10'` (`_hds-uswds-theme.scss` line 78, `#e6e6e6`) drawn against `.usa-file-input__box { background: white; }`, which is hardcoded. That is roughly 1.3:1, against the 3:1 WCAG 1.4.11 asks of non-text UI. `:hover` only steps it to `color("base")`.
 - **The white box is hardcoded**, so the control is a white cutout on the dark, blue, and black palettes — the same behaviour `stories/lab/Card.stories.js` records for `.usa-card__container`.
 - **Wrong red, wrong weight, no palette response.** HDS themed inputs use `--hds-palette-error-indicator` (NASA Red `#f64137`) at `$hds-border-width-thin` (`_form.scss` line 432) and swap to NASA Red Tint on dark/black (`src/scss/base/_palettes.scss` lines 153, 283). The file input keeps USWDS `#b50909` at 2px on every palette — one hex off `$hds-color-nasa-red-shade` (`#b60109`, `_hds-tokens.scss` line 6) and never moving.
@@ -314,7 +314,7 @@ So in `--no-labels` the "completed" / "not completed" text is not merely visuall
 
 **Accessibility risk today:** Three, on every palette. (1) 1.4.1 Use of Color — the invalid-file-type message renders blue on an orange border, so the rejection carries no error affordance. (2) 1.4.11 Non-text Contrast — the drop zone boundary is ~1.3:1. (3) ⚠️ 2.4.7 / 502.3.12 Focus — `src/scss/base/_focus.scss` (`@layer hds-base`) applies `hds-focus-ring` to `input:not([disabled]):focus-visible`, which sets `outline: none` and paints the ring in a `::before`; after enhancement that input is `.usa-file-input__input`, absolutely positioned at `z-index: 1` beneath `.usa-file-input__box` at `z-index: 2`. The suppression of the USWDS outline is certain from source; whether any HDS ring paints was not verified in a browser. Upstream USWDS #5616 is already cited in `docs/508.md` under 2.4.7 and 502.3.12.
 
-**Verified in a browser** (this is the first time any of it has been observable in Storybook): with `parameters.uswds: ['fileInput']` the decorator builds `.usa-file-input__target` and `.usa-file-input__instructions`, and the error state's target border computes to `rgb(181, 9, 9)` — `#b50909`, `red-60v`. The 3.14 blue-to-red fix is real and now visible.
+**Verified in a browser:** with `parameters.uswds: ['fileInput']` the decorator builds `.usa-file-input__target` and `.usa-file-input__instructions`, and the error state's target border computes to `rgb(181, 9, 9)` — `#b50909`, `red-60v`.
 
 One mismatch the source reading does not surface: in the same error story the adjacent `.usa-error-message` computes to `rgb(182, 1, 9)` — `#b60109`, HDS's `$hds-color-nasa-red-shade`. So the USWDS file-input border red and the HDS error-message red sit side by side one unit apart per channel. Not a contrast problem; a "two nearly-identical reds in one control" problem that whoever themes this should collapse to a single token.
 
@@ -344,7 +344,7 @@ One mismatch the source reading does not surface: in the same error story the ad
 
 **Palette behaviour:** Not testable as an "open modal" at all. `init()` (`packages/usa-modal/src/index.js`, `setUpModal`/`rebuildModal`) relocates each `.usa-modal` into a new `.usa-modal-wrapper` appended to `document.body`, outside the Storybook canvas — confirmed by reading `init()`/`teardown()` in full and by `.storybook/utils/uswds-components.js`'s `cleanUpStaleModals()`, written specifically to sweep these orphaned wrappers. So even where a wrapping `.hds-palette-*` div would apply, the real panel never renders inside it once open — it sits outside every palette ancestor in the live DOM. Since the panel also hardcodes white, this would be moot even if reachable.
 
-**Accessibility risk today:** Unlike Combo Box and Character Count, `usa-modal`'s `init()` has no `data-enhanced`-style idempotency or opt-out guard — confirmed by reading `setUpModal`/`rebuildModal`/`cleanUpModal` in full. The only guard is a hard `id` requirement (it throws without one). There is no way to reach the true open state (fixed overlay, centered panel, `aria-modal="true"`, focus trap) from authored markup alone — it exists only after a real `toggleModal()` click. No accessibility claim beyond USWDS defaults could be verified for the open state in this file; USWDS 3.14's modal a11y fixes (`docs/USWDS-3.14.0-IMPACT.md`: open-focus lands on the first enabled footer button, `aria-hidden` is restored on close even if the opener is gone, `[data-focus]` selector broadened) are load-bearing but likewise unverifiable statically.
+**Accessibility risk today:** Unlike Combo Box and Character Count, `usa-modal`'s `init()` has no `data-enhanced`-style idempotency or opt-out guard — confirmed by reading `setUpModal`/`rebuildModal`/`cleanUpModal` in full. The only guard is a hard `id` requirement (it throws without one). There is no way to reach the true open state (fixed overlay, centered panel, `aria-modal="true"`, focus trap) from authored markup alone — it exists only after a real `toggleModal()` click. Nothing about the open state's accessibility is verified here.
 
 **What theming would need to do:**
 
@@ -442,7 +442,7 @@ They are identical. USWDS's fixed `height: units(5)` is 40px, which is also what
 
 - **File:** `stories/lab/TimePicker.stories.js`
 - **USWDS docs:** <https://designsystem.digital.gov/components/time-picker/>
-- **USWDS JS:** required (`parameters.uswds: ['timePicker', 'comboBox']`)
+- **USWDS JS:** required (`parameters.uswds: ['timePicker']`)
 - **Severity:** Off-brand
 - **Variants covered:** 4 variant stories + All Variants + 2 palette tests
 
@@ -457,7 +457,7 @@ They are identical. USWDS's fixed `height: units(5)` is 40px, which is also what
 
 **Palette behaviour:** Not measured directly in this session, but nothing in `_form.scss` or `base/_palettes.scss` targets `.usa-combo-box*`/`.usa-time-picker*`, so there is no HDS palette-aware rule to fail — the field renders identically (USWDS defaults) on all six palettes, same as the Combo Box finding.
 
-**Accessibility risk today:** None identified beyond the USWDS defaults already tracked in `docs/508.md` (time picker is named there, under 3.3.2 and 502.3.6, as a component "not styled by HDS" shipped as-is; USWDS 3.14.0 is recorded as having repaired most of its ACR-flagged issues per `docs/USWDS-3.14.0-IMPACT.md`). Without the re-init decorator this story uses, the component would not exist at all in Storybook — it would render as a bare, non-functional `<input type="text">`, the same native-input-fallback gap `docs/508.md:165` records for file input.
+**Accessibility risk today:** None beyond the USWDS issues `docs/508.md` already records for time picker (3.3.2 and 502.3.6).
 
 **Measured in a browser**, closing the gap the analysis flagged. Rendering the default story under the decorator, the enhanced field computes to:
 
@@ -578,7 +578,7 @@ Both should be resolved by a single change — teaching HDS's form rules about `
 **Breaks or reads as foreign:**
 
 - Three visual bands (return-to-top, primary, secondary) collapse into one flat white panel: `_usa-footer.scss:61,186` hardcode `base-lightest`/`base-lighter`, both remapped to white-ish values by `_hds-uswds-theme.scss`, then the bridge repaints the whole thing `$hds-color-spacesuit-white` again — only a 1px `base-light` rule separates the bands.
-- Footer nav links (`.usa-footer__primary-link`, `.usa-footer__secondary-link a`) carry no `.usa-link` class in the authored USWDS 3.14 twig markup, and `components/_link.scss` only targets `.usa-link`/`.usa-link--external` — so none of HDS's dashed-underline or diagonal-arrow link treatment reaches them; they render as bold USWDS-default `ink` text.
+- Footer nav links (`.usa-footer__primary-link`, `.usa-footer__secondary-link a`) carry no `.usa-link` class in the authored USWDS twig markup, and `components/_link.scss` only targets `.usa-link`/`.usa-link--external` — so none of HDS's dashed-underline or diagonal-arrow link treatment reaches them; they render as bold USWDS-default `ink` text.
 - The HDS-themed sign-up label/input/button sit inside an otherwise-unstyled `.usa-sign-up`/`.usa-form` wrapper — a themed control in an unthemed container, the same mismatch already flagged for Card's footer button, compounded three ways here.
 - Big-footer section headings (`@include h4`, `_usa-footer.scss:337`) and the sign-up heading (`@include h3`) resolve through HDS's type scale independently, so the two headings in the same row are not guaranteed to look like an HDS heading pair.
 
@@ -708,9 +708,8 @@ So the static icon color is not merely off-brand: on the blue palette it drops b
 
 - Track/thumb border is hardcoded in the `range-track`/`range-thumb` mixins (`node_modules/@uswds/uswds/packages/usa-range/src/styles/_usa-range.scss`) — `border: units(2px) solid color('base-darker')` — not a `$theme-*` setting, so it cannot be retargeted without a component override.
 - **Cascade-layer trap:** `src/scss/base/_focus.scss` puts `input:not([disabled]):focus-visible { @include hds-focus-ring; }` in `@layer hds-base`, which outranks `@layer uswds` regardless of specificity. Because `.usa-range` is an `<input>`, on keyboard focus it gets an HDS dashed `::before` ring (`inset: -2px` around the input's own thin track box, per `src/scss/_hds-mixins.scss`) **in addition to** USWDS's own solid gray-60 `box-shadow` ring on `::-webkit-slider-thumb`/`::-moz-range-thumb` (`range-focus` mixin, `$theme-focus-color: 'gray-60'` in `_hds-uswds-theme.scss` line 221) — two unrelated focus indicators at once, and HDS's ring cannot reach the thumb at all since it's a vendor pseudo-element.
-- ⚠️ Corrects a release-note claim rather than repeating it: `docs/USWDS-3.14.0-IMPACT.md` §4 records that "focus ring added to slider input" did not survive verification — the `range-focus` mixin is byte-identical 3.13→3.14; only the border width/color changed.
 
-**Palette behaviour:** Adapts adequately — track/thumb are neutral grays with no palette-scoped colors, so contrast stays roughly consistent across all six `hds-palette-*` wrappers. Non-text contrast (track/thumb border vs. surrounding surface) is a passthrough of the 3.14 border bump noted above, which per `docs/USWDS-3.14.0-IMPACT.md` improved contrast against the white track from ~4.6:1 to ~16:1.
+**Palette behaviour:** Adapts adequately — track/thumb are neutral grays with no palette-scoped colors, so contrast stays roughly consistent across all six `hds-palette-*` wrappers. The 2px `#1b1b1b` border against the white track measures about 17:1.
 
 **Accessibility risk today:** The doubled focus indicator described above is the main risk — not illegible or broken, but confusing keyboard-focus feedback (HDS dashed line across the track, unrelated solid ring around the thumb). No color-contrast failure identified in any palette. Upstream's own accessibility-tests page reports all 12 WCAG 2.1 AA checks passing for USWDS 3.13.0's baseline; nothing in the 3.14 diff regresses those.
 
@@ -916,7 +915,7 @@ Worth stating plainly because it is the useful negative result in this set: **Va
 
 **Palette behaviour:** Adapts correctly on all six, because every visible surface belongs to a themed form control.
 
-**Accessibility risk today:** None identified. The 3.14 per-field `usa-hint usa-sr-only` spans inherit the same themed `.usa-hint` treatment as the visible group hint, so the upstream accessibility fix and the HDS visual theme do not conflict.
+**Accessibility risk today:** None identified. The per-field `usa-hint usa-sr-only` spans get the same themed `.usa-hint` treatment as the visible group hint.
 
 **What theming would need to do:**
 

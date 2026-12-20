@@ -2,84 +2,20 @@
 // Character Count — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_character-count.scss`
-// exists and `grep -rn "character-count" src/scss/` returns nothing —
-// not even a palette bridge or a print rule. The `.usa-character-count*`
-// selectors are USWDS defaults inside `@layer uswds`, recolored only by
-// the HDS theme settings in `_hds-uswds-theme.scss`.
-//
-// The component is still a special case: it *wraps* a `.usa-input` or
-// `.usa-textarea`, and those HDS does theme, in
-// `src/scss/components/_form.scss`. So the field is HDS and the counter
-// is USWDS, inside one component. That split is the whole finding here.
+// HDS styling: none on the counter. The field inside it is a themed
+// `.usa-input` / `.usa-textarea` (`components/_form.scss`), so the field
+// and its counter come from two different systems.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/character-count/
 // USWDS styles: packages/usa-character-count/src/styles/_usa-character-count.scss
-// USWDS JS:     packages/usa-character-count/src/index.js — REQUIRED.
+// USWDS JS:     packages/usa-character-count/src/index.js (required)
 //
-// Almost nothing a user sees is in the authored markup. `init()` calls
-// `enhanceCharacterCount()` on every `.usa-character-count__field`, which:
-//   1. adds `usa-sr-only` to the authored `.usa-character-count__message`
-//      and strips its `aria-live` — the fallback sentence the author wrote
-//      stops being visible;
-//   2. moves `maxlength` off the field onto `data-maxlength` on the
-//      `.usa-character-count` root, so native browser truncation is
-//      replaced by USWDS's own over-limit handling;
-//   3. appends the two elements that actually display the count —
-//      `.usa-character-count__status.usa-hint[aria-hidden]` (visual) and
-//      `.usa-character-count__sr-status.usa-sr-only` (screen reader),
-//      the latter given `aria-live="polite"` 100 ms later so iOS
-//      VoiceOver does not announce it on page load.
-// Without the re-init decorator the canvas is a plain input plus a
-// sentence of body copy: no counter, no live region, no over-limit
-// state, and a `maxlength` the browser enforces silently. `parameters.uswds`
-// opts this file into the decorator in `.storybook/preview.js` that runs
-// that pass after Storybook renders.
+// `init()` hides the authored message, moves `maxlength` to
+// `data-maxlength`, and appends the visible and screen-reader status
+// elements. Without it there is no counter.
 //
-// USWDS 3.14 changed this component: the deferred `aria-live` above and a
-// fix to the associated-label selector (docs/USWDS-3.14.0-IMPACT.md, JS
-// behaviour changes). `docs/USWDS-3.14.0-IMPACT.md` also flags it as the
-// one shipped component that generates status messages, against a 508
-// record that says HDS Core v1.0 components do not.
-//
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The field is fully HDS: `.usa-input` / `.usa-textarea` in
-//     `src/scss/components/_form.scss` set `--hds-palette-input-bg`,
-//     `$hds-border-radius-control`, `size('body', '2xs')`, 14px/16px
-//     padding and the solid NASA Blue focus border. The counter beneath
-//     it has no HDS rule at all. The mismatch is inside one component,
-//     not between two.
-//   - The one thing that does carry over: `createStatusMessages()` adds
-//     the `usa-hint` class to the visual status, so it picks up the HDS
-//     hint treatment — `color: var(--hds-palette-muted)`,
-//     `size('body', '3xs')`, `$hds-letter-spacing-1`, weight normal.
-//     That is why the resting counter adapts across all six palettes.
-//   - ⚠️ And that is also what breaks the over-limit state.
-//     `.usa-character-count__status--invalid` sets `color: color("error-dark")`
-//     (`$theme-color-error-dark: 'red-60v'`) and `font-weight('bold')` in
-//     `@layer uswds`; the HDS `.usa-hint` rule sets color and weight in
-//     `@layer hds-components`, which wins by layer order (`src/scss/hds.scss`
-//     declares `uswds, uswds-utils, hds-base, hds-components, …`) no matter
-//     the specificity. Both invalid declarations lose. The counter reads
-//     muted grey at normal weight whether you are 10 under or 40 over.
-//   - Same mechanism on the label: `.usa-label--error` in 3.14 only adds
-//     `font-weight('bold')`, and HDS `.usa-label` re-declares weight via
-//     `@include hds-type('h6')` (semibold) in `hds-components`. The label's
-//     over-limit emphasis never renders either.
-//   - What survives is the border: `updateCountMessage()` toggles
-//     `.usa-input--error`, which HDS themes to
-//     `var(--hds-palette-error-indicator)`, and `.usa-form-group--error`,
-//     whose USWDS left bar HDS deliberately suppresses. So the only
-//     over-limit signal left on screen is a red border — colour alone,
-//     on a component whose accessibility tests require "visible and
-//     audible feedback about character count errors".
-//   - Spacing is hardcoded: `.usa-character-count__status` is
-//     `display: inline-block` with `padding-top: units(0.5)` (4px), and it
-//     is appended to the `.usa-character-count` root, *outside* the
-//     `.usa-form-group`, so no HDS form spacing reaches it.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Character Count".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';

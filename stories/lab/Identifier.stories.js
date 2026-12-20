@@ -156,7 +156,7 @@ const logo = (href, name) => `
           </a>`;
 
 /**
- * The full identifier component, matching the USWDS 3.14 docs page
+ * The full identifier component, matching the USWDS docs page
  * markup verbatim (`packages/usa-identifier/src/usa-identifier.twig`;
  * confirmed against the live docs page and against the placeholder
  * copy already used in `stories/guides/USWDSLandingPage.stories.js`).

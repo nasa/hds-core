@@ -2,72 +2,18 @@
 // Input Prefix and Suffix — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE, at the component level. No
-// `src/scss/components/_input-prefix-suffix.scss` exists and
-// `grep -rn "usa-input-group\|usa-input-prefix\|usa-input-suffix"
-// src/scss/` returns nothing — no rule, no surface bridge, no
-// `_print.scss` match. `.usa-input-group`, `.usa-input-prefix`, and
-// `.usa-input-suffix` are pure USWDS defaults inside `@layer uswds`.
-//
-// BUT: the `<input>` inside the group carries the shared `.usa-input`
-// class, which IS themed by `src/scss/components/_form.scss` — and
-// `_form.scss` is `@forward`ed into `@layer hds-components`
-// (`src/scss/hds.scss`), which outranks `@layer uswds` for any
-// non-`!important` declaration regardless of specificity. That
-// collision, not an absent theme, is what this file documents. See
-// "Baseline observations" below and the layer-priority precedent
-// already confirmed for `.usa-table` in
-// `docs/USWDS-3.14.0-IMPACT.md` §2.4.
+// HDS styling: none on `.usa-input-group` or its prefix and suffix. The
+// inner `<input>` keeps `.usa-input`, which `components/_form.scss`
+// themes in `@layer hds-components`. That layer outranks `uswds`, so the
+// HDS input border and padding override the group's own. That collision
+// is what this file shows.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/input-prefix-suffix/
 // USWDS styles: packages/usa-input-prefix-suffix/src/styles/_usa-input-prefix-suffix.scss
 // USWDS JS:     none
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `.usa-input-group input` sets `border: 0` and reserves clearance
-//     for the icon/text with `@include u-padding-right($icon-offset)`
-//     (`packages/usa-input-prefix-suffix/src/styles/_usa-input-prefix-suffix.scss`,
-//     `@layer uswds`). HDS's `.usa-input` sets its OWN
-//     `border: $hds-border-width-thin solid var(--hds-palette-border)`
-//     and `padding: 14px 16px` (`src/scss/components/_form.scss`,
-//     `@layer hds-components`). Because `hds-components` outranks
-//     `uswds` regardless of specificity, the HDS border reappears
-//     nested inside the group's outer USWDS border (a double-border
-//     box), and the flat `14px 16px` padding clobbers the icon-offset
-//     clearance — input text can sit under the prefix icon or run into
-//     the suffix text instead of stopping short of it.
-//   - Focus lands on the wrong element for the wrong reason. HDS's
-//     `.usa-input:focus { border-color: var(--hds-palette-btn-secondary-bg);
-//     border-width: $hds-border-width-thick; outline: none !important; }`
-//     targets the inner `<input>`, not `.usa-input-group`. The
-//     `!important` unconditionally beats `.usa-input-group--error,
-//     &--success { input:focus { outline-offset: ... } }`
-//     (`_usa-input-prefix-suffix.scss`), which needs an outline to
-//     offset in the first place — so that outline-based indicator is
-//     neutralized outright. What a keyboard user sees is a solid blue
-//     border drawn on the inner input, nested inside the group's own
-//     border, not a highlight on the group boundary.
-//   - Error state compounds this: `.usa-input-group--error` draws
-//     `u-border($theme-input-state-border-width, "error-dark")` — a
-//     thin (`$theme-input-state-border-width` resolves to
-//     `hds.$hds-border-width-thin` in `src/scss/_hds-uswds-theme.scss`)
-//     red border on the OUTER group. The USWDS markup does not add
-//     `.usa-input--error` to the inner `<input>`, so the input keeps
-//     plain HDS `.usa-input` styling — a blue focus border nested
-//     inside a red error border, reading as two controls disagreeing
-//     rather than one.
-//   - `.usa-input-prefix` / `.usa-input-suffix` are untouched by HDS:
-//     `color: color("base")` (a static USWDS grey) and
-//     `.usa-icon { @include u-square($icon-width) }` stay fixed on
-//     every palette — the icon/text decoration does not read
-//     `--hds-palette-*` and its contrast against the (HDS-themed)
-//     input background is unverified on the dark and black palettes.
-//   - Width modifiers (`--2xs` through `--2xl`, mapped through
-//     `$system-input-widths`) are unaffected — they only set
-//     `max-width` and carry no color or border.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Input Prefix and Suffix".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';

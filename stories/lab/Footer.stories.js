@@ -2,113 +2,28 @@
 // Footer — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE on the footer's own selectors. No
-// `src/scss/components/_footer.scss` exists and `grep -rn "usa-footer"
-// src/scss/` returns exactly two matches, neither of which theme it:
-// `base/_palettes.scss:326` is the surface bridge (see below) and
-// `base/_print.scss` is a print rule. The footer shell — return-to-top
-// bar, primary nav, secondary section, logo, social links, address —
-// is USWDS default styling inside `@layer uswds`, recolored only by
-// the shared settings in `_hds-uswds-theme.scss`. The big footer's
-// sign-up form is the exception: see the ⚠️ note below.
+// HDS styling: none on the footer's own classes. The surface bridge in
+// `base/_palettes.scss` pins it to the white palette (see
+// docs/ARCHITECTURE.md → "USWDS surface bridges"), and the big footer's
+// sign-up label, input and button pick up the global HDS form and
+// button styles.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/footer/
-//               https://designsystem.digital.gov/components/footer/accessibility-tests/
 // USWDS styles: packages/usa-footer/src/styles/_usa-footer.scss
-// USWDS JS:     packages/usa-footer/src/index.js — REQUIRED for the big footer.
+// USWDS JS:     packages/usa-footer/src/index.js (required for the big footer)
 //
-// `footer.init()` only does one thing: below a 480px viewport it swaps
-// each `.usa-footer__primary-link` heading (`<h4>`, per the authored
-// markup below) for a `<button class="usa-footer__primary-link--button">`
-// with `aria-expanded`/`aria-controls` wired to a generated id, and
-// swaps it back above 480px. `data-tag` records the original tag name
-// so the swap is reversible — USWDS 3.14 restricts `data-tag` to actual
-// heading tag names and falls back to `h4` otherwise, hardening it
-// against XSS via an authored `data-tag` value (docs/USWDS-3.14.0-IMPACT.md
-// → "3.3 Footer data-tag (security)"; no HDS styling involved). At the
-// Storybook canvas's default width the swap never fires, so the big
-// footer's sections render as plain, non-interactive `<h4>` headings —
-// which is the documented, correct desktop behavior, not a broken
-// story. `parameters.uswds: ['footer']` still opts in so the toggle is
-// live at narrow viewports and on resize.
+// Below 480px, `init()` turns each primary-link heading into a
+// disclosure button. At the default canvas width that never happens, so
+// the headings render as plain `<h4>`s, which is the correct desktop
+// behavior.
 //
-// ⚠️ The accordion initial-state decorator in `.storybook/preview.js`
-// only queries `.usa-accordion__button[aria-expanded="false"]`. The
-// footer's disclosure buttons carry `usa-footer__primary-link--button`,
-// not `usa-accordion__button` (confirmed above and in
-// `usa-footer/src/index.js`), so that decorator never touches this
-// component either way — irrelevant here, unlike Banner.
+// Content: the published NASA Headquarters address and contact details
+// from https://www.nasa.gov/about/contact-nasa/. Social links name NASA's
+// real accounts; their hrefs are the `javascript:void(0);` placeholder
+// USWDS ships.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The bar has no tonal separation from the page. `$theme-footer-*`
-//     settings (`_hds-uswds-theme.scss:81-82,385`) don't touch color;
-//     `.usa-footer__primary-section` hardcodes `color("base-lightest")`
-//     and `.usa-footer__secondary-section` hardcodes `color("base-lighter")`
-//     (`_usa-footer.scss:61,186`) — both resolve through HDS's
-//     `$theme-color-base-lightest`/`base-lighter` remaps, which the
-//     surface bridge then overrides again with a flat
-//     `$hds-color-spacesuit-white` background
-//     (`base/_palettes.scss:326-333`; docs/ARCHITECTURE.md → "USWDS
-//     surface bridges" calls it a stopgap until real theming). The three visual
-//     bands (primary/secondary/return-to-top) collapse into one white
-//     panel with only a 1px `base-light` rule between them.
-//   - ⚠️ Non-obvious finding, verified: the big footer's sign-up form is
-//     *not* stock USWDS. `.usa-label` is a global HDS override
-//     (`components/_form.scss:169-174`, `@include hds-type('h6')` +
-//     `color: var(--hds-palette-control-text)`), `.usa-input` is too
-//     (`_form.scss:111-117` — `background-color: var(--hds-palette-input-bg)`,
-//     14px/16px padding, `$hds-border-radius-control`), and `.usa-button`
-//     gets the full HDS NASA-Red CTA treatment (`components/_button.scss:68-73`).
-//     None of these selectors are scoped away from `.usa-footer`, so an
-//     HDS-styled label/input/button sit inside the otherwise-unstyled
-//     `.usa-sign-up`/`.usa-form` wrapper — the same "themed control in
-//     an unthemed container" mismatch flagged for Card's footer button
-//     (`stories/lab/Card.stories.js`), just compounded three ways here.
-//   - Unlike Input Mask, Input Prefix/Suffix, Search, and Combo Box
-//     (broken by the same `.usa-input` rule elsewhere on this branch),
-//     the sign-up input is *not* broken: the surface bridge
-//     (`:where(.usa-footer)`, `base/_palettes.scss:326-328`) applies the
-//     full `_scheme-light` mixin directly to `.usa-footer`, so
-//     `--hds-palette-input-bg`/`-border`/`-control-text` are always
-//     defined on the element the input inherits from, regardless of
-//     what palette (if any) wraps the page. Contrast holds; only the
-//     visual mismatch above remains.
-//   - ⚠️ The sign-up `<h3>` heading may not, though. Global heading
-//     coloring is scoped to `[data-hds-palette], [class*="hds-palette-"]`
-//     descendants only (`$_p`, `base/_elements.scss:25,102-114`). The
-//     surface bridge sets custom properties on `.usa-footer` but does
-//     not add a `hds-palette-*` class to it, so that rule only reaches
-//     `.usa-sign-up__heading` when some ancestor of the footer already
-//     carries a `hds-palette-*` class or `data-hds-palette` attribute —
-//     it is not guaranteed by the bridge alone. Unverified for a real
-//     page with no such ancestor; the six palette stories below all
-//     wrap the footer in one, so they cannot surface this gap.
-//   - Footer link lists stay plain USWDS. `.usa-footer__primary-link`
-//     and `.usa-footer__secondary-link a` carry no `.usa-link` class in
-//     the authored markup (confirmed against the USWDS 3.14 twig
-//     templates and `usa-footer.json`), and `components/_link.scss`
-//     only targets `.usa-link`/`.usa-link--external` — so the HDS
-//     dashed-underline treatment and diagonal external arrow never
-//     reach these links. They render as bold `ink` text with USWDS's
-//     default hover/focus, not HDS's link style.
-//   - `.usa-footer__primary-link` in the big footer takes `@include h4`
-//     (`_usa-footer.scss:337`), which resolves through
-//     `$theme-h4-font-size` etc. in `_hds-uswds-theme.scss` — HDS's type
-//     scale — but the family is whatever `$theme-font-role-heading`
-//     maps to, independent of `.usa-sign-up__heading`'s `@include h3`
-//     a few lines away; the two headings in the same big-footer row can
-//     land on different sizes/weights than an HDS heading pair would.
-//
-// Content note: agency contact details are the published NASA
-// Headquarters address (300 E Street SW, Washington, DC 20546) and
-// public nasa.gov links. No phone number or email is invented; the
-// contact links use `nasa.gov` addresses actually published on
-// https://www.nasa.gov/about/contact-nasa/. Social links point at
-// NASA's real handles/paths for the network named (`javascript:void(0);`
-// hrefs are the same non-functional placeholder USWDS ships upstream).
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Footer".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';

@@ -2,57 +2,15 @@
 // Step Indicator — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_step-indicator.scss`
-// exists and no HDS rule targets `.usa-step-indicator*` anywhere in
-// `src/scss/` (confirmed by grep; no match at all, not even in
-// `base/_palettes.scss` or `base/_print.scss`). Everything below is
-// USWDS default styling inside `@layer uswds`, recolored only by the
-// HDS theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/step-indicator/
 // USWDS styles: packages/usa-step-indicator/src/styles/_usa-step-indicator.scss
-// USWDS JS:     none. `packages/usa-step-indicator/src/` has no `index.js` —
-//               only `styles/` and a Twig template — and
-//               docs/USWDS-3.14.0-IMPACT.md's per-package JS diff table lists
-//               "Step indicator | no". State (complete/current/pending) is
-//               authored directly into the markup; there is nothing to
-//               initialize.
+// USWDS JS:     none. Step state (complete, current, pending) is authored
+//               in the markup.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `$theme-step-indicator-segment-color-current: 'primary'` and
-//     `$theme-step-indicator-segment-color-complete: 'primary-darker'`
-//     (uswds-core `_settings-components.scss`) both resolve through the
-//     HDS primary-family swap in `_hds-uswds-theme.scss` to NASA Red
-//     hues — `red-50` (current) and `red-70v` (complete). Only
-//     `$theme-step-indicator-segment-color-pending: 'gray-40'` stays a
-//     neutral, untouched gray. Upstream ships current-vs-complete as
-//     blue-vs-red (two hues); under the HDS theme both are red,
-//     differing only in shade.
-//   - `$theme-step-indicator-text-pending-color: 'base-dark'` resolves
-//     to Carbon 80 (`gray-80`, ≈#2d2d2d per the Carbon-approximation
-//     table in `_hds-uswds-theme.scss`) — a fixed dark value, not a
-//     `--hds-palette-*` custom property, so pending step labels do not
-//     adapt to the surrounding palette.
-//   - `$theme-step-indicator-heading-color: 'ink'` (Carbon Black,
-//     exact) is likewise fixed rather than palette-aware.
-//   - `.usa-step-indicator--no-labels` sets
-//     `.usa-step-indicator__segment-label { display: none; }`
-//     (`_usa-step-indicator.scss`). That element is also where the
-//     authored markup nests each segment's `.usa-sr-only`
-//     "completed"/"not completed" text, so `display: none` removes
-//     that status text from the accessibility tree, not just the
-//     visible label. In this variant, segment state — complete vs.
-//     pending — is conveyed by the segment bar's color alone, for
-//     sighted and assistive-tech users both. See the WCAG 1.4.1 note
-//     in the triage fragment; this is the component's core finding.
-//   - The component has no interactive elements at all (`<ol>`/`<li>`/
-//     `<span>` only, no links or buttons), so `base/_focus.scss`'s
-//     global `:focus-visible` baseline never has anything to attach
-//     to — unlike Card or Tooltip, there is no mismatched-ring problem
-//     here to report.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Step Indicator".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, paletteRender, stack } from './labHelpers';

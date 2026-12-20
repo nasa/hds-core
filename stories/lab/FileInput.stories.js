@@ -2,84 +2,21 @@
 // File Input — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_file-input.scss` exists,
-// and `grep -rn "usa-file-input" src/scss/` returns nothing at all — not
-// a surface bridge in `base/_palettes.scss`, not a rule in
-// `base/_print.scss`. Everything below is USWDS default styling inside
-// `@layer uswds`, recolored only by the HDS theme settings in
-// `_hds-uswds-theme.scss`.
+// HDS styling: none.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/file-input/
 // USWDS styles: packages/usa-file-input/src/styles/_usa-file-input.scss
-// USWDS JS:     packages/usa-file-input/src/index.js — REQUIRED.
+// USWDS JS:     packages/usa-file-input/src/index.js (required)
 //
-// `init()` does not decorate the authored markup, it replaces it.
-// `createTargetArea()` strips `.usa-file-input` off the `<input>`, renames
-// it `.usa-file-input__input`, wraps everything in a new
-// `.usa-file-input` div, and inserts a `.usa-file-input__target` holding
-// an absolutely positioned `.usa-file-input__box`.
-// `createVisibleInstructions()` builds `.usa-file-input__instructions`
-// with its `.usa-file-input__drag-text` / `.usa-file-input__choose` spans
-// and writes the input's `aria-label`. `createSROnlyStatus()` adds the
-// `aria-live="polite"` file-status region. Every class the component's
-// SCSS styles — the dashed drop zone, the white box, the error border —
-// exists only after that pass; the authored `<input type="file">` carries
-// none of them.
+// `init()` replaces the authored markup rather than decorating it: it
+// wraps the input and adds the drop target, instructions and a live
+// status region. Every class the SCSS styles exists only after that pass.
 //
-// This file, with `parameters.uswds: ['fileInput']`, closes the coverage
-// gap recorded in `docs/USWDS-3.14.0-IMPACT.md` ("One finding the analysis
-// did not predict") and in `docs/508.md` (Testing Methodology → Known
-// coverage gaps): both state that the file input is never enhanced in
-// Storybook and that neither axe nor Chromatic can see its error border,
-// focus ring, or drag instructions. With the decorator in
-// `.storybook/preview.js` running `init()` for this story file, that is no
-// longer true and both notes are stale.
+// These stories are excluded from axe and Chromatic, so the enhanced
+// file input is still not checked in CI.
 //
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - The 3.14.0 blue-to-red error fix does land under the HDS theme, and
-//     it survives the cascade layers. `.usa-form-group--error
-//     .usa-file-input__target` takes `border-color: color("error-dark")` at
-//     `border-width: 2px`, and `$theme-color-error-dark: 'red-60v'`
-//     (`_hds-uswds-theme.scss` line 154) → `#b50909`. The only HDS rule
-//     touching `.usa-form-group--error` (`components/_form.scss` line 442,
-//     `@layer hds-components`) zeroes `border-left` / `padding-left` /
-//     `margin-left` and nothing else, so it cannot erase the target's
-//     border the way `.usa-hint` erases character count's status. It is
-//     still the wrong red and the wrong weight: HDS themed inputs use
-//     `--hds-palette-error-indicator` (NASA Red `#f64137`) at 1px
-//     (`components/_form.scss` line 432), and swap to NASA Red Tint on the
-//     dark and black palettes, where `#b50909` does not move.
-//   - The same blue-error bug 3.14.0 fixed is still live on the JS state.
-//     `preventInvalidFiles()` adds `.has-invalid-file` and inserts
-//     `.usa-file-input__accepted-files-message`; the SCSS colors that
-//     message `color("secondary-dark")` → `$theme-color-secondary-dark:
-//     'blue-70v'` (line 118) and the border `color("accent-warm")` →
-//     `$theme-color-accent-warm: 'orange-40v'` (line 135). So a rejected
-//     file type reports itself as blue text on an orange border.
-//   - `.usa-file-input__box` hardcodes `background: white`, so the drop
-//     zone is a white panel on all six palettes — the same cutout
-//     behaviour as the card. Anything inside it resolves `--hds-palette-*`
-//     against the surrounding palette, not against the white it sits on.
-//   - The drop zone's only affordance is `1px dashed color("base-light")`
-//     → `$theme-color-base-light: 'gray-10'` (line 78), i.e. `#e6e6e6` on
-//     that hardcoded white: roughly 1.3:1, well under the 3:1 that 1.4.11
-//     asks of non-text UI. `:hover` only moves it to `color("base")`.
-//   - `.usa-file-input__choose` — the one interactive-looking string in
-//     the component — is `@include typeset-link`, and
-//     `$theme-link-color: 'ink'` (line 203), so it renders as ink with a
-//     plain underline. It is a `<span>`, so none of the HDS gradient link
-//     treatment in `base/` reaches it.
-//   - `base/_focus.scss` (`@layer hds-base`) applies `hds-focus-ring` to
-//     `input:not([disabled]):focus-visible`, which sets `outline: none` and
-//     paints the dashed ring in a `::before`. After enhancement that input
-//     is `.usa-file-input__input`, absolutely positioned at `z-index: 1`
-//     beneath `.usa-file-input__box` at `z-index: 2`. ⚠️ The suppression is
-//     certain from the source; whether any ring paints at all was not
-//     verified in a browser in this session. Related upstream: USWDS #5616,
-//     cited in `docs/508.md` under 2.4.7 and 502.3.12.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "File Input".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
