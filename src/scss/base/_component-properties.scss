@@ -2,13 +2,22 @@
 // HDS Component-Level Custom Properties
 // @nasa-hds/core
 // ============================================================
-// Component-specific CSS custom properties derived from USWDS
-// theme settings. These provide customization hooks for CSS-only
-// consumers who cannot access Sass variables or theme settings.
+// Component-specific CSS custom properties: the border radius
+// and border width each component renders with, as values
+// adopters can read (for example, to match a custom element to
+// an HDS button). They are aliases of the border primitives
+// ($hds-border-radius, $hds-border-radius-control,
+// $hds-border-width-thin, $hds-border-width-thick), not
+// primitives themselves, so the Design Tokens page doesn't
+// list them.
 //
-// These are semantic aliases, not primitives. They map from
-// USWDS theme token values to component-namespaced custom
-// properties for easier theming in @layer site.
+// Read-only values, not override hooks. Components get these
+// values in Sass, through the USWDS $theme-* settings in
+// _hds-uswds-theme.scss (accordion and table are fixed HDS
+// values). Overriding a property here does not restyle the
+// component; the one exception is --hds-input-state-border-width,
+// which bare inputs in .hds-global-styles read. Change the
+// component's look with your own CSS in @layer site.
 //
 // Generated custom properties from tokens.json live in
 // _custom-properties.scss. This file contains manual component

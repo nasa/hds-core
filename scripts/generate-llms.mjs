@@ -28,6 +28,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+import { buildInventory } from './lib/class-inventory.mjs';
+
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // ─── Options ──────────────────────────────────────────────────────────────────
@@ -44,7 +46,7 @@ const outDir = path.join(distDir, 'llms');
 const PORT = 6120;
 
 // Sidebar order from .storybook/preview.js storySort.
-const SECTIONS = ['Overview', 'Foundations', 'Components', 'Guides', 'About'];
+const SECTIONS = ['Overview', 'Reference', 'Foundations', 'Components', 'Guides', 'About'];
 
 // ─── Static file server (Playwright needs an origin, not file://) ─────────────
 
@@ -314,6 +316,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const unresolved = new Set();
 const strippedLines = [];
 const written = [];
+/** {slug, body} per page, for scanning example markup. */
+const exported = [];
 
 for (const { entry, source, storyIdFor } of pages) {
   const slug = slugOf(entry);
@@ -334,6 +338,7 @@ for (const { entry, source, storyIdFor } of pages) {
   const filepath = path.join(outDir, `${slug}.md`);
   fs.writeFileSync(filepath, `${header}${body}\n`);
   written.push({ slug, title: entry.title, summary: firstSentence(body) });
+  exported.push({ slug, body });
 }
 
 // ─── llms.txt index ───────────────────────────────────────────────────────────
@@ -366,6 +371,29 @@ const linkLine = ({ slug, title, summary }) =>
   `- [${displayTitle(title)}](${baseUrl}/llms/${slug}.md)${summary ? `: ${summary}` : ''}`;
 
 const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'));
+
+// ─── Class inventory ──────────────────────────────────────────────────────────
+
+// Published as a page of its own so an agent working from the URL can check
+// whether a class exists without reading the whole export. The same table is
+// copied into the Agent Skill payload by generate-skill.mjs.
+const inventory = buildInventory({
+  pages: exported,
+  snapshot: fs.readFileSync(path.join(repoRoot, 'public-api.snapshot.txt'), 'utf8'),
+  version: pkg.version,
+  generator: 'scripts/generate-llms.mjs',
+  linkBase: '.',
+});
+fs.writeFileSync(path.join(outDir, 'class-inventory.md'), inventory.markdown);
+written.push({
+  slug: 'class-inventory',
+  title: 'Reference/Class Inventory',
+  summary:
+    `Every class HDS Core ships, ${inventory.stats.total} in all: ${inventory.stats.authored} HDS-authored ` +
+    `plus ${inventory.stats.inheritedUsed} inherited USWDS classes the examples depend on. ` +
+    `A class absent from this table does not exist in the shipped CSS.`,
+});
+
 const sectionOf = (title) => title.split('/')[0];
 const rank = (title) => {
   const i = SECTIONS.indexOf(sectionOf(title));

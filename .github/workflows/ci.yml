@@ -79,6 +79,8 @@ jobs:
       output_affecting: ${{ steps.filter.outputs.output_affecting }}
       toolchain: ${{ steps.filter.outputs.toolchain }}
       visual_inputs: ${{ steps.filter.outputs.visual_inputs }}
+      about_pages: ${{ steps.filter.outputs.about_pages }}
+      skill: ${{ steps.filter.outputs.skill }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -143,6 +145,24 @@ jobs:
               - 'stories/**/*.jsx'
               - 'stories/assets/**'
               - '.storybook/**'
+            # Repo Markdown files that the Storybook About pages import
+            # (`import content from '../../X.md?raw'`). They are docs pages and
+            # llms.txt pages, and all but the changelog are copied into the
+            # Agent Skill. scripts/__tests__/ci-filters.test.js fails if an
+            # About page imports a file that isn't listed here.
+            about_pages:
+              - 'CHANGELOG.md'
+              - 'CONTRIBUTING.md'
+              - 'docs/508.md'
+              - 'docs/CREDITS.md'
+            # The rest of what check:skill reads or checks: the snapshot the
+            # class inventory is built from, the generators, and the committed
+            # payload itself (so a hand edit under references/ is caught).
+            skill:
+              - 'public-api.snapshot.txt'
+              - 'scripts/generate-skill.mjs'
+              - 'scripts/lib/**'
+              - 'skills/**'
 
   # -----------------------------------------------------------------------
   # Lint -- one runner for every linter. The lockfile check always runs
@@ -306,6 +326,8 @@ jobs:
       needs.filter.outputs.stories == 'true' ||
       needs.filter.outputs.scss == 'true' ||
       needs.filter.outputs.storybook_config == 'true' ||
+      needs.filter.outputs.about_pages == 'true' ||
+      needs.filter.outputs.skill == 'true' ||
       needs.filter.outputs.toolchain == 'true')
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -318,14 +340,12 @@ jobs:
         uses: ./.github/actions/build-storybook
 
       - name: Cache Playwright browsers
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright browser
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         run: npx playwright install chromium
 
       - name: Check docs render
@@ -333,10 +353,18 @@ jobs:
         run: npm run check:docs-render
 
       # Same generator the deploy runs, so a Storybook upgrade or MDX change
-      # that breaks llms.txt fails here instead of after merge.
+      # that breaks llms.txt fails here instead of after merge. It and the
+      # Playwright steps (it launches Chromium) run whenever this job does,
+      # because the skill check below reads its export. Don't give them a
+      # narrower condition: an SCSS-only PR then fails the skill check.
       - name: Generate llms.txt
-        if: ${{ needs.filter.outputs.mdx == 'true' || needs.filter.outputs.stories == 'true' || needs.filter.outputs.storybook_config == 'true' || needs.filter.outputs.toolchain == 'true' }}
         run: npm run docs:llms
+
+      # The committed skill payload is generated from the llms.txt export above,
+      # so a docs change that is not regenerated into skills/hds-core fails here
+      # instead of shipping a stale class inventory to adopters' agents.
+      - name: Check Agent Skill payload
+        run: npm run check:skill
 
   # -----------------------------------------------------------------------
   # Detect visual change -- the Chromatic trigger. Builds base and PR fresh
@@ -413,7 +441,9 @@ jobs:
   # Dependabot PRs use the Dependabot secret of the same name.
   #
   # TurboSnap is off (it can't trace the CSS Storybook loads from dist/), so
-  # every build is full, ~177 snapshots.
+  # every build is full, ~177 snapshots. Chromatic CLI 19+ turns TurboSnap on
+  # by default, so `"onlyChanged": false` in .config/chromatic.config.json
+  # must stay.
   #
   # Re-run dedupe: if this fingerprint already had a clean build (0 changes,
   # 0 errors) on this PR, mark the commit passing with `skip` instead of
@@ -446,7 +476,7 @@ jobs:
 
       - name: Mark commit passing (already clean at this fingerprint)
         if: steps.clean.outputs.cache-hit == 'true'
-        uses: chromaui/action@e50abd573c8a789526f165fec06137a7c21d7299 # v18.13.0
+        uses: chromaui/action@0d3e4f43ea1ef503ce91c195428961bf55e57300 # v19.0.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           configFile: .config/chromatic.config.json
@@ -465,7 +495,7 @@ jobs:
       - name: Run Chromatic
         id: chromatic
         if: steps.clean.outputs.cache-hit != 'true'
-        uses: chromaui/action@e50abd573c8a789526f165fec06137a7c21d7299 # v18.13.0
+        uses: chromaui/action@0d3e4f43ea1ef503ce91c195428961bf55e57300 # v19.0.0
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           # The CLI only auto-detects the config at the repo root.

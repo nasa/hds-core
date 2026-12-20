@@ -74,11 +74,43 @@ HDS ships a few utility classes beyond USWDS:
 
 | Class                      | Purpose                                                                                                           |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `.hds-print-visible`       | Show an element in print that is hidden on screen (expanded URLs, critical alerts).                               |
+| `.hds-print-visible`       | Keep an element in print that HDS hides when printing. See [Print](#print).                                       |
+| `.hds-print-only`          | Show an element only in print, hidden on screen. See [Print](#print).                                             |
 | `.hds-global-styles`       | Opt-in wrapper that styles bare HTML elements inside it. See [Content element styling](#content-element-styling). |
 | `.hds-global-styles-reset` | Reset boundary inside a `.hds-global-styles` or `.usa-prose` scope, returning descendants to unstyled markup.     |
 
-The `hds-visually-hidden` mixin provides screen-reader-only text from your own Sass.
+### Screen-reader-only text
+
+Both of these hide text on screen and keep it available to screen readers. Pick one by where you're working:
+
+- **In markup, use the USWDS class `.usa-sr-only`**, for example a "Close" label on an icon-only button.
+- **In Sass, use the `hds-visually-hidden` mixin** when you can't add a class, such as when you're styling markup you don't control or hiding a label only at certain breakpoints. HDS itself uses it to hide the pagination "Previous" and "Next" labels.
+
+```scss
+@use '@nasa-hds/core/scss' as *;
+
+.my-card__count-label {
+  @include hds-visually-hidden;
+}
+```
+
+The mixin clips the element to 1px where it sits, so a screen reader's focus highlight stays next to the visible content. `.usa-sr-only` and the USWDS `sr-only` mixin move the element off-screen instead. Both work with screen readers; the HDS mixin is the one to use in Sass.
+
+To hide content from screen readers too, use `display: none` or the `hidden` attribute instead.
+
+### Print
+
+When printing, HDS hides the site banner, navigation, footer, site alerts, skip link, and icon buttons. Two utilities control print output, and both work on any element:
+
+- **`.hds-print-visible`** keeps an element HDS would otherwise drop from print, for example a critical `.usa-site-alert`. The element keeps the `display` value it has on screen. It has no effect on screen.
+- **`.hds-print-only`** shows content only on paper. The element is hidden everywhere except print, and prints with its natural `display` value.
+
+```html
+<section class="usa-site-alert usa-site-alert--emergency hds-print-visible">…</section>
+<p class="hds-print-only">Printed from www.nasa.gov</p>
+```
+
+`.hds-print-only` content is `display: none` on screen, so screen readers skip it too. Keep it to things only a printed page needs, such as a source line or a URL.
 
 All [USWDS utility classes](https://designsystem.digital.gov/utilities/) for layout, spacing, and typography work with HDS Core. USWDS color utilities (`.bg-*`, `.text-*`, `.border-*`) also work, but resolve to USWDS system token values, which approximate HDS colors rather than matching them exactly. For exact HDS colors, use `$hds-color-*` Sass variables or `var(--hds-color-*)` custom properties.
 

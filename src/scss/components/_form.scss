@@ -137,6 +137,11 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 // standardization (Issue #20).
 // Light palettes: NASA Blue. Dark palettes: NASA Blue/Tint.
 // Provided by --hds-palette-btn-secondary-bg.
+//
+// Forced colors repaints the blue border in the text color, leaving
+// a 1px → 2px width change as the only focus cue. The outline reset
+// is skipped there so the global focus ring's solid outline paints
+// instead, matching buttons and pagination.
 
 .usa-input:focus,
 .usa-textarea:focus,
@@ -146,7 +151,10 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 .usa-select:focus-visible {
   border-color: var(--hds-palette-btn-secondary-bg);
   border-width: $hds-border-width-thick;
-  outline: none !important;
+
+  @media not (forced-colors: active) {
+    outline: none !important;
+  }
 }
 
 // ── Input hover ───────────────────────────────────────────────
@@ -235,6 +243,13 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 .usa-checkbox__input:focus-visible + .usa-checkbox__label {
   outline: 1px dashed var(--hds-palette-focus-minimal, #{$hds-color-carbon-30});
   outline-offset: 4px;
+
+  // Forced colors: a solid 2px ring, as the shared focus mixins draw.
+  // The box edge (see below) reaches 4px out, so keep clear of it.
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 6px;
+  }
 }
 
 // Hover — border darkens, label darkens
@@ -252,12 +267,35 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
   display: none;
 }
 
+// Mouse focus — a click gives :focus without :focus-visible, so USWDS's
+// :focus ring on the box (1px dashed, 4px out) showed on click. The
+// click suppression in base/_focus.scss only clears the input's own
+// outline. Leave the box as it is unfocused: no outline, or in forced
+// colors the high-contrast box edge, which the USWDS ring replaced.
+.usa-checkbox__input:focus:not(:focus-visible) + .usa-checkbox__label::before,
+.usa-radio__input:focus:not(:focus-visible) + .usa-radio__label::before {
+  outline: none;
+
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 2px;
+  }
+}
+
 // Focus — solid blue element highlight on the box itself.
 // The outer dashed ring is handled by the wrapper rule above.
 .usa-checkbox__input:focus-visible + .usa-checkbox__label::before {
   border: 0;
   box-shadow: 0 0 0 2px var(--hds-palette-btn-secondary-bg);
   outline: none;
+
+  // Forced colors drops box-shadow, so the box is drawn only by the
+  // USWDS high-contrast outline. Keep it on focus (same values as
+  // USWDS checkbox-and-radio-colors) or the box disappears.
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 2px;
+  }
 }
 
 // Selected — blue fill, HDS check icon, Shade/Tint stroke
@@ -269,17 +307,46 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
   background-repeat: no-repeat;
   border: 0;
   box-shadow: 0 0 0 1px var(--hds-palette-control-stroke);
+
+  // Forced colors repaints the blue fill as the page color, which
+  // hides the white check on light themes. Fill with Highlight and cut
+  // the check out of it, so the page color shows through as the glyph
+  // and contrasts with the fill on every theme, as native checkboxes do.
+  //
+  // A mask clips everything outside the box, including the USWDS
+  // high-contrast outline (2px at a 2px offset) that draws the box edge
+  // in this mode. no-clip and a solid layer 4px larger on each side keep
+  // that edge, so a checked box matches an unchecked one. Browsers
+  // without no-clip drop the edge but keep the fill.
+  @media (forced-colors: active) {
+    background-color: Highlight;
+    mask:
+      #{$hds-checkbox-icon} center / 16px auto no-repeat exclude,
+      linear-gradient(#000, #000) center / calc(100% + 8px) calc(100% + 8px) no-repeat;
+    mask-clip: no-clip;
+  }
 }
 
 // Disabled
 .usa-checkbox__input:disabled + .usa-checkbox__label {
   color: var(--hds-palette-disabled);
+
+  // Forced colors repaints the palette color as plain text. GrayText is
+  // kept, as USWDS sets it (this rule outranks USWDS's).
+  @media (forced-colors: active) {
+    color: GrayText;
+  }
 }
 
 .usa-checkbox__input:disabled + .usa-checkbox__label::before {
   background-color: var(--hds-palette-disabled-bg);
   border: 0;
   box-shadow: 0 0 0 1px var(--hds-palette-border);
+
+  // Dim the forced-colors box edge too, as native disabled controls do.
+  @media (forced-colors: active) {
+    outline-color: GrayText;
+  }
 }
 
 // Disabled + checked — preserve HDS icon with dimmed colors
@@ -291,6 +358,11 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
   background-repeat: no-repeat;
   border: 0;
   box-shadow: 0 0 0 1px var(--hds-palette-border);
+
+  // Dimmed fill for the forced-colors cut-out above, as USWDS does.
+  @media (forced-colors: active) {
+    background-color: GrayText;
+  }
 }
 
 // Tile — checked border
@@ -342,6 +414,13 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 .usa-radio__input:focus-visible + .usa-radio__label {
   outline: 1px dashed var(--hds-palette-focus-minimal, #{$hds-color-carbon-30});
   outline-offset: 4px;
+
+  // Forced colors: a solid 2px ring, as the shared focus mixins draw.
+  // The box edge (see below) reaches 4px out, so keep clear of it.
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 6px;
+  }
 }
 
 // Hover — unchecked: border darkens
@@ -362,6 +441,12 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
   border: 0;
   box-shadow: 0 0 0 2px var(--hds-palette-btn-secondary-bg);
   outline: none;
+
+  // Same as checkbox focus: keep the USWDS high-contrast circle.
+  @media (forced-colors: active) {
+    outline: $border-high-contrast;
+    outline-offset: 2px;
+  }
 }
 
 // Selected — blue center dot, white gap ring, blue outer border
@@ -372,23 +457,51 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
     inset 0 0 0 3px var(--hds-palette-input-bg),
     0 0 0 1px var(--hds-palette-btn-secondary-bg);
 
-  // Forced-colors drops the custom fill and shadow that distinguish the
-  // selected state. Use the system selected-item color so the UA can repaint
-  // the checked radio while preserving the high-contrast outline.
+  // Forced colors drops the shadows that draw the gap ring, so the fill
+  // becomes the dot inside the box edge outline. Highlight, as for the
+  // checked checkbox and the nav current-page bar: on Windows it is the
+  // theme's chosen selection color, while SelectedItem resolves to a color
+  // the user never picks. USWDS uses ButtonText here and SelectedItem for
+  // checkboxes; HDS differs on purpose, so keep Highlight.
   @media (forced-colors: active) {
-    background-color: SelectedItem;
+    background-color: Highlight;
   }
 }
 
 // Disabled
 .usa-radio__input:disabled + .usa-radio__label {
   color: var(--hds-palette-disabled);
+
+  // Forced colors repaints the palette color as plain text. GrayText is
+  // kept, as USWDS sets it (this rule outranks USWDS's).
+  @media (forced-colors: active) {
+    color: GrayText;
+  }
 }
 
 .usa-radio__input:disabled + .usa-radio__label::before {
   background-color: var(--hds-palette-disabled-bg);
   border: 0;
   box-shadow: 0 0 0 1px var(--hds-palette-border);
+
+  // Dim the forced-colors box edge too, as native disabled controls do.
+  @media (forced-colors: active) {
+    outline-color: GrayText;
+  }
+}
+
+// Disabled + checked — keep the dot, in dimmed colors. Without this the
+// disabled rule above (same specificity, later) erased the dot, so a
+// disabled selected radio looked unselected in every palette.
+.usa-radio__input:disabled:checked + .usa-radio__label::before {
+  background-color: var(--hds-palette-disabled);
+  box-shadow:
+    inset 0 0 0 3px var(--hds-palette-disabled-bg),
+    0 0 0 1px var(--hds-palette-border);
+
+  @media (forced-colors: active) {
+    background-color: GrayText;
+  }
 }
 
 // Tile — checked border
@@ -477,6 +590,13 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
     mask-repeat: no-repeat;
     mask-size: 21.6px 21.6px;
     width: 18px;
+
+    // Forced colors repaints the red as the page color, erasing the
+    // icon. A system color is kept. The error stays carried by icon,
+    // text, and border rather than by a forced accent hue.
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
   }
 }
 
