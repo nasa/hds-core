@@ -2,104 +2,20 @@
 // Header — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: NONE. No `src/scss/components/_header.scss` exists.
-// `grep -rn "usa-header\|usa-nav\b\|usa-site-title\|usa-skipnav" src/scss/`
-// returns exactly two matches, neither of which theme it:
-// `base/_palettes.scss:326` is the surface bridge (`.usa-banner`,
-// `.usa-header`, `.usa-footer` pinned to the white palette — see below)
-// and `base/_print.scss:58-60` hides `.usa-nav`/`.usa-skipnav` on
-// print. `usa-nav`, `usa-site-title`, and `usa-skipnav` have no
-// matches of their own beyond those two. (`src/scss/components/_accordion.scss:39`
-// has a `:not(.usa-nav *)` guard on its own selectors — that excludes
-// nav content from accordion styling, it does not style nav.)
-// Everything below is USWDS default styling inside `@layer uswds`,
-// recolored only by the HDS theme settings in `_hds-uswds-theme.scss`.
+// HDS styling: none. The surface bridge in `base/_palettes.scss` pins it
+// to the white palette (docs/ARCHITECTURE.md → "USWDS surface bridges").
 //
 // USWDS docs:   https://designsystem.digital.gov/components/header/
-//               https://designsystem.digital.gov/components/header/accessibility-tests/
-// USWDS styles: packages/usa-header/src/styles/_usa-header.scss
-//               packages/usa-header/src/styles/_usa-megamenu.scss
-//               packages/usa-header/src/styles/_usa-nav-container.scss
-//               packages/usa-header/src/styles/_usa-navbar.scss
-//               packages/usa-nav/src/styles/_usa-nav.scss (the nav panel,
-//                 primary/secondary lists, submenus — a separate package)
-//               packages/usa-skipnav/src/styles/_usa-skipnav.scss
-//               usa-site-title has no styles of its own — its markup
-//                 (`.usa-logo`/`.usa-logo__text`) is styled entirely by
-//                 `_usa-header.scss`.
-// USWDS JS:     packages/usa-header/src/index.js — REQUIRED. Key: `navigation`
-//               (`packages/uswds-core/src/js/index.js:14,38` aliases the
-//               header module to that name; `parameters.uswds: ['navigation']`
-//               below opts into it).
+// USWDS styles: packages/usa-header/src/styles/ (header, megamenu,
+//               nav container, navbar) and packages/usa-nav/src/styles/
+// USWDS JS:     packages/usa-header/src/index.js, key `navigation` (required)
 //
-// `init()` wires: the mobile menu toggle (`.usa-menu-btn` opens,
-// `.usa-nav__close`/`.usa-overlay` close, toggling `.is-visible` on the
-// nav and overlay); a `FocusTrap` over the nav while the mobile menu is
-// open; click-to-toggle on each `.usa-nav__link` submenu trigger
-// (`aria-expanded`/`aria-controls`, closing any other open submenu
-// first); `Escape` and focus-out to collapse an open submenu; and a
-// resize handler that snaps the mobile nav closed if the viewport grows
-// past the point where the close button would be hidden. It also hides
-// the rest of the page from assistive tech (`aria-hidden`) while the
-// mobile nav is open. Without it, the submenu buttons carry the right
-// ARIA but nothing ever expands, and the mobile "Menu" button does
-// nothing — the component would be inert.
+// `navigation` wires the mobile menu, its focus trap, and Escape. The
+// submenu triggers are also `.usa-accordion__button`s, so `accordion` is
+// listed too: on a real page its init is what starts them closed.
 //
-// ⚠️ Storybook-only rendering artifact, verified: the accordion
-// initial-state decorator in `.storybook/preview.js:139-142` sets the
-// `hidden` attribute on every `.usa-nav:not(.is-visible)` after render.
-// Our authored markup never carries `.is-visible` (USWDS only adds it
-// when the mobile menu is toggled open), and `usa-nav/src/styles/_usa-nav.scss:111-113`
-// sets only `float`/`position` on `.usa-nav` at desktop width — no
-// author rule sets `display` there — so nothing in any `@layer`
-// out-cascades the `[hidden]` UA rule's `display: none`. Net effect:
-// `<nav class="usa-nav">` — primary links and search included — renders
-// invisible in every story below, at every canvas width, until someone
-// removes the attribute in devtools. This is a side effect of the
-// decorator (explicitly "NOT shipped to consumers", per its own
-// comment) reacting to the shared `.usa-accordion__button` class the
-// nav's submenu triggers also carry — not a production bug: a real page
-// never runs this decorator, and `<nav>`'s default `display: block`
-// shows the desktop nav with no JS needed.
-//
-// Hidden from the sidebar and from Vitest (`tags: ['!dev', '!test']`).
-// See stories/lab/README.md for why, and how to promote this file.
-//
-// Baseline observations (source-derived — see docs/UNSTYLED-USWDS-INVENTORY.md):
-//   - `$theme-header-min-width: 'desktop'` and `$theme-header-max-width: 'widescreen'`
-//     (`_hds-uswds-theme.scss:386-387`) are the only header-specific
-//     settings HDS supplies, and both are literal USWDS breakpoint
-//     keywords — not an HDS-authored nav pattern.
-//   - The desktop collapse point they resolve to is USWDS's own
-//     `desktop` breakpoint, 1024px (`packages/uswds-core/src/styles/tokens/units/spacing.scss:93-95`),
-//     which happens to equal HDS's own `desktop` token (`tokens.json`
-//     `breakpoint.desktop` = "1024px"). The two scales agree here by
-//     coincidence of USWDS's default, not because the header consumes
-//     the HDS breakpoint token.
-//   - The search `[type="search"]`/`.usa-input` hits the global HDS
-//     text-input override (`components/_form.scss:111-117`) —
-//     `background-color: var(--hds-palette-input-bg)`,
-//     `padding: 14px 16px`, `border-radius: $hds-border-radius-control`
-//     replace USWDS's own compact search-field sizing.
-//   - The search submit `.usa-button` gets the full NASA-Red CTA
-//     treatment (`components/_button.scss:68-92`), so the header ships
-//     a wide red button with a small white icon inside it instead of
-//     USWDS's small icon-only search affordance.
-//   - Nav link color is hardcoded to `color($nav-link-color)`
-//     (`base-dark`, `usa-nav/src/styles/_usa-nav.scss` — `$nav-link-color`),
-//     not a `--hds-palette-*` custom property, so primary nav links do
-//     not adapt to a palette wrapper the way an HDS-themed link would.
-//   - Cascade-layer check, confirmed: `base/_focus.scss:25`'s bare
-//     `button:not([disabled]):focus-visible` (`@layer hds-base`, per
-//     `hds.scss:51-53`) DOES reach `.usa-menu-btn`, `.usa-nav__close`,
-//     and the `.usa-accordion__button.usa-nav__link` submenu triggers —
-//     none carry a `.usa-button` class. It does NOT reach the search
-//     submit button: `.usa-button:focus-visible` is declared again in
-//     `components/_button.scss` inside `@layer hds-components`
-//     (`hds.scss:55-58`), which is later in the layer order than
-//     `hds-base` and wins regardless of the bare rule's specificity —
-//     so the search button gets the HDS button focus treatment, and
-//     everything else in the nav gets the HDS bare-button ring.
+// Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Header".
+// Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
 
 import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRender, stack } from './labHelpers';
@@ -109,7 +25,7 @@ export default {
   parameters: {
     // Opts into the USWDS DOM enhancement decorator in preview.js.
     ...labParams,
-    uswds: ['navigation'],
+    uswds: ['accordion', 'navigation'],
   },
 };
 

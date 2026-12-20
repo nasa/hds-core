@@ -589,7 +589,13 @@ For play-function stories, the play function itself provides implicit delay — 
 
 USWDS accordion-based components (Banner, Header nav) also need initial DOM state correction. The accordion initial-state decorator in preview.js collapses panels whose trigger has aria-expanded="false" and hides mobile nav elements. This runs globally on all stories — no per-story configuration needed.
 
-USWDS components that transform DOM on init (date picker, time picker, combo box, character count, file input) are not re-initialized in Storybook and fall back to native elements. This is a known limitation. See `scripts/manual-tests/uswds-js.html` for validation outside Storybook.
+USWDS components that build their DOM on init (combo box, date picker, file input and others) need that pass run against the story. `uswds.min.js` runs it once, before any story exists, so without help they render as bare native elements. Name the components a story needs, and a decorator in `preview.js` runs their `init()` on that story's canvas:
+
+```js
+parameters: { uswds: ['comboBox'] },
+```
+
+Names are the keys of the USWDS component index, such as `characterCount`, `datePicker`, `fileInput` and `modal`. They run in USWDS's own order, whatever order you list them in. See `.storybook/utils/uswds-components.js`. The lab stories in `stories/lab/` use this throughout.
 
 ## Guide stories
 

@@ -50,7 +50,7 @@ export default {
 
 The decorator in `.storybook/preview.js` runs `init()` — and only `init()` — against that story's canvas. See `.storybook/utils/uswds-components.js` for why it is scoped per story and why it never calls `behavior.on()`.
 
-This is opt-in rather than global because the three older decorators in `preview.js` (accordion initial state, table sort, in-page navigation) already hand-roll the same work for the themed components, and running both would be redundant.
+This is opt-in rather than global because the three older decorators in `preview.js` (accordion initial state, table sort, in-page navigation) already hand-roll the same work for the themed components. The accordion decorator stands down for any story that sets `parameters.uswds`, since its nav hiding would hide the desktop header nav.
 
 ## Promoting a component
 

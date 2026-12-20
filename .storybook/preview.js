@@ -127,8 +127,14 @@ const preview = {
     //
     // NOT shipped to consumers. In production, uswds.min.js
     // handles initial state natively on page load.
-    (Story) => {
+    //
+    // Stories that set `parameters.uswds` run the real USWDS init
+    // instead (see the last decorator), so this one stands down for
+    // them. Its nav hiding would otherwise hide the desktop nav.
+    (Story, context) => {
       const html = Story();
+
+      if (context.parameters?.uswds) return html;
 
       setTimeout(() => {
         // Collapse accordion panels whose button starts closed
