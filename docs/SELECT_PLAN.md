@@ -1,248 +1,249 @@
-# Select — discovery findings and plan
+# Select: findings and plan
 
-Working document, written to be carried out in one thread or split into issues (§7). It replaces the earlier `SELECT_SPEC_ANALYSIS.md` draft and supersedes its sequencing. Once the issues are filed, the durable conclusions belong in `components/_form.scss` headers and `stories/components/Select.mdx`, and this file can be deleted.
+Working document. It can be carried out in one thread or split into issues (§8). Once the work is done, the lasting conclusions belong in the `components/_form.scss` header and `stories/components/Select.mdx`, and this file can be deleted.
 
-- **Analysed:** 2026-10-03, against `main` at `9ccf235` (USWDS 3.14.0)
-- **Method:** all nine Figma nodes viewed (screenshots plus `get_design_context`); compiled `dist/css/hds.min.css` measured and prototyped in Chromium 141 via Playwright; USWDS 3.14.0 source and USWDS `develop` (2026-10-01) read directly; browser support checked against WebKit release notes, MDN, caniuse and Mozilla Bugzilla.
+- **First analysis:** 2026-10-03, against `main` at `9ccf235`. All nine Figma nodes were viewed, and fixes were prototyped against the compiled CSS.
+- **This revision:** 2026-12-20, against `main` at `b1c48d6` (v0.11.0, USWDS 3.14.0). It re-checks every platform feature the plan relies on and adds §4: the routes that could replace the USWDS combo box JavaScript.
+- **Revision method:**
+  - **Support data:** MDN `@mdn/browser-compat-data` 8.1.14 (dated 2026-12-17) and the `web-features` Baseline data. Primary sources: WebKit's Safari 27.0 and 27.2 posts, Chrome Platform Status, blink-dev intents, and Open UI explainers.
+  - **Live prototypes:** no-JavaScript prototypes run in Chrome for Testing 158, both with and without `--enable-experimental-web-platform-features`.
+  - **USWDS:** `develop` re-read on 2026-12-20.
 
-## 0. Status re-check, 2026-12-20 (`main` at `b1c48d6`, v0.11.0)
+## 1. Where things stand
 
-Nothing in §7 has started, and no issues have been filed. `_form.scss` still carries the "Chevron icon: deferred" comment, and `Select.mdx` still calls the combo box "deferred to a future phase".
+Nothing from the October plan has started, and no issues have been filed. `_form.scss` still says "Chevron icon: deferred", and `Select.mdx` still calls the combo box "deferred to a future phase".
 
-Re-measured on a fresh build in Chromium:
+Re-measured on a fresh build of `main`:
 
-- **G1 still fails WCAG 1.4.11.** The USWDS `unfold_more` chevron does not show on the dark, black and blue palettes. The field background there is black, and the icon is a black image.
+- **G1, a WCAG 1.4.11 failure, ships in v0.11.0.** The USWDS `unfold_more` chevron is a black image, so it disappears on the dark, black and blue palettes, where the field background is black.
 - **G4 still reproduces.** On midtone, dark and black, the hover border is the same colour as the resting border.
-- **G10 still applies.** No forced-colors rule touches `.usa-select`. The forced-colors work since October (#259, #364) covered checkboxes, radios, arrows and blockquote only.
+- **G10 still applies.** No forced-colors rule touches `.usa-select`. The forced-colors fixes since October (#259, #364) covered checkboxes, radios, arrows and blockquote only.
 
-What changed around the plan since October:
+### What changed since October
 
-- **Icons:** main moved sprite icons to `.usa-icon` and deprecated `.hds-icon`. Nothing in the plan depends on that class, and `hds-icons/arrow-chevron-down.svg` still ships.
-- **Firefox:** `base-select` is still behind the two prefs as of Firefox 149+. The §3 platform table stands.
-- **Motion:** if `claude/hds-motion-tokens-wtybkz` lands first, the §4.2 panel fade must use its tokens, not a literal 120ms. It must also leave reduced motion to `base/_reduced-motion.scss` rather than adding a `prefers-reduced-motion` query. That branch makes this a hard rule for component files.
-- **Token docs:** the §5 shadow tokens go through `docs/DESIGN_TOKENS.md` and, once #370 merges, show up in `TokenTable`.
-- **Combo box:** `claude/uswds-unstyled-stories-gyxohk` adds a hidden lab baseline story for it. That story is the starting point for §4.5 / issue 9.
-
-## 1. What changed from the earlier draft
-
-| Earlier claim | Status | Notes |
+| October claim | Now | Notes |
 | --- | --- | --- |
-| Chevron invisible on dark, blue, black (G1) | ✅ Confirmed | Rendered: black glyph on black field. |
-| Chevron is `unfold_more`, 8px inset (G2, G3) | ✅ Confirmed | Computed `background-position: right 8px`. |
-| Hover is a no-op on midtone, dark, black (G4) | ✅ Confirmed | Border and hover border resolve to the same colour. |
-| Label gap 8px, value line-height 16.9px, hint 14.4px (G5, G6) | ✅ Measured, but reframed | Per `AGENTS.md` → When sources conflict, Figma is _not_ authoritative for components HDS already ships. These are design questions, not defects. See §6. |
-| Forced colors keeps 48px right padding (G10) | ✅ Confirmed |  |
-| Baseline was `docs/pre-v1-cleanup`, with `docs/DESIGN.md` | ❌ Stale | Neither exists on `main`. The `DESIGN.md` corrections are moot; the `Select.mdx` ones still apply. |
-| `base-select` ships in Chrome 135+ and Safari 27; Firefox is behind a flag | ✅ Confirmed | Safari 27 shipped 2026-09-17. See §3. |
-| `<select multiple>` has no base appearance | ❌ Outdated | Chromium 145 ships `appearance: base-select` for listbox and multiple selects. |
-| Panels wait for the navigation epic (tier 4) | ❌ Reversed | For single select and the utility trigger, the panel _is_ the browser's picker; nothing is shared with nav except visual tokens. See §5. |
-| The utility button is a trigger with nothing to trigger | ❌ Reframed | In every Figma use it chooses one value (a time zone), so it is a `<select>`. See §4.3. |
-| Figma `role=button` conflicts with the APG | Moot for select | A native `<select>` keeps its own semantics under `base-select`. This only matters for the popover multiselect (§4.4). |
-| USWDS JS is involved in select | ❌ No | USWDS ships **no** JavaScript for `.usa-select`. See §2. |
+| Anchor positioning is Baseline (January 2026) | ⚠️ Narrower | The core properties the plan uses (`anchor-name`, `anchor-size()`, `position-try-fallbacks`) work in Chrome 125, Safari 26 and Firefox 147. The full feature reached Baseline only on 2026-12-08 (Chrome 157, Firefox 162, Safari 27). Stick to the core properties. |
+| `base-select` covers `<select multiple>` in Chromium 145 | ⚠️ Half true | The in-page list (`multiple` or `size` > 1) shipped in Chrome 145. The multiple _dropdown_ (`multiple size=1`) has not: its Intent to Ship (December 2026) has two conditional approvals and no milestone. Safari has neither. |
+| Safari 27 shipped customizable select | ✅ Still true | Released 2026-09-17. Safari 27.2 (2026-10-26) changed the default `::picker-icon` glyph and the button's UA styles, and added a WebKit-only `::field-content`. |
+| Firefox is behind a flag | ✅ Still true | Firefox 149+ needs `dom.select.customizable_select.enabled` and `layout.css.appearance-base.enabled`. Firefox for Android has no support. No release has turned it on. |
+| UA defaults for customizable select are settled | ❌ New finding | Chromium's "Updated UA styles for customizable select" (CSSWG issue 14256) and Safari 27.2 both changed the defaults after shipping. HDS must set every visible property itself, and snapshots may move when browsers update. |
+| No native way to filter a select | ⚠️ Changing | Open UI's Filterable Select and Chromium's Customizable combobox both filter with no author JavaScript. Both work behind a flag in Chrome 158 (verified, §4). Neither has a ship date. |
+| "About 72% global usage" for `base-select` | Removed | Not re-verified. The support table in §3 is the authority. |
 
-## 2. What USWDS does, and is doing, with selects
+## 2. What USWDS does with selects
 
-- `packages/usa-select` is CSS only: `appearance: none`, an `unfold_more` background image at `right units(1)`, and `padding-right: units(4)`. Nothing in `uswds.min.js` touches a plain `.usa-select`.
-- The only USWDS script that touches a `<select>` is `usa-combo-box` (and `usa-time-picker`, which is a combo box). It hides the select (`aria-hidden`, `tabindex=-1`, `usa-sr-only`) and builds an `<input>` plus a `<ul role="listbox">` in its place.
-- USWDS `develop` as of 2026-10-01 has **no** use of `base-select`, `::picker`, popover or anchor positioning anywhere. `.usa-select` is byte-identical to 3.14.0. HDS would be ahead of upstream here, and the enhancement must not depend on USWDS following.
-- Relevant open or recent USWDS issues:
-  - [#6245](https://github.com/uswds/uswds/issues/6245): option panel renders differently on Windows and macOS. Closed with no styling fix. This is exactly what `base-select` removes.
-  - [#6605](https://github.com/uswds/uswds/issues/6605): select `padding-right` overlaps containers. Closed, but the padding is still on `develop`.
-  - [#5595](https://github.com/uswds/uswds/issues/5595): CC accessibility audit of Select. Closed.
-  - [#3978](https://github.com/uswds/uswds/issues/3978): combo box has no error styling.
-  - [#6424](https://github.com/uswds/uswds/issues/6424): combo box clear-button focus outline is wrong.
-  - [#5905](https://github.com/uswds/uswds/issues/5905): combo box and time picker screen-reader announcements are verbose.
-  - [#5787](https://github.com/uswds/uswds/issues/5787): iOS keyboard not dismissed after choosing a combo box option.
-  - [#6193](https://github.com/uswds/uswds/issues/6193): combo box rebuilds its list on every open.
-  - [#151](https://github.com/uswds/uswds/issues/151): multi-select dropdown, requested since 2015 and never built.
+Re-checked against USWDS `develop` on 2026-12-20. Nothing has changed since October.
 
-HDS already ships the combo box with these bugs today. A restyle (§4.5) can fix the visual ones but not the JS behaviour ones.
+- `packages/usa-select` is CSS only: `appearance: none`, an `unfold_more` background image at `right units(1)`, and `padding-right: units(4)`. USWDS has no use of `base-select`, `::picker`, popover or anchor positioning anywhere. HDS would be ahead of upstream, so the enhancement must not depend on USWDS following.
+- The only USWDS script that touches a `<select>` is `usa-combo-box` (`usa-time-picker` is a combo box). It hides the select and builds an `<input>` plus a `<ul role="listbox">` in its place. It is single-select only: there is no `multiple` handling, and USWDS has never shipped a multi-select ([#151](https://github.com/uswds/uswds/issues/151), open since 2015).
+- HDS already redistributes the combo box with these open USWDS bugs:
+  - Visual bugs, which a restyle can fix: [#3978](https://github.com/uswds/uswds/issues/3978) (no error styling) and [#6424](https://github.com/uswds/uswds/issues/6424) (wrong clear-button focus outline).
+  - Behaviour bugs, which live in USWDS JavaScript: [#5905](https://github.com/uswds/uswds/issues/5905) (verbose screen-reader announcements), [#5787](https://github.com/uswds/uswds/issues/5787) (iOS keyboard not dismissed after choosing) and [#6193](https://github.com/uswds/uswds/issues/6193) (list rebuilt on every open).
+  - Earlier select issues: [#6245](https://github.com/uswds/uswds/issues/6245) (option panel differs between Windows and macOS, which `base-select` removes) and [#6605](https://github.com/uswds/uswds/issues/6605) (padding overlaps containers).
 
-## 3. Platform status, October 2026
+## 3. Platform support, December 2026
 
-| Feature | Chrome / Edge | Safari | Firefox | Use in this plan |
+Source: browser-compat-data 8.1.14 and web-features, unless noted. "Flag" means the feature exists but is off by default.
+
+### Used by the plan
+
+| Feature | Chrome / Edge | Safari (macOS, iOS) | Firefox | Baseline | Used in |
+| --- | --- | --- | --- | --- | --- |
+| `appearance: base-select`, single dropdown | 135 | 27 | 149 flag; Android no | No | §5.2, §5.3 |
+| `::picker(select)` | 135 | 27 | No | No | §5.2, §5.3 |
+| `::picker-icon`, `::checkmark` | 133 | 27 | No | No | §5.2 |
+| `:open` | 133 | 26.5 | 136 | All three engines | §5.2, §5.3 |
+| `<selectedcontent>` | 135 | 27 | No | No | Not used: markup stays unchanged |
+| `::field-content` | No | 27.2 | No | Experimental | Do not use |
+| `base-select` on in-page list (`multiple`, `size` > 1) | 145 | No | No | No | §5.4, option B |
+| `base-select` on multiple dropdown (`multiple size=1`) | Intent to Ship, no milestone | No | 149 flag | No | §5.4, option B |
+| Anchor positioning, core properties | 125 | 26 | 147 | Full feature: 2026-12-08 | §5.4 panel |
+| Popover attribute | 114 | 17 (iOS 18.3) | 125 | 2025-01-27 | §5.4 panel |
+| Invoker commands (`commandfor`) | 135 | 26.2 | 144 | 2025-12-12 | Optional; `popovertarget` is enough |
+| `field-sizing: content` | 123 | 26.2 | 152 | 2026-06-16 | §5.3 fallback |
+| `:has()` | 105 | 15.4 | 121 | Widely available | §5.1 placeholder colour |
+| `@starting-style`, `transition-behavior` | 117 | 17.4–17.5 | 129 (partial) | 2024-08 | §5.2 open fade |
+| `:user-invalid` | 119 | 16.5 | 88 | Widely available | Optional, §4 |
+
+A browser that does not recognise `base-select` ignores the declaration and renders today's styled native select. The fallback is the current control, not a broken one.
+
+### Candidates for replacing combo box JavaScript (§4)
+
+| Feature | Chrome / Edge | Safari | Firefox | Status |
 | --- | --- | --- | --- | --- |
-| `appearance: base-select`, `::picker(select)`, `::picker-icon`, `::checkmark`, `:open` | 135+ | 27+ (macOS and iOS, 2026-09-17) | Behind `dom.select.customizable_select.enabled`; meta bug [1944403](https://bugzilla.mozilla.org/show_bug.cgi?id=1944403) about 19/27 done | Single-select panel, utility select |
-| `base-select` on listbox / `multiple` | 145+ | Not confirmed | No | Optional multiselect route |
-| CSS anchor positioning | 125+ | 26+ | 147+ (Baseline, Jan 2026) | Popover panel placement |
-| Popover attribute | Baseline 2024 |  |  | Multiselect panel |
-| Invoker commands (`commandfor`) | 135+ | 26.2+ | 144+ (Baseline) | Optional; `popovertarget` is enough |
-| `field-sizing: content` | 123+ | 26.2+ | 152+ (Baseline, Jun 2026) | Utility select sizing in the fallback |
-| `:has()` | Baseline 2023 |  |  | Placeholder colour |
+| Open UI [Filterable Select](https://open-ui.org/components/filterable-select.explainer/) (`<input filter>`, `option:filtered`, `:active-option`) | Flag only (verified in 158) | No | No | Proposal. W3C TAG review opened 2026-08-12. Needs an HTML parser change ("Allow input in select"), also only proposed. |
+| Chromium [Customizable combobox](https://open-ui.org/components/combobox.explainer/) (`<input list>` + `<datalist>` with `appearance: base`) | Flag only (verified in 158) | No | No | Intent to Prototype, October 2025. No milestone. |
+| `<datalist>` (native, unstyled) | Yes | Yes | Desktop only | Not Baseline. On Firefox for Android the list never appears ([bug 1535985](https://bugzil.la/1535985)). |
+| `HTMLSelectElement.showPicker()` | 121 | Flag (macOS), no (iOS) | 122 | Needs script anyway. |
+| Interest invokers (`interestfor`) | 142+ | No | No | Not relevant: hover and focus previews only. |
 
-caniuse puts `base-select` at about 72% global usage. A browser that does not recognise the value ignores the declaration and renders the existing styled native select, so the fallback is today's control, not a broken one.
+### Still unverified: needs real devices before shipping §5.2
 
-**Not yet verified, must be done on devices before shipping §4.2:**
+- Whether iOS 27 Safari and Chrome for Android draw the author-styled picker or keep the native sheet under `base-select`. The WebKit release posts do not say, and browser-compat-data only lists `safari_ios: 27`.
+- VoiceOver, NVDA and JAWS announcements. No published screen-reader test results exist yet. In Chrome 158 the accessibility tree keeps native semantics: `combobox` with `option` children, and the `selected` state.
+- Firefox with both prefs turned on.
 
-- Whether iOS 27 Safari and Chrome Android render the custom picker or keep their native sheets under `base-select`.
-- VoiceOver, NVDA and JAWS announcements.
-- Firefox with the pref turned on.
+## 4. Can platform features replace the combo box JavaScript?
 
-## 4. Findings by surface, with prototypes
+The three USWDS behaviour bugs (#5905, #5787, #6193) all come from the combo box script, which replaces the native `<select>` with an `<input>` and a hand-built listbox. HDS does not author JavaScript, so it cannot fix them, but it can steer authors away from them. The routes tested on 2026-12-20, with no author script in any of them:
 
-All prototypes are CSS only, loaded after `hds.min.css` in the same `hds-components` layer, with the **existing story markup unchanged** (no `<button>` or `<selectedcontent>` children). Keeping the markup unchanged also sidesteps MDN's SSR and hydration warning, which applies to the new child markup, not to the CSS.
+| Route | Works today? | Result in Chrome 158 | Verdict |
+| --- | --- | --- | --- |
+| **A. Plain select + `base-select` + type-to-jump** | Yes: Chrome, Edge, Safari 27. Other browsers get the native select. | Typing "k" jumped to Kennedy. The tree is native `combobox` and `option`. | **Recommended now** for lists people know by name (centers, states, missions), well past the 7-option threshold. There is no text field, so iOS has no keyboard to leave open (#5787), and nothing is rebuilt or re-announced (#6193, #5905). |
+| **B. Filterable Select** (`<input filter=id>` + `<select size=4>`) | Flag only | "g" left Armstrong, Goddard and Glenn (matches anywhere in the label). A keyboard choice set `value` while focus stayed in the input. | **Watch.** It is the real replacement for searchable single-select. Possible later: `@supports selector(option:filtered)` hides the filter input where it is unsupported, leaving a plain list. Untested. |
+| **C. Customizable combobox** (`<input list>` + `<datalist>`, `appearance: base`) | Flag only | "arm" left Armstrong, and Enter filled the input. | **Watch.** Allows free text, so it suits search fields, not a constrained choice. |
+| **D. Native `<datalist>`** | All desktop browsers | Filters natively but can't be styled. | **Not recommended.** It allows free text, can't be themed, and shows no list on Firefox for Android. |
+| **E. USWDS combo box** (status quo) | Yes, with its script | n/a | **Keep** for very long lists (about 50+) where filtering really matters, until B ships. A restyle (§5.5) fixes the visual bugs. Document the behaviour bugs on the Guidance page and report them upstream. |
 
-### 4.1 Select field: every browser (fixes a WCAG 1.4.11 failure)
+For multiple choice, no route needs script:
 
-Prototyped and verified on all six palettes with `base-select` disabled:
+- **Popover panel of `.usa-checkbox` items** (§5.4, option A) uses only features that are now Baseline. It is the only multiselect that works the same in every engine.
+- **`<select multiple>` with `base-select`** (option B) is Chromium-only for the in-page list. The dropdown form is still waiting on its Intent to Ship. Revisit once Safari ships either.
 
-- A single chevron: the existing `arrow-chevron-down` SVG, 10px glyph centred in a 20px box at Figma's 16px inset.
-- **Why the fallback can't reuse the accordion/link/error pattern:** those components colour an icon with `mask-image` plus `background-color: var(--hds-palette-*)` on a `::before`/`::after` pseudo-element. A classic `appearance: none` `<select>` cannot render pseudo-elements, so the only paint surface is the select's own `background-image`. An SVG used as an image cannot read CSS variables, so the colour has to be baked into the SVG.
-- **Fallback colouring:** use a private `--_hds-select-icon` property whose _value is the image_, i.e. `url("data:…fill='%232E2E32'…")`, set once in `_scheme-light` and `_scheme-dark` in `base/_palettes.scss` (C80 / C20, matching `--hds-palette-control-text`). This is why an image-valued property works where a colour property can't. The public-API extractor only records `--hds-*` declarations (`scripts/check-public-api/lib/extract-custom-properties.js`), so a `--_` property is **not** a public API commitment. A disabled variant needs one more image pair (C40 / C60).
-- **Alternative with no palette coupling:** a single C50 `#77777A` chevron, which is 4.5:1 on white and 4.7:1 on black, passing 3:1 on every palette. It's simpler but lighter than Figma's C80 / C20.
-- Gradient-drawn chevrons were tried and **rejected**: they don't match the icon.
-- `padding-right` is 46px (16 + 20 + 10 gap) instead of 48px. Restore `padding-right` to 16px under `forced-colors` (G10).
-- `.usa-select:has(option[value='']:checked)` colours the "- Select -" prompt `--hds-palette-disabled`. This delivers the visual half of Figma's Placeholder state without moving the label inside the field, which Select.mdx forbids.
+Smaller wins with no script:
 
-### 4.2 Select field: progressive enhancement with `base-select`
+- **`:user-invalid`** (widely available) could show the select error state for `required` fields after the user interacts. HDS errors are server-rendered with `.usa-input--error`, so this is an optional addition, not a replacement.
+- **Recommended guidance change:** narrow the combo box recommendation in `Select.mdx` to "only when people need to filter a very long list", and point everything else at route A.
 
-Wrapped in `@supports (appearance: base-select)`. Verified in Chromium 141:
+## 5. Findings and specs by surface
 
-- **Closed field:** `::picker-icon` **is** a pseudo-element, so it uses exactly the accordion pattern: `mask-image: arrow-chevron-down.svg` plus `background-color: var(--hds-palette-control-text)` (or `currentColor`). No baked colours are needed here. It rotates 180° on `:open`.
-- **Panel (`::picker(select)`):** palette background, no border or radius, `padding: 16px 0`, Figma shadow `0 0 20px rgb(0 0 0 / 10%)`, opening 4px below, `inline-size: anchor-size(inline)`, capped at `min(334px, 50dvh)` and scrolling. The UA's built-in `position-try` flips the panel above the field when there's no room below; this was observed in testing.
-- **Options:** Inter 14/19, −0.25px, `min-block-size: 32px`, `padding: 0 24px` vertically centred. They **wrap** rather than clip, which settles the old 32px-versus-wrapping question in favour of a minimum height.
-- **Selected option:** NASA Blue text on light, Blue Tint on dark (Blue on black is only 4.1:1 for text). Figma's single-select panels mark the selection with colour only. Adding `::checkmark` as the non-colour indicator WCAG 1.4.1 needs is an addition. The proposal is to reuse the HDS `check.svg` glyph, the same check already shipped inside `.usa-checkbox` (`$hds-checkbox-icon`), so it is drawn from existing Figma artwork. Checkboxes themselves are in Figma, but a tick beside a selected _option_ is not.
-- **Hover and keyboard focus:** not drawn in Figma. These pages were searched: Dropdown Menus, Filters & Sorts (Filter Variants, Sort Menus), Navigation (Menu Dropdown), Global Nav, and Tooltips & Popovers. None has a hover, focus or highlighted variant for a menu or option row; Menu Dropdown's only variant property is `Type`. The proposal is a C05 or C90 row fill, with the HDS dashed inset ring on `option:focus-visible` via the `hds-focus-ring` mixin. Options allow the `::before` and `::after` pseudo-elements that the mixin renders through.
-- **Keyboard:** Enter, arrows and Esc worked natively. Focus moves into the options while the picker is open.
-- **Dark palettes:** the picker inherits `--hds-palette-*` from the select, so it themes for free. The edge treatment is tabled pending design review (§5).
-- **Forced colors (new finding):** masked icons paint with `background-color`, which forced colors overrides, so the chevron and checkmark **vanish** without `background-color: CanvasText; forced-color-adjust: none`. The panel also loses its edge because box-shadow is dropped, so it needs a `CanvasText` border.
-- **Motion:** a 120ms opacity fade on open, using `@starting-style` and `allow-discrete`, gated on `prefers-reduced-motion: no-preference`.
+Every value an implementer needs is written out here, so no step requires access to the HDS Figma file. Figma node IDs are listed at the end for maintainers.
 
-### 4.3 Utility select (Figma `11866:10756`, NASA TV `6713:188568` and `6736:193435`)
+### 5.1 Select field: every browser (fixes the WCAG 1.4.11 failure)
 
-The NASA TV time-zone control picks one value from a list, and the Figma layer for its panel is literally named "Select". Built as `<select class="usa-select--utility">` with a visually hidden label:
+Prototyped in October on all six palettes with `base-select` turned off.
 
-- **Closed, every browser:** Inter Bold uppercase at **12px**, `size('body', '3xs')`. HDS never sets 11px: blockquote, list, and the content-rules eyebrow all snap Figma's 11px to 12px, so this follows precedent and needs no new token. Also C60 text, circle-down icon, C90 on hover, and a 1px dashed `--hds-palette-focus` border on focus. Apart from the 1px size snap, this matches Figma. The fallback select sizes to its widest option, so the icon drifts right; `field-sizing: content` (Baseline since June 2026) fixes this and needs verifying in the real build.
-- **Open, with `base-select`:** a 260px panel, items `padding: 8px 24px` with wrapping, the selected item blue, and the icon swapping to circle-up on `:open`. Keyboard choice was verified.
-- **Without `base-select`:** the OS list, exactly like today's selects.
+- **Chevron:** the existing `hds-icons/arrow-chevron-down.svg`, a 10px glyph centred in a 20px box, 16px from the right edge. `padding-right: 46px` (16 + 20 + 10 gap) replaces today's 48px.
+- **Why not the accordion, link or error pattern:** those components colour an icon with `mask-image` plus `background-color: var(--hds-palette-*)` on a pseudo-element. A classic `appearance: none` select renders no pseudo-elements, so its only paint surface is its own `background-image`. An SVG used as an image cannot read CSS variables, so its colour has to be baked in.
+- **Fallback colour, two options (a maintainer decision, §8):**
+  - **Per palette:** a private `--_hds-select-icon` property whose _value is the image_ (`url("data:…fill='%232E2E32'…")`), set once in `_scheme-light` (Carbon 80) and `_scheme-dark` (Carbon 20) in `base/_palettes.scss`. This matches `--hds-palette-control-text`. The public API extractor records only `--hds-*` declarations, so `--_` is not a public commitment. The disabled state needs one more image pair (Carbon 40 and Carbon 60).
+  - **Single colour:** one Carbon 50 `#77777A` chevron. It is 4.5:1 on white and 4.7:1 on black, so it passes 3:1 on every palette. Simpler, but lighter than the design.
+  - Chevrons drawn with gradients were tried and rejected: they don't match the icon.
+- **Forced colors:** restore `padding-right: 16px` (G10).
+- **Placeholder:** `.usa-select:has(option[value='']:checked)` colours the "- Select -" prompt `--hds-palette-disabled`. The label stays outside the field, as `Select.mdx` requires.
 
-This needs no JavaScript, no nav work, and no `role=button` trigger.
+### 5.2 Select field: enhancement with `base-select`
 
-### 4.4 Multiselect panel (Figma `2339:122290`)
+Wrapped in `@supports (appearance: base-select)`, with markup unchanged (no `<button>` or `<selectedcontent>` children). Because UA defaults are still moving (§1), set every property below explicitly.
 
-Prototyped as a trigger `<button popovertarget>` and an `[popover]` panel holding a `fieldset` of existing `.usa-checkbox` items. The panel is anchor-positioned under the trigger with `flip-block`. It needs zero JS: light dismiss, Esc and focus return to the trigger all worked. Browsers expose the expanded state on `popovertarget` invokers, so no `aria-expanded` attribute is needed; confirm this with a screen reader.
+- **Closed field:** `::picker-icon` _is_ a pseudo-element, so it uses the accordion pattern: `mask-image` of `arrow-chevron-down.svg` with `background-color: var(--hds-palette-control-text)`. It rotates 180° on `:open`. No baked colours are needed.
+- **Panel (`::picker(select)`):**
+  - **Surface:** palette background, no border or radius, `padding: 16px 0`, shadow `0 0 20px rgb(0 0 0 / 10%)`.
+  - **Position and size:** opens 4px below the field. `inline-size: anchor-size(inline)`, `max-block-size: min(334px, 50dvh)`, and it scrolls. The UA's built-in position fallback flips it above the field when there's no room below.
+- **Options:** Inter 14px/19px, letter-spacing −0.25px, `min-block-size: 32px`, `padding-inline: 24px`, vertically centred. Long options wrap rather than clip.
+- **Selected option:** NASA Blue text on light palettes and NASA Blue Tint on dark ones (Blue on black is only 4.1:1). Add `::checkmark` with the HDS `check.svg` glyph, the one `.usa-checkbox` already uses (`$hds-checkbox-icon`). It gives the selection the non-colour indicator WCAG 1.4.1 needs.
+- **Hover and keyboard focus (proposal, not in the design):** a Carbon 05 (light) or Carbon 90 (dark) row fill, plus the HDS dashed inset ring on `option:focus-visible` through the `hds-focus-ring` mixin. Options render the `::before` and `::after` pseudo-elements the mixin draws with.
+- **Keyboard:** Enter, the arrow keys, Esc and type-to-jump all work natively.
+- **Dark palettes:** the picker inherits `--hds-palette-*` from the select, so it themes for free. The panel edge on dark is tabled (§6).
+- **Forced colors:** masked icons paint with `background-color`, which forced colors overrides. Without `background-color: CanvasText; forced-color-adjust: none` the chevron and checkmark vanish. The panel loses its shadow, so it needs a `1px solid CanvasText` border.
+- **Motion:** a short opacity fade on open with `@starting-style` and `transition-behavior: allow-discrete`. If the motion-token work (`claude/hds-motion-tokens-wtybkz`) lands first, use its tokens rather than a literal duration. Leave reduced motion to `base/_reduced-motion.scss`; don't add a `prefers-reduced-motion` query in `_form.scss`.
 
-Caveats:
+### 5.3 Utility select (the NASA TV time-zone control)
 
-- This is the disclosure pattern, not a listbox, so it needs its own Guidance page and an a11y review.
-- A filter panel usually needs an "Apply" or live-update story, and that behaviour belongs to the adopter.
-- The alternative is `<select multiple>` with `base-select` (Chromium 145+, Safari unconfirmed). It is a listbox with no panel, and its fallback is the native multi-select that Select.mdx tells authors to avoid. Not recommended yet.
+It picks one value from a list, so it is a `<select class="usa-select--utility">` with a visually hidden label. It needs no JavaScript and no `role=button` trigger.
 
-Net-new, so `hds-` prefix (`.hds-multiselect`).
+- **Closed, every browser:**
+  - **Type:** Inter Bold, uppercase, 12px (`size('body', '3xs')`). The design says 11px, but HDS rounds 11px up to 12px everywhere: blockquote, list and the content-rules eyebrow. That precedent means no new token.
+  - **Colour and icon:** Carbon 60 text with the `circle-down` icon, Carbon 90 on hover.
+  - **Focus:** a 1px dashed `--hds-palette-focus` border.
+  - **Sizing:** without `base-select` the field sizes to its widest option. `field-sizing: content` (Baseline since June 2026) fixes that; verify it in the real build.
+- **Open, with `base-select`:** a 260px panel with items at `padding: 8px 24px`, wrapping. The selected item is blue, and the icon swaps to `circle-up` on `:open`.
+- **Without `base-select`:** the operating system's list, like every other select today.
 
-**Why this is not the combo box:** the USWDS combo box is **single-select only**. `usa-combo-box/src/index.js` has no `multiple` handling and sets a single `selectEl.value`. USWDS has never shipped a multi-select; [#151](https://github.com/uswds/uswds/issues/151) has been open since 2015.
+### 5.4 Multiselect
 
-**Naming:**
+Net-new, so it takes the `hds-` prefix.
 
-- If HDS uses native `<select multiple>` with `base-select`, it stays `.usa-select`. USWDS already styles `.usa-select[multiple]` by attribute, so a `--multi` modifier would only be needed for an HDS-specific look.
-- The popover-plus-checkboxes markup shares nothing with `<select>`, so it would be `.hds-multiselect`.
+- **Option A, recommended:** `.hds-multiselect`, a trigger `<button popovertarget>` and a `[popover]` panel holding a `fieldset` of existing `.usa-checkbox` items. The panel sits under the trigger with anchor positioning and `position-try-fallbacks: flip-block`.
+  - **Behaviour:** light dismiss, Esc and focus return to the trigger all work with no script. Browsers expose the expanded state on `popovertarget` invokers, so no `aria-expanded` is needed; confirm with a screen reader.
+  - **Pattern:** this is the disclosure pattern, not a listbox. It needs its own Guidance page and an accessibility review. "Apply" versus live-update behaviour belongs to the adopter.
+- **Option B, not yet:** `<select multiple>` with `base-select`. It keeps the `.usa-select` class (USWDS already styles `[multiple]`). It is Chromium-only today (§3), and its fallback is the native multi-select that `Select.mdx` tells authors to avoid.
+- **Open design questions:**
+  - The design also shows a filterable multiselect (an Author search whose results are checkboxes). That needs script, or Filterable Select once it ships.
+  - The design's Date Range filter colours unselected options blue and the current one black, the opposite of the Select panel. Pick one convention.
 
-**Figma also has a filterable multi-select:** Filters & Sorts → Filter Variants (`2483:101451`) shows Author as a search field whose results are checkboxes ("Expanded - Author" and "Filtered - Author"). Type and Topic are plain checkbox lists, which matches `2339:122290`. Filtering needs script, and HDS doesn't author JS, so this variant would need either USWDS to ship one or an adopter-supplied script.
+### 5.5 Combo box restyle (inline search)
 
-**Note:** Date Range in the same frame uses the **opposite** colour convention to the Select panel. The unselected options are blue (link-like) and the current "All Time" is black. One convention needs picking.
+This is a normal USWDS restyle on top of the panel surface (§6). It fixes the visual bugs #3978 and #6424 but not the behaviour bugs (§2, §4). The hidden lab baseline story on `claude/uswds-unstyled-stories-gyxohk` is the starting point.
 
-### 4.5 Inline search panel (Figma `2339:125646`)
+**Spec gap:** the October analysis did not write out the search panel's measurements (dividers, separator, clear button). Extract them into this section before handing the work to someone without Figma access.
 
-Filtering is behaviour, so this is the USWDS combo box (single-select, type to filter), which HDS already ships unthemed: dividers, 1px border, separator and clear button, all visible in the test screenshot. Native CSS cannot replace it: `base-select` gives type-ahead _jump_ but not _filtering_, and `<datalist>` is not styleable. The combo box stays the recommended markup for long, searchable lists, on top of the USWDS JS HDS already redistributes.
+## 6. The shared panel surface
 
-Restyling it is a normal USWDS restyle that reuses the panel surface from §5. It **can** fix the visual USWDS bugs in HDS:
+Nav, the date picker, the combo box and the multiselect share Select's _visual surface_, not its mechanism: background, shadow, padding, item metrics, and selected and hover treatment. Define it once as an internal Sass mixin (for example `hds-panel-surface`) plus shadow tokens, while building §5.2. Nav consumes it later.
 
-- [#3978](https://github.com/uswds/uswds/issues/3978): no error styling.
-- [#6424](https://github.com/uswds/uswds/issues/6424): wrong clear-button focus outline.
+**Shadows:**
 
-It **cannot** fix the behaviour bugs, which live in USWDS JS that HDS does not author:
+| Token proposal | Value | Where | Status |
+| --- | --- | --- | --- |
+| Overlay elevation | `0 0 20px rgb(0 0 0 / 10%)` | Select, search and popover panels | Decided. The design's popover components use the same value. |
+| Floating icon | `0 2px 8px rgb(0 0 0 / 10%)` | `.hds-btn-icon--interactive`, already shipped without a token | Decided. Keep it as a separate token. |
+| (none) | `0 0 10px` | Multiselect panel in the design | Treat as design drift. Use overlay elevation. |
 
-- [#5905](https://github.com/uswds/uswds/issues/5905): verbose announcements.
-- [#5787](https://github.com/uswds/uswds/issues/5787): iOS keyboard not dismissed.
-- [#6193](https://github.com/uswds/uswds/issues/6193): list rebuilt on every open.
+**Dark palettes are tabled.** A black shadow is invisible on black. The only dark panels in the design are the nav menu dropdowns: black fill, no stroke, no shadow, and Carbon 80 dividers. The October prototype used a 1px Carbon 60 edge as a placeholder. New tokens go through `docs/DESIGN_TOKENS.md`. Once #370 merges, they also appear in `TokenTable`.
 
-Those should be documented on the Guidance page and reported upstream.
-
-## 5. The shared "panel surface"
-
-What nav, date picker, combo box and the multiselect share with Select is the **visual surface**, not the mechanism:
-
-- background
-- shadow
-- padding
-- item metrics
-- selected and hover treatment
-
-Define it once now, while building §4.2, as an internal Sass mixin (for example `hds-panel-surface`) plus a shadow token. Nav later _consumes_ it. This reverses the earlier draft's dependency.
-
-**Shadow decision:**
-
-1. **Light palettes: decided.** Use `0 0 20px rgb(0 0 0 / 10%)` as the overlay elevation token. Figma's Popover components (`2338:90832`) use the same value, which confirms it. The multiselect's `0 0 10px` is Figma drift.
-2. **Dark palettes: tabled** while design looks for Figma examples. Evidence so far:
-   - The only dark panels in the file are the nav **Menu Dropdown** (`2577:99391`): `#000000` fill, no stroke, no shadow, C80 `#2E2E32` dividers, sitting flush under the black header.
-   - Select, multiselect, search and popover panels are only drawn on light.
-   - A black shadow is invisible on black.
-   - The prototype used a 1px C60 edge as a placeholder.
-3. **Floating icon shadow: decided.** Keep `.hds-btn-icon--interactive`'s `0 2px 8px rgb(0 0 0 / 10%)` as a second, separate elevation token.
-
-Shadow values in play:
-
-| Value                        | Where                                                         |
-| ---------------------------- | ------------------------------------------------------------- |
-| `0 0 20px rgb(0 0 0 / 10%)`  | Select and search panels                                      |
-| `0 0 10px`                   | Multiselect panel; almost certainly Figma drift               |
-| `0 2px 8px rgb(0 0 0 / 10%)` | `.hds-btn-icon--interactive`, already shipped and untokenised |
-
-## 6. Form-system questions (not Select work)
+## 7. Form-system questions (not Select work)
 
 G4, G5, G6 and G9 come from `_form.scss` rules shared by `.usa-input`, `.usa-textarea` and every unthemed USWDS form control.
 
-- **G4 (hover no-op):** the one that is arguably a bug, because the SCSS comment states an intent the tokens do not deliver.
-- **G5, G6, G9:** places where shipped HDS differs from the old Figma. Per `AGENTS.md`, the implementation is the source of truth, so these need a design decision before anyone "fixes" them.
+- **G4, hover is a no-op:** arguably a bug. The SCSS comment states an intent the tokens do not deliver.
+- **G5, G6, G9, differences from the older design:** label gap 8px, value line-height 16.9px, hint 14.4px, and the dark border. Per `AGENTS.md` the implementation is the source of truth for shipped components, so these need a design decision before anyone changes them.
 
-The Text Field and Textarea frames are now located: Text Field `2295:169885` and Textarea `6010:155740`, on the page "Text Fields, Textareas and Select Fields" (`1292:14370`). The §6 comparison can proceed without asking for links.
+## 8. Plan: issues, in dependency order
 
-## 7. Plan: issues to file, in dependency order
+The last column answers one question: could an outside contributor do this from the issue text and this document alone, with no access to the HDS Figma file?
 
-| # | Issue | Size | Depends on | Needs a decision? |
-| --- | --- | --- | --- | --- |
-| 1 | **Select chevron: HDS `arrow-chevron-down` at 16px inset; fallback colour via private image-valued `--_hds-select-icon` in the scheme mixins (or single C50); forced-colors padding; placeholder colour via `:has()`** | S | — | Scheme-coloured versus single C50 fallback |
-| 2 | **Select: customizable-select enhancement (`base-select`)**, with forced-colors and reduced-motion handling, Storybook open-state stories, and a manual Safari 27 / iOS / Android / screen-reader pass | M | 1 | Option hover and focus, checkmark, dark-palette panel edge (propose in Storybook; non-blocking) |
-| 3 | **Panel surface mixin; overlay (`0 0 20px`) and floating-icon (`0 2px 8px`) shadow tokens** (land inside #2) | S | — | Dark-palette panel edge (tabled, §5) |
-| 4 | **`.usa-select--utility` variant** (NASA TV trigger), at 12px per precedent | S | 1, 2, 3 | — |
-| 5 | **Select.mdx and `_form.scss` doc corrections**: the Figma note (square corners, blue text, not a highlight), "requires JavaScript" (now false), combo box "deferred" wording, and recording the chevron defect | XS | ships with 1 or 2 | — |
-| 6 | **Remove `select` from the `base/_focus.scss` baseline ring or annotate it** (G11); re-check under `base-select` | XS | 2 | — |
-| 7 | **Form-system pass**: hover no-op (G4), then the design calls on gap, line-height and dark border (G5, G6, G9) | M | design input; Text Field and Textarea Figma links | Yes, form-wide |
-| 8 | **Multiselect** (`.hds-multiselect` popover + checkboxes, or `.usa-select[multiple]` with `base-select`) | M | 3 | Which markup; the searchable Author variant; Date Range colour convention |
-| 9 | **Combo box restyle** (inline search), fixing #3978 and #6424 and documenting the JS bugs | M–L | 3 | — |
+| # | Issue | Size | Depends on | Decision first? | Outside contributor? |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Select chevron (§5.1):** HDS chevron at a 16px inset, fallback colour, forced-colors padding, placeholder colour | S | — | Per-palette or single Carbon 50 colour | **Yes**, once the colour is decided. Fixes a shipped WCAG failure. |
+| 2 | **Select `base-select` enhancement (§5.2):** forced colors, motion, open-state stories, manual device and screen-reader pass | M | 1 | Option hover and focus, checkmark, dark panel edge (all proposals) | **Yes for the CSS and stories.** The device and screen-reader pass needs a maintainer with iOS, Android, VoiceOver, NVDA and JAWS. |
+| 3 | **Panel surface mixin and shadow tokens (§6)**, landing inside #2 | S | — | Dark panel edge (tabled) | **Yes.** Values are in §6, and the process is in `DESIGN_TOKENS.md`. |
+| 4 | **`.usa-select--utility` (§5.3)** | S | 1, 2, 3 | — | **Yes, with a reference image.** The specs are complete, but without the design a contributor can't see the target. A maintainer should attach an exported reference, if publishing it is allowed. |
+| 5 | **`Select.mdx` and `_form.scss` corrections:** the stale "deferred" and "requires JavaScript" wording, the chevron defect, and the route A guidance from §4 | XS | Ships with 1 or 2 | — | **Yes.** |
+| 6 | **`select` in the `base/_focus.scss` baseline ring (G11):** remove or annotate it, then re-check under `base-select` | XS | 2 | — | **Yes.** |
+| 7 | **Form-system pass (§7)** | M | Design input | Yes, form-wide | **No.** Needs design decisions first. |
+| 8 | **Multiselect (§5.4)** | M | 3 | Option A or B; filterable variant; Date Range colour convention | **No, for now.** Needs markup and design decisions first. |
+| 9 | **Combo box restyle (§5.5)** | M–L | 3 | — | **Not yet.** The search panel specs must be extracted first. |
+| 10 | **Watch: Filterable Select and Customizable combobox (§4)**, revisiting when either has an Intent to Ship or a second engine | — | — | — | Tracking only. |
 
-Issues 1, 5 and 6 can ship together immediately. Issue 2 can start in parallel and ship as soon as the decisions it surfaces are settled in Storybook. Select can stay `status:experimental` through #2; nothing here blocks on navigation.
+**Suggested order:**
 
-## 8. Testing notes for issues 1 to 4
+- **Ship first:** 1, 5 and 6 together. 1 fixes a shipped WCAG failure, and all three are fully specified.
+- **In parallel:** 2 and 3 can start now. Ship them once the proposals they raise are settled in Storybook.
+- **Status:** Select can stay `status:experimental` through 2, and nothing here waits on navigation.
 
-- **Chromatic:** add dark-palette snapshots of the closed select, so a missing chevron diffs. Axe does not check background-image contrast.
-- **Open state:** a play function that opens the picker gives a snapshot of the panel in Chromium. Safari 27 and Firefox fallback need a manual pass.
-- **Forced colors:** Playwright `emulateMedia({ forcedColors: 'active' })` covers both the icon and the panel edge.
-- **Regression:** unthemed form controls sharing `%block-input-styles` are untouched by issues 1 to 4; only issue 7 moves them.
+## 9. Testing notes for issues 1 to 4
+
+- **Chromatic:** add dark-palette snapshots of the closed select, so a missing chevron shows as a diff. Axe does not check background-image contrast. Expect `base-select` snapshots to move when browsers change UA defaults (§1).
+- **Open state:** a play function that opens the picker snapshots the panel in Chromium. Safari 27 and the Firefox fallback need a manual pass.
+- **Forced colors:** Playwright `emulateMedia({ forcedColors: 'active' })` covers the icon and the panel edge.
+- **Regression:** issues 1 to 4 leave the unthemed form controls that share `%block-input-styles` alone. Only issue 7 moves them.
 
 ## Sources
 
-- [WebKit — Safari 27.0 features](https://webkit.org/blog/18325/webkit-features-for-safari-27-0/)
-- [MDN — Customizable select elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select)
-- [MDN — Customizable select listboxes](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select_listboxes)
-- [caniuse — appearance: base-select](https://caniuse.com/mdn-css_properties_appearance_base-select)
-- [Mozilla Bugzilla 1944403 — customizable select](https://bugzilla.mozilla.org/show_bug.cgi?id=1944403)
-- [web.dev — New to the web platform in January 2026](https://web.dev/blog/web-platform-01-2026) (anchor positioning Baseline)
-- [web.dev — Interop 2026](https://web.dev/blog/interop-2026)
-- [InfoQ — HTML invoker commands Baseline](https://www.infoq.com/news/2026/01/html-invoker-commands)
-- [web.dev — New to the web platform in June 2026](https://web.dev/blog/web-platform-06-2026) (`field-sizing` Baseline)
-- USWDS issues linked in §2
+- MDN browser-compat-data 8.1.14 (2026-12-17) and the web-features package, queried directly
+- [WebKit — Safari 27.0 features](https://webkit.org/blog/18325/webkit-features-for-safari-27-0/) and [Safari 27.2 features](https://webkit.org/blog/18515/webkit-features-for-safari-27-2/)
+- [MDN — Experimental features in Firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Experimental_features)
+- [blink-dev — Intent to Ship: Customizable select multiple dropdown](http://www.mail-archive.com/blink-dev@chromium.org/msg18184.html)
+- [blink-dev — Intent to Prototype: Customizable combobox](http://www.mail-archive.com/blink-dev@chromium.org/msg14916.html)
+- Chrome Platform Status entries: Customizable combobox (5067156794507264), Customizable select listbox (6222145025867776), Customizable select multiple dropdown (5070067395067904), Updated UA styles for customizable select (6270612585709568), Allow input in select in HTML parser (4828291285516288)
+- [Open UI — Filterable Select explainer](https://open-ui.org/components/filterable-select.explainer/) and [W3C TAG review #1264](https://github.com/w3ctag/design-reviews/issues/1264)
+- [Open UI — Combobox explainer](https://open-ui.org/components/combobox.explainer/)
+- [Mozilla bug 1535985](https://bugzil.la/1535985) (datalist on Firefox for Android)
+- USWDS issues linked in §2; USWDS `develop` read on 2026-12-20
 
-Figma nodes (file `OgBf9j69tvB1GMFvaqdON1`):
+Figma nodes, for maintainers (file `OgBf9j69tvB1GMFvaqdON1`):
 
-| Node           | Contents                 |
-| -------------- | ------------------------ |
-| `2295-182682`  | Select Field             |
-| `12402-179757` | Expanded field and panel |
-| `2339-124514`  | Menu: select             |
-| `2339-122290`  | Menu: multiselect        |
-| `2339-125646`  | Menu: search             |
-| `11866-10756`  | Utility button           |
-| `6736-193435`  | NASA TV, open            |
-| `6713-188568`  | NASA TV, closed          |
-| `1142-0`       | Accessibility            |
+| Node           | Contents                                  |
+| -------------- | ----------------------------------------- |
+| `2295-182682`  | Select Field                              |
+| `12402-179757` | Expanded field and panel                  |
+| `2339-124514`  | Menu: select                              |
+| `2339-122290`  | Menu: multiselect                         |
+| `2339-125646`  | Menu: search                              |
+| `2483-101451`  | Filters and sorts: filterable multiselect |
+| `11866-10756`  | Utility button                            |
+| `6736-193435`  | NASA TV, open                             |
+| `6713-188568`  | NASA TV, closed                           |
+| `1142-0`       | Accessibility                             |
