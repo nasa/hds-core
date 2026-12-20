@@ -81,6 +81,14 @@
     margin-block-end: units(2);
   }
 
+  // Body copy takes the ramp's 'p' style. The :where() guard skips
+  // paragraphs with a usa-/hds- class (.usa-intro, .usa-alert__text,
+  // .usa-hint): they set their own type in @layer uswds and would
+  // otherwise lose to this rule.
+  p:where(:not([class*='usa-'], [class*='hds-'])) {
+    @include hds-type('p');
+  }
+
   // ── Links ────────────────────────────────────────────────────
 
   a:not(:has(> img, > svg)) {
