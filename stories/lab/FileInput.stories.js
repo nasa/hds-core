@@ -33,7 +33,6 @@ export default {
   title: 'Components/File Input',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['fileInput'],
   },
 };
@@ -41,16 +40,9 @@ export default {
 // --- Helpers ---
 
 /**
- * A file input form group, in its pre-enhancement form.
- *
- * `init()` selects `.usa-file-input` and rebuilds everything from this
- * input outwards, so what is authored here is what a developer writes,
- * not what ends up in the DOM. `aria-describedby` wiring is the author's
- * responsibility; `aria-label` is written by `updateVisibleInstructions()`.
- *
- * Note: USWDS's own error example points `aria-describedby` at the hint
- * only, not at `.usa-error-message`. Reproduced verbatim so this stays a
- * baseline of the published markup rather than an improvement on it.
+ * A file input as an author writes it, before `init()`. USWDS's own
+ * error example points `aria-describedby` at the hint only; that's
+ * kept as published.
  *
  * @param {object} options
  * @param {string} options.prefix    Unique id prefix (see stories/lab/README.md)
@@ -96,12 +88,10 @@ const fileInput = ({
   </div>`;
 };
 
-/** Constrains the 480px (`$theme-input-max-width`) component sensibly. */
 const wrap = (content) => `<div style="max-width: 34rem;">${content}</div>`;
 
 /**
- * Every variant in one stack, with a caller-supplied id prefix so the six
- * palette copies do not collide.
+ * Every variant, shared by All Variants and the palette tests.
  *
  * @param {string} prefix Unique per rendered copy
  */

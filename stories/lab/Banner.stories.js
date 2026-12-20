@@ -30,24 +30,19 @@ import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRe
 export default {
   title: 'Components/Banner',
   parameters: {
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     ...labParams,
     uswds: ['banner'],
   },
 };
 
-/** For stories with an open banner: skip init, keep the authored state. See the header. */
+/** Skip init and keep the authored open or closed state. See the header. */
 const expandedParams = { ...labParams, uswds: [] };
 
 // --- Helpers ---
 
 /**
- * The padlock SVG from the USWDS markup, verbatim.
- *
- * The hardcoded `fill="#000000"` is upstream's; `_usa-banner.scss` sets
- * `.usa-banner__lock-image path { fill: currentColor }`, so the
- * attribute never wins. `aria-labelledby` points at the `<desc>`, which
- * is why both ids have to be unique per copy.
+ * USWDS's padlock SVG, verbatim. Its `fill` is overridden by the banner
+ * CSS.
  *
  * @param {string} prefix Unique id prefix for this copy
  */
@@ -71,15 +66,8 @@ const lockSvg = (prefix) => `<span class="icon-lock"><svg
             </svg></span>`;
 
 /**
- * A government banner in its authored (pre-`init()`) form.
- *
- * The trigger carries `aria-controls`, the panel carries the matching
- * `id`, and the lock SVG carries `aria-labelledby` — three id pairings
- * that would collide six times over in the stacked palette stories, so
- * every builder takes a `prefix`.
- *
- * `lang` is not in the published USWDS markup; it is added here so the
- * Spanish copies satisfy WCAG 3.1.2 (Language of Parts).
+ * A government banner. `lang` isn't in USWDS's markup; it's added so the
+ * Spanish copies meet WCAG 3.1.2.
  *
  * @param {object} options
  * @param {string} options.prefix         Unique id prefix for this copy
@@ -160,11 +148,6 @@ const banner = ({
   </section>
 `;
 
-// Copy sets, hoisted to module scope so no render function ever holds
-// an object array (docs/DOCUMENTATION.md → "Parser safety for object
-// arrays"). No key is named `label` — the `<section>` name is
-// `regionName` for the same reason.
-
 const spanishContent = {
   lang: 'es',
   regionName: 'Un sitio oficial del Gobierno de Estados Unidos',
@@ -185,7 +168,6 @@ const contentArgTypes = {
   expanded: { control: 'boolean', name: 'Expanded' },
 };
 
-/** Every documented variant, once, with ids scoped to `prefix`. */
 const allVariantBlocks = (prefix) => [
   block('Default — .gov, collapsed', banner({ prefix: `${prefix}-default` })),
   block('Default — .gov, expanded', banner({ prefix: `${prefix}-expanded`, expanded: true })),
@@ -238,20 +220,11 @@ export const SpanishExpanded = {
 export const AllVariants = {
   name: 'All Variants',
   tags: ['!dev', '!test'],
-  // `accordion` alone, so the two expanded blocks stay open — see the
-  // `banner.init()` note in the header comment.
   parameters: expandedParams,
   render: () => stack(allVariantBlocks('banner')),
 };
 
 // --- Palette accessibility tests ---
-//
-// `labPaletteRender` rather than `paletteRender`: every copy carries
-// `id` / `aria-controls` / `aria-labelledby`, so the six palettes need
-// six id namespaces. The banner is pinned to the white palette by the
-// surface bridge in `base/_palettes.scss`, so these six should render
-// near-identically — that sameness is the expected result, not a
-// rendering failure.
 
 export const PaletteA11y = {
   name: 'Palette a11y',

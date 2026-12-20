@@ -8,12 +8,9 @@
 // USWDS styles: packages/usa-modal/src/styles/_usa-modal.scss
 // USWDS JS:     packages/usa-modal/src/index.js (required)
 //
-// `init()` moves each modal into a wrapper appended to `document.body`,
-// outside the story canvas, and the open dialog exists only after a real
-// click. Lab stories have no play functions, so these stories show the
-// trigger buttons; the dialog itself is not in the canvas or a snapshot.
-// `.storybook/utils/uswds-components.js` removes stale wrappers between
-// renders.
+// The stories show trigger buttons. Click one to open its modal: `init()`
+// moves modals to `document.body`, outside the canvas, so a snapshot
+// never includes the dialog.
 //
 // Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Modal".
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
@@ -25,9 +22,6 @@ export default {
   title: 'Components/Modal',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
-    // See the header comment: this is what relocates `.usa-modal`
-    // out of the canvas, not what shows it.
     uswds: ['modal'],
   },
 };
@@ -38,13 +32,8 @@ const closeIcon = () =>
   `<svg class="usa-icon" aria-hidden="true" focusable="false" role="img"><use href="assets/img/sprite.svg#close"></use></svg>`;
 
 /**
- * A modal trigger plus its authored (pre-relocation) `.usa-modal`
- * markup. `init()` moves the `.usa-modal` element to `document.body`
- * on render, so nothing after the trigger button is visible in the
- * canvas — see the header comment. The markup is still written in
- * full because `id` / `aria-labelledby` / `aria-describedby` /
- * `aria-controls` wiring has to be correct for the relocated dialog to
- * be the right one, even though that dialog cannot be inspected here.
+ * A trigger button and its modal. The modal is written in full so its
+ * ids and ARIA references are right once `init()` moves it.
  *
  * @param {object} options
  * @param {string} options.prefix      Unique id root — required so six

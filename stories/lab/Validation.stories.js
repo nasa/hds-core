@@ -25,7 +25,6 @@ export default {
   title: 'Components/Validation',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['validator'],
   },
 };
@@ -41,13 +40,10 @@ const requirement = ({
   `<li class="usa-checklist__item${checked ? ' usa-checklist__item--checked' : ''}" data-validator="${validator}">${text}</li>`;
 
 /**
- * The validation form: an API-key request field (a project short code
- * the requester invents, not a secret) checked live against a
- * checklist. `checkedList` marks which requirements render as already
- * met, for the display-only variants below — `init()` still overwrites
- * every item's `aria-label` to "status incomplete" on first run
- * regardless, which is itself part of the
- * baseline, not a bug in this story.
+ * The validation form. The field is a project short code, not a secret.
+ * `checkedList` marks requirements as already met; `init()` still resets
+ * every item's `aria-label` to "status incomplete", which is USWDS
+ * behavior.
  *
  * @param {object} options
  * @param {string} options.prefix       Unique id/aria-controls root

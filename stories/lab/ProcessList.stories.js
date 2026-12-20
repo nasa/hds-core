@@ -69,7 +69,7 @@ const processList = ({ steps = [], listClass = '' } = {}) => `
     ${steps.map((s) => step(s)).join('\n')}
   </ol>`;
 
-// --- Content (module scope — see docs/DOCUMENTATION.md "Parser safety for object arrays") ---
+// --- Content ---
 
 const launchCampaignSteps = [
   {

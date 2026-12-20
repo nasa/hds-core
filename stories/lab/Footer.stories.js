@@ -3,10 +3,10 @@
 // @nasa-hds/core
 //
 // HDS styling: none on the footer's own classes. The surface bridge in
-// `base/_palettes.scss` pins it to the white palette (see
-// docs/ARCHITECTURE.md → "USWDS surface bridges"), and the big footer's
-// sign-up label, input and button pick up the global HDS form and
-// button styles.
+// `base/_palettes.scss` pins it to the white palette (docs/ARCHITECTURE.md
+// → "USWDS surface bridges"), so the six palette copies should look the
+// same. The big footer's sign-up label, input and button pick up the
+// global HDS form and button styles.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/footer/
 // USWDS styles: packages/usa-footer/src/styles/_usa-footer.scss
@@ -31,7 +31,6 @@ import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRe
 export default {
   title: 'Components/Footer',
   parameters: {
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     ...labParams,
     uswds: ['footer'],
   },
@@ -39,9 +38,6 @@ export default {
 
 // --- Helpers ---
 
-// Primary nav link sets, hoisted to module scope so no render function
-// ever holds an object array with a `label:` key (docs/DOCUMENTATION.md
-// → "Parser safety for object arrays"). Property is `text`.
 const bigNavSections = [
   {
     text: 'Missions',
@@ -71,7 +67,7 @@ const socialNetworks = [
   { text: 'LinkedIn', icon: 'linkedin' },
 ];
 
-/** Real, published NASA HQ contact used everywhere an address is needed. */
+/** NASA Headquarters' published contact details. */
 const nasaAddress = {
   agencyName: 'National Aeronautics and Space Administration',
   contactHeading: 'NASA Headquarters',
@@ -80,7 +76,6 @@ const nasaAddress = {
   email: 'public-inquiries@hq.nasa.gov',
 };
 
-/** Social icon row — verbatim USWDS markup, `javascript:void(0);` hrefs per upstream. */
 const socialLinks = () => `
   <div class="usa-footer__social-links grid-row grid-gap-1">
     ${socialNetworks
@@ -95,7 +90,6 @@ const socialLinks = () => `
       .join('\n')}
   </div>`;
 
-/** Shared secondary-section contact block (logo, heading, phone/email, address). */
 const secondaryContact = () => `
   <p class="usa-footer__contact-heading">${nasaAddress.contactHeading}</p>
   <address class="usa-footer__address">
@@ -111,17 +105,8 @@ const secondaryContact = () => `
   </address>`;
 
 /**
- * Medium footer (USWDS's un-modified default) — horizontal primary
- * links, agency logo/name, social links, and contact block.
- *
- * No `img` element for the logo: the lab content rules restrict images
- * to a fixed asset list that has no NASA logotype in it, and the flag
- * or icon assets on that list would misrepresent an agency logo, so
- * this omits `.usa-footer__logo-img` and keeps the text heading only —
- * valid, if incomplete, USWDS markup.
- *
- * @param {object} options
- * @param {string} options.prefix Unique id prefix (medium has no ids, kept for signature parity)
+ * Medium footer, USWDS's default. No logo image: the repo has no NASA
+ * logotype asset, so the agency name stands alone.
  */
 const mediumFooter = ({ prefix = 'medium' } = {}) => `
   <footer class="usa-footer" aria-label="Footer, ${prefix}">
@@ -179,12 +164,7 @@ const mediumFooter = ({ prefix = 'medium' } = {}) => `
     </div>
   </footer>`;
 
-/**
- * Slim footer — compact single-row nav, contact info, agency logo.
- *
- * @param {object} options
- * @param {string} options.prefix Unique id prefix (slim has no ids, kept for signature parity)
- */
+/** Slim footer. */
 const slimFooter = ({ prefix = 'slim' } = {}) => `
   <footer class="usa-footer usa-footer--slim" aria-label="Footer, ${prefix}">
     <div class="grid-container usa-footer__return-to-top">
@@ -236,14 +216,8 @@ const slimFooter = ({ prefix = 'slim' } = {}) => `
   </footer>`;
 
 /**
- * Big footer — collapsible topic nav plus a sign-up form, both requiring
- * unique ids so the six stacked palette copies don't collide.
- *
- * The `<h4>` sections below are the *authored* markup: `footer.init()`
- * only swaps them for `<button>` elements under a 480px viewport (see
- * the header comment), so at the Storybook canvas's default width they
- * stay non-interactive headings — that is the documented behavior, not
- * a missing enhancement.
+ * Big footer: topic nav and a sign-up form. Its headings become
+ * buttons below 480px; see the header.
  *
  * @param {object} options
  * @param {string} options.prefix Unique id prefix for this copy
@@ -318,7 +292,6 @@ const bigFooter = ({ prefix = 'big' } = {}) => `
     </div>
   </footer>`;
 
-/** Every documented variant, once, with ids scoped to `prefix`. */
 const allVariantBlocks = (prefix) => [
   block('Slim footer', slimFooter({ prefix: `${prefix}-slim` })),
   block('Medium footer (default)', mediumFooter({ prefix: `${prefix}-medium` })),
@@ -352,14 +325,6 @@ export const AllVariants = {
 };
 
 // --- Palette accessibility tests ---
-//
-// `labPaletteRender` rather than `paletteRender`: the big footer's
-// sign-up form carries `id`/`for` on the email field, so the six
-// palettes need six id namespaces. The footer is pinned to the white
-// palette by the surface bridge in `base/_palettes.scss`, so these six
-// should render near-identically — that sameness is the expected
-// result, not a rendering failure (see stories/lab/Banner.stories.js
-// for the same pattern on a peer bridged component).
 
 export const PaletteA11y = {
   name: 'Palette a11y',

@@ -1,13 +1,11 @@
 // ============================================================
 // Lab story helpers — @nasa-hds/core
 // ============================================================
-// Shared parameters and layout helpers for the unstyled USWDS
-// baseline stories in `stories/lab/`. See stories/lab/README.md
-// for what these stories are and how to promote one.
+// Shared parameters and layout helpers for `stories/lab/`. See the
+// README there.
 //
-// Tags are deliberately NOT exported from here. Storybook's static
-// indexer cannot resolve tags through an import or a spread, so every
-// lab story declares `tags: ['!dev', '!test']` as a literal array.
+// No tags here: Storybook's indexer can't read tags from an import,
+// so each story writes `tags: ['!dev', '!test']` itself.
 // ============================================================
 
 import { paletteA11yParams, paletteRender, pseudoParams } from '../helpers/paletteTests';
@@ -17,88 +15,46 @@ export { paletteRender };
 const palettes = ['white', 'light', 'midtone', 'dark', 'blue', 'black'];
 
 /**
- * `paletteRender` for components whose markup carries IDs.
+ * `paletteRender` for markup with ids. It passes the palette name to
+ * `renderFn`, so each of the six copies can build unique ids; repeated
+ * ids fail axe and make USWDS JS wire every copy to the first.
  *
- * The shared `paletteRender` calls its render function six times with no
- * arguments, so any `id` / `aria-controls` / `for` pairing in the markup
- * is repeated six times in one DOM — duplicate IDs, which axe flags and
- * which USWDS JS resolves to the first match, wiring every copy's
- * controls to the first palette's instance.
- *
- * This variant passes the palette name in, so a story can build unique
- * IDs per copy while staying a single stacked story:
- *
- *   const variants = (prefix) => `...id="${prefix}-input"...`;
- *
- *   export const AllVariants = { render: () => variants('all') };
- *   export const PaletteA11y = {
- *     render: labPaletteRender((palette) => variants(`pal-${palette}`)),
- *   };
- *
- * @param {(palette: string) => string} renderFn Receives the palette name
+ * @param {(palette: string) => string} renderFn
  */
 export const labPaletteRender = (renderFn) => () =>
   palettes.map((p) => `<div class="hds-palette-${p}" style="padding: 2rem;">${renderFn(p)}</div>`).join('\n');
 
 /**
- * Default parameters for every lab story.
- *
- * `chromatic.disableSnapshot` repeats the global default from
- * preview.js on purpose: lab stories are a pre-theming baseline, and
- * baselining them in Chromatic would spend snapshot budget on diffs
- * nobody is reviewing yet. Promoting a component flips this in one
- * place per file.
- *
- * `a11y.test: 'todo'` reports axe violations in the Storybook panel —
- * which is the whole point of these stories — without letting an
- * unthemed component fail CI if it is ever pulled into the test run.
+ * Every lab story: no Chromatic snapshot (repeats the global default,
+ * so promoting a file means changing one place), and axe results shown
+ * in the panel without failing CI.
  */
 export const labParams = {
   chromatic: { disableSnapshot: true },
   a11y: { test: 'todo' },
 };
 
-/** Lab equivalent of `paletteA11yParams` — same axe config, no snapshot. */
+/** `paletteA11yParams` without the snapshot. */
 export const labPaletteParams = {
   ...labParams,
   a11y: { ...paletteA11yParams.a11y, test: 'todo' },
 };
 
-/** Lab palette parameters with the hover pseudo-state applied. */
+/** With the hover pseudo-state. */
 export const labPaletteHoverParams = {
   ...labPaletteParams,
   ...pseudoParams.hover,
 };
 
-/**
- * Merge extra axe rule overrides into the lab palette parameters.
- * Use for components that legitimately trip a structural rule when
- * stacked — duplicate landmarks, repeated IDs across palette copies.
- *
- * @param {Array<{id: string, enabled: boolean}>} rules axe rule overrides
- */
-export const labPaletteParamsWith = (rules) => ({
-  ...labPaletteParams,
-  a11y: {
-    ...labPaletteParams.a11y,
-    config: {
-      rules: [...labPaletteParams.a11y.config.rules, ...rules],
-    },
-  },
-});
+// --- Layout ---
 
-// --- Layout helpers (match the sidebar story conventions) ---
-
-/** Overline label above a variant in a composed story. */
 export const label = (text) => `<span class="hds-overline">${text}</span>`;
 
-/** Vertical stack of composed variants. */
 export const stack = (items) => `
   <div style="display: flex; flex-direction: column; gap: 2rem;">
     ${items.join('\n')}
   </div>`;
 
-/** One labelled block inside a `stack`. */
 export const block = (labelText, content) => `
   <div>
     ${label(labelText)}
@@ -106,8 +62,7 @@ export const block = (labelText, content) => `
   </div>`;
 
 /**
- * The disabled attribute for a form field, in either form USWDS documents.
- * `aria-disabled` keeps the field focusable, so the two can render differently.
+ * `disabled` or `aria-disabled="true"`, the two forms USWDS documents.
  *
  * @param {'' | 'disabled' | 'aria-disabled'} state
  */

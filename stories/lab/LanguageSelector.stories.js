@@ -30,10 +30,8 @@ export default {
 
 // --- Helpers ---
 
-// Content: English and Spanish are the two languages NASA actually
-// publishes in (nasa.gov and nasa.gov/es). French and Chinese are
-// generic examples only, to show what a three-or-more dropdown looks
-// like with more entries — not a claim about NASA's own translations.
+// NASA publishes in English and Spanish. French and Chinese only fill
+// out the three-or-more dropdown.
 const languageOptions = [
   { text: 'English', textEn: '', lang: 'en' },
   { text: 'Español', textEn: '(Spanish)', lang: 'es' },
@@ -42,9 +40,7 @@ const languageOptions = [
 ];
 
 /**
- * Two-language toggle — a single button, no dropdown. Matches
- * `usa-language-selector.twig`'s default demo exactly (`role="button"`
- * on a native `<button>` is redundant but is what USWDS itself emits).
+ * Two languages: a single toggle button, as in USWDS's markup.
  *
  * @param {object} options
  * @param {string} options.text Visible label
@@ -58,8 +54,7 @@ const twoLanguageToggle = ({ text = 'Español', lang = 'es' } = {}) => `
   </div>`;
 
 /**
- * Three-or-more dropdown. Carries `id` / `aria-controls`, so every
- * caller must pass a unique `prefix`.
+ * Three or more languages: a dropdown.
  *
  * @param {object} options
  * @param {string} options.prefix    Unique id prefix

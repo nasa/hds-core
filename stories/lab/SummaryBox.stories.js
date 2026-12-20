@@ -23,11 +23,7 @@ export default {
 
 // --- Helpers ---
 
-/**
- * List items for the "list of links" variant. Plain strings (not
- * objects with a `label` key) per docs/DOCUMENTATION.md → "Parser
- * safety for object arrays" — hoisted to module scope either way.
- */
+/** Items for the "list of links" variant. */
 const europaClipperFacts = [
   `Launched in October 2024 aboard a Falcon Heavy from Kennedy Space Center.`,
   `Uses gravity assists at Mars (2025) and Earth (2026) to reach Jupiter in 2030.`,

@@ -22,7 +22,7 @@ export default {
 
 // --- Helpers ---
 
-/** A real, public, multi-step NASA process: the FOIA request lifecycle (foia.nasa.gov). */
+/** The public NASA FOIA request lifecycle (foia.nasa.gov). */
 const foiaSteps = [
   'Submit your request',
   'NASA acknowledges receipt',

@@ -33,7 +33,6 @@ export default {
   title: 'Components/Time Picker',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['timePicker'],
   },
 };
@@ -41,13 +40,9 @@ export default {
 // --- Helpers ---
 
 /**
- * A time picker, in its pre-enhancement form.
- *
- * `init()` reads `data-min-time` / `data-max-time` / `data-step` off the
- * `.usa-time-picker` wrapper, replaces the inner `<input>` with a
- * generated `<select>`, and hands off to `enhanceComboBox()`. `minTime` / `maxTime` are `hh:mm` 24-hour strings;
- * `value`, if given, must match a generated option's text exactly
- * (`h:mm` + lowercase `am`/`pm`, no space) to be pre-selected.
+ * A time picker as an author writes it, before `init()`.
+ * `minTime` / `maxTime` are 24-hour `hh:mm`. `value` must match an
+ * option's text exactly (`h:mmam`) to be pre-selected.
  *
  * @param {object} options
  * @param {string} options.prefix    Unique id/for prefix for this copy
@@ -96,7 +91,7 @@ const contentArgTypes = {
   value: { control: 'text', name: 'Pre-filled value' },
 };
 
-/** One copy of every variant, uniquely prefixed — reused by AllVariants and the palette tests. */
+/** Every variant, stacked. Shared by `AllVariants` and the palette tests. */
 const variants = (prefix) =>
   stack([
     block(

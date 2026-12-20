@@ -30,7 +30,6 @@ export default {
   title: 'Components/Range Slider',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['range'],
   },
 };
@@ -38,11 +37,7 @@ export default {
 // --- Helpers ---
 
 /**
- * A range slider, in its pre-enhancement form.
- *
- * `init()` (see header comment) wraps this input in `.usa-range__wrapper`
- * and adds the `.usa-range__value` readout, so the markup here is what
- * an author writes, not what ends up in the DOM after Storybook mounts.
+ * A range slider as an author writes it, before `init()`.
  *
  * @param {object} options
  * @param {string} options.prefix      Unique id prefix — see "Unique IDs"

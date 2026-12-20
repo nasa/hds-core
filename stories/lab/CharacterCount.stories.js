@@ -32,7 +32,6 @@ export default {
   title: 'Components/Character Count',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['characterCount'],
   },
 };
@@ -40,12 +39,7 @@ export default {
 // --- Helpers ---
 
 /**
- * A character count field in its pre-enhancement form — what an author
- * writes. `init()` hides the `__message` span, moves `maxlength` to
- * `data-maxlength` on the root, and appends the two status elements.
- *
- * `prefix` keeps `id` / `for` / `aria-describedby` unique: the palette
- * stories stack six copies of this markup in one DOM.
+ * A character count field as an author writes it, before `init()`.
  *
  * @param {object} options
  * @param {string} options.prefix     Unique id prefix for this instance
@@ -96,18 +90,10 @@ const characterCount = ({
 };
 
 /**
- * The over-limit state, authored as the DOM `updateCountMessage()`
- * produces it.
- *
- * `enhanceCharacterCount()` only ever writes the default
- * "N characters allowed" message — it never reads an existing value — so
- * a pre-filled field would render as if it were empty until the first
- * keystroke. This builder therefore writes the post-enhancement DOM
- * itself (`data-maxlength` on the root, no `maxlength` on the field,
- * both status elements present, `--error` classes toggled on) and marks
- * the field `data-enhanced="true"` so the decorator's `init()` leaves it
- * alone. The delegated `input` listener on `document.body` still reaches
- * it, so typing recomputes the count normally.
+ * The over-limit state, written as the DOM `init()` and typing produce.
+ * `init()` ignores existing text, so a pre-filled field would show the
+ * empty-field message; `data-enhanced` makes it skip this one. Typing
+ * still recounts.
  *
  * @param {object} options
  * @param {string} options.prefix    Unique id prefix for this instance

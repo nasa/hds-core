@@ -23,15 +23,12 @@ export default {
 
 // --- Helpers ---
 
-/** One `<li>` in the required-links nav. */
 const requiredLink = (text, href) => `
           <li class="usa-identifier__required-links-item">
             <a href="${href}" class="usa-identifier__required-link usa-link">${text}</a>
           </li>`;
 
-// The published, real required-links destinations. Hoisted to module
-// scope and keyed `text`, not `label` (docs/DOCUMENTATION.md → "Parser
-// safety for object arrays").
+// NASA's published required-links pages.
 const requiredLinks = [
   { text: 'About NASA', href: 'https://www.nasa.gov/about/' },
   { text: 'Accessibility statement', href: 'https://www.nasa.gov/accessibility/' },
@@ -59,7 +56,7 @@ const usagovSection = () => `
       </section>`;
 
 /**
- * One `.usa-identifier__logo` entry.
+ * One agency logo.
  *
  * @param {string} href Destination for the logo link
  * @param {string} name Agency/org name, used in the required `alt` text
@@ -70,14 +67,8 @@ const logo = (href, name) => `
           </a>`;
 
 /**
- * The full identifier component, matching the USWDS docs page
- * markup verbatim (`packages/usa-identifier/src/usa-identifier.twig`;
- * confirmed against the live docs page and against the placeholder
- * copy already used in `stories/guides/USWDSLandingPage.stories.js`).
- *
- * No `id` / `aria-controls` / `for` pairing exists anywhere in this
- * markup, so — unlike Banner — no `prefix` parameter is needed for the
- * stacked palette stories; `aria-label` values may repeat freely.
+ * The identifier, as on the USWDS docs page. It has no ids, so it
+ * needs no `prefix`.
  *
  * @param {object} options
  * @param {string} options.domain           Domain line, e.g. "nasa.gov"
@@ -113,7 +104,6 @@ const contentArgTypes = {
   taxpayer: { control: 'boolean', name: 'Taxpayer disclaimer' },
 };
 
-/** Every documented variant, once. */
 const allVariantBlocks = () => [
   block('Default (.gov)', identifier()),
   block('No logos', identifier({ logos: '' })),
@@ -170,13 +160,6 @@ export const AllVariants = {
 };
 
 // --- Palette accessibility tests ---
-//
-// Plain `paletteRender`, not the id-prefixed variant: nothing in this
-// markup carries an `id`, `for`, or `aria-controls`. The identifier is
-// pinned to the black palette by the surface bridge in
-// `base/_palettes.scss` (unlike the white pin on banner, header and
-// footer), so these six copies are expected to
-// render near-identically; a difference between them would be the bug.
 
 export const PaletteA11y = {
   name: 'Palette a11y',

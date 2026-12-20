@@ -128,18 +128,16 @@ const preview = {
     // NOT shipped to consumers. In production, uswds.min.js
     // handles initial state natively on page load.
     //
-    // Stories that set `parameters.uswds` run the real USWDS init
-    // instead (see the last decorator), so this one stands down for
-    // them. Its nav hiding would otherwise hide the desktop nav. An
-    // empty list means "no init, keep the authored state".
+    // Skipped for stories that set `parameters.uswds`: they get the real
+    // USWDS init instead, and this nav hiding would hide the desktop
+    // nav. An empty list skips both and keeps the authored state.
     (Story, context) => {
       const html = Story();
 
       if (context.parameters?.uswds) return html;
 
       setTimeout(() => {
-        // Scoped to this story's canvas, so one embed on a docs page
-        // cannot hide another embed's nav.
+        // This story only, so a docs page embed can't hide another's nav.
         const root = context.canvasElement || document;
 
         // Collapse accordion panels whose button starts closed
@@ -249,21 +247,10 @@ const preview = {
       return html;
     },
 
-    // USWDS component DOM enhancement — opt-in per story via
-    // `parameters: { uswds: ['comboBox', 'modal'] }`.
-    //
-    // uswds.min.js runs each component's init() once, on
-    // DOMContentLoaded, before any story exists. Its delegated
-    // listeners still reach story markup (they live on document.body),
-    // but the DOM enhancement pass never runs, so JS-built components
-    // render as their bare pre-enhancement HTML. This re-runs that pass
-    // — and only that pass — against the rendered story.
-    //
-    // Opt-in rather than global: the decorators above already handle
-    // accordion, table sort, and in-page navigation with their own
-    // hand-rolled logic, and running both would be redundant.
-    //
-    // NOT shipped to consumers. See utils/uswds-components.js.
+    // Runs USWDS `init()` for the components a story lists in
+    // `parameters.uswds`, e.g. `['comboBox']`. See
+    // utils/uswds-components.js. Opt-in, because the decorators above
+    // already cover the themed components.
     (Story, context) => {
       const html = Story();
       const names = context.parameters?.uswds;
@@ -271,12 +258,6 @@ const preview = {
       if (!Array.isArray(names) || names.length === 0) return html;
 
       setTimeout(() => {
-        // Scope to this story's own canvas, not `document`. Several
-        // USWDS `init()` routines rewrite the markup they enhance
-        // (tooltip replaces its trigger with a wrapper, combo box
-        // rebuilds its select), so re-running one over an already
-        // enhanced story — every other Canvas embed on a docs page —
-        // nests the enhancement instead of skipping it.
         initUswdsComponents(names, context.canvasElement);
       }, 0);
 

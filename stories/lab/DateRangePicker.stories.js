@@ -32,11 +32,6 @@ export default {
   title: 'Components/Date Range Picker',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
-    // Order matters: dateRangePicker's init() looks for the two child
-    // .usa-date-picker elements, so datePicker's own init() must have
-    // already run (uswds-components.js runs them in the order given
-    // when a story asks for both).
     uswds: ['datePicker', 'dateRangePicker'],
   },
 };
@@ -44,7 +39,7 @@ export default {
 // --- Helpers ---
 
 /**
- * One `.usa-date-picker`-wrapped input, as authored (pre-enhancement).
+ * One date picker, as authored.
  *
  * @param {object} options
  * @param {string} options.id           Input id / label `for`
@@ -70,7 +65,7 @@ const datePickerField = ({ id = 'date', text = 'Date', defaultValue = '', disabl
   </div>`;
 
 /**
- * A start/end pair wrapped in `.usa-date-range-picker`.
+ * A start and end pair.
  *
  * @param {object} options
  * @param {string} options.prefix        Unique id root for this copy
@@ -232,16 +227,7 @@ export const AllVariants = {
 
 // --- Palette accessibility tests ---
 //
-// The calendar popup is `hidden` until the toggle button is clicked
-// (`usa-date-picker/src/index.js` `enhanceDatePicker` appends it with
-// the `hidden` attribute), and USWDS JS only opens it in response to a
-// real click/keyboard event dispatched through `behavior.on()`. These
-// palette stories render static markup with no play function per the
-// lab conventions, so they cover the closed-picker chrome — the
-// themed `.usa-input` fields and the unthemed toggle button — across
-// all six palettes, but NOT the open calendar's hardcoded
-// `primary-vivid` / `blue-10v` fills. ⚠️ Coverage limit: the open
-// calendar state is not exercised by any story in this file.
+// The calendars stay closed: lab stories have no play functions.
 
 export const PaletteA11y = {
   name: 'Palette a11y',

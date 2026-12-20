@@ -22,7 +22,6 @@ export default {
   title: 'Components/Tooltip',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['tooltip'],
   },
 };
@@ -30,11 +29,7 @@ export default {
 // --- Helpers ---
 
 /**
- * A tooltip trigger, in its pre-enhancement form.
- *
- * `init()` reads `title` and `data-position` and replaces this element
- * with the wrapper/trigger/body trio, so the markup here is what an
- * author writes, not what ends up in the DOM.
+ * A tooltip trigger as an author writes it, before `init()`.
  *
  * @param {object} options
  * @param {string} options.text     Trigger label

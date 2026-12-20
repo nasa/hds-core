@@ -68,7 +68,7 @@ const card = ({
 `;
 };
 
-/** Card group with three cards, the way cards are used in production. */
+/** A card group with three cards. */
 const cardGroup = () => `
   <ul class="usa-card-group">
     ${[

@@ -32,7 +32,6 @@ export default {
   title: 'Components/Date Picker',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['datePicker'],
   },
 };
@@ -40,13 +39,8 @@ export default {
 // --- Helpers ---
 
 /**
- * A date picker, in its pre-enhancement form.
- *
- * `enhanceDatePicker()` reads `data-min-date` / `data-max-date` /
- * `data-default-value` off the `.usa-date-picker` wrapper (not the
- * input) and clones the inner `<input>` into the visible external
- * input, so the markup here is what an author writes, not what ends
- * up in the DOM after `init()` runs.
+ * A date picker as an author writes it, before `init()`. The
+ * `data-*` limits go on the wrapper, not the input.
  *
  * @param {object} options
  * @param {string} options.prefix       Unique id/for prefix

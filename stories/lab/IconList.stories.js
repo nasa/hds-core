@@ -61,10 +61,6 @@ const iconList = ({ items = [], color = '', size = '' } = {}) => {
 /** Heading + body markup for `.usa-icon-list__content` in the rich-content variant. */
 const richContent = (title, body) => `<h4 class="usa-icon-list__title">${title}</h4>\n<p>${body}</p>`;
 
-// Fixed item data — hoisted to module scope per docs/DOCUMENTATION.md
-// "Parser safety for object arrays" (no `label:` keys are used here,
-// but the convention is followed for consistency with other lab files).
-
 const checklistItems = [
   { icon: 'check_circle', color: 'green', content: 'Spacecraft telemetry confirmed nominal' },
   { icon: 'check_circle', color: 'green', content: 'Launch pad cleared for final countdown' },

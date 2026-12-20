@@ -32,7 +32,6 @@ export default {
   title: 'Components/Input Mask',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['inputMask'],
   },
 };
@@ -40,14 +39,7 @@ export default {
 // --- Helpers ---
 
 /**
- * A masked text input, in its pre-enhancement form.
- *
- * `init()` reads `placeholder` and (optionally) `data-charset` and
- * replaces this element with the shell/overlay pair described above,
- * so the markup here is what an author writes, not what ends up in
- * the DOM. `prefix` keeps `id`/`aria-describedby` unique when several
- * copies of this component render in one document (`AllVariants`,
- * the six stacked palette copies).
+ * A masked text input as an author writes it, before `init()`.
  *
  * @param {object} options
  * @param {string} options.prefix      Unique id namespace
@@ -98,7 +90,7 @@ const maskedInputArgTypes = {
   type: { control: 'select', options: ['text', 'tel'], name: 'Input type' },
 };
 
-/** All four documented mask patterns, stacked, for one prefix namespace. */
+/** The four documented mask patterns, stacked. */
 const allMaskPatterns = (prefix) =>
   stack([
     block(

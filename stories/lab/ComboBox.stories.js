@@ -26,14 +26,12 @@ export default {
   title: 'Components/Combo Box',
   parameters: {
     ...labParams,
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     uswds: ['comboBox'],
   },
 };
 
-// --- Option data (module scope: `text`, never `label`) ---
+// --- Option data ---
 
-/** NASA centers and facilities — public agency locations. */
 const centerOptions = [
   { value: 'ames', text: 'Ames Research Center' },
   { value: 'armstrong', text: 'Armstrong Flight Research Center' },
@@ -51,12 +49,7 @@ const centerOptions = [
   { value: 'white-sands', text: 'White Sands Test Facility' },
 ];
 
-/**
- * Solar system bodies — the "more than 15 options" case the USWDS
- * usability guidance names as the reason to reach for a combo box at
- * all, and the case where the 12.1em `max-height` scroll on
- * `.usa-combo-box__list` actually engages.
- */
+/** More than 15 options, the case USWDS recommends a combo box for, and enough to scroll the list. */
 const bodyOptions = [
   { value: 'mercury', text: 'Mercury' },
   { value: 'venus', text: 'Venus' },
@@ -100,16 +93,8 @@ const bodyOptions = [
 const options = (items) => items.map((o) => `<option value="${o.value}">${o.text}</option>`).join('\n        ');
 
 /**
- * A combo box in its pre-enhancement form — what an author writes and
- * what the USWDS docs page shows. `enhanceComboBox()` reads the
- * `<select>`, the `data-*` attributes on the root and the `label[for]`
- * pairing, then builds the input, buttons, listbox and status region.
- *
- * Every generated id derives from the authored `<select id>`
- * (`{id}--list`, `{id}--list--option-N`, `{id}-label`), so `prefix`
- * has to reach all the way down: the palette stories stack six copies
- * of this markup in one DOM, and `enhanceComboBox()` resolves the
- * label with a document-wide `querySelector`.
+ * A combo box as an author writes it, before `init()`. Every id init
+ * generates derives from the select's id, so `prefix` must be unique.
  *
  * @param {object} options
  * @param {string} options.prefix       Unique id prefix for this instance
@@ -153,22 +138,10 @@ const comboBox = ({
 };
 
 /**
- * The open listbox, authored as the post-enhancement DOM.
- *
- * The listbox only exists while the component is open, and
- * `.usa-combo-box__list` is `position: absolute`, so nothing about the
- * option styling — the hardcoded white sheet, the `#d83933` selected
- * fill, the `#162e51` focused outline — is visible in a static
- * baseline otherwise. This builder writes what
- * `enhanceComboBox()` + `displayList()` produce (hidden `<select>`,
- * `role="combobox"` input, both buttons, separator, `role="listbox"`
- * `<ul>`, sr-only status) and sets `data-enhanced="true"` on the root
- * so the decorator's `init()` returns early instead of enhancing it a
- * second time. The delegated listeners on `document.body` still reach
- * it, so clicking an option or typing behaves normally.
- *
- * The wrapper's `min-height` is demo scaffolding: the absolutely
- * positioned list would otherwise sit on top of the next block.
+ * The open list, written as the DOM `init()` produces, so the option
+ * states show without a click. `data-enhanced` makes init skip it;
+ * clicking and typing still work. The `min-height` keeps the
+ * absolutely positioned list off the next block.
  *
  * @param {object} options
  * @param {string} options.prefix        Unique id prefix for this instance

@@ -55,14 +55,8 @@ const monthOptions = (selected = '') =>
     .join('\n          ');
 
 /**
- * Month select plus day and year text inputs. `hints`
- * toggles the per-field `usa-hint usa-sr-only` markup,
- * off by default so the plain field-only
- * layout is visible on its own.
- *
- * Every id is namespaced by `prefix` so six stacked palette copies
- * (each a full `id`/`for`/`aria-describedby` triple, three times
- * over) never collide.
+ * Month select plus day and year inputs. `hints` adds the per-field
+ * screen-reader hints.
  *
  * @param {object} options
  * @param {string} options.prefix Unique id prefix
@@ -144,11 +138,8 @@ const memorableDate = ({
 };
 
 /**
- * The error pattern from `stories/guides/USWDSForm.stories.js`
- * (lines ~875-929): only the field that failed validation carries
- * `usa-input--error` / `aria-invalid`, with `aria-describedby`
- * pointing at both the group hint and the error message. Day and
- * year stay plain, because only month is invalid in that example.
+ * The error pattern from `stories/guides/USWDSForm.stories.js`: only
+ * the invalid month field gets the error class and `aria-invalid`.
  *
  * @param {object} options
  * @param {string} options.prefix  Unique id prefix
@@ -265,9 +256,6 @@ export const AllVariants = {
 };
 
 // --- Palette accessibility tests ---
-//
-// `labPaletteRender` gives each palette copy its own ids; see
-// stories/lab/labHelpers.js.
 
 export const PaletteA11y = {
   name: 'Palette a11y',

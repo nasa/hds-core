@@ -163,9 +163,7 @@ export const ErrorState = {
 };
 
 /**
- * Every variant, stacked. Shared by `AllVariants` and the palette
- * tests — each caller supplies its own `prefix` so the six stacked
- * palette copies never collide on `id`/`for`.
+ * Every variant, stacked. Shared by `AllVariants` and the palette tests.
  *
  * @param {string} prefix Unique id root for this stack's instances
  */

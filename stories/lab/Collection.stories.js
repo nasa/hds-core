@@ -102,7 +102,7 @@ const collectionList = (items, { condensed = false } = {}) => `
     ${items.join('\n')}
   </ul>`;
 
-/** Default variant content — news items with author + date metadata. */
+/** Default: news items with author and date. */
 const defaultItems = ({ heading, description, author } = {}) => [
   collectionItem({
     heading,
@@ -119,7 +119,7 @@ const defaultItems = ({ heading, description, author } = {}) => [
   }),
 ];
 
-/** Condensed variant content — dataset releases, heading + single meta line only. */
+/** Condensed: dataset releases, heading and one meta line. */
 const condensedItems = () => [
   collectionItem({
     heading: 'MODIS Land Surface Temperature and Emissivity Data Set Updated',
@@ -135,7 +135,7 @@ const condensedItems = () => [
   }),
 ];
 
-/** Media variant content — thumbnail images alongside body copy. */
+/** Media: thumbnails beside body copy. */
 const mediaItems = () => [
   collectionItem({
     heading: 'Webb Telescope Returns New View of the Pillars of Creation',
@@ -154,7 +154,7 @@ const mediaItems = () => [
   }),
 ];
 
-/** Calendar date variant content — upcoming public events. */
+/** Calendar date: upcoming public events. */
 const calendarItems = () => [
   collectionItem({
     heading: 'International Observe the Moon Night Returns to NASA Visitor Centers',
@@ -170,7 +170,7 @@ const calendarItems = () => [
   }),
 ];
 
-/** Tags variant content — publication/dataset listings with topic + "new" metadata. */
+/** Tags: listings with topic and "new" tags. */
 const tagItems = () => [
   collectionItem({
     heading: 'NASA Earthdata Publishes Updated Global Precipitation Measurement Collection',

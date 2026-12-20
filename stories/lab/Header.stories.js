@@ -23,7 +23,6 @@ import { block, labParams, labPaletteHoverParams, labPaletteParams, labPaletteRe
 export default {
   title: 'Components/Header',
   parameters: {
-    // Opts into the USWDS DOM enhancement decorator in preview.js.
     ...labParams,
     uswds: ['accordion', 'navigation'],
   },
@@ -31,10 +30,6 @@ export default {
 
 // --- Helpers ---
 
-// Nav content hoisted to module scope, property named `text` (never
-// `label`) so no render function holds an object array a `label:` key
-// could break the Storybook indexer on (docs/DOCUMENTATION.md →
-// "Parser safety for object arrays").
 const missionLinks = ['Artemis', 'Mars Exploration Program', 'International Space Station', 'Earth Science Missions'];
 const newsLinks = ['Image of the Day', 'Latest News', 'NASA+'];
 
@@ -47,13 +42,12 @@ const megaColumns = [
 
 const secondaryLinks = ['NASA en Español', 'Contact NASA'];
 
-/** Skip navigation link — authored before the header, per USWDS guidance. */
+/** Skip link, placed before the header as USWDS specifies. */
 const skipNav = () => `<a class="usa-skipnav" href="#main-content">Skip to main content</a>`;
 
-/** Mobile menu backdrop — required for `init()`'s toggle to have a target. */
+/** Mobile menu backdrop, which `init()` toggles. */
 const overlay = () => `<div class="usa-overlay"></div>`;
 
-/** Site title (`usa-site-title` package) — markup-only, no styles of its own. */
 const siteTitle = ({ text = 'NASA', href = '/' } = {}) => `
   <div class="usa-logo">
     <em class="usa-logo__text">
@@ -69,12 +63,10 @@ const navClose = () => `
   </button>`;
 
 /**
- * Inline search markup exactly as shown on the header docs page — the
- * standalone Search component has its own lab story and is not read or
- * modified here.
+ * The header's search markup, as on the USWDS header page.
  *
  * @param {object} options
- * @param {string} options.prefix Unique id prefix for the `for`/`id` pair
+ * @param {string} options.prefix Unique id prefix
  */
 const searchForm = ({ prefix = 'header' } = {}) => `
   <section aria-label="Search component">
@@ -87,7 +79,6 @@ const searchForm = ({ prefix = 'header' } = {}) => `
     </form>
   </section>`;
 
-/** Plain list submenu (basic dropdown). */
 const submenu = ({ id, items }) => `
   <ul id="${id}" class="usa-nav__submenu">
     ${items
@@ -100,7 +91,6 @@ const submenu = ({ id, items }) => `
       .join('\n')}
   </ul>`;
 
-/** Multi-column megamenu panel. */
 const megamenuPanel = (id) => `
   <div id="${id}" class="usa-nav__submenu usa-megamenu">
     <div class="grid-row grid-gap-4">
@@ -125,7 +115,7 @@ const megamenuPanel = (id) => `
   </div>`;
 
 /**
- * `usa-nav__primary` list — two dropdown sections plus one simple link.
+ * Primary nav: two dropdowns and one plain link.
  *
  * @param {object} options
  * @param {string} options.prefix   Unique id prefix for the submenu ids
@@ -169,8 +159,7 @@ const primaryNav = ({ prefix = 'nav', megamenu = false } = {}) => `
   </ul>`;
 
 /**
- * Basic header — `.usa-header--basic`, dropdown menu wrapped inside
- * `.usa-nav-container` alongside the navbar.
+ * Basic header: the nav sits inside `.usa-nav-container` beside the navbar.
  *
  * @param {object} options
  * @param {string} options.prefix        Unique id prefix for this copy
@@ -195,11 +184,8 @@ const basicHeader = ({ prefix = 'basic', siteTitleText = 'NASA', megamenu = fals
   </header>`;
 
 /**
- * Extended header — `.usa-header--extended`, navbar outside the nav,
- * secondary links + search inside `.usa-nav__secondary`. Never gets
- * `.usa-header--megamenu` — the docs' extended-with-megamenu markup
- * omits that modifier; `.usa-header--extended .usa-megamenu.usa-nav__submenu`
- * positioning (`_usa-header.scss`) applies without it.
+ * Extended header: secondary links and search in `.usa-nav__secondary`.
+ * No `.usa-header--megamenu`, matching USWDS's extended megamenu markup.
  *
  * @param {object} options
  * @param {string} options.prefix        Unique id prefix for this copy
@@ -277,15 +263,6 @@ export const AllVariants = {
 };
 
 // --- Palette accessibility tests ---
-//
-// `labPaletteRender` rather than `paletteRender`: every variant carries
-// `id`/`aria-controls` (submenus) and `for`/`id` (search field), so the
-// six stacked palette copies need six id namespaces. The header is
-// pinned to the white palette by the surface bridge in
-// `base/_palettes.scss`, so these six should render near-identically —
-// that sameness is the expected result, not a rendering failure (see
-// stories/lab/Footer.stories.js and Banner.stories.js for the same
-// pattern on peer bridged components).
 
 export const PaletteA11y = {
   name: 'Palette a11y',
