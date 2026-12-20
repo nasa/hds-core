@@ -1,0 +1,860 @@
+[
+  {
+    "name": "--hds-color-nasa-red",
+    "value": "#f64137",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Primary NASA brand red, for actions that navigate to a new page and for error alerts. Red means 'go somewhere.' Used on .usa-button, .hds-btn-primary-arrow, and error/emergency alerts. Never for on-page actions, decorative use, or dataviz.",
+    "summary": "Primary NASA brand red, for actions that navigate to a new page and for error alerts.",
+    "details": "Red means 'go somewhere.' Used on .usa-button, .hds-btn-primary-arrow, and error/emergency alerts. Never for on-page actions, decorative use, or dataviz.",
+    "contrast": {
+      "white": 3.66,
+      "black": 5.72
+    }
+  },
+  {
+    "name": "--hds-color-nasa-red-tint",
+    "value": "#ff5c52",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Lighter tint of NASA red, for hover states and error highlights.",
+    "summary": "Lighter tint of NASA red, for hover states and error highlights.",
+    "details": "",
+    "contrast": {
+      "white": 3.04,
+      "black": 6.9
+    }
+  },
+  {
+    "name": "--hds-color-nasa-red-shade",
+    "value": "#b60109",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Darker shade of NASA red, for button hover and dark error states.",
+    "summary": "Darker shade of NASA red, for button hover and dark error states.",
+    "details": "",
+    "contrast": {
+      "white": 7,
+      "black": 2.99
+    }
+  },
+  {
+    "name": "--hds-color-nasa-blue",
+    "value": "#1c67e3",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Primary NASA brand blue, for on-page interactions, controls, and info alerts. Blue means 'do something here.' Used on .usa-button--secondary, .usa-button--outline, controls, list markers, table headers, and info alerts. Never for navigation CTAs or dataviz.",
+    "summary": "Primary NASA brand blue, for on-page interactions, controls, and info alerts.",
+    "details": "Blue means 'do something here.' Used on .usa-button--secondary, .usa-button--outline, controls, list markers, table headers, and info alerts. Never for navigation CTAs or dataviz.",
+    "contrast": {
+      "white": 5.12,
+      "black": 4.09
+    }
+  },
+  {
+    "name": "--hds-color-nasa-blue-tint",
+    "value": "#288bff",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Lighter tint of NASA blue, for active elements and dark palette buttons.",
+    "summary": "Lighter tint of NASA blue, for active elements and dark palette buttons.",
+    "details": "",
+    "contrast": {
+      "white": 3.37,
+      "black": 6.22
+    }
+  },
+  {
+    "name": "--hds-color-nasa-blue-shade",
+    "value": "#0b3d91",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Darker shade of NASA blue, for the blue palette background.",
+    "summary": "Darker shade of NASA blue, for the blue palette background.",
+    "details": "",
+    "contrast": {
+      "white": 10.04,
+      "black": 2.09
+    }
+  },
+  {
+    "name": "--hds-color-international-orange",
+    "value": "#ea6f24",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Secondary brand accent, for status emphasis and decorative markers. Examples include blockquote icons. Never for primary actions. Decorative uses are exempt from the 3:1 contrast minimum.",
+    "summary": "Secondary brand accent, for status emphasis and decorative markers.",
+    "details": "Examples include blockquote icons. Never for primary actions. Decorative uses are exempt from the 3:1 contrast minimum.",
+    "contrast": {
+      "white": 3.08,
+      "black": 6.79
+    }
+  },
+  {
+    "name": "--hds-color-active-green",
+    "value": "#47da84",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Semantic brand green, for active mission status and confirmation states. Never for branding, decorative backgrounds, or dataviz.",
+    "summary": "Semantic brand green, for active mission status and confirmation states.",
+    "details": "Never for branding, decorative backgrounds, or dataviz.",
+    "contrast": {
+      "white": 1.8,
+      "black": 11.62
+    }
+  },
+  {
+    "name": "--hds-color-carbon-10",
+    "value": "#e3e3e3",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Off-white carbon neutral.",
+    "summary": "Off-white carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 1.28,
+      "black": 16.36
+    }
+  },
+  {
+    "name": "--hds-color-carbon-20",
+    "value": "#d1d1d1",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Very light carbon neutral.",
+    "summary": "Very light carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 1.52,
+      "black": 13.75
+    }
+  },
+  {
+    "name": "--hds-color-carbon-30",
+    "value": "#b9b9bb",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Light carbon neutral.",
+    "summary": "Light carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 1.95,
+      "black": 10.72
+    }
+  },
+  {
+    "name": "--hds-color-carbon-40",
+    "value": "#959599",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Medium-light carbon neutral.",
+    "summary": "Medium-light carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 2.98,
+      "black": 7.03
+    }
+  },
+  {
+    "name": "--hds-color-carbon-50",
+    "value": "#77777a",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Medium carbon neutral.",
+    "summary": "Medium carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 4.46,
+      "black": 4.7
+    }
+  },
+  {
+    "name": "--hds-color-carbon-60",
+    "value": "#58585b",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Medium-dark carbon neutral.",
+    "summary": "Medium-dark carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 7.09,
+      "black": 2.96
+    }
+  },
+  {
+    "name": "--hds-color-carbon-70",
+    "value": "#444447",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Dark carbon neutral.",
+    "summary": "Dark carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 9.7,
+      "black": 2.16
+    }
+  },
+  {
+    "name": "--hds-color-carbon-80",
+    "value": "#2e2e32",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Very dark carbon neutral.",
+    "summary": "Very dark carbon neutral.",
+    "details": "",
+    "contrast": {
+      "white": 13.52,
+      "black": 1.55
+    }
+  },
+  {
+    "name": "--hds-color-carbon-90",
+    "value": "#17171b",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Darkest carbon neutral, the default background for dark mode.",
+    "summary": "Darkest carbon neutral, the default background for dark mode.",
+    "details": "",
+    "contrast": {
+      "white": 17.87,
+      "black": 1.17
+    }
+  },
+  {
+    "name": "--hds-color-carbon-black",
+    "value": "#000000",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Pure black for maximum contrast text and outlines.",
+    "summary": "Pure black for maximum contrast text and outlines.",
+    "details": "",
+    "contrast": {
+      "white": 21,
+      "black": 1
+    }
+  },
+  {
+    "name": "--hds-color-carbon-05",
+    "value": "#f6f6f6",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Lightest carbon neutral, an alternate background for light mode.",
+    "summary": "Lightest carbon neutral, an alternate background for light mode.",
+    "details": "",
+    "contrast": {
+      "white": 1.08,
+      "black": 19.43
+    }
+  },
+  {
+    "name": "--hds-color-spacesuit-white",
+    "value": "#ffffff",
+    "category": "Colors",
+    "preview": "color",
+    "description": "Pure white for maximum contrast text and default light backgrounds.",
+    "summary": "Pure white for maximum contrast text and default light backgrounds.",
+    "details": "",
+    "contrast": {
+      "white": 1,
+      "black": 21
+    }
+  },
+  {
+    "name": "--hds-border-width-thin",
+    "value": "1px",
+    "category": "Border Widths",
+    "preview": "border-width",
+    "description": "Role token for single-pixel borders: card, inputs, table.",
+    "summary": "Role token for single-pixel borders: card, inputs, table.",
+    "details": ""
+  },
+  {
+    "name": "--hds-border-width-thick",
+    "value": "2px",
+    "category": "Border Widths",
+    "preview": "border-width",
+    "description": "Role token for emphasis borders: button outlines, tag/chip outlines.",
+    "summary": "Role token for emphasis borders: button outlines, tag/chip outlines.",
+    "details": ""
+  },
+  {
+    "name": "--hds-border-radius",
+    "value": "0px",
+    "category": "Border Radius",
+    "preview": "border-radius",
+    "description": "Default sharp (square) corners for most HDS components. Used on text buttons, cards, modals, and the header and footer.",
+    "summary": "Default sharp (square) corners for most HDS components.",
+    "details": "Used on text buttons, cards, modals, and the header and footer."
+  },
+  {
+    "name": "--hds-border-radius-control",
+    "value": "2px",
+    "category": "Border Radius",
+    "preview": "border-radius",
+    "description": "Subtle rounding used only on small interactive controls. Used on checkboxes, radio and input tiles, selects, text fields, textareas, and tags/chips.",
+    "summary": "Subtle rounding used only on small interactive controls.",
+    "details": "Used on checkboxes, radio and input tiles, selects, text fields, textareas, and tags/chips."
+  },
+  {
+    "name": "--hds-focus-width",
+    "value": "1px",
+    "category": "Focus",
+    "preview": "focus-width",
+    "description": "Stroke width shared by every dashed focus ring.",
+    "summary": "Stroke width shared by every dashed focus ring.",
+    "details": ""
+  },
+  {
+    "name": "--hds-focus-style",
+    "value": "dashed",
+    "category": "Focus",
+    "preview": "focus-style",
+    "description": "All dashed focus rings use a 2,3 dasharray.",
+    "summary": "All dashed focus rings use a 2,3 dasharray.",
+    "details": ""
+  },
+  {
+    "name": "--hds-focus-offset",
+    "value": "1px",
+    "category": "Focus",
+    "preview": "focus-offset",
+    "description": "Visual gap between an element and its focus ring. Components may produce it differently (negative inset, outline-offset), but the visual result is consistent.",
+    "summary": "Visual gap between an element and its focus ring.",
+    "details": "Components may produce it differently (negative inset, outline-offset), but the visual result is consistent."
+  },
+  {
+    "name": "--hds-layout-max-width",
+    "value": "1200px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Maximum content width, aligned with the desktop-lg breakpoint.",
+    "summary": "Maximum content width, aligned with the desktop-lg breakpoint.",
+    "details": ""
+  },
+  {
+    "name": "--hds-layout-margin-mobile",
+    "value": "16px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Site margins below desktop.",
+    "summary": "Site margins below desktop.",
+    "details": ""
+  },
+  {
+    "name": "--hds-layout-margin-desktop",
+    "value": "32px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Site margins at desktop+.",
+    "summary": "Site margins at desktop+.",
+    "details": ""
+  },
+  {
+    "name": "--hds-layout-gutter-sm",
+    "value": "4px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Used on mobile and mobile-lg breakpoints.",
+    "summary": "Used on mobile and mobile-lg breakpoints.",
+    "details": ""
+  },
+  {
+    "name": "--hds-layout-gutter-md",
+    "value": "16px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Used on tablet through desktop-lg breakpoints.",
+    "summary": "Used on tablet through desktop-lg breakpoints.",
+    "details": ""
+  },
+  {
+    "name": "--hds-layout-gutter-lg",
+    "value": "24px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Used on widescreen breakpoint.",
+    "summary": "Used on widescreen breakpoint.",
+    "details": ""
+  },
+  {
+    "name": "--hds-layout-gutter-xl",
+    "value": "32px",
+    "category": "Layout",
+    "preview": "length",
+    "description": "Grid gutter at the TV breakpoint; not yet implemented in SCSS.",
+    "summary": "Grid gutter at the TV breakpoint; not yet implemented in SCSS.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-0",
+    "value": "0px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Zero spacing, to explicitly collapse gaps.",
+    "summary": "Zero spacing, to explicitly collapse gaps.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-1",
+    "value": "8px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Tightest spacing, for closely related elements within a single component.",
+    "summary": "Tightest spacing, for closely related elements within a single component.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-2",
+    "value": "16px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Default horizontal and vertical spacing between sibling elements.",
+    "summary": "Default horizontal and vertical spacing between sibling elements.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-3",
+    "value": "24px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Content section separation within the same component area.",
+    "summary": "Content section separation within the same component area.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-4",
+    "value": "32px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Component separation at mobile and tablet breakpoints.",
+    "summary": "Component separation at mobile and tablet breakpoints.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-6",
+    "value": "48px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Component separation at desktop breakpoints.",
+    "summary": "Component separation at desktop breakpoints.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-8",
+    "value": "64px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Section-level vertical padding for major layout blocks (.usa-section).",
+    "summary": "Section-level vertical padding for major layout blocks (.usa-section).",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-9",
+    "value": "72px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Component separation at widescreen and TV breakpoints.",
+    "summary": "Component separation at widescreen and TV breakpoints.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-15",
+    "value": "120px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Layout section division at desktop-lg and below.",
+    "summary": "Layout section division at desktop-lg and below.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-30",
+    "value": "240px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Layout section division at TV breakpoint.",
+    "summary": "Layout section division at TV breakpoint.",
+    "details": ""
+  },
+  {
+    "name": "--hds-spacing-0-5",
+    "value": "4px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Component-internal step for compact table cell padding and in-page nav sub-link gaps. Not for layout spacing.",
+    "summary": "Component-internal step for compact table cell padding and in-page nav sub-link gaps.",
+    "details": "Not for layout spacing."
+  },
+  {
+    "name": "--hds-spacing-1-5",
+    "value": "12px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "The most common component-internal step, for table cell and button block padding. Also nav indentation and list marker gaps. Not for layout spacing.",
+    "summary": "The most common component-internal step, for table cell and button block padding.",
+    "details": "Also nav indentation and list marker gaps. Not for layout spacing."
+  },
+  {
+    "name": "--hds-spacing-2-5",
+    "value": "20px",
+    "category": "Spacing",
+    "preview": "length",
+    "description": "Component-internal step for list items, button inline padding, and form label margins. Also blockquote attribution spacing. Not for layout spacing.",
+    "summary": "Component-internal step for list items, button inline padding, and form label margins.",
+    "details": "Also blockquote attribution spacing. Not for layout spacing."
+  },
+  {
+    "name": "--hds-motion-easing",
+    "value": "cubic-bezier(0.3, 0, 0.2, 1)",
+    "category": "Motion Easing",
+    "preview": "easing",
+    "description": "The default curve: leaves quickly and arrives gently, for Fast, Medium, and Slow. Also called the 30/80 curve, it reads as a heavier object coming to rest. Also for the exit half of any interaction state. Never with Blink.",
+    "summary": "The default curve: leaves quickly and arrives gently, for Fast, Medium, and Slow.",
+    "details": "Also called the 30/80 curve, it reads as a heavier object coming to rest. Also for the exit half of any interaction state. Never with Blink."
+  },
+  {
+    "name": "--hds-motion-easing-snap",
+    "value": "cubic-bezier(0.1, 0, 0, 1)",
+    "category": "Motion Easing",
+    "preview": "easing",
+    "description": "For the moment an interaction starts; use only with Blink. The 10/100 curve reaches full speed almost at once, so a change registers as an immediate answer to the pointer or key. Never for exits, and never for content-scale motion.",
+    "summary": "For the moment an interaction starts; use only with Blink.",
+    "details": "The 10/100 curve reaches full speed almost at once, so a change registers as an immediate answer to the pointer or key. Never for exits, and never for content-scale motion."
+  },
+  {
+    "name": "--hds-motion-duration-blink",
+    "value": "350ms",
+    "category": "Motion Duration",
+    "preview": "duration",
+    "description": "For a control reacting the moment a pointer or key arrives; pair with Snap. The shortest duration, for the enter half of an interaction state such as a button, link, or nav item. Never for exits, and never for anything larger than a single control.",
+    "summary": "For a control reacting the moment a pointer or key arrives; pair with Snap.",
+    "details": "The shortest duration, for the enter half of an interaction state such as a button, link, or nav item. Never for exits, and never for anything larger than a single control.",
+    "easing": "--hds-motion-easing-snap"
+  },
+  {
+    "name": "--hds-motion-duration-fast",
+    "value": "500ms",
+    "category": "Motion Duration",
+    "preview": "duration",
+    "description": "For a control settling back after an interaction; pair with Default. The exit half of an interaction state, so a control settles more slowly than it lit up. Also for state changes inside an existing chart. Never for the arrival of a full block of content.",
+    "summary": "For a control settling back after an interaction; pair with Default.",
+    "details": "The exit half of an interaction state, so a control settles more slowly than it lit up. Also for state changes inside an existing chart. Never for the arrival of a full block of content.",
+    "easing": "--hds-motion-easing"
+  },
+  {
+    "name": "--hds-motion-duration-medium",
+    "value": "1000ms",
+    "category": "Motion Duration",
+    "preview": "duration",
+    "description": "For content arriving or leaving at page scale; pair with Default. Chart and data entrances, full-screen transitions, large blocks of layout. Never for interaction feedback — a control that takes a full second to answer reads as broken.",
+    "summary": "For content arriving or leaving at page scale; pair with Default.",
+    "details": "Chart and data entrances, full-screen transitions, large blocks of layout. Never for interaction feedback — a control that takes a full second to answer reads as broken.",
+    "easing": "--hds-motion-easing"
+  },
+  {
+    "name": "--hds-motion-duration-slow",
+    "value": "1500ms",
+    "category": "Motion Duration",
+    "preview": "duration",
+    "description": "For content-scale motion over real distance or in a staggered sequence; pair with Default. Never for interaction feedback, and never as a way to make a single element more noticeable.",
+    "summary": "For content-scale motion over real distance or in a staggered sequence; pair with Default.",
+    "details": "Never for interaction feedback, and never as a way to make a single element more noticeable.",
+    "easing": "--hds-motion-easing"
+  },
+  {
+    "name": "--hds-line-height-1",
+    "value": "1",
+    "category": "Line Heights",
+    "preview": "line-height",
+    "description": "100% used for h1, h2 display, numbers",
+    "summary": "100% used for h1, h2 display, numbers",
+    "details": ""
+  },
+  {
+    "name": "--hds-line-height-2",
+    "value": "1.15",
+    "category": "Line Heights",
+    "preview": "line-height",
+    "description": "115% used for h3 tight",
+    "summary": "115% used for h3 tight",
+    "details": ""
+  },
+  {
+    "name": "--hds-line-height-3",
+    "value": "1.35",
+    "category": "Line Heights",
+    "preview": "line-height",
+    "description": "135% used for h4, h6, caption, figcaption",
+    "summary": "135% used for h4, h6, caption, figcaption",
+    "details": ""
+  },
+  {
+    "name": "--hds-line-height-4",
+    "value": "1.5",
+    "category": "Line Heights",
+    "preview": "line-height",
+    "description": "150% used for intro text",
+    "summary": "150% used for intro text",
+    "details": ""
+  },
+  {
+    "name": "--hds-line-height-5",
+    "value": "1.62",
+    "category": "Line Heights",
+    "preview": "line-height",
+    "description": "162% used for body paragraph",
+    "summary": "162% used for body paragraph",
+    "details": ""
+  },
+  {
+    "name": "--hds-line-height-6",
+    "value": "1.75",
+    "category": "Line Heights",
+    "preview": "line-height",
+    "description": "175% used for overline, metadata, label",
+    "summary": "175% used for overline, metadata, label",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-1",
+    "value": "0.025em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "Caption, metadata, nav links",
+    "summary": "Caption, metadata, nav links",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-2",
+    "value": "0.1em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "Code and pre blocks in prose",
+    "summary": "Code and pre blocks in prose",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-3",
+    "value": "0.15em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "Reserve to maintain parity with USWDS scale; not currently used in HDS",
+    "summary": "Reserve to maintain parity with USWDS scale; not currently used in HDS",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-neg-5",
+    "value": "-0.05em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "H1-2xl, H1-xl, number-lg",
+    "summary": "H1-2xl, H1-xl, number-lg",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-neg-4",
+    "value": "-0.04em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "Reserved; not currently used",
+    "summary": "Reserved; not currently used",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-neg-3",
+    "value": "-0.03em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "H1",
+    "summary": "H1",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-neg-2",
+    "value": "-0.02em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "H2, H3, H4, H5",
+    "summary": "H2, H3, H4, H5",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-neg-1",
+    "value": "-0.01em",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "H6, intro",
+    "summary": "H6, intro",
+    "details": ""
+  },
+  {
+    "name": "--hds-letter-spacing-auto",
+    "value": "0",
+    "category": "Letter Spacing",
+    "preview": "letter-spacing",
+    "description": "Normal letter spacing",
+    "summary": "Normal letter spacing",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-weight-light",
+    "value": "300",
+    "category": "Font Weights",
+    "preview": "font-weight",
+    "description": "Light weight used for number display styles",
+    "summary": "Light weight used for number display styles",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-weight-normal",
+    "value": "400",
+    "category": "Font Weights",
+    "preview": "font-weight",
+    "description": "Normal/regular weight used for body text",
+    "summary": "Normal/regular weight used for body text",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-weight-medium",
+    "value": "500",
+    "category": "Font Weights",
+    "preview": "font-weight",
+    "description": "Medium weight used for overline",
+    "summary": "Medium weight used for overline",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-weight-semibold",
+    "value": "600",
+    "category": "Font Weights",
+    "preview": "font-weight",
+    "description": "Semibold weight used for h4, h5, h6",
+    "summary": "Semibold weight used for h4, h5, h6",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-weight-bold",
+    "value": "700",
+    "category": "Font Weights",
+    "preview": "font-weight",
+    "description": "Bold weight used for h1, h2, h3, display, metadata",
+    "summary": "Bold weight used for h1, h2, h3, display, metadata",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-4xl",
+    "value": "7.5rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H1-2XL and Number-lg; the fluid clamp() maximum, 120px at the 16px root.",
+    "summary": "Size for H1-2XL and Number-lg; the fluid clamp() maximum, 120px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-3xl",
+    "value": "5rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H1-xl; the fluid clamp() maximum, 80px at the 16px root.",
+    "summary": "Size for H1-xl; the fluid clamp() maximum, 80px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-2xl",
+    "value": "3rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H1 and Number-md; the fluid clamp() maximum, 48px at the 16px root.",
+    "summary": "Size for H1 and Number-md; the fluid clamp() maximum, 48px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-xl",
+    "value": "2.25rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H2, Blockquote, and Number-sm; the fluid clamp() maximum, 36px at the 16px root.",
+    "summary": "Size for H2, Blockquote, and Number-sm; the fluid clamp() maximum, 36px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-lg",
+    "value": "1.75rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for Number-xs; the fluid clamp() maximum, 28px at the 16px root.",
+    "summary": "Size for Number-xs; the fluid clamp() maximum, 28px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-md",
+    "value": "1.375rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H3; the fluid clamp() maximum, 22px at the 16px root.",
+    "summary": "Size for H3; the fluid clamp() maximum, 22px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-sm",
+    "value": "1.125rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H4; a static 18px at the 16px root.",
+    "summary": "Size for H4; a static 18px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-xs",
+    "value": "1rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H5, P, and Button; a static 16px at the 16px root.",
+    "summary": "Size for H5, P, and Button; a static 16px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-2xs",
+    "value": "0.875rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for H6 and Label (form); a static 14px at the 16px root.",
+    "summary": "Size for H6 and Label (form); a static 14px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-size-3xs",
+    "value": "0.75rem",
+    "category": "Font Sizes",
+    "preview": "font-size",
+    "description": "Size for Label (div), Figcaption, Overline, Caption, and Metadata; a static 12px at the 16px root.",
+    "summary": "Size for Label (div), Figcaption, Overline, Caption, and Metadata; a static 12px at the 16px root.",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-family-heading",
+    "value": "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "category": "Font Families",
+    "preview": "font-family",
+    "description": "Heading font family for h1-h6 and display text",
+    "summary": "Heading font family for h1-h6 and display text",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-family-body",
+    "value": "'Public Sans Web', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    "category": "Font Families",
+    "preview": "font-family",
+    "description": "Body text and default paragraph font",
+    "summary": "Body text and default paragraph font",
+    "details": ""
+  },
+  {
+    "name": "--hds-font-family-code",
+    "value": "'DM Mono', 'Consolas', 'Courier', monospace",
+    "category": "Font Families",
+    "preview": "font-family",
+    "description": "Monospace font for code blocks and inline code",
+    "summary": "Monospace font for code blocks and inline code",
+    "details": ""
+  }
+]

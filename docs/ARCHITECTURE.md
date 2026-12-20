@@ -162,7 +162,7 @@ USWDS version is pinned and hash-verified. Run `npm run check:uswds` after any U
 
 ### Token flow
 
-`_hds-tokens.scss` and `base/_custom-properties.scss` are generated from `tokens.json` by Style Dictionary (config in `.config/sd.config.js`). The authoring workflow (regenerate, wire in, drift gate) is in [DESIGN_TOKENS.md](DESIGN_TOKENS.md). The Sass module flow:
+`_hds-tokens.scss` and `base/_custom-properties.scss` (plus `stories/helpers/design-tokens.json`, the data for the Storybook token tables) are generated from `tokens.json` by Style Dictionary (config in `.config/sd.config.js`). The authoring workflow (regenerate, wire in, drift gate) is in [DESIGN_TOKENS.md](DESIGN_TOKENS.md). The Sass module flow:
 
 ```
 tokens.json
@@ -339,7 +339,7 @@ USWDS reuses the `.usa-accordion*` classes outside real accordions — for the b
 
 **Version:** Storybook 10 with Vite (ESM-only)
 
-**Stories:** HTML template literals (not React/Twig). JSX used only for docs helpers (`Note.jsx`).
+**Stories:** HTML template literals (not React/Twig). JSX used only for docs helpers (`Note.jsx`, `StatusBadge.jsx`, `TokenTable.jsx`).
 
 **CSS loading:** Static `<link>` tags in `preview-head.html` load `hds.min.css` and `hds-uswds.min.css`. Load order does not matter (cascade layers handle specificity). Both are loaded so stories can demonstrate both component and utility class behavior.
 

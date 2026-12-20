@@ -1,5 +1,5 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks';
-import { DesignTokenDocBlock } from 'storybook-design-token/doc-blocks';
+import { TokenTable } from '../helpers/TokenTable';
 import { Note } from '../helpers/Note';
 import * as MotionStories from './Motion.stories';
 
@@ -27,7 +27,7 @@ Motion that isn't doing one of those jobs is decoration. It doesn't ship.
 
 ## The curves
 
-<DesignTokenDocBlock categoryName="Motion Easing" viewType="table" />
+<TokenTable category="Motion Easing" />
 
 **Default**, the 30/80 curve, leaves quickly and arrives gently. It's what most things use, and it's what makes a moving object read as having some weight.
 
@@ -35,7 +35,7 @@ Motion that isn't doing one of those jobs is decoration. It doesn't ship.
 
 ## The durations
 
-<DesignTokenDocBlock categoryName="Motion Duration" viewType="table" />
+<TokenTable category="Motion Duration" />
 
 <Note type="code">If you've used other design systems, check these numbers before you assume them. "Fast" often means 70–250ms elsewhere. In HDS, Fast is 500ms, and the shortest speed in the system is Blink at 350ms.</Note>
 
