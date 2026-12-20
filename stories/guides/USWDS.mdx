@@ -40,7 +40,7 @@ The order you link these stylesheets does not matter. HDS Core uses CSS cascade 
 
 ### Where the files go
 
-Copy the whole HDS Core release (the zip, or `node_modules/@nasa-hds/core/dist/`) into one new folder, such as `/hds-core/`. Leave your USWDS files where they are for now:
+Copy the HDS Core release into a new folder, such as `/hds-core/`, and leave your USWDS files where they are for now:
 
 ```
 public/
@@ -55,11 +55,7 @@ public/
     └── assets/
 ```
 
-HDS's stylesheet loads its fonts and icons from `hds-core/assets/`, not from your `fonts/` and `img/` folders, which don't include Inter, DM Mono or the HDS icons. Keep `assets/` next to `css/` inside the HDS folder.
-
-**If the stylesheet can't find its assets, nothing warns you.** The page still loads, but fonts fall back to system fonts, HDS icons disappear (including the error-message icon and the table sort arrow, which carry meaning), and the select loses its arrow. After switching, check your browser's network panel for 404s.
-
-To upgrade later, replace the whole `/hds-core/` folder. Keep your own files out of it.
+Your `fonts/` and `img/` folders don't have HDS's fonts or icons, so swapping the link without adding the folder fails silently: fonts fall back and icons disappear, including the error and table sort icons. See [Assets](?path=/docs/overview-installation--docs#assets) for how to check and how to upgrade.
 
 ### Clean up old USWDS files (later)
 
@@ -218,7 +214,7 @@ If any of these are intentional deviations your project needs to keep, raise the
 
 ### Asset paths
 
-USWDS projects usually set `$theme-image-path` and `$theme-font-path` so the compiled CSS can find fonts and images. With HDS Core you can't set those (see the singleton rule above), but you don't need to. Set `$hds-asset-path` when you load HDS Core instead:
+You can't set `$theme-image-path` or `$theme-font-path` (see the singleton rule above). Set `$hds-asset-path` instead, pointed at HDS Core's `assets/` folder:
 
 ```scss
 @forward '@nasa-hds/core/scss' with (
@@ -226,7 +222,7 @@ USWDS projects usually set `$theme-image-path` and `$theme-font-path` so the com
 );
 ```
 
-HDS passes it to both USWDS settings for you, and it also moves the HDS icons, which the USWDS settings never covered. Point it at HDS Core's `assets/` folder (see [Where the files go](#where-the-files-go)). See [Asset paths](?path=/docs/guides-sass-configuration--docs#asset-paths) for `$hds-image-path` and `$hds-font-path`, which split images and fonts across locations.
+It covers USWDS's fonts and images and the HDS icons. See [Asset paths](?path=/docs/guides-sass-configuration--docs#asset-paths) for the other settings.
 
 ### Customizing beyond the HDS theme
 

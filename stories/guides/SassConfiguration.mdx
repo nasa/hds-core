@@ -70,7 +70,7 @@ If you instead load the dataviz entry point (`@nasa-hds/core/scss/dataviz`), it 
 
 ### Asset paths
 
-By default, the compiled CSS expects the `assets/` folder one directory up from the stylesheet (`url('../assets/...')`). If you serve assets from somewhere else, set `$hds-asset-path` instead of copying them next to your CSS:
+By default, the compiled CSS looks for `assets/` one directory up from the stylesheet. To serve it from somewhere else, set `$hds-asset-path`:
 
 ```scss
 @use '@nasa-hds/core/scss' as * with (
@@ -78,15 +78,13 @@ By default, the compiled CSS expects the `assets/` folder one directory up from 
 );
 ```
 
-| Setting           | Default                      | When to change                                                                     |
-| ----------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
-| `$hds-asset-path` | `'../assets'`                | Your compiled CSS is not one directory above the `assets/` folder.                 |
-| `$hds-image-path` | `'#{$hds-asset-path}/img'`   | Images are served from somewhere other than `<asset path>/img`.                    |
-| `$hds-font-path`  | `'#{$hds-asset-path}/fonts'` | Webfonts are served from somewhere other than `<asset path>/fonts`, such as a CDN. |
+| Setting           | Default                      |
+| ----------------- | ---------------------------- |
+| `$hds-asset-path` | `'../assets'`                |
+| `$hds-image-path` | `'#{$hds-asset-path}/img'`   |
+| `$hds-font-path`  | `'#{$hds-asset-path}/fonts'` |
 
-Setting `$hds-asset-path` moves every `url()` HDS emits: webfonts, USWDS images and HDS icons. HDS passes these values to USWDS for you. Sass writes the value into your CSS as is, so it must resolve relative to the final stylesheet, or be root-relative or absolute.
-
-Don't set USWDS's `$theme-image-path` or `$theme-font-path` yourself. As with every `$theme-*` setting, HDS Core has already configured `uswds-core` before your stylesheet runs (see [USWDS settings](#uswds-settings)).
+`$hds-asset-path` moves every font and image URL, USWDS's and HDS's. Set `$hds-image-path` or `$hds-font-path` only to split them, for example to serve fonts from a CDN. The value is written into your CSS as is, so it must be relative to the compiled stylesheet, root-relative, or absolute.
 
 ## HDS utility classes
 

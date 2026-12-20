@@ -17,25 +17,15 @@ $hds-enable-dataviz-tokens: false !default;
 /// @type Boolean
 $hds-enable-auto-dark-mode: false !default;
 
-/// Base path to the HDS asset tree, as written into compiled CSS url()
-/// strings. Sass does not rewrite url(): the value is emitted verbatim,
-/// so it must resolve relative to the final stylesheet, or be
-/// root-relative or absolute.
-///
-/// The default matches the published layout, where the stylesheet sits
-/// in `dist/css/` next to `dist/assets/`. Override it when assets are
-/// served from a fixed location instead of copied next to the CSS.
+/// Base path for fonts and images, emitted verbatim into url()s.
+/// The default matches the published `css/` + `assets/` layout.
 /// @type String
-/// @example scss
-///   @use '@nasa-hds/core/scss' with ($hds-asset-path: '/static/hds-assets');
 $hds-asset-path: '../assets' !default;
 
-/// Path to the image tree: USWDS imagery, HDS icons, NASA branding and
-/// the generated `hds-sprite.svg`. Derived from $hds-asset-path.
+/// Image path (USWDS images and HDS icons).
 /// @type String
 $hds-image-path: '#{$hds-asset-path}/img' !default;
 
-/// Path to the webfont tree: Inter, DM Mono and Public Sans. Derived
-/// from $hds-asset-path. USWDS emits its @font-face url()s from it.
+/// Webfont path (Inter, DM Mono and Public Sans).
 /// @type String
 $hds-font-path: '#{$hds-asset-path}/fonts' !default;

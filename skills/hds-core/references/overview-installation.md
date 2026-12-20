@@ -70,11 +70,11 @@ public/
         └── img/
 ```
 
-The stylesheet loads fonts and icons from `../assets/`, so `assets/` must stay next to `css/`. A folder of its own also makes upgrades one step: replace the whole folder. Don't put your own files inside it; keep your site's images and icons in a folder your site owns.
+The stylesheet loads fonts and icons from `../assets/`, so keep `assets/` next to `css/`. If it can't find them, nothing errors: fonts fall back and icons disappear. Check your browser's network panel for 404s after installing.
 
-If the stylesheet can't find `assets/`, nothing errors: fonts fall back to system fonts and icons disappear. After installing, check your browser's network panel for 404s.
+To upgrade, replace the whole folder. Keep your own files out of it.
 
-With Sass, your build tool copies `assets/` instead (see [Copy the assets](#copy-the-assets)). Place it one directory up from your compiled CSS, or set [`$hds-asset-path`](./guides-sass-configuration.md#asset-paths) to wherever you serve it, such as `'/hds-core/assets'`.
+With Sass, your build tool copies `assets/` instead (see [Copy the assets](#copy-the-assets)). Place it one directory up from your compiled CSS, or set [`$hds-asset-path`](./guides-sass-configuration.md#asset-paths) to where you serve it.
 
 ## Pre-compiled CSS
 
@@ -111,7 +111,7 @@ Add HDS Core in its own folder alongside your USWDS files (see [Assets](#assets)
 <script src="/js/uswds.min.js" defer></script>
 ```
 
-Your existing USWDS script setup, including `uswds-init.min.js`, stays as it is. Your site renders in the HDS visual identity with no markup changes. HDS's stylesheet doesn't use your old USWDS `fonts/` and `img/` folders; once nothing on your site references them, you can delete them. The [Existing USWDS Site guide](./guides-existing-uswds-site-guidance.md) covers that cleanup and what to review after switching.
+Your existing USWDS script setup, including `uswds-init.min.js`, stays as it is. Your site renders in the HDS visual identity with no markup changes. See the [Existing USWDS Site guide](./guides-existing-uswds-site-guidance.md) for what to review after switching and how to remove the old USWDS files.
 
 If your site uses [USWDS utility classes](https://designsystem.digital.gov/utilities/) (`.padding-2`, `.margin-top-3`, `.text-primary`, etc.), also load the optional utilities bundle:
 

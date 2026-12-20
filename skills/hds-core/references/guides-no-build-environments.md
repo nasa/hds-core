@@ -8,7 +8,7 @@ Before using this guide, confirm your site is approved to remain standalone. See
 
 ## Add the stylesheet and scripts
 
-First [get the package](./overview-installation.md#get-the-package): download the dist zip or install via npm, and verify the download. Copy the files into a folder of their own, such as `/hds-core/`, keeping `css/`, `js/` and `assets/` together (see [Assets](./overview-installation.md#assets)). Then add these to your HTML:
+First [get the package](./overview-installation.md#get-the-package): download the dist zip or install via npm, and verify the download. Copy the files into a folder of their own, such as `/hds-core/` (see [Assets](./overview-installation.md#assets)). Then add these to your HTML:
 
 ```html
 <head>
