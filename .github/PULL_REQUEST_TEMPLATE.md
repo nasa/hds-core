@@ -38,7 +38,7 @@ Full command list: CONTRIBUTING.md. -->
 **If your change ships in the package (styles, tokens, or `src/assets/**`):**
 
 - [ ] Added a changeset (`npx changeset`) at the [semver rubric](../CONTRIBUTING.md#semver-rubric) level
-- [ ] Ran `npm run check:api-snapshot`; if it flags drift, ran `npm run update:api-snapshot` and committed the result
+- [ ] Ran `npm run check:api-snapshot`; if it flags drift, ran `npm run update:api-snapshot` and committed the result. Renamed a class? Added `# deprecated -> .new-class` to the old name's line
 
 ## Notes for reviewers
 

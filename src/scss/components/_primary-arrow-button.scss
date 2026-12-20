@@ -3,8 +3,18 @@
 // @nasa-hds/core
 // ============================================================
 // Text + CSS ::after red circle with white arrow.
-// Arrow direction auto-swaps for external links via
-// .usa-link--external. No SVG markup needed in HTML.
+// .hds-btn-primary-arrow--external swaps the arrow to the diagonal
+// for links that leave NASA. No SVG markup needed in HTML.
+//
+// Markup:
+//   <a class="hds-btn-primary-arrow" href="/missions">Explore</a>
+//   <a class="hds-btn-primary-arrow hds-btn-primary-arrow--external"
+//      href="https://flickr.com/nasa">View on Flickr</a>
+//
+// --external also adds the screen reader label USWDS gives
+// .usa-link--external ("External.", or "External, opens in a new
+// tab." with target="_blank"), as alt text on the circle, so no
+// extra markup is needed.
 //
 // SIZE SCALE
 // 6 sizes matching HDS Figma spec, aligned with the icon
@@ -26,7 +36,8 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
 // ── Base ──────────────────────────────────────────────────────
 
-.hds-btn--primary {
+.hds-btn-primary-arrow,
+.hds-btn--primary { // deprecated, will be removed in the next major version
   align-items: center;
   background-color: transparent;
   border: 0;
@@ -52,20 +63,18 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
     flex-shrink: 0;
     height: 24px;
     width: 24px;
-  }
 
-  // External links: swap horizontal arrow to diagonal.
-  // Only override the background-image so size variants
-  // (--xs/--sm/--lg/--xl/--2xl) still control circle dimensions.
-  // mask-image: none blocks the diagonal-arrow mask from
-  // _link.scss's .usa-link--external::after base rule, which
-  // would otherwise clip the red circle down to just the
-  // arrow shape. padding: 0 blocks USWDS external-link()
-  // mixin's padding-left leak.
-  &.usa-link--external::after {
-    background-image: #{$_arrow-diagonal};
-    mask-image: none;
-    padding: 0;
+    // Forced colors repaints the red circle as the page color but keeps
+    // the white arrow image, so on light themes the arrow vanished.
+    // Fill the circle with LinkText, the color of the button's own
+    // label, and cut the arrow out of it, as the checked checkbox does.
+    @media (forced-colors: active) {
+      background-color: LinkText;
+      background-image: none;
+      mask:
+        #{$_arrow-right} center / 55% no-repeat exclude,
+        linear-gradient(#000, #000);
+    }
   }
 
   &:hover {
@@ -86,6 +95,51 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
   }
 }
 
+// ── External ──────────────────────────────────────────────────
+// Swaps the horizontal arrow for the diagonal. Only the
+// background-image changes, so size modifiers still control
+// the circle.
+//
+// mask-image and padding undo what .usa-link--external adds to
+// ::after (_link.scss's arrow mask, which would clip the circle,
+// and the USWDS external-link() mixin's padding-left). They matter
+// only when .usa-link--external is on the button: the deprecated
+// combination, or a half-migrated one that renamed the block but
+// kept .usa-link--external. Both get their label from USWDS.
+
+.hds-btn-primary-arrow--external::after,
+.hds-btn-primary-arrow.usa-link--external::after,
+.hds-btn--primary.usa-link--external::after { // deprecated, will be removed in the next major version
+  background-image: #{$_arrow-diagonal};
+  mask-image: none;
+  padding: 0;
+
+  // Same cut-out as the base rule, with the diagonal arrow. Restated
+  // here because mask-image: none above would otherwise win.
+  @media (forced-colors: active) {
+    background-color: LinkText;
+    mask:
+      #{$_arrow-diagonal} center / 55% no-repeat exclude,
+      linear-gradient(#000, #000);
+  }
+}
+
+// Screen reader label, worded like USWDS's .usa-link--external
+// label. ::before is the focus ring, so the label goes on the
+// circle as CSS alt text: the circle shows nothing, and the
+// alt text is read instead. The plain `content: ''` is the
+// fallback for browsers that can't parse alt text.
+
+.hds-btn-primary-arrow--external::after {
+  content: '';
+  content: '' / '#{$theme-external-link-sr-label-tab-same}';
+}
+
+.hds-btn-primary-arrow--external[target='_blank']::after {
+  content: '';
+  content: '' / '#{$theme-external-link-sr-label-tab-new}';
+}
+
 // ── Sizes ─────────────────────────────────────────────────────
 // 6-size scale matching HDS Figma spec. Circle containers
 // align with icon button sizes at each step.
@@ -100,7 +154,8 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 // | --2xl        | 36px | 36px   | --2xl               |
 
 // 14px text / 16px circle
-.hds-btn--primary--xs {
+.hds-btn-primary-arrow--xs,
+.hds-btn--primary--xs { // deprecated, will be removed in the next major version
   font-size: 14px;
 
   &::after {
@@ -110,7 +165,8 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 }
 
 // 16px text / 20px circle
-.hds-btn--primary--sm {
+.hds-btn-primary-arrow--sm,
+.hds-btn--primary--sm { // deprecated, will be removed in the next major version
   font-size: 16px;
 
   &::after {
@@ -122,7 +178,8 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 // 18px text / 24px circle — default (no class needed)
 
 // 22px text / 28px circle
-.hds-btn--primary--lg {
+.hds-btn-primary-arrow--lg,
+.hds-btn--primary--lg { // deprecated, will be removed in the next major version
   font-size: 22px;
   gap: 8px;
 
@@ -137,7 +194,8 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 }
 
 // 29px text / 32px circle
-.hds-btn--primary--xl {
+.hds-btn-primary-arrow--xl,
+.hds-btn--primary--xl { // deprecated, will be removed in the next major version
   font-size: 29px;
   gap: 8px;
 
@@ -152,7 +210,8 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 }
 
 // 36px text / 36px circle
-.hds-btn--primary--2xl {
+.hds-btn-primary-arrow--2xl,
+.hds-btn--primary--2xl { // deprecated, will be removed in the next major version
   font-size: 36px;
   gap: 8px;
 

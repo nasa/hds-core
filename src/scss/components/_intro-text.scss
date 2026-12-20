@@ -4,6 +4,11 @@
 // ============================================================
 // HDS override of .usa-intro.
 //
+// Sets the intro type style only. USWDS's own max-width: 88ex
+// still applies, which is the one difference from the
+// .hds-intro utility (in _hds-typography.scss): that one has no
+// width cap.
+//
 // Restyles: https://designsystem.digital.gov/components/intro/
 // ============================================================
 

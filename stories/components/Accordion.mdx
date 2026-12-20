@@ -54,10 +54,10 @@ Multiple sections can be open at the same time. Add `data-allow-multiple` and th
 - Do not manually set the `hidden` attribute on content panels in production — USWDS JavaScript manages visibility based on `aria-expanded`.
 - **Keyboard:** Enter or Space toggles the focused section. Tab / Shift+Tab moves between headings. Down Arrow / Up Arrow navigates directly between accordion headings.
 - **Screen readers:** VoiceOver uses Control+Option+Space or Space. JAWS and NVDA use Enter or Space. Collapsed and expanded states are announced automatically — no additional text alternatives are needed.
-- Accordions require the standard [USWDS JavaScript](https://designsystem.digital.gov/documentation/getting-started/developers/phase-two-compile/#step-4-add-the-uswds-javascript) for toggle behavior. HDS Core does not add any additional JavaScript.
+- Accordions require the standard [USWDS JavaScript](https://designsystem.digital.gov/documentation/developers/#using-uswds-css-and-javascript-in-your-project) for toggle behavior. HDS Core does not add any additional JavaScript.
 
 <Note type="code">
-  USWDS JavaScript initializes accordions on page load. If you render accordions dynamically (e.g., in a React or Vue app without <a href="https://github.com/trussworks/react-uswds">react-uswds</a>), you need to reinitialize after mount — see the <a href="/?path=/docs/guides-react-guidance--docs">React Setup</a> guide for details.
+  USWDS JavaScript initializes accordions on page load. If you render accordions dynamically (e.g., in a React or Vue app without <a href="https://github.com/trussworks/react-uswds">react-uswds</a>), you need to reinitialize after mount — see the <a href="/?path=/docs/guides-react-setup--docs">React Setup</a> guide for details.
 </Note>
 
 See [Accessibility](?path=/docs/foundations-accessibility--docs) for HDS-wide guidance and the [USWDS accordion accessibility tests](https://designsystem.digital.gov/components/accordion/accessibility-tests/) for component-specific manual testing guidance.

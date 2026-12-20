@@ -42,11 +42,23 @@ Display typefaces are intended for large sizes, giving emphasis to the most impo
 
 <Canvas of={TypographyStories.BodyText} />
 
+Bare `<p>` elements take this style inside `.usa-prose` or `.hds-global-styles`. To apply it anywhere else, or to an element that isn't a `<p>`, use the `.hds-p` utility class:
+
+```html
+<div class="hds-p">Body text styling on any element.</div>
+```
+
 ## Intro / lead text
 
 Use `.usa-intro` for the opening paragraph of a page or section. See the [Intro Text](?path=/docs/components-intro-text-guidance--docs) component for full usage guidance.
 
 <Canvas of={TypographyStories.IntroText} />
+
+`.hds-intro` applies the same type style as a utility class. The difference is width: `.usa-intro` keeps the USWDS line-length cap (`max-width: 88ex`, about 88 characters), and `.hds-intro` doesn't, so it fills its container. Use `.usa-intro` for a page or section's opening paragraph, and `.hds-intro` to put the intro style on anything else, such as a card summary:
+
+```html
+<p class="hds-intro">A short summary set in the intro style.</p>
+```
 
 ## Overlines, metadata & captions
 
@@ -88,6 +100,14 @@ The numbers typeface brings a technical feel to the system, from countdowns to s
 ## Code
 
 <Canvas of={TypographyStories.Code} />
+
+## Scientific and technical characters
+
+Inter (headings and UI) covers the full technical set of characters: Greek letters (Δ, λ, μ, σ), math operators (±, ≈, ≤, ∑, ∫, √, ∞), subscripts and superscripts (CO₂, 10⁻⁹), arrows (→, ⇒), and units (µ, Ω, Å). Public Sans (body) includes the math operators but not Greek letters, arrows, or subscripts. DM Mono (code) includes only the basic operators (±, ×, ÷, °, µ). Scientific and technical content that depends on correct mathematical typesetting is best served by a dedicated math rendering approach.
+
+## Language coverage
+
+Inter, Public Sans, and DM Mono cover Latin scripts, including Latin Extended and Vietnamese (DM Mono lacks Latin Extended). Cyrillic, Greek body text, and other scripts render in the system fallback font.
 
 ## Using typography in Sass
 

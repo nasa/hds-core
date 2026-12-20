@@ -1,7 +1,7 @@
 {
   "name": "@nasa-hds/core",
-  "version": "0.10.0",
-  "description": "NASA Horizon Design System (HDS) Core — design tokens, base styles, and USWDS theme configuration.",
+  "version": "0.11.0",
+  "description": "NASA Horizon Design System (HDS) Core \u2014 design tokens, base styles, and USWDS theme configuration.",
   "license": "CC0-1.0",
   "type": "module",
   "homepage": "https://nasa.github.io/hds-core/",
@@ -45,9 +45,9 @@
     "sass:hds": "sass src/scss/hds.scss dist/css/hds.css --load-path=node_modules/@uswds/uswds/packages --load-path=src/scss --source-map --style=expanded --quiet-deps",
     "sass:uswds": "sass src/scss/hds-uswds.scss dist/css/hds-uswds.css --load-path=node_modules/@uswds/uswds/packages --load-path=src/scss --source-map --style=expanded --quiet-deps",
     "sass:dataviz": "sass src/scss/hds-dataviz.scss dist/css/hds-dataviz.css --load-path=node_modules/@uswds/uswds/packages --load-path=src/scss --source-map --style=expanded --quiet-deps",
-    "postcss:hds": "postcss dist/css/hds.css -o dist/css/hds.min.css --map --env production",
-    "postcss:uswds": "postcss dist/css/hds-uswds.css -o dist/css/hds-uswds.min.css --map --env production",
-    "postcss:dataviz": "postcss dist/css/hds-dataviz.css -o dist/css/hds-dataviz.min.css --map --env production",
+    "postcss:hds": "postcss dist/css/hds.css -o dist/css/hds.min.css --map --env production --config .config",
+    "postcss:uswds": "postcss dist/css/hds-uswds.css -o dist/css/hds-uswds.min.css --map --env production --config .config",
+    "postcss:dataviz": "postcss dist/css/hds-dataviz.css -o dist/css/hds-dataviz.min.css --map --env production --config .config",
     "clean:intermediate": "node -e \"const fs=require('fs'),p=require('path'),d='dist/css';fs.readdirSync(d).filter(f=>f.endsWith('.css')&&!f.includes('.min.')||f.endsWith('.css.map')&&!f.includes('.min.')).forEach(f=>fs.unlinkSync(p.join(d,f)))\"",
     "copy:uswds-fonts": "node -e \"const fs=require('fs'),src='node_modules/@uswds/uswds/dist/fonts/public-sans',dst='dist/assets/fonts/public-sans';fs.mkdirSync(dst,{recursive:true});fs.readdirSync(src).filter(f=>f.endsWith('.woff2')).forEach(f=>fs.copyFileSync(src+'/'+f,dst+'/'+f))\"",
     "copy:uswds-img": "node -e \"require('fs').cpSync('node_modules/@uswds/uswds/dist/img', 'dist/assets/img', {recursive: true})\"",
@@ -57,6 +57,7 @@
     "check:uswds": "bash scripts/check-uswds.sh",
     "check:uswds-core": "bash scripts/check-uswds-core.sh",
     "check:api-snapshot": "node scripts/check-public-api/index.js",
+    "check:skill": "node scripts/generate-skill.mjs --check",
     "check:tokens": "node scripts/check-tokens-drift.js",
     "check:docs-render": "concurrently -k -s first -n serve,crawl \"http-server storybook-static -p 6006 -s\" \"wait-on tcp:127.0.0.1:6006 && node scripts/check-docs-render.js\"",
     "update:api-snapshot": "node scripts/check-public-api/update-snapshot.js",
@@ -67,6 +68,8 @@
     "prepack": "npm run build",
     "watch": "sass --watch src/scss/hds.scss:dist/css/hds.css --load-path=node_modules/@uswds/uswds/packages --load-path=src/scss --source-map --style=expanded --quiet-deps --poll",
     "docs:meta": "node scripts/generate-docs-meta.mjs",
+    "docs:llms": "node scripts/generate-llms.mjs",
+    "docs:skill": "node scripts/generate-skill.mjs",
     "dev": "npm run docs:meta && concurrently \"npm run watch\" \"npm run storybook\" --names sass,storybook --prefix-colors yellow,blue",
     "storybook": "storybook dev -p 6006 --no-open --ci",
     "build-storybook": "npm run docs:meta && storybook build",
@@ -75,8 +78,8 @@
     "lint": "npm run lint:scss && npm run lint:js && npm run lint:md && npm run lint:mdx && npm run lint:lockfile",
     "lint:scss": "stylelint \"src/scss/**/*.scss\" --config .config/stylelintrc.json --ignore-path .config/stylelintignore",
     "lint:scss:fix": "stylelint \"src/scss/**/*.scss\" --fix --config .config/stylelintrc.json --ignore-path .config/stylelintignore",
-    "lint:js": "eslint .",
-    "lint:js:fix": "eslint . --fix",
+    "lint:js": "eslint . --config .config/eslint.config.mjs",
+    "lint:js:fix": "eslint . --fix --config .config/eslint.config.mjs",
     "lint:md": "remark --rc-path .config/remarkrc.mjs --quiet --frail *.md docs/**/*.md .github/**/*.md",
     "lint:mdx": "remark --rc-path .config/remarkrc.mdx.mjs --quiet --frail stories/**/*.mdx",
     "lint:lockfile": "lockfile-lint --path package-lock.json --type npm --validate-https --allowed-hosts npm --validate-integrity",
@@ -95,7 +98,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.0",
     "@chromatic-com/storybook": "^5.2.1",
-    "@cyclonedx/cyclonedx-npm": "^6.0.0",
+    "@cyclonedx/cyclonedx-npm": "^7.0.0",
     "@storybook/addon-a11y": "^10.5.3",
     "@storybook/addon-docs": "^10.5.3",
     "@storybook/addon-vitest": "^10.5.3",
@@ -104,7 +107,7 @@
     "@vitest/coverage-v8": "^4.1.11",
     "autoprefixer": "^10.5.4",
     "concurrently": "^10.0.4",
-    "cssnano": "^9.0.4",
+    "cssnano": "^10.2.0",
     "eslint": "^10.7.0",
     "eslint-plugin-mdx": "^3.8.1",
     "eslint-plugin-storybook": "^10.5.3",
@@ -130,8 +133,8 @@
     "storybook-addon-pseudo-states": "^10.5.3",
     "storybook-design-token": "^5.0.0",
     "style-dictionary": "^5.5.0",
-    "stylelint": "^17.14.0",
-    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "svg-sprite": "^2.0.4",
     "vitest": "^4.1.11",
     "wait-on": "^9.1.0"
@@ -147,5 +150,10 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/nasa/hds-core.git"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
+    "esbuild@0.28.1": true,
+    "libxmljs2@0.37.0": true
   }
 }
