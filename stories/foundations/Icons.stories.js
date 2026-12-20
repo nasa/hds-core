@@ -1,4 +1,4 @@
-import { hdsUiIcons, hdsTagIcons, hdsLogoIcons } from '../helpers/icons';
+import { hdsUiIcons, hdsTagIcons, hdsLogoIcons, hdsSocialIcons } from '../helpers/icons';
 
 export default {
   title: 'Foundations/Icons',
@@ -15,7 +15,7 @@ const SPRITE = 'assets/img/hds-sprite.svg';
 const USWDS_SPRITE = 'assets/img/sprite.svg';
 
 const icon = (name, size = '1.5rem', sprite = SPRITE) => `
-  <svg class="hds-icon" aria-hidden="true" focusable="false"
+  <svg class="usa-icon" aria-hidden="true" focusable="false"
        style="width: ${size}; height: ${size}; fill: currentColor;">
     <use xlink:href="${sprite}#${name}"></use>
   </svg>
@@ -115,10 +115,10 @@ export const LogoIcons = {
   render: () => `
     <div style="max-width: 72em;">
       <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
-        ${hdsLogoIcons.map((n) => iconCell(n, '2rem')).join('')}
+        ${[...hdsLogoIcons, ...hdsSocialIcons].map((n) => iconCell(n, '2rem')).join('')}
       </div>
       <p style="font-size: 0.875rem; opacity: 0.7; margin-block-start: 1rem;">
-        ${hdsLogoIcons.length} logo icons available. Names in the sprite use the <code>logo-</code> prefix.
+        ${hdsLogoIcons.length + hdsSocialIcons.length} logo icons available. Names in the sprite use the <code>logo-</code> prefix.
       </p>
     </div>
   `,
@@ -232,12 +232,12 @@ export const TwoLayerDemo = {
         <p class="hds-overline" style="margin-block-end: 0.5rem;">Inline Glyph</p>
         <span>
           Download file
-          <svg class="hds-glyph" aria-hidden="true" focusable="false">
+          <svg class="usa-icon" aria-hidden="true" focusable="false">
             <use xlink:href="${SPRITE}#download"></use>
           </svg>
         </span>
         <p style="font-size: 0.75rem; opacity: 0.7; margin-block-start: 0.5rem;">
-          Bare icon via <code>.hds-glyph</code>.<br>
+          Bare icon via <code>.usa-icon</code>.<br>
           No button container needed.
         </p>
       </div>
@@ -292,7 +292,7 @@ export const SpriteRegression = {
     chromatic: { disableSnapshot: false },
   },
   render: () => {
-    const allIcons = [...hdsUiIcons, ...hdsTagIcons, ...hdsLogoIcons];
+    const allIcons = [...hdsUiIcons, ...hdsTagIcons, ...hdsLogoIcons, ...hdsSocialIcons];
     return `
       <div style="
         display: grid;

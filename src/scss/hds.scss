@@ -5,7 +5,7 @@
 // Generates hds.css. Includes HDS components, base styles, and
 // the subset of USWDS foundation/component packages that HDS themes.
 // For full USWDS component coverage, also load hds-uswds.css.
-// Verified against @uswds/uswds 3.13.0
+// Verified against @uswds/uswds 3.14.0
 //
 // ARCHITECTURE NOTE:
 // All CSS output is isolated into three cascade layers:
@@ -23,6 +23,11 @@
 //   - Layer order declaration — establishes specificity cascade
 //   - CSS @layer blocks       — Base, Components, USWDS
 // ============================================================
+
+// Consumer configuration flags. Forwarded first so `@use` with a
+// configuration reaches them before any module that reads them:
+//   @use 'pkg:@nasa-hds/core/scss' as * with ($hds-enable-auto-dark-mode: true);
+@forward 'hds-config';
 
 // Configure USWDS with HDS values (must be first USWDS load)
 @forward 'hds-uswds-theme';

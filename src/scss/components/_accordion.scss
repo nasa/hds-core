@@ -11,13 +11,18 @@
 // require !important to override because they compile to the same
 // specificity and load earlier in the cascade.
 //
+// $theme-accordion-icon-position is pinned to 'end' in the theme
+// files; USWDS 3.14.0 defaults it to 'start'. The --icon-start /
+// --icon-end modifier classes are unsupported: they only pad for the
+// USWDS background icon HDS does not draw.
+//
 // Chevron circle uses 1.5em (24px at 16px base) to match Figma M
 // size. This is a component-specific value until the icon button
 // size system adds --md. See GitHub Discussions #13.
 //
 // Bordered variant (.usa-accordion--bordered) is not restyled by
 // HDS — it renders with default USWDS bordered treatment.
-// Pending creative director review. See docs/DESIGN.md.
+// Whether HDS defines its own bordered variant is an open question.
 //
 // Hover state on button row is not yet implemented — pending
 // Figma research on similar full-row hover patterns.
@@ -110,11 +115,6 @@ $_accordion-guard: ':not(.usa-banner *):not(.usa-nav *)';
     }
   }
 
-  // High Contrast Mode: USWDS uses ::before for +/- icons in
-  // forced-colors mode. Our mask-image chevron won't render there.
-  // Keep the USWDS ::before visible for accessibility.
-  // Outside forced-colors, no ::before exists so no override needed.
-
   // Chevron circle — mirrors external link arrow technique
   // (mask-image + currentColor for palette awareness)
   &::after {
@@ -141,6 +141,21 @@ $_accordion-guard: ':not(.usa-banner *):not(.usa-nav *)';
   // Expanded = chevron up (rotate)
   &[aria-expanded='true']::after {
     transform: rotate(180deg);
+  }
+
+  // Forced colors (Windows High Contrast): the UA repaints the chevron's
+  // background-color as the page color, erasing it, so paint it in a
+  // system color, which is kept. Hide the +/- icon USWDS adds on ::before
+  // in this mode: the chevron replaces it, and ::before also hosts the
+  // focus ring, so the +/- vanished whenever the button had focus.
+  @media (forced-colors: active) {
+    &::before {
+      display: none;
+    }
+
+    &::after {
+      background-color: ButtonText;
+    }
   }
 }
 

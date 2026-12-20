@@ -12,9 +12,11 @@ A button draws attention to important actions with a large selectable surface. H
 
 ### Primary Arrow
 
-Text + arrow circle for editorial CTA links in hero sections and content cards. The circle darkens on hover, and the arrow direction auto-swaps for external links. No SVG markup needed — the arrow is rendered via CSS.
+Text + animated arrow circle for editorial CTA links in hero sections and content cards. Add `.hds-btn-primary-arrow--external` to links that leave NASA. It swaps the arrow to the diagonal and adds the same hidden "External." label USWDS gives external links. No SVG markup needed — the arrow is rendered via CSS.
 
 <Canvas of={ButtonStories.PrimaryArrow} />
+
+<Note type="code">Deprecated, will be removed in the next major version: `.hds-btn--primary` and its size modifiers. Use `.hds-btn-primary-arrow`, and `--external` instead of `.usa-link--external`.</Note>
 
 > Use the palette switcher (🖌 toolbar) to preview on all six HDS backgrounds.
 
@@ -22,14 +24,14 @@ Six sizes are available, aligned with the icon button size scale for the circle 
 
 <Canvas of={ButtonStories.PrimaryArrowSizes} />
 
-| Size    | Class                    | Text | Circle | Use                      |
-| ------- | ------------------------ | ---- | ------ | ------------------------ |
-| XS      | `.hds-btn--primary--xs`  | 14px | 16px   | Compact UI, card footers |
-| Small   | `.hds-btn--primary--sm`  | 16px | 20px   | Inline, secondary CTAs   |
-| Default | _(no modifier)_          | 18px | 24px   | General purpose          |
-| Large   | `.hds-btn--primary--lg`  | 22px | 28px   | Section headers          |
-| XL      | `.hds-btn--primary--xl`  | 29px | 32px   | Hero sections            |
-| 2XL     | `.hds-btn--primary--2xl` | 36px | 36px   | Landing page hero        |
+| Size    | Class                         | Text | Circle | Use                      |
+| ------- | ----------------------------- | ---- | ------ | ------------------------ |
+| XS      | `.hds-btn-primary-arrow--xs`  | 14px | 16px   | Compact UI, card footers |
+| Small   | `.hds-btn-primary-arrow--sm`  | 16px | 20px   | Inline, secondary CTAs   |
+| Default | _(no modifier)_               | 18px | 24px   | General purpose          |
+| Large   | `.hds-btn-primary-arrow--lg`  | 22px | 28px   | Section headers          |
+| XL      | `.hds-btn-primary-arrow--xl`  | 29px | 32px   | Hero sections            |
+| 2XL     | `.hds-btn-primary-arrow--2xl` | 36px | 36px   | Landing page hero        |
 
 <Note type="figma">The HDS Figma spec labels these sizes 14–36 by font size. HDS Core uses USWDS-style t-shirt naming (xs through 2xl) for consistency with the icon button size scale. Circle containers match the icon button sizes at each step.</Note>
 
@@ -81,11 +83,11 @@ A button that looks like a link (`.usa-button--unstyled`). Use for cancel or dis
 
 All button types in one view, including disabled states. Disabled buttons use distinct colors rather than opacity, so they remain readable on all palette backgrounds.
 
-<Canvas of={ButtonStories.AllVariants} />
-
 <Note type="uswds">
   USWDS uses <code>opacity</code> for disabled buttons. HDS Core uses explicit color changes so disabled states are consistent across all six palettes.
 </Note>
+
+<Canvas of={ButtonStories.AllVariants} />
 
 <Note type="figma">The HDS Figma spec does not define a button active state. HDS Core uses the same visual treatment for hover and active, consistent with Apple HIG.</Note>
 
@@ -101,7 +103,7 @@ For overlay buttons (semi-transparent on imagery), play buttons (audio/video), a
 
 ## When to use the button component
 
-- Use **Primary Arrow** (`.hds-btn--primary`) for editorial CTA links in hero sections and content cards.
+- Use **Primary Arrow** (`.hds-btn-primary-arrow`) for editorial CTA links in hero sections and content cards.
 - Use **Call to Action** (red, `.usa-button`) when the action **navigates the user away** — downloads, applications, key tasks.
 - Use **Secondary Filled** (blue, `.usa-button--secondary`) when the action **stays on the current page** — submit, filter, search.
 - Use **Outline** (`.usa-button--outline`) for lower-emphasis on-page actions.

@@ -9,42 +9,112 @@ updates:
       time: '09:00'
       timezone: 'America/New_York'
     open-pull-requests-limit: 10
+    # Skip patch releases of the packages whose bumps trigger a Chromatic
+    # build (the `storybook` group below). Each one costs a full build, and
+    # Storybook ships a patch almost every week. Their patches still land,
+    # rolled into the next minor's PR, which runs Chromatic like any other.
+    # This only affects version updates: security updates still open for
+    # any version, through the `storybook-security` group.
+    ignore:
+      - dependency-name: '@storybook/*'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: '@chromatic-com/*'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'storybook'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'storybook-addon-*'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'storybook-design-token'
+        update-types: ['version-update:semver-patch']
+      - dependency-name: 'vite'
+        update-types: ['version-update:semver-patch']
     labels:
       - 'dependencies'
     groups:
+      # Output-affecting packages get their own group at EVERY update level
+      # (minor + major) because a bad bump can change what ships to adopters
+      # or break the deployed docs site -- things CI does not fully catch, so
+      # each needs a human look. Dependabot assigns a package to its most
+      # specific matching group, so these claim their packages ahead of the
+      # catch-all `non-breaking` group below.
+      #
+      # Storybook: powers the published documentation site. `build-storybook`
+      # succeeding proves it compiled, not that the site renders correctly.
+      #
+      # It also holds every package whose bump triggers a Chromatic build:
+      # scripts/visual-fingerprint.sh hashes the locked versions of the
+      # Storybook packages and Vite. Grouped, those bumps land in one weekly
+      # PR and spend one Chromatic build (about 177 snapshots) instead of
+      # one each, and patch releases are skipped (see `ignore` above).
+      # scripts/__tests__/visual-fingerprint.test.js fails if a hashed
+      # package is missing here or from `ignore`. Vite is not a direct dependency, so
+      # on its own it only arrives as a security update (next group).
       storybook:
         patterns:
           - '@storybook/*'
           - '@chromatic-com/*'
           - 'storybook'
           - 'storybook-addon-*'
+          - 'storybook-design-token'
           - 'eslint-plugin-storybook'
-      vitest:
+          - 'vite'
+      # Security updates are not grouped unless a group says so, and they
+      # open when an advisory lands, not on the weekly schedule. Group the
+      # same packages so one advisory batch costs one Chromatic build.
+      storybook-security:
+        applies-to: security-updates
         patterns:
-          - '@vitest/*'
-          - 'vitest'
+          - '@storybook/*'
+          - '@chromatic-com/*'
+          - 'storybook'
+          - 'storybook-addon-*'
+          - 'storybook-design-token'
+          - 'eslint-plugin-storybook'
+          - 'vite'
+      # style-dictionary generates the tokens -- a bump can silently change
+      # generated output.
+      style-dictionary:
+        patterns:
+          - 'style-dictionary'
+      # postcss/cssnano/autoprefixer transform the CSS on the way to the
+      # published artifact. Minor and patch only: a major (cssnano 9 -> 10
+      # rewrote the minified output) gets its own PR, so it can't block the
+      # rest of the group and gets a deliberate look.
       postcss:
+        update-types:
+          - 'minor'
+          - 'patch'
         patterns:
           - 'postcss'
           - 'postcss-*'
           - 'cssnano'
           - 'autoprefixer'
-      remark:
-        patterns:
-          - 'remark-*'
-      eslint:
-        patterns:
-          - 'eslint'
-          - 'eslint-plugin-*'
-          - 'globals'
+      # stylelint and its configs and plugins at every update level, majors
+      # included: the configs peer-depend on one stylelint major, so a
+      # stylelint major bumped on its own fails `npm ci`.
       stylelint:
         patterns:
           - 'stylelint'
           - 'stylelint-*'
+      # Everything else is pure dev tooling fully guarded by CI (linters,
+      # vitest, playwright, prettier, remark, etc). One weekly PR for all of
+      # their minor + patch bumps -- the single thing to skim-and-merge on
+      # green each Friday. Majors are excluded so they surface as their own
+      # PR for a deliberate look.
+      non-breaking:
+        update-types:
+          - 'minor'
+          - 'patch'
+        patterns:
+          - '*'
 
   # GitHub Actions
   - package-ecosystem: 'github-actions'
-    directory: '/'
+    # `/` alone only covers .github/workflows; the composite actions under
+    # .github/actions pin their own action SHAs and need listing explicitly.
+    directories:
+      - '/'
+      - '/.github/actions/*'
     schedule:
       interval: 'weekly'
       day: 'friday'

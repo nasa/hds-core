@@ -3,6 +3,18 @@
 // @nasa-hds/core
 // ============================================================
 // Forces readable output when printed regardless of palette.
+//
+// Print utilities, both work on any element:
+//
+// .hds-print-visible: keep an element that the hide list below
+//   drops from print (.usa-banner, .usa-nav, .usa-footer,
+//   .usa-site-alert, .usa-skipnav, .hds-btn-icon). The element
+//   keeps the display value it has on screen. No effect on
+//   screen.
+//
+// .hds-print-only: print-only content. Hidden everywhere except
+//   print (display: none, which also hides it from screen
+//   readers); in print it keeps its natural display value.
 // ============================================================
 
 @media print {
@@ -15,7 +27,8 @@
   [data-hds-palette],
   [class*='hds-palette-'],
   .usa-hero__callout,
-  .usa-section--dark {
+  .usa-section--dark,
+  .usa-dark-background {
     --hds-palette-bg: #ffffff !important;
     --hds-palette-heading: #000000 !important;
     --hds-palette-text: #000000 !important;
@@ -29,10 +42,11 @@
     color: #000000 !important;
   }
 
-  // USWDS pins paragraphs and links inside .usa-section--dark to
-  // white on the elements themselves, so the reset above only
-  // reaches them by inheritance and loses.
-  .usa-section--dark :is(p, a) {
+  // USWDS pins paragraphs, spans, and links inside the dark
+  // contexts to white on the elements themselves, so the reset
+  // above only reaches them by inheritance and loses.
+  .usa-section--dark :is(p, a),
+  .usa-dark-background :is(p, span, a) {
     color: #000000 !important;
   }
 
@@ -45,19 +59,23 @@
   }
 
   // Don't print URL for buttons
-  .hds-btn--primary::after,
+  .hds-btn-primary-arrow::after,
+  .hds-btn--primary::after, // deprecated, will be removed in the next major version
   .hds-btn-icon::after,
   [class*='usa-button']::after {
     content: none !important;
   }
 
-  // Hide non-essential interactive elements
-  .hds-btn-icon,
-  .usa-banner,
-  .usa-site-alert:not(.hds-print-visible),
-  .usa-nav,
-  .usa-footer,
-  .usa-skipnav {
+  // Hide non-essential interactive elements, unless the element
+  // opts back in with a print utility.
+  :is(
+      .hds-btn-icon,
+      .usa-banner,
+      .usa-site-alert,
+      .usa-nav,
+      .usa-footer,
+      .usa-skipnav
+    ):not(.hds-print-visible, .hds-print-only) {
     display: none !important;
   }
 
@@ -83,5 +101,13 @@
   * {
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+}
+
+// Print-only content. !important so a component's own display
+// value (in a later layer) can't show it on screen.
+@media not print {
+  .hds-print-only {
+    display: none !important;
   }
 }

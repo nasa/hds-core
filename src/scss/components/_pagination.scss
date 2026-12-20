@@ -6,8 +6,8 @@
 // HDS simplified pagination (Previous/Next composed button).
 //
 // Numbered pagination uses standard USWDS markup with HDS
-// theming applied automatically. Simplified pagination uses
-// HDS-specific markup (.hds-pagination__simplified-btn).
+// theming applied automatically. Simplified pagination adds
+// two elements to the USWDS block.
 //
 // Two markup paths for numbered prev/next arrows:
 //   Recommended: .hds-btn-icon--utility with HDS sprite chevron
@@ -215,7 +215,7 @@
 
   // Hide USWDS "Previous"/"Next" text labels
   .usa-pagination__link-text {
-    @include visually-hidden;
+    @include hds-visually-hidden;
   }
 }
 
@@ -230,7 +230,8 @@
 // a single interactive element. No USWDS equivalent.
 // Used on small screens or touch-heavy contexts.
 
-.hds-pagination__simplified-btn {
+.usa-pagination__simplified-btn,
+.hds-pagination__simplified-btn { // deprecated, will be removed in the next major version
   align-items: center;
   background: none;
   border: $hds-border-width-thin solid transparent; // reserve for focus
@@ -243,7 +244,8 @@
   // Icon circle inside the button — styled inline rather than
   // using .hds-btn-icon--utility because the circle is a visual
   // element within a larger button, not a standalone button.
-  .hds-icon {
+  .usa-icon,
+  .hds-icon { // deprecated, will be removed in the next major version
     align-items: center;
     background-color: var(--hds-palette-utility-fill, #{$hds-color-spacesuit-white});
     border: $hds-border-width-thin solid var(--hds-palette-utility-stroke, #{$hds-color-carbon-20});
@@ -258,13 +260,14 @@
     fill: var(--hds-palette-utility-icon, #{$hds-color-carbon-black});
   }
 
-  &:not([disabled], :disabled) .hds-icon {
+  &:not([disabled], :disabled) :is(.usa-icon, .hds-icon) {
     @include motion-exit(background-color, border-color, color);
   }
 
   // Hover — circle gets hover treatment
   &:hover:not([disabled]) {
-    .hds-icon {
+    .usa-icon,
+    .hds-icon { // deprecated, will be removed in the next major version
       @include motion-enter(background-color, border-color, color);
 
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
@@ -276,20 +279,27 @@
   &:active:not([disabled]) {
     outline: none;
 
-    .hds-icon {
+    .usa-icon,
+    .hds-icon { // deprecated, will be removed in the next major version
       background-color: var(--hds-palette-utility-hover-fill, #{$hds-color-carbon-05});
       border-color: var(--hds-palette-utility-hover-stroke, #{$hds-color-carbon-40});
     }
   }
 
   // Focus — dashed box around the WHOLE button (text + circle).
-  // Must override global focus-visible outline (base/_focus.scss)
-  // because this is a <button> element.
-  &:focus-visible,
-  button#{&}:focus-visible {
+  // Overrides the global focus-visible outline (base/_focus.scss),
+  // which sits in a lower layer, so no extra specificity is needed.
+  // (A former button#{&} selector here compiled to a nested
+  // descendant that never matched; removing it changes nothing.)
+  &:focus-visible {
     @include hds-focus-ring($color: 'subtle');
 
-    outline: none !important; // override global focus
+    // Override the global focus outline in normal mode only. In
+    // forced-colors the mixin's own outline is the visible ring
+    // (the ::before dash is dropped), so this reset must not run.
+    @media not (forced-colors: active) {
+      outline: none !important;
+    }
   }
 
   // Disabled — text and icon both mute, element stays visible
@@ -297,18 +307,21 @@
   &:disabled {
     cursor: not-allowed;
 
-    .hds-pagination__simplified-text {
+    .usa-pagination__simplified-text,
+    .hds-pagination__simplified-text { // deprecated, will be removed in the next major version
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
-    .hds-icon {
+    .usa-icon,
+    .hds-icon { // deprecated, will be removed in the next major version
       border-color: var(--hds-palette-utility-disabled-stroke, #{$hds-color-carbon-05});
       color: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
       fill: var(--hds-palette-btn-disabled-text, #{$hds-color-carbon-30});
     }
 
     &:hover {
-      .hds-icon {
+      .usa-icon,
+      .hds-icon { // deprecated, will be removed in the next major version
         background-color: var(--hds-palette-utility-fill, #{$hds-color-spacesuit-white});
         border-color: var(--hds-palette-utility-disabled-stroke, #{$hds-color-carbon-05});
       }
@@ -317,7 +330,8 @@
 }
 
 // Text label inside simplified button
-.hds-pagination__simplified-text {
+.usa-pagination__simplified-text,
+.hds-pagination__simplified-text { // deprecated, will be removed in the next major version
   color: var(--hds-palette-heading, #{$hds-color-carbon-black});
   font-family: family('heading'); // Inter
   font-size: size('heading', 'md');
