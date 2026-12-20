@@ -48,7 +48,7 @@ Because your components are built on the shared HDS token surface rather than a 
 
 ## Configuration flags
 
-Two public flags are set when you load HDS Core, in the `with (...)` of your `@use`:
+Two public flags, and the [asset paths](#asset-paths), are set when you load HDS Core, in the `with (...)` of your `@use`:
 
 ```scss
 @use '@nasa-hds/core/scss' as * with (
@@ -67,6 +67,26 @@ Two public flags are set when you load HDS Core, in the `with (...)` of your `@u
 ```
 
 If you instead load the dataviz entry point (`@nasa-hds/core/scss/dataviz`), it always emits the tokens (into the `hds-dataviz` cascade layer), so the flag is not involved. Both entry points can be loaded from one stylesheet, but pick one route for the tokens: enabling the flag while also loading the dataviz entry point emits the same custom properties twice.
+
+### Asset paths
+
+By default, the compiled CSS expects the `assets/` folder one directory up from the stylesheet (`url('../assets/...')`). If you serve assets from somewhere else, set `$hds-asset-path` instead of copying them next to your CSS:
+
+```scss
+@use '@nasa-hds/core/scss' as * with (
+  $hds-asset-path: '/static/hds'
+);
+```
+
+| Setting           | Default                      | When to change                                                                     |
+| ----------------- | ---------------------------- | ---------------------------------------------------------------------------------- |
+| `$hds-asset-path` | `'../assets'`                | Your compiled CSS is not one directory above the `assets/` folder.                 |
+| `$hds-image-path` | `'#{$hds-asset-path}/img'`   | Images are served from somewhere other than `<asset path>/img`.                    |
+| `$hds-font-path`  | `'#{$hds-asset-path}/fonts'` | Webfonts are served from somewhere other than `<asset path>/fonts`, such as a CDN. |
+
+Setting `$hds-asset-path` moves every `url()` HDS emits: webfonts, USWDS images and HDS icons. HDS passes these values to USWDS for you. Sass writes the value into your CSS as is, so it must resolve relative to the final stylesheet, or be root-relative or absolute.
+
+Don't set USWDS's `$theme-image-path` or `$theme-font-path` yourself. As with every `$theme-*` setting, HDS Core has already configured `uswds-core` before your stylesheet runs (see [USWDS settings](#uswds-settings)).
 
 ## HDS utility classes
 

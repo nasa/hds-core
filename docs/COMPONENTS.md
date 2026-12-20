@@ -126,7 +126,7 @@ Themeable icons are drawn with a CSS mask so their color follows the palette. Se
   background-color: var(--hds-palette-utility-icon, #{$hds-color-carbon-black});
   content: '';
   height: 20px;
-  mask-image: url('../assets/img/hds-icons/<name>.svg'); // path is relative to dist/css/
+  mask-image: url('#{$hds-image-path}/hds-icons/<name>.svg'); // needs @use 'hds-config' as *;
   mask-position: center;
   mask-repeat: no-repeat;
   mask-size: 24px 24px; // hds-icons use viewBox="-2 -2 24 24"

@@ -57,7 +57,7 @@ If you're evaluating HDS Core, working on a content site, or don't have a build 
 
 ### Assets
 
-Both approaches end up the same way: every HDS stylesheet resolves its fonts and icons with relative paths (`url('../assets/...')`), so the deployed `assets/` directory must sit one directory up from the stylesheet, as a sibling of the `css/` folder:
+Both approaches end up the same way: every HDS stylesheet resolves its fonts and icons with relative paths (`url('../assets/...')`), so the deployed `assets/` directory must sit one directory up from the stylesheet, as a sibling of the `css/` folder. If you compile from Sass and serve assets from somewhere else, set [`$hds-asset-path`](./guides-sass-configuration.md#asset-paths) instead:
 
 ```
 public/
