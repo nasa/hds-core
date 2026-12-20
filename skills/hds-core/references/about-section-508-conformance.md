@@ -4,7 +4,7 @@
 
 Accessibility conformance documentation for the NASA software release process. Covers WCAG 2.0 Level A, WCAG 2.0 Level AA, Revised Section 508 Chapter 5 (Software), and Chapter 6 (Support Documentation).
 
-Last updated: 2026-09-14
+Last updated: 2026-12-20
 
 ## Approach
 
@@ -16,6 +16,7 @@ HDS Core inherits USWDS's conformance baseline and documents additional testing 
 - **Typography**: Custom font families (Inter, Public Sans, DM Mono), per-element line-heights and letterspacing. Resize behavior verified via 200% browser zoom.
 - **Focus ring**: Two-layer architecture: USWDS theme settings plus palette-aware `:focus-visible` overrides. Visibility verified manually on all six palettes.
 - **Component overrides**: CSS-only overrides on ~18 USWDS components. Markup is unmodified (except `role="list"` on ordered lists for Safari VoiceOver).
+- **Motion**: Interaction feedback only, 500ms or less, never carrying information. One `prefers-reduced-motion: reduce` block removes all of it. See the Storybook Foundations → Motion page for the full rules on what is and is not animated.
 - **Net-new components**: Icon Button and Primary Arrow Button (no USWDS equivalent). Tested independently for keyboard, screen reader, and contrast conformance.
 
 Several USWDS components have known accessibility issues in the USWDS ACR (step indicator, range slider, input mask, combo box, time picker, language selector, tooltip, button group, file input, character counter). Although HDS Core does not style or otherwise touch those default USWDS components, it now ships all USWDS components as is (inc. unstyled ones) for convenience. We thus mirror the USWDS ACR and report "Partially Supports" for the affected USWDS components.
@@ -38,8 +39,8 @@ Automated testing: Vitest 4.x runs axe-core (WCAG 2.1 A + AA) on every Storybook
 | 2.1.1 | Keyboard | Supports | All interactive HDS Core components are operable via keyboard. Tier 1 components (accordion, buttons, forms, pagination, table sort, breadcrumb, links) inherit USWDS keyboard behavior via unmodified HTML markup and USWDS JavaScript. Tier 3 components (Icon Button, Primary Arrow Button) use native `<button>` and `<a>` elements, natively keyboard-operable. Manual keyboard testing performed for v1.0 baseline. |
 | 2.1.2 | No Keyboard Trap | Supports | No HDS Core-styled component traps keyboard focus. HDS Core ships all USWDS components as-is, including the modal, whose intentional focus trap is dismissible via Escape and the close button (mirrored from the USWDS ACR). Users can navigate away from all HDS-styled components using standard Tab/Shift+Tab. Manual keyboard testing performed for v1.0 baseline. |
 | 2.2.1 | Timing Adjustable | Not Applicable | HDS Core components do not impose time limits on user interaction. |
-| 2.2.2 | Pause, Stop, Hide | Not Applicable | HDS Core components do not include auto-moving, blinking, scrolling, or auto-updating content. |
-| 2.3.1 | Three Flashes or Below Threshold | Not Applicable | HDS Core components do not contain content that flashes more than three times per second. |
+| 2.2.2 | Pause, Stop, Hide | Supports | No HDS Core component moves, blinks, scrolls, or updates on its own. The motion HDS Core ships is entirely interaction feedback — a control responding to hover or activation — which starts only when the user acts and finishes in 500ms or less. Looping and attention-seeking animation is prohibited by the motion token descriptions in `tokens.json`. Consuming applications that build longer or automatic motion on the HDS motion tokens are responsible for their own pause mechanism. |
+| 2.3.1 | Three Flashes or Below Threshold | Supports | No HDS Core component flashes. Each interactive element transitions at most once per user action, well under three times per second. The Data Visualization guidance carries the same limit for chart animation built by consuming applications. |
 | 2.4.1 | Bypass Blocks | Not Applicable | HDS Core is a component library. Skip navigation and bypass mechanisms are the responsibility of the consuming application. |
 | 2.4.2 | Page Titled | Not Applicable | HDS Core components do not control page titles. Page titles are the responsibility of the consuming application. |
 | 2.4.3 | Focus Order | Supports | Focus order in HDS Core components follows a logical sequence consistent with DOM order. No programmatic focus management is implemented in HDS-styled components. Manual keyboard testing verified logical tab order for accordion, table sort, pagination, and form elements for v1.0 baseline. |
@@ -148,6 +149,14 @@ WCAG 2.1 § 1.4.11 (3:1 for non-text UI) is beyond the required WCAG 2.0 scope f
 **Table sort icons carry one known shortfall.** Active sort triangles measure about 4:1 (NASA Blue on the sorted-column header). The unsorted icon is transparent until hover or focus; on the light table its hover state is Carbon 40 on Carbon 05 (2.76:1), which fails 3:1. The sort affordance is also conveyed by the header's pointer cursor, and a color fix is deferred to Phase 2. All other sort-icon states pass.
 
 **Bold focus ring on light backgrounds carries one known shortfall.** The bold focus treatment (Carbon 30) fails 3:1 on the white, light, and midtone palettes. It ships as the Figma specification for now; a darker light-background value is under review (tracked in [Issue #40](https://github.com/nasa/hds-core/issues/40)).
+
+### WCAG 2.1 Level AAA — motion
+
+Level AAA is not part of the required scope. This one criterion is recorded because HDS Core meets it by design and adopters ask about it.
+
+| # | Criterion | Status | Remarks |
+| --- | --- | --- | --- |
+| 2.3.3 | Animation from Interactions | Supports | HDS Core animates hover and activation states on a small set of components (buttons, icon buttons, navigation links, pagination, breadcrumb, accordion chevron, sortable table headers). All of it is non-essential: it changes color, shadow, or filter, and never conveys information on its own. A single `prefers-reduced-motion: reduce` block in `base/_reduced-motion.scss` sets all four `--hds-motion-duration-*` custom properties to `0ms`, which removes every HDS transition at once because components read their durations from those properties. Verified in headless Chromium with the reduced-motion preference emulated. |
 
 ## Testing Methodology
 

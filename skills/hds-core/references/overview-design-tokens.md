@@ -4,7 +4,7 @@
 
 The complete HDS Core token reference. Every table on this page is generated from `tokens.json`, so it always matches what ships. Each token is listed with its value, a one-line usage summary, and a live preview; use the filter to find a token by name, value, or usage.
 
-These are the primitive values. For how they combine into type styles, see [Typography](./foundations-typography.md); for usage in context, see [Color](./foundations-color.md) and [Spacing](./foundations-spacing.md).
+These are the primitive values. For how they combine into type styles, see [Typography](./foundations-typography.md); for usage in context, see [Color](./foundations-color.md) and [Spacing](./foundations-spacing.md). For which motion curve goes with which duration, and the rules on what HDS animates, see [Motion](./foundations-motion.md).
 
 ## Colors
 
@@ -140,3 +140,19 @@ These are the primitive values. For how they combine into type styles, see [Typo
 | `--hds-letter-spacing-neg-2` | `-0.02em` | H2, H3, H4, H5 |
 | `--hds-letter-spacing-neg-1` | `-0.01em` | H6, intro |
 | `--hds-letter-spacing-auto` | `0` | Normal letter spacing |
+
+## Motion easing
+
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--hds-motion-easing` | `cubic-bezier(0.3, 0, 0.2, 1)` | The default curve: leaves quickly and arrives gently, for Fast, Medium, and Slow. Also called the 30/80 curve, it reads as a heavier object coming to rest. Also for the exit half of any interaction state. Never with Blink. |
+| `--hds-motion-easing-snap` | `cubic-bezier(0.1, 0, 0, 1)` | For the moment an interaction starts; use only with Blink. The 10/100 curve reaches full speed almost at once, so a change registers as an immediate answer to the pointer or key. Never for exits, and never for content-scale motion. |
+
+## Motion duration
+
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--hds-motion-duration-blink` | `350ms` | For a control reacting the moment a pointer or key arrives; pair with Snap. The shortest duration, for the enter half of an interaction state such as a button, link, or nav item. Never for exits, and never for anything larger than a single control. |
+| `--hds-motion-duration-fast` | `500ms` | For a control settling back after an interaction; pair with Default. The exit half of an interaction state, so a control settles more slowly than it lit up. Also for state changes inside an existing chart. Never for the arrival of a full block of content. |
+| `--hds-motion-duration-medium` | `1000ms` | For content arriving or leaving at page scale; pair with Default. Chart and data entrances, full-screen transitions, large blocks of layout. Never for interaction feedback — a control that takes a full second to answer reads as broken. |
+| `--hds-motion-duration-slow` | `1500ms` | For content-scale motion over real distance or in a staggered sequence; pair with Default. Never for interaction feedback, and never as a way to make a single element more noticeable. |
