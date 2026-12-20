@@ -8,27 +8,28 @@ HDS Core is working toward a **v1.0 release**. This page shows what's available 
 
 These components and foundations are fully styled and documented:
 
-| Component                                                                                       | USWDS equivalent   |
-| ----------------------------------------------------------------------------------------------- | ------------------ |
-| [Accordion](./components-accordion-guidance.md)                                    | `.usa-accordion`   |
-| [Blockquote](./components-blockquote-guidance.md)                                  | —                  |
-| [Breadcrumb](./components-breadcrumb-guidance.md)                                  | `.usa-breadcrumb`  |
-| [Button](./components-button-guidance.md) (Primary Arrow, CTA, Secondary, Outline) | `.usa-button`      |
-| [Checkbox](./components-checkbox-guidance.md)                                      | `.usa-checkbox`    |
-| [Form](./components-form-guidance.md)                                              | `.usa-form`        |
-| [Icon Button](./components-icon-button-guidance.md)                                | —                  |
-| [In-Page Navigation](./components-in-page-navigation-guidance.md)                  | `.usa-in-page-nav` |
-| [Intro Text](./components-intro-text-guidance.md)                                  | `.usa-intro`       |
-| [Link](./components-link-guidance.md)                                              | `.usa-link`        |
-| [List](./components-list-guidance.md)                                              | `.usa-list`        |
-| [Pagination](./components-pagination-guidance.md)                                  | `.usa-pagination`  |
-| [Prose](./components-prose-guidance.md)                                            | `.usa-prose`       |
-| [Radio Button](./components-radio-button-guidance.md)                              | `.usa-radio`       |
-| [Select](./components-select-guidance.md)                                          | `.usa-select`      |
-| [Side Navigation](./components-side-navigation-guidance.md)                        | `.usa-sidenav`     |
-| [Site Alert](./components-site-alert-guidance.md)                                  | `.usa-site-alert`  |
-| [Table](./components-table-guidance.md)                                            | `.usa-table`       |
-| [Text Input](./components-text-input-guidance.md)                                  | `.usa-input`       |
+| Component                                                                                       | USWDS equivalent      |
+| ----------------------------------------------------------------------------------------------- | --------------------- |
+| [Accordion](./components-accordion-guidance.md)                                    | `.usa-accordion`      |
+| [Blockquote](./components-blockquote-guidance.md)                                  | —                     |
+| [Breadcrumb](./components-breadcrumb-guidance.md)                                  | `.usa-breadcrumb`     |
+| [Button](./components-button-guidance.md) (Primary Arrow, CTA, Secondary, Outline) | `.usa-button`         |
+| [Checkbox](./components-checkbox-guidance.md)                                      | `.usa-checkbox`       |
+| [Form](./components-form-guidance.md)                                              | `.usa-form`           |
+| [Icon Button](./components-icon-button-guidance.md)                                | —                     |
+| [In-Page Navigation](./components-in-page-navigation-guidance.md)                  | `.usa-in-page-nav`    |
+| [Intro Text](./components-intro-text-guidance.md)                                  | `.usa-intro`          |
+| [Link](./components-link-guidance.md)                                              | `.usa-link`           |
+| [List](./components-list-guidance.md)                                              | `.usa-list`           |
+| [Pagination](./components-pagination-guidance.md)                                  | `.usa-pagination`     |
+| [Prose](./components-prose-guidance.md)                                            | `.usa-prose`          |
+| [Radio Button](./components-radio-button-guidance.md)                              | `.usa-radio`          |
+| [Select](./components-select-guidance.md)                                          | `.usa-select`         |
+| [Side Navigation](./components-side-navigation-guidance.md)                        | `.usa-sidenav`        |
+| [Site Alert](./components-site-alert-guidance.md)                                  | `.usa-site-alert`     |
+| [Step Indicator](./components-step-indicator-guidance.md) (experimental)           | `.usa-step-indicator` |
+| [Table](./components-table-guidance.md)                                            | `.usa-table`          |
+| [Text Input](./components-text-input-guidance.md)                                  | `.usa-input`          |
 
 **Foundations**: [Accessibility](./foundations-accessibility.md) · [Color](./foundations-color.md) · [Color Palettes](./foundations-color-palettes.md) · [Data Visualization](./foundations-data-visualization.md) · [Data Visualization Palettes](./foundations-data-visualization-palettes.md) · [Grid](./foundations-grid.md) · [Icons](./foundations-icons.md) · [Spacing](./foundations-spacing.md) · [Typography](./foundations-typography.md)
 

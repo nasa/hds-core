@@ -75,6 +75,7 @@
 @use 'hds-tokens' as *;
 @use 'hds-mixins' as *;
 @use 'hds-typography' as *;
+@use 'hds-config' as *;
 
 // 6px per Figma at every viewport. Off the spacing scale
 // ('05' = 4px, '1' = 8px), so not expressible through
@@ -203,12 +204,12 @@ $_counter-size-sm: units(3);
 
 .usa-step-indicator__segment--complete .usa-step-indicator__segment-label::before {
   background-color: $hds-color-active-green;
-  mask-image: url('../assets/img/hds-icons/check-circled.svg');
+  mask-image: url('#{$hds-image-path}/hds-icons/check-circled.svg');
 }
 
 .usa-step-indicator__segment--error .usa-step-indicator__segment-label::before {
   background-color: var(--hds-palette-error-indicator, #{$hds-color-nasa-red});
-  mask-image: url('../assets/img/hds-icons/error.svg');
+  mask-image: url('#{$hds-image-path}/hds-icons/error.svg');
 }
 
 .usa-step-indicator__segment--current .usa-step-indicator__segment-label {

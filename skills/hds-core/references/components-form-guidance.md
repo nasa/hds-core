@@ -232,11 +232,9 @@ Forms often combine text inputs, selects, checkboxes, and radio buttons. Use fie
 
 ### Multi-step form
 
-Complex forms with clear thematic sections can be split across multiple pages using a step indicator to show progress. This reduces the feeling of being overwhelmed by a long form, but should only be used when there are natural groupings (Contact Information, Payment Information, Event Details).
+Complex forms with clear thematic sections can be split across multiple pages using a [step indicator](./components-step-indicator-guidance.md) to show progress. This reduces the feeling of being overwhelmed by a long form, but should only be used when there are natural groupings (Contact Information, Payment Information, Event Details).
 
-> **Differs from Figma:** HDS Figma includes a Stepper component for multi-step forms. This pattern is not yet implemented in HDS Core.
-
-For a preview of how USWDS multi-step form markup currently renders with HDS Core styling applied, see the [Multi-Step Form integration test](https://nasa.github.io/hds-core/?path=/story/guides-existing-uswds-site-multi-step-form--form-templates).
+For a preview of how USWDS multi-step form markup renders with HDS Core styling applied, see the [Multi-Step Form integration test](https://nasa.github.io/hds-core/?path=/story/guides-existing-uswds-site-multi-step-form--form-templates).
 
 ## Field types
 

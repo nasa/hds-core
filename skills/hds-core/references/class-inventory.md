@@ -7,10 +7,10 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.11.0.
 
 This table is the union of two sources, because neither is complete on its own:
 
-- **157 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 35 of them appear in no documented example, so their
+- **172 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
+  contract. 38 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
-- **23 inherited USWDS classes** that documented example markup depends on.
+- **26 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
   without them — `.usa-sr-only`, for instance.
 
@@ -73,7 +73,7 @@ not error, it just will not style.
 | `.hds-global-styles-reset` | — | HDS | — not in an example |
 | `.hds-glyph` | — | Deprecated, will be removed in v1.0.0: use `.usa-icon` | — not in an example |
 | `.hds-h1` | `<h1>` | HDS | [`foundations-typography`](./foundations-typography.md) |
-| `.hds-h2` | `<h2>` | HDS | [`foundations-typography`](./foundations-typography.md) |
+| `.hds-h2` | `<h1>`, `<h2>` | HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md), [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h3` | `<h3>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h4` | `<h4>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-h5` | `<h5>` | HDS | [`foundations-typography`](./foundations-typography.md) |
@@ -82,7 +82,7 @@ not error, it just will not style.
 | `.hds-intro` | `<p>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-link--internal` | — | Deprecated, will be removed in v1.0.0: use `.usa-link--internal` | — not in an example |
 | `.hds-metadata` | `<p>`, `<span>` | HDS | [`foundations-color-palettes`](./foundations-color-palettes.md), [`foundations-typography`](./foundations-typography.md) |
-| `.hds-overline` | `<p>`, `<span>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-icon-button-guidance`](./components-icon-button-guidance.md) +7 |
+| `.hds-overline` | `<p>`, `<span>` | HDS | [`components-button-guidance`](./components-button-guidance.md), [`components-icon-button-guidance`](./components-icon-button-guidance.md) +8 |
 | `.hds-p` | `<div>` | HDS | [`foundations-typography`](./foundations-typography.md) |
 | `.hds-pagination__simplified-btn` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-btn` | — not in an example |
 | `.hds-pagination__simplified-text` | — | Deprecated, will be removed in v1.0.0: use `.usa-pagination__simplified-text` | — not in an example |
@@ -206,7 +206,25 @@ not error, it just will not style.
 | `.usa-site-alert--no-icon` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-site-alert--slim` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-skipnav` | — | USWDS, restyled by HDS | — not in an example |
-| `.usa-sr-only` | `<div>` | USWDS (inherited) | [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md), [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-step-indicator` | `<div>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator--condensed` | `<div>` | HDS-only, not in USWDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator--counters` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-step-indicator--counters-sm` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-step-indicator--no-labels` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-step-indicator__current-step` | `<span>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__header` | `<div>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__heading` | `<h4>`, `<p>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__heading-counter` | `<span>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__heading-text` | `<span>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segment` | `<li>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segment--complete` | `<li>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segment--current` | `<li>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segment--error` | `<li>` | HDS-only, not in USWDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segment-caption` | `<span>` | HDS-only, not in USWDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segment-label` | `<span>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__segments` | `<ol>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator__total-steps` | `<span>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
 | `.usa-table` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--borderless` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--compact` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
