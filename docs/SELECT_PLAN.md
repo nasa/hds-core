@@ -5,6 +5,24 @@ Working document, written to be carried out in one thread or split into issues (
 - **Analysed:** 2026-10-03, against `main` at `9ccf235` (USWDS 3.14.0)
 - **Method:** all nine Figma nodes viewed (screenshots plus `get_design_context`); compiled `dist/css/hds.min.css` measured and prototyped in Chromium 141 via Playwright; USWDS 3.14.0 source and USWDS `develop` (2026-10-01) read directly; browser support checked against WebKit release notes, MDN, caniuse and Mozilla Bugzilla.
 
+## 0. Status re-check, 2026-12-20 (`main` at `b1c48d6`, v0.11.0)
+
+Nothing in §7 has started, and no issues have been filed. `_form.scss` still carries the "Chevron icon: deferred" comment, and `Select.mdx` still calls the combo box "deferred to a future phase".
+
+Re-measured on a fresh build in Chromium:
+
+- **G1 still fails WCAG 1.4.11.** The USWDS `unfold_more` chevron does not show on the dark, black and blue palettes. The field background there is black, and the icon is a black image.
+- **G4 still reproduces.** On midtone, dark and black, the hover border is the same colour as the resting border.
+- **G10 still applies.** No forced-colors rule touches `.usa-select`. The forced-colors work since October (#259, #364) covered checkboxes, radios, arrows and blockquote only.
+
+What changed around the plan since October:
+
+- **Icons:** main moved sprite icons to `.usa-icon` and deprecated `.hds-icon`. Nothing in the plan depends on that class, and `hds-icons/arrow-chevron-down.svg` still ships.
+- **Firefox:** `base-select` is still behind the two prefs as of Firefox 149+. The §3 platform table stands.
+- **Motion:** if `claude/hds-motion-tokens-wtybkz` lands first, the §4.2 panel fade must use its tokens, not a literal 120ms. It must also leave reduced motion to `base/_reduced-motion.scss` rather than adding a `prefers-reduced-motion` query. That branch makes this a hard rule for component files.
+- **Token docs:** the §5 shadow tokens go through `docs/DESIGN_TOKENS.md` and, once #370 merges, show up in `TokenTable`.
+- **Combo box:** `claude/uswds-unstyled-stories-gyxohk` adds a hidden lab baseline story for it. That story is the starting point for §4.5 / issue 9.
+
 ## 1. What changed from the earlier draft
 
 | Earlier claim | Status | Notes |
