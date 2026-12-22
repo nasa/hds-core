@@ -8,9 +8,13 @@
 // ============================================================
 
 import initInPageNav from './utils/in-page-nav-init';
-import initUswdsComponents from './utils/uswds-components';
+import initUswdsComponents, { cleanUpStaleModals, startUswds } from './utils/uswds-components';
 import { DocsContainer } from './DocsContainer.jsx';
 import 'remark-github-blockquote-alert/alert.css';
+
+// The one copy of the USWDS JavaScript in Storybook. preview-head.html
+// must not also load uswds.min.js; see utils/uswds-components.js.
+startUswds();
 
 const preview = {
   parameters: {
@@ -251,14 +255,17 @@ const preview = {
     // `parameters.uswds`, e.g. `['comboBox']`. See
     // utils/uswds-components.js. Opt-in, because the decorators above
     // already cover the themed components.
+    //
+    // Every story first clears what a modal from an earlier story left
+    // on `document.body`, since the story after a modal usually has none.
     (Story, context) => {
       const html = Story();
       const names = context.parameters?.uswds;
-
-      if (!Array.isArray(names) || names.length === 0) return html;
+      const hasNames = Array.isArray(names) && names.length > 0;
 
       setTimeout(() => {
-        initUswdsComponents(names, context.canvasElement);
+        cleanUpStaleModals();
+        if (hasNames) initUswdsComponents(names, context.canvasElement);
       }, 0);
 
       return html;

@@ -39,7 +39,7 @@ sed -i "s/tags: \['!dev', '!test'\]/tags: ['!test']/" stories/lab/*.stories.js
 
 ## USWDS JavaScript
 
-`uswds.min.js` runs each component's `init()` once, on `DOMContentLoaded` — before Storybook has rendered anything. Delegated event listeners still reach story markup, because they live on `document.body`, but the DOM enhancement pass does not: a combo box stays a bare `<select>`, a file input stays a bare `<input type="file">`, a tooltip has no tooltip.
+Storybook loads the USWDS JavaScript once, from `@uswds/uswds/js` in `.storybook/preview.js`, and runs each component's `init()` on `DOMContentLoaded`, before Storybook has rendered anything. (It does not load `uswds.min.js` too: a second copy of USWDS doesn't share state with the first, and the header's Menu button breaks.) Delegated event listeners still reach story markup, because they live on `document.body`, but the DOM enhancement pass does not: a combo box stays a bare `<select>`, a file input stays a bare `<input type="file">`, a tooltip has no tooltip.
 
 Stories that need that pass declare it:
 
