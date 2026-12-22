@@ -587,9 +587,15 @@ parameters: {
 
 For play-function stories, the play function itself provides implicit delay — Chromatic waits for the play function to complete before snapshotting. If the play function interacts with a JS-dependent element (e.g., tabbing to an accordion button), it naturally waits for initialization.
 
-USWDS accordion-based components (Banner, Header nav) also need initial DOM state correction. The accordion initial-state decorator in preview.js collapses panels whose trigger has aria-expanded="false" and hides mobile nav elements. This runs globally on all stories — no per-story configuration needed.
+USWDS accordion-based components (Banner, Header nav) also need initial DOM state correction. The accordion initial-state decorator in preview.js collapses panels whose trigger has aria-expanded="false" and hides mobile nav elements. It runs on every story except those that set `parameters.uswds`, below.
 
-USWDS components that transform DOM on init (date picker, time picker, combo box, character count, file input) are not re-initialized in Storybook and fall back to native elements. This is a known limitation. See `scripts/manual-tests/uswds-js.html` for validation outside Storybook.
+USWDS components that build their markup in `init()` (combo box, date picker, file input and others) render as bare native elements unless a story asks for that pass. Storybook starts USWDS once, before any story exists, so its click handlers reach every story but its `init()` doesn't. List the components a story needs, and a decorator in `preview.js` runs their `init()` on that story's canvas:
+
+```js
+parameters: { uswds: ['comboBox'] },
+```
+
+Names are the keys of the USWDS component index, such as `characterCount`, `datePicker`, `fileInput` and `modal`, and run in USWDS's own order. The lab stories in `stories/lab/` use this throughout. Don't add `uswds.min.js` to `preview-head.html`: Storybook's copy of USWDS is the `@uswds/uswds/js` import, and a second copy breaks components such as the header menu. `.storybook/utils/uswds-components.js` explains why.
 
 ## Guide stories
 
