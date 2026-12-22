@@ -51,7 +51,15 @@ All breakpoints use 12 columns. Gutters increase at wider breakpoints to create 
 
 Site margins, column gutters, and the content max-width are exposed as `--hds-layout-*` custom properties (generated from `tokens.json`). Breakpoints themselves are Sass-only (they drive media queries, which custom properties cannot), so they are not in this table.
 
-<DesignTokenDocBlock categoryName="Layout" viewType="table" />
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--hds-layout-max-width` | `1200px` | Maximum content width, aligned with the desktop-lg breakpoint. |
+| `--hds-layout-margin-mobile` | `16px` | Site margins below desktop. |
+| `--hds-layout-margin-desktop` | `32px` | Site margins at desktop+. |
+| `--hds-layout-gutter-sm` | `4px` | Used on mobile and mobile-lg breakpoints. |
+| `--hds-layout-gutter-md` | `16px` | Used on tablet through desktop-lg breakpoints. |
+| `--hds-layout-gutter-lg` | `24px` | Used on widescreen breakpoint. |
+| `--hds-layout-gutter-xl` | `32px` | Grid gutter at the TV breakpoint; not yet implemented in SCSS. |
 
 ## Common layouts
 

@@ -28,6 +28,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+import { TOKEN_SECTIONS } from '../stories/helpers/token-sections.js';
+
 import { buildInventory } from './lib/class-inventory.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -184,6 +186,46 @@ function rewriteDocLinks(text, knownSlugs, unresolved) {
 }
 
 const CANVAS_RE = /<Canvas\s+of=\{([A-Za-z0-9_$]+)\.([A-Za-z0-9_$]+)\}([^>]*?)\/>/g;
+
+// <TokenTable category="…" [view="cards"] [names={['--hds-…', …]}] /> renders
+// from the same generated data, so the export carries the token values and
+// usage guidance instead of an opaque tag.
+const TOKEN_TABLE_RE = /<TokenTable\b([^>]*?)\/>/g;
+const designTokens = JSON.parse(fs.readFileSync(path.join(repoRoot, 'stories/helpers/design-tokens.json'), 'utf8'));
+const cell = (s) => String(s).replace(/\|/g, '\\|');
+
+const tokenRowsToMarkdown = (rows) =>
+  [
+    '| Token | Value | Usage |',
+    '| --- | --- | --- |',
+    ...rows.map((t) => `| \`${t.name}\` | \`${cell(t.value)}\` | ${cell(t.description)} |`),
+  ].join('\n');
+
+// <TokenIndex /> is every section of token-sections.js under its own heading.
+function tokenIndexToMarkdown(problems) {
+  const listed = new Set(TOKEN_SECTIONS.map((s) => s.category));
+  const unlisted = [...new Set(designTokens.map((t) => t.category))].filter((c) => !listed.has(c));
+  if (unlisted.length) problems.push(`TokenIndex: categories missing from token-sections.js: ${unlisted.join(', ')}`);
+  return TOKEN_SECTIONS.map((s) => [s, designTokens.filter((t) => t.category === s.category)])
+    .filter(([, rows]) => rows.length)
+    .map(([s, rows]) => `## ${s.title}\n\n${tokenRowsToMarkdown(rows)}`)
+    .join('\n\n');
+}
+
+function tokenTableToMarkdown(attrs, problems) {
+  const category = attrs.match(/category="([^"]+)"/)?.[1];
+  const names = attrs
+    .match(/names=\{\[([^\]]*)\]\}/)?.[1]
+    .match(/'[^']+'|"[^"]+"/g)
+    ?.map((n) => n.slice(1, -1));
+  const inCategory = designTokens.filter((t) => t.category === category);
+  const rows = names ? names.map((n) => inCategory.find((t) => t.name === n)) : inCategory;
+  if (!inCategory.length || rows.some((t) => !t)) {
+    problems.push(`unresolved TokenTable: ${attrs.trim()}`);
+    return '';
+  }
+  return tokenRowsToMarkdown(rows);
+}
 const isSourceHidden = (attrs) => /sourceState="none"/.test(attrs);
 
 function mdxToMarkdown(source, { mdxPath, storyIdFor, markup, knownSlugs, unresolved, strippedLines, problems }) {
@@ -222,6 +264,9 @@ function mdxToMarkdown(source, { mdxPath, storyIdFor, markup, knownSlugs, unreso
     }
     return `\`\`\`html\n${markup.get(id)}\n\`\`\``;
   });
+
+  text = text.replace(TOKEN_TABLE_RE, (_, attrs) => tokenTableToMarkdown(attrs, problems));
+  text = text.replace(/<TokenIndex\s*\/>/g, () => tokenIndexToMarkdown(problems));
 
   // <Note type="uswds">…</Note> → labelled blockquote. Untyped notes get no label.
   text = text.replace(/<Note(?:\s+type="([a-z]+)")?\s*>([\s\S]*?)<\/Note>/g, (_, type, body) => {
