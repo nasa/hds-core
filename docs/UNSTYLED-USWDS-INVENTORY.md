@@ -51,10 +51,10 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 | [Combo Box](#combo-box) | `Unusable` | The themed control is the one USWDS hides; the visible field matches no HDS selector. |
 | [Character Count](#character-count) | `Unusable` | HDS `.usa-hint` erases the over-limit state: both states measure identical. |
 | [Input Prefix and Suffix](#input-prefix-and-suffix) | `Unusable` | The input fills the whole group: typed text runs into the prefix, and focus hides an icon prefix. |
-| [Card](#card) | `Unusable` | Container hardcodes a white surface, so palette-aware content resolves against the wrong background. |
+| [Card](#card) | `Unusable` | White card on every palette; on dark, blue and black its heading and links turn white too (1:1). |
 | [Step Indicator](#step-indicator) | `Unusable` | Upstream USWDS: `--no-labels` removes the step-state text from the accessibility tree. |
 | [File Input](#file-input) | `Unusable` | Rejected file types are reported in blue text on an orange border. |
-| [Modal](#modal) | `Unusable` | No HDS theming: a fixed white panel in USWDS type. |
+| [Modal](#modal) | `Off-brand` | No HDS theming: a fixed white panel in USWDS type. |
 | [Search](#search) | `Off-brand` | A 2px content box where every other HDS field has 10px: crowded, though it does not clip. |
 | [Date Picker](#date-picker) | `Off-brand` | Calendar wholly unthemed; selected dates are USWDS `red-cool-50v`, neither NASA Red nor Blue. |
 | [Time Picker](#time-picker) | `Off-brand` | Same defect as Combo Box, measured identical: one fix covers both. |
@@ -74,7 +74,7 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 | [Validation](#validation) | `Off-brand` | Checkmark is a hardcoded blue background SVG no theme setting can reach. |
 | [Memorable Date](#memorable-date) | `Close` | Themed almost entirely by composition; only field geometry is raw USWDS. |
 
-27 components: 9 Unusable, 17 Off-brand, 1 Close.
+27 components: 8 Unusable, 18 Off-brand, 1 Close.
 
 ## Components
 
@@ -214,12 +214,19 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 
 **Breaks:**
 
-- `.usa-card__container` hardcodes a white surface with ink text ([fixed surfaces](#fixed-surfaces)).
+- `.usa-card__container` hardcodes a white surface with ink text, but HDS colours headings and links from the surrounding palette ([fixed surfaces](#fixed-surfaces)).
 - An HDS-themed button inside an unthemed white container is the most visible mismatch.
 
-**Palettes:** **Measured:** the container is white with black text on every palette, a bright cutout on dark, blue and black.
+**Palettes:** The container is white on every palette, a bright cutout on dark, blue and black.
 
-**Accessibility:** The card's own text stays black on white and passes. The risk is palette-aware content placed inside it, such as links, which take the outer palette's colours on a white surface ([fixed surfaces](#fixed-surfaces)).
+**Accessibility:** **Measured**, on the white card surface, with a `.usa-link` added to the card body:
+
+| Palette                 | `.usa-card__heading`     | Body text | `.usa-link`              |
+| ----------------------- | ------------------------ | --------- | ------------------------ |
+| white / light / midtone | 21:1                     | 21:1      | 17.88:1                  |
+| dark / blue / black     | **1:1** (white on white) | 21:1      | **1:1** (white on white) |
+
+The heading is invisible on three palettes in the shipped markup; a link loses everything but its dotted underline. Body text and the footer button pass everywhere.
 
 **To theme:** Decide the surface's palette contract (together with Summary Box) before styling anything inside it: a palette-aware surface, or a bridge like `.usa-banner`'s.
 
@@ -276,7 +283,7 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 
 ## Modal
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** Square corners (`$theme-modal-border-radius` is `$hds-border-radius`), and fully themed `.usa-button`s for the trigger, footer and close button.
 
@@ -288,7 +295,7 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 
 **Palettes:** Not applicable to the open dialog: `init()` moves each modal into a wrapper on `document.body`, outside every palette ancestor.
 
-**Accessibility:** Not assessed. The open state (overlay, `aria-modal`, focus trap) exists only after a click, and lab stories have no play functions.
+**Accessibility:** **Measured:** opening a modal moves focus into it and hides the rest of the page from assistive technology, and Escape closes it. Nothing fails; the gaps are visual.
 
 **To theme:**
 
