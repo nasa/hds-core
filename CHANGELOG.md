@@ -1,5 +1,15 @@
 # @nasa-hds/core
 
+## 0.12.0
+
+### Minor Changes
+
+- edf9015: **Sass users can set where HDS fonts and images are served from** with `$hds-asset-path`. Use it when your compiled CSS isn't one directory above HDS Core's `assets/` folder. The default output is unchanged. See [Asset paths](https://nasa.github.io/hds-core/?path=/docs/guides-sass-configuration--docs#asset-paths).
+
+### Patch Changes
+
+- fbfd153: Paragraphs inside `.hds-global-styles` and `.usa-prose` now use the HDS body text style (line-height 1.62). Paragraphs with a `usa-` or `hds-` class keep their own styles.
+
 ## 0.11.0
 
 ### Upgrade notes
@@ -13,18 +23,18 @@
 
 These still work, but will be removed in v1.0.0.
 
-| Deprecated | Use instead |
-| --- | --- |
-| `.hds-btn--primary` | [`.hds-btn-primary-arrow`](https://nasa.github.io/hds-core/?path=/docs/components-button-guidance--docs#primary-arrow) |
-| `.hds-btn--primary--{xs,sm,lg,xl,2xl}` | `.hds-btn-primary-arrow--{xs,sm,lg,xl,2xl}` |
-| `.hds-btn--primary` + `.usa-link--external` | `.hds-btn-primary-arrow--external` |
-| `.hds-link--internal` | [`.usa-link--internal`](https://nasa.github.io/hds-core/?path=/docs/components-link-guidance--docs#internal-link) |
-| `.hds-pagination__simplified-btn` | [`.usa-pagination__simplified-btn`](https://nasa.github.io/hds-core/?path=/docs/components-pagination-guidance--docs) |
-| `.hds-pagination__simplified-text` | `.usa-pagination__simplified-text` |
-| `.hds-icon`, `.hds-glyph` | [`.usa-icon`](https://nasa.github.io/hds-core/?path=/docs/foundations-icons--docs#using-icons-in-code) |
-| `.usa-list--horizontal` | [`.usa-list--unstyled`](https://nasa.github.io/hds-core/?path=/docs/components-list-guidance--docs#unstyled-list) with the `display-flex` and `flex-wrap` utilities |
-| `.usa-list--top-level` | No replacement. It also hid nested lists from screen readers, so leave out of the markup any content you don't want shown. |
-| `.grid-reverse-{breakpoint}` | Source order, plus `order-first` / `order-last` (for example, `tablet:order-last`). See [Using the grid](https://nasa.github.io/hds-core/?path=/docs/foundations-grid--docs#using-the-grid). |
+| Deprecated                                  | Use instead                                                                                                                                                                                  |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.hds-btn--primary`                         | [`.hds-btn-primary-arrow`](https://nasa.github.io/hds-core/?path=/docs/components-button-guidance--docs#primary-arrow)                                                                       |
+| `.hds-btn--primary--{xs,sm,lg,xl,2xl}`      | `.hds-btn-primary-arrow--{xs,sm,lg,xl,2xl}`                                                                                                                                                  |
+| `.hds-btn--primary` + `.usa-link--external` | `.hds-btn-primary-arrow--external`                                                                                                                                                           |
+| `.hds-link--internal`                       | [`.usa-link--internal`](https://nasa.github.io/hds-core/?path=/docs/components-link-guidance--docs#internal-link)                                                                            |
+| `.hds-pagination__simplified-btn`           | [`.usa-pagination__simplified-btn`](https://nasa.github.io/hds-core/?path=/docs/components-pagination-guidance--docs)                                                                        |
+| `.hds-pagination__simplified-text`          | `.usa-pagination__simplified-text`                                                                                                                                                           |
+| `.hds-icon`, `.hds-glyph`                   | [`.usa-icon`](https://nasa.github.io/hds-core/?path=/docs/foundations-icons--docs#using-icons-in-code)                                                                                       |
+| `.usa-list--horizontal`                     | [`.usa-list--unstyled`](https://nasa.github.io/hds-core/?path=/docs/components-list-guidance--docs#unstyled-list) with the `display-flex` and `flex-wrap` utilities                          |
+| `.usa-list--top-level`                      | No replacement. It also hid nested lists from screen readers, so leave out of the markup any content you don't want shown.                                                                   |
+| `.grid-reverse-{breakpoint}`                | Source order, plus `order-first` / `order-last` (for example, `tablet:order-last`). See [Using the grid](https://nasa.github.io/hds-core/?path=/docs/foundations-grid--docs#using-the-grid). |
 
 - `.hds-btn-primary-arrow--external` adds its own hidden "External." label, so drop `.usa-link--external` when you switch.
 - `.usa-icon` is `1em` on its own, where `.hds-icon` drew at 300×150. Inside icon buttons and simplified pagination, a find-and-replace changes nothing.
