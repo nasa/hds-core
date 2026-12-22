@@ -587,15 +587,15 @@ parameters: {
 
 For play-function stories, the play function itself provides implicit delay — Chromatic waits for the play function to complete before snapshotting. If the play function interacts with a JS-dependent element (e.g., tabbing to an accordion button), it naturally waits for initialization.
 
-USWDS accordion-based components (Banner, Header nav) also need initial DOM state correction. The accordion initial-state decorator in preview.js collapses panels whose trigger has aria-expanded="false" and hides mobile nav elements. This runs globally on all stories — no per-story configuration needed.
+USWDS accordion-based components (Banner, Header nav) also need initial DOM state correction. The accordion initial-state decorator in preview.js collapses panels whose trigger has aria-expanded="false" and hides mobile nav elements. It runs on every story except those that set `parameters.uswds`, below.
 
-USWDS components that build their DOM on init (combo box, date picker, file input and others) need that pass run against the story. Storybook's one copy of the USWDS JavaScript, imported from `@uswds/uswds/js` in `preview.js` (not `uswds.min.js`, which would be a second copy that doesn't share state), runs it once, before any story exists, so without help they render as bare native elements. Name the components a story needs, and a decorator in `preview.js` runs their `init()` on that story's canvas:
+USWDS components that build their markup in `init()` (combo box, date picker, file input and others) render as bare native elements unless a story asks for that pass. Storybook starts USWDS once, before any story exists, so its click handlers reach every story but its `init()` doesn't. List the components a story needs, and a decorator in `preview.js` runs their `init()` on that story's canvas:
 
 ```js
 parameters: { uswds: ['comboBox'] },
 ```
 
-Names are the keys of the USWDS component index, such as `characterCount`, `datePicker`, `fileInput` and `modal`. They run in USWDS's own order, whatever order you list them in. See `.storybook/utils/uswds-components.js`. The lab stories in `stories/lab/` use this throughout.
+Names are the keys of the USWDS component index, such as `characterCount`, `datePicker`, `fileInput` and `modal`, and run in USWDS's own order. The lab stories in `stories/lab/` use this throughout. Don't add `uswds.min.js` to `preview-head.html`: Storybook's copy of USWDS is the `@uswds/uswds/js` import, and a second copy breaks components such as the header menu. `.storybook/utils/uswds-components.js` explains why.
 
 ## Guide stories
 

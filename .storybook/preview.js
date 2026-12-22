@@ -12,8 +12,8 @@ import initUswdsComponents, { cleanUpStaleModals, startUswds } from './utils/usw
 import { DocsContainer } from './DocsContainer.jsx';
 import 'remark-github-blockquote-alert/alert.css';
 
-// The one copy of the USWDS JavaScript in Storybook. preview-head.html
-// must not also load uswds.min.js; see utils/uswds-components.js.
+// Storybook's only copy of USWDS. Don't also load uswds.min.js in
+// preview-head.html; see utils/uswds-components.js.
 startUswds();
 
 const preview = {
@@ -132,9 +132,9 @@ const preview = {
     // NOT shipped to consumers. In production, uswds.min.js
     // handles initial state natively on page load.
     //
-    // Skipped for stories that set `parameters.uswds`: they get the real
-    // USWDS init instead, and this nav hiding would hide the desktop
-    // nav. An empty list skips both and keeps the authored state.
+    // Skipped for stories that set `parameters.uswds`, which get the real
+    // init instead (this nav hiding would hide the desktop nav). An empty
+    // list skips both and keeps the authored state.
     (Story, context) => {
       const html = Story();
 
@@ -252,12 +252,10 @@ const preview = {
     },
 
     // Runs USWDS `init()` for the components a story lists in
-    // `parameters.uswds`, e.g. `['comboBox']`. See
-    // utils/uswds-components.js. Opt-in, because the decorators above
-    // already cover the themed components.
-    //
-    // Every story first clears what a modal from an earlier story left
-    // on `document.body`, since the story after a modal usually has none.
+    // `parameters.uswds`, e.g. `['comboBox']`, after clearing anything a
+    // modal from an earlier story left behind. Opt-in, because the
+    // decorators above already cover the themed components. See
+    // utils/uswds-components.js.
     (Story, context) => {
       const html = Story();
       const names = context.parameters?.uswds;

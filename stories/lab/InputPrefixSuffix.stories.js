@@ -3,10 +3,8 @@
 // @nasa-hds/core
 //
 // HDS styling: none on `.usa-input-group` or its prefix and suffix. The
-// inner `<input>` keeps `.usa-input`, which `components/_form.scss`
-// themes in `@layer hds-components`. That layer outranks `uswds`, so the
-// HDS input border and padding override the group's own. That collision
-// is what this file shows.
+// inner input is a themed `.usa-input`, whose border and padding override
+// the group's; that collision is what these stories show.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/input-prefix-suffix/
 // USWDS styles: packages/usa-input-prefix-suffix/src/styles/_usa-input-prefix-suffix.scss

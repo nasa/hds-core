@@ -36,14 +36,11 @@ const artemisBody = `Artemis II will send four astronauts around the Moon and ba
 
 /**
  * @param {object} options
- * @param {string} options.prefix  Unique id prefix — see "Unique IDs" in
- *   the lab story spec. Every copy needs its own `heading`/`aria-labelledby`
- *   pair so stacked palette copies don't collide.
+ * @param {string} options.prefix  Unique id prefix for the heading and
+ *   its `aria-labelledby`
  * @param {string} options.heading Summary box heading text
- * @param {string[]|null} options.items Renders a `.usa-list` of these
- *   (already-marked-up) list items when given
- * @param {string} options.body   Plain paragraph copy, used when `items`
- *   is not given
+ * @param {string[]|null} options.items List item HTML; renders a `.usa-list`
+ * @param {string} options.body   Paragraph copy, used when `items` is null
  */
 const summaryBox = ({ prefix = 'summary', heading = 'Europa Clipper — key facts', items = null, body = '' } = {}) => {
   const headingId = `${prefix}-heading`;

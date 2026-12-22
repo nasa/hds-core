@@ -4,22 +4,18 @@
 // ============================================================
 // Storybook-only. Not shipped to consumers.
 //
-// Storybook runs one copy of the USWDS JavaScript: this module's import
-// of `@uswds/uswds/js`. Do not also load `uswds.min.js` in
-// preview-head.html. That bundle is a second, separate copy, and the
-// two don't share state: a handler from one copy reads values that only
-// the other copy's `init()` set. The header's Menu button then reads
-// `navigation.focusTrap` from the wrong copy and throws on null.
+// Storybook's only copy of the USWDS JavaScript. `startUswds()`, called
+// from preview.js, does what USWDS's own start script does on a real
+// page: each component's `on(document.body)` runs `init()` and attaches
+// delegated listeners. Don't also load `uswds.min.js`. It would be a
+// second copy with its own state, and a handler from one copy would read
+// values only the other's `init()` set, such as the header menu's focus
+// trap.
 //
-// A real page loads USWDS once, and on DOMContentLoaded each component's
-// `on(document.body)` runs `init()` and attaches delegated listeners.
-// `startUswds()` does the same, from preview.js. Stories render after
-// that, so the listeners reach them but `init()` never does, and
-// `initUswdsComponents()` runs only `init()` for the components a story
-// lists. Re-attaching the listeners would fire every handler twice.
-//
-// A story opts in with `parameters: { uswds: ['comboBox'] }`. Names are
-// the keys of the USWDS component index (`uswdsComponentNames`).
+// Stories render later, so the listeners reach them but `init()` doesn't.
+// `initUswdsComponents()` runs only `init()`, for the components a story
+// lists in `parameters.uswds`; running `on()` again would attach every
+// handler twice.
 // ============================================================
 
 import components from '@uswds/uswds/js';
@@ -28,9 +24,8 @@ import components from '@uswds/uswds/js';
 export const uswdsComponentNames = Object.keys(components);
 
 /**
- * Start USWDS once for the page, as its own `start.js` does: run
- * `on(document.body)` for every component, then set the flag that
- * `uswds-init.min.js` waits for before it removes `usa-js-loading`.
+ * Start USWDS once for the page. Also sets the flag `uswds-init.min.js`
+ * waits for before it removes `usa-js-loading`.
  */
 export function startUswds() {
   if (window.uswdsPresent) return;
@@ -48,16 +43,14 @@ export function startUswds() {
 }
 
 /**
- * Modal's `init()` moves each modal into a wrapper on `document.body`,
- * outside the story, and leaves a placeholder where the modal was. When
- * Storybook replaces a story, the placeholder goes but the wrapper
- * stays. Remove those wrappers, and if none of the remaining modals is
- * open, undo the page state an open modal leaves behind: the body
- * classes and padding, the `aria-hidden` on the rest of the page, and
- * the focus trap's keydown listener on `document.body`.
+ * Modal's `init()` moves each modal into a wrapper on `document.body` and
+ * leaves a placeholder where it was. When Storybook replaces a story the
+ * placeholder goes but the wrapper stays, so remove wrappers that have
+ * lost their placeholder. If no modal is still open, also undo what an
+ * open one leaves behind: body classes and padding, `aria-hidden` on the
+ * rest of the page, and the focus trap.
  *
- * Runs on every story render, not only modal stories, because the next
- * story usually has no modal.
+ * Runs on every story render, since the story after a modal usually has none.
  */
 export function cleanUpStaleModals() {
   document.querySelectorAll('.usa-modal-wrapper').forEach((wrapper) => {

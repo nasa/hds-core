@@ -26,11 +26,8 @@ export default {
  *
  * @param {object} options
  * @param {string} options.heading     Step heading text
- * @param {string} options.headingTag  Heading element — the USWDS a11y
- *                                     guidance requires a semantic
- *                                     level chosen per page context,
- *                                     not a fixed tag (`h4` is only the
- *                                     docs page's example).
+ * @param {string} options.headingTag  Heading element; USWDS says to pick
+ *                                     the level for the page, not copy `h4`
  * @param {string} options.headingClass Extra `.usa-process-list__heading` classes
  * @param {string} options.itemClass   Extra `.usa-process-list__item` classes
  * @param {string} options.body        Step body copy

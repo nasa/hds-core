@@ -8,9 +8,8 @@
 // USWDS styles: packages/usa-modal/src/styles/_usa-modal.scss
 // USWDS JS:     packages/usa-modal/src/index.js (required)
 //
-// The stories show trigger buttons. Click one to open its modal: `init()`
-// moves modals to `document.body`, outside the canvas, so a snapshot
-// never includes the dialog.
+// The stories show trigger buttons; click one to open its modal. `init()`
+// moves each modal to `document.body`, outside the canvas.
 //
 // Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "Modal".
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
@@ -36,16 +35,14 @@ const closeIcon = () =>
  * ids and ARIA references are right once `init()` moves it.
  *
  * @param {object} options
- * @param {string} options.prefix      Unique id root — required so six
- *   stacked palette copies don't collide and wire every trigger to the
- *   first modal in the document (see stories/lab/labHelpers.js).
+ * @param {string} options.prefix      Unique id root, so each palette copy
+ *   opens its own modal
  * @param {string} options.triggerText Trigger button label
  * @param {string} options.heading     Modal heading text
  * @param {string} options.description Modal description paragraph
  * @param {string} options.modalClass  Extra `.usa-modal` modifier classes
- * @param {boolean} options.forceAction Adds `data-force-action` and
- *   drops the `usa-modal__close` icon button, per USWDS docs guidance
- *   for forced-action modals.
+ * @param {boolean} options.forceAction Adds `data-force-action` and drops
+ *   the close button, as USWDS specifies
  * @param {string} options.confirmText Primary footer button label
  * @param {string} options.cancelText  Secondary (unstyled) footer button label
  */

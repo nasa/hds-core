@@ -12,9 +12,6 @@
 // wraps the input and adds the drop target, instructions and a live
 // status region. Every class the SCSS styles exists only after that pass.
 //
-// These stories are excluded from axe and Chromatic, so the enhanced
-// file input is still not checked in CI.
-//
 // Findings: docs/UNSTYLED-USWDS-INVENTORY.md → "File Input".
 // Hidden from the sidebar and from Vitest; see stories/lab/README.md.
 // ============================================================
