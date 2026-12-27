@@ -463,6 +463,7 @@ hds-type-classes
 .usa-accordion__content
 .usa-accordion__heading
 .usa-alert
+.usa-alert--validation
 .usa-alert__body
 .usa-alert__heading
 .usa-alert__text
@@ -477,13 +478,17 @@ hds-type-classes
 .usa-button--outline
 .usa-button--secondary
 .usa-button--unstyled
+.usa-card__container
 .usa-checkbox
 .usa-checkbox__input
 .usa-checkbox__input--tile
 .usa-checkbox__label
 .usa-checkbox__label-description
+.usa-collection__calendar-date-day
+.usa-combo-box__list
 .usa-current
 .usa-dark-background
+.usa-date-picker__calendar
 .usa-error-message
 .usa-fieldset
 .usa-footer
@@ -494,6 +499,7 @@ hds-type-classes
 .usa-hero__heading--alt
 .usa-hint
 .usa-icon
+.usa-icon-list__icon
 .usa-identifier
 .usa-in-page-nav
 .usa-in-page-nav__heading
@@ -516,6 +522,7 @@ hds-type-classes
 .usa-list--horizontal # hds-only # deprecated -> .usa-list--unstyled; add the display-flex and flex-wrap utilities
 .usa-list--top-level # hds-only # deprecated; no replacement, leave hidden content out of the markup
 .usa-list--unstyled
+.usa-modal
 .usa-nav
 .usa-pagination
 .usa-pagination__arrow
@@ -527,6 +534,8 @@ hds-type-classes
 .usa-pagination__previous-page
 .usa-pagination__simplified-btn # hds-only
 .usa-pagination__simplified-text # hds-only
+.usa-process-list__heading
+.usa-process-list__item
 .usa-prose
 .usa-radio
 .usa-radio__input
@@ -544,6 +553,7 @@ hds-type-classes
 .usa-site-alert--emergency
 .usa-site-alert--info
 .usa-skipnav
+.usa-summary-box
 .usa-table
 .usa-table--borderless
 .usa-table--compact

@@ -7,8 +7,8 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.11.0.
 
 This table is the union of two sources, because neither is complete on its own:
 
-- **157 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 35 of them appear in no documented example, so their
+- **167 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
+  contract. 45 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
 - **23 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
@@ -105,6 +105,7 @@ not error, it just will not style.
 | `.usa-accordion__content` | `<div>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
 | `.usa-accordion__heading` | `<h4>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md) |
 | `.usa-alert` | `<div>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
+| `.usa-alert--validation` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-alert__body` | `<div>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-alert__heading` | `<h4>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-alert__text` | `<p>` | USWDS, restyled by HDS | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
@@ -121,13 +122,17 @@ not error, it just will not style.
 | `.usa-button--unstyled` | `<button>` | USWDS, restyled by HDS | [`components-button-guidance`](./components-button-guidance.md) |
 | `.usa-button-group` | `<ul>` | USWDS (inherited) | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
 | `.usa-button-group__item` | `<li>` | USWDS (inherited) | [`components-icon-button-guidance`](./components-icon-button-guidance.md) |
+| `.usa-card__container` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-checkbox` | `<div>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
 | `.usa-checkbox__input` | `<input>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
 | `.usa-checkbox__input--tile` | `<input>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md) |
 | `.usa-checkbox__label` | `<label>`, `<span>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) |
 | `.usa-checkbox__label-description` | `<span>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
+| `.usa-collection__calendar-date-day` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-combo-box__list` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-current` | `<a>`, `<li>` | USWDS, restyled by HDS | [`components-breadcrumb-guidance`](./components-breadcrumb-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +1 |
 | `.usa-dark-background` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-date-picker__calendar` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-error-message` | `<span>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +3 |
 | `.usa-fieldset` | `<fieldset>` | USWDS, restyled by HDS | [`components-checkbox-guidance`](./components-checkbox-guidance.md), [`components-form-guidance`](./components-form-guidance.md) +1 |
 | `.usa-footer` | `<footer>` | USWDS, restyled by HDS | [`guides-existing-uswds-site-guidance`](./guides-existing-uswds-site-guidance.md) |
@@ -143,6 +148,7 @@ not error, it just will not style.
 | `.usa-hint--required` | `<abbr>` | USWDS (inherited) | [`components-form-guidance`](./components-form-guidance.md) |
 | `.usa-icon` | `<svg>` | USWDS, restyled by HDS | [`components-icon-button-guidance`](./components-icon-button-guidance.md), [`components-pagination-guidance`](./components-pagination-guidance.md) +3 |
 | `.usa-icon--size-4` | `<svg>` | USWDS (inherited) | [`foundations-icons`](./foundations-icons.md) |
+| `.usa-icon-list__icon` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-identifier` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-in-page-nav` | `<aside>` | USWDS, restyled by HDS | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
 | `.usa-in-page-nav-container` | `<div>` | USWDS (inherited) | [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) |
@@ -173,6 +179,7 @@ not error, it just will not style.
 | `.usa-list--horizontal` | — | Deprecated, will be removed in v1.0.0: use `.usa-list--unstyled`; add the display-flex and flex-wrap utilities | — not in an example |
 | `.usa-list--top-level` | — | Deprecated, will be removed in v1.0.0: no replacement, leave hidden content out of the markup | — not in an example |
 | `.usa-list--unstyled` | `<ul>` | USWDS, restyled by HDS | [`components-list-guidance`](./components-list-guidance.md) |
+| `.usa-modal` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-nav` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-pagination` | `<nav>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.usa-pagination__arrow` | `<li>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
@@ -187,6 +194,8 @@ not error, it just will not style.
 | `.usa-pagination__previous-page` | `<a>` | USWDS, restyled by HDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.usa-pagination__simplified-btn` | `<button>` | HDS-only, not in USWDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
 | `.usa-pagination__simplified-text` | `<span>` | HDS-only, not in USWDS | [`components-pagination-guidance`](./components-pagination-guidance.md) |
+| `.usa-process-list__heading` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-process-list__item` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-prose` | `<div>`, `<main>` | USWDS, restyled by HDS | [`components-accordion-guidance`](./components-accordion-guidance.md), [`components-in-page-navigation-guidance`](./components-in-page-navigation-guidance.md) +2 |
 | `.usa-radio` | `<div>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
 | `.usa-radio__input` | `<input>` | USWDS, restyled by HDS | [`components-form-guidance`](./components-form-guidance.md), [`components-radio-button-guidance`](./components-radio-button-guidance.md) |
@@ -207,6 +216,7 @@ not error, it just will not style.
 | `.usa-site-alert--slim` | `<section>` | USWDS (inherited) | [`components-site-alert-guidance`](./components-site-alert-guidance.md) |
 | `.usa-skipnav` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-sr-only` | `<div>` | USWDS (inherited) | [`components-table-guidance`](./components-table-guidance.md) |
+| `.usa-summary-box` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-table` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--borderless` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-table--compact` | `<table>` | USWDS, restyled by HDS | [`components-table-guidance`](./components-table-guidance.md) |

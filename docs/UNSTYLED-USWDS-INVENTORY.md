@@ -2,7 +2,7 @@
 
 What each USWDS component HDS Core has not themed yet looks like under the compiled HDS CSS today, so theming work can be prioritised on evidence. Each section has a hidden story at `stories/lab/{Name}.stories.js`, whose header links the USWDS docs, source and JavaScript. [`stories/lab/README.md`](../stories/lab/README.md) covers the lab stories and how to promote one.
 
-Last updated: 2026-12-22, against `@uswds/uswds` 3.14.0.
+Last updated: 2026-12-27, against `@uswds/uswds` 3.14.0.
 
 ## How to read this
 
@@ -36,7 +36,7 @@ Many components hardcode a white or black surface. Palette-aware content inside 
 
 ### Surface bridges
 
-`base/_palettes.scss` pins banner, header and footer to white and identifier to black ([ARCHITECTURE.md → "USWDS surface bridges"](ARCHITECTURE.md#uswds-surface-bridges)). For these four, six identical palette copies is correct.
+`base/_palettes.scss` pins a component to the palette that matches the surface USWDS paints, so its content stays legible until it is themed ([ARCHITECTURE.md → "USWDS surface bridges"](ARCHITECTURE.md#uswds-surface-bridges) lists them). For a pinned component, six identical palette copies is correct. Remove the bridge when theming lands.
 
 ### The ui font
 
@@ -47,20 +47,20 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 | Component | Severity | Headline |
 | --- | --- | --- |
 | [Input Mask](#input-mask) | `Unusable` | Mask invisible: HDS paints an opaque background over the transparent overlay USWDS relies on. |
-| [Summary Box](#summary-box) | `Unusable` | White heading and link text at 1.11:1 on the pinned cyan surface across dark, blue and black. |
 | [Combo Box](#combo-box) | `Unusable` | The themed control is the one USWDS hides; the visible field matches no HDS selector. |
 | [Time Picker](#time-picker) | `Unusable` | Same defect as Combo Box, measured identical: one fix covers both. |
 | [Character Count](#character-count) | `Unusable` | HDS `.usa-hint` erases the over-limit state: both states measure identical. |
 | [Input Prefix and Suffix](#input-prefix-and-suffix) | `Unusable` | The input fills the whole group: typed text runs into the prefix, and focus hides an icon prefix. |
-| [Card](#card) | `Unusable` | White card on every palette; on dark, blue and black its heading and links turn white too (1:1). |
 | [Step Indicator](#step-indicator) | `Unusable` | Upstream USWDS: `--no-labels` removes the step-state text from the accessibility tree. |
 | [File Input](#file-input) | `Unusable` | Rejected file types are reported in blue text on an orange border. |
-| [Date Picker](#date-picker) | `Unusable` | Calendar unthemed; on dark, blue and black its weekday headers are white on white. |
-| [Date Range Picker](#date-range-picker) | `Unusable` | Ships no styles of its own; inherits Date Picker entirely, invisible weekday headers included. |
 | [Banner](#banner) | `Unusable` | On mobile, keyboard focus collapses the toggle; the bar is also borderless white on white. |
-| [Validation](#validation) | `Unusable` | Its alert heading is white on pale cyan (1.11:1) on dark, blue and black; the checkmark can't be themed. |
-| [Icon List](#icon-list) | `Unusable` | Static icon colour ignores the palette; red on blue measures 2.18:1, under the 3:1 threshold. |
-| [Collection](#collection) | `Unusable` | Red calendar-date numerals at 2.18:1 on blue; body copy in Inter; tags ignore the palette. |
+| [Summary Box](#summary-box) | `Off-brand` | Legible through a bridge, but still USWDS cyan with Inter text. |
+| [Card](#card) | `Off-brand` | Legible through a bridge, but still a white card on every palette. |
+| [Date Picker](#date-picker) | `Off-brand` | Calendar unthemed: a bridged white sheet with USWDS red selected dates. |
+| [Date Range Picker](#date-range-picker) | `Off-brand` | Ships no styles of its own; inherits Date Picker entirely. |
+| [Validation](#validation) | `Off-brand` | Alert heading bridged; the checkmark can't be themed. |
+| [Icon List](#icon-list) | `Off-brand` | Static icon colours ignore the palette, except on blue, where a bridge turns them white. |
+| [Collection](#collection) | `Off-brand` | Body copy in Inter; tags and the date block ignore the palette. |
 | [Modal](#modal) | `Off-brand` | No HDS theming: a fixed white panel in USWDS type. |
 | [Search](#search) | `Off-brand` | A 2px content box where every other HDS field has 10px: crowded, though it does not clip. |
 | [Header](#header) | `Off-brand` | Bridged to white; nav links and site title sit outside the HDS type and colour systems. |
@@ -69,12 +69,12 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 | [Language Selector](#language-selector) | `Off-brand` | Dropdown panel hardcodes NASA Red on all six palettes; its links get no HDS focus ring. |
 | [Range Slider](#range-slider) | `Off-brand` | Two focus indicators at once: HDS dashed rectangle plus USWDS grey thumb ring. |
 | [Tag](#tag) | `Off-brand` | No theme hook at all; a hardcoded gray-80 box that nearly vanishes on dark and black. |
-| [Process List](#process-list) | `Off-brand` | Counter circles are literal white and ink, sitting as cutouts on dark, blue and black. |
+| [Process List](#process-list) | `Off-brand` | Numerals and connector don't match HDS ordered lists; colours follow the palette through a bridge. |
 | [Button Group](#button-group) | `Off-brand` | Segmented separators are static compiled colours; the blue palette leaves a seam. |
 | [Tooltip](#tooltip) | `Off-brand` | Fixed black body on every palette, lost against the black palette. |
 | [Memorable Date](#memorable-date) | `Close` | Themed almost entirely by composition; only field geometry is raw USWDS. |
 
-27 components: 15 Unusable, 11 Off-brand, 1 Close.
+27 components: 8 Unusable, 18 Off-brand, 1 Close.
 
 ## Components
 
@@ -102,32 +102,24 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 
 ## Summary Box
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** Only `$theme-summary-box-border-radius` and `-border-width`. `base/_component-properties.scss` also defines `--hds-summary-border-radius` and `--hds-summary-border-width`, but nothing applies them.
 
 **Breaks:**
 
-- **Link contrast fails inside `.usa-prose`,** the placement USWDS recommends. USWDS picks `.usa-summary-box__link`'s colour for the cyan surface; HDS's prose link rule in `base/_content-rules.scss` repaints it from the surrounding palette ([layer order](#layer-order), [fixed surfaces](#fixed-surfaces)).
 - The surface is pinned to USWDS `cyan-5` with a `cyan-20` border, not a palette token.
 - Text is Inter ([`ui` font](#the-ui-font)) at USWDS's type scale.
 - Outside `.usa-prose`, the link gets no HDS focus ring ([plain links](#plain-links)).
 
-**Palettes:** The box is the same pale cyan on all six; the link inside it moves with the palette.
+**Palettes:** The same pale cyan box on all six, [bridged](#surface-bridges) to the light scheme.
 
-**Accessibility:** **Measured**, "Within .usa-prose" story:
-
-| Palette                 | Link color         | Box background     | Contrast   |
-| ----------------------- | ------------------ | ------------------ | ---------- |
-| white / light / midtone | `rgb(23,23,27)`    | `rgb(231,246,248)` | 16.12:1    |
-| dark / blue / black     | `rgb(255,255,255)` | `rgb(231,246,248)` | **1.11:1** |
-
-The heading takes the palette's heading colour the same way, in or out of prose: white at 1.11:1 on dark, blue and black.
+**Accessibility:** **Measured:** on all six palettes the heading is black and the prose link Carbon 90 on `rgb(231, 246, 248)`, as on the white palette. axe finds no contrast failures.
 
 **To theme:**
 
 - Decide the surface's palette contract together with Card, which has the same problem.
-- Move the background onto a palette token, or bridge the component in `base/_palettes.scss`, so link and surface move together.
+- Move the background onto a palette token and remove the bridge.
 - Apply `hds-focus-ring-inline` to `.usa-summary-box__link`. `components/_site-alert.scss` and `_alert.scss` are the closest precedent.
 
 ## Combo Box
@@ -150,7 +142,7 @@ The heading takes the palette's heading colour the same way, in or out of prose:
 - **The focused option changes style mid-interaction.** It opens with USWDS's navy dashed outline; once `highlightOption()` focuses it, `[tabindex]:focus-visible` replaces that with the HDS ring ([layer order](#layer-order)).
 - **Disabled ignores the disabled tokens:** USWDS `u-disabled` greys, where `.usa-select:disabled` beside it uses `--hds-palette-disabled`.
 
-**Palettes:** Doesn't adapt; no HDS rule mentions the combo box. White, light and midtone get by. On dark, blue and black the listbox stays white but its options take the palette's white text. **Measured:** options at 1:1, invisible. The input's black text sits on the browser's default field colour.
+**Palettes:** Doesn't adapt; no HDS rule mentions the combo box. White, light and midtone get by. The listbox is [bridged](#surface-bridges) to the light scheme: **measured**, its options are Carbon 90 on white on all six. On dark, blue and black, the input's black text sits on the browser's default field colour.
 
 **Accessibility:** On dark, blue and black, black input text with no declared background (WCAG 1.4.3) and a `#2e2e2e` border (1.4.11). The focused option's navy outline on the red selected row is about 1.5:1. `docs/508.md` also contradicts itself: one line says HDS Core doesn't ship combo box, another that every USWDS component ships as-is.
 
@@ -172,7 +164,7 @@ The heading takes the palette's heading colour the same way, in or out of prose:
 - **The Combo Box defect, exactly.** `init()` builds a `<select>` of times and calls `enhanceComboBox()` on it, so the visible field is a `.usa-combo-box__input` ([form classes](#form-classes)). **Measured:** border `rgb(46, 46, 46)` and radius `0px`, identical to Combo Box.
 - `.usa-time-picker { width: 10em }` is a fixed USWDS width.
 
-**Palettes:** Doesn't adapt, as Combo Box. **Measured:** on dark, the open list's options are white on white (1:1).
+**Palettes:** As Combo Box, bridged list included.
 
 **Accessibility:** None beyond the USWDS issues `docs/508.md` records (3.3.2, 502.3.6).
 
@@ -227,27 +219,20 @@ The heading takes the palette's heading colour the same way, in or out of prose:
 
 ## Card
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** Square corners (`$theme-card-border-radius` is `$hds-border-radius`), the HDS type scale, and fully themed buttons in the footer.
 
 **Breaks:**
 
-- `.usa-card__container` hardcodes a white surface with ink text, but HDS colours headings and links from the surrounding palette ([fixed surfaces](#fixed-surfaces)).
+- `.usa-card__container` hardcodes a white surface with ink text ([fixed surfaces](#fixed-surfaces)).
 - An HDS-themed button inside an unthemed white container is the most visible mismatch.
 
-**Palettes:** The container is white on every palette, a bright cutout on dark, blue and black.
+**Palettes:** White on every palette, [bridged](#surface-bridges) to the light scheme, so a bright cutout on dark, blue and black.
 
-**Accessibility:** **Measured**, on the white card surface, with a `.usa-link` added to the card body:
+**Accessibility:** **Measured:** on all six palettes the heading is black on white (21:1).
 
-| Palette                 | `.usa-card__heading`     | Body text | `.usa-link`              |
-| ----------------------- | ------------------------ | --------- | ------------------------ |
-| white / light / midtone | 21:1                     | 21:1      | 17.88:1                  |
-| dark / blue / black     | **1:1** (white on white) | 21:1      | **1:1** (white on white) |
-
-The heading is invisible on three palettes in the shipped markup; a link loses everything but its dotted underline. Body text and the footer button pass everywhere.
-
-**To theme:** Decide the surface's palette contract (together with Summary Box) before styling anything inside it: a palette-aware surface, or a bridge like `.usa-banner`'s.
+**To theme:** Decide the surface's palette contract (together with Summary Box) before styling anything inside it: a palette-aware surface, or a fixed one. Then remove the bridge.
 
 ## Step Indicator
 
@@ -302,28 +287,27 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 
 ## Date Picker
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** The visible input keeps `.usa-input`, so it is a fully themed field with the HDS focus ring. **Measured:** its box model matches a plain HDS text field exactly.
 
 **Breaks:**
 
 - No HDS rule mentions the date picker. The calendar button and calendar ship as USWDS: background-SVG icon, `base-lightest` fills, and a `blue-warm-80v` focus outline on dates.
-- **The calendar is a white sheet whose headers follow the palette.** **Measured:** on dark, blue and black the weekday headers (S M T W T F S) are white on the calendar's white background, 1:1. Dates and month and year buttons stay dark.
 - **Selected dates are neither NASA colour.** **Measured:** `rgb(228, 29, 61)`, USWDS `red-cool-50v`, HDS's `primary-vivid`. Range days use `blue-10v`.
 
-**Palettes:** The input adapts. The calendar stays white on every palette.
+**Palettes:** The input adapts. The calendar stays white on every palette, [bridged](#surface-bridges) to the light scheme. **Measured:** weekday headers are Carbon 90 on white on all six.
 
-**Accessibility:** Invisible weekday headers on dark, blue and black (WCAG 1.4.3). None found with the calendar closed.
+**Accessibility:** axe finds no contrast failures with the calendar open.
 
 **To theme:**
 
-- Pin the calendar to the light palette, or theme `.usa-date-picker__button`, `__calendar` and the date states from palette tokens and the HDS focus ring. Either covers Date Range Picker too.
+- Theme `.usa-date-picker__button`, `__calendar` and the date states from palette tokens and the HDS focus ring, then remove the bridge. This covers Date Range Picker too.
 - Add a play-function story that opens the calendar, so it is snapshotted.
 
 ## Date Range Picker
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** Both inputs keep `.usa-input`, so both are themed fields. The range picker ships no styles of its own.
 
@@ -331,7 +315,7 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 
 **Palettes:** As Date Picker.
 
-**Accessibility:** As Date Picker: invisible weekday headers on dark, blue and black.
+**Accessibility:** As Date Picker.
 
 **To theme:** Covered by Date Picker. Also set `$theme-input-max-width`, which HDS leaves at the USWDS default and both wrappers use.
 
@@ -361,31 +345,31 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 
 ## Validation
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** The input and button are themed. No HDS rule reaches the DOM `init()` generates, so Validation avoids the Character Count collision.
 
 **Breaks:**
 
-- **The alert around it is barely themed.** `components/_alert.scss` sets only the radius and left border width. The alert keeps USWDS's pale `info-lighter` background ([fixed surfaces](#fixed-surfaces)) while its heading takes the palette's heading colour. This affects every `.usa-alert`, not just validation: on a dark palette the info, warning, error and success headings and links are all white on a pale background.
+- **The alert around it is barely themed.** `components/_alert.scss` sets only the radius and left border width. It keeps USWDS's pale `info-lighter` background ([fixed surfaces](#fixed-surfaces)). The validation alert is [bridged](#surface-bridges); every other `.usa-alert` still isn't: on a dark palette the info, warning, error and success headings and links are white on a pale background.
 - **The checkmark can't be themed.** It's a background image, `usa-icons-bg/check--blue-60v.svg` (`#005ea2`), so no colour setting reaches it.
 - Checklist text uses USWDS `typeset`, not HDS typography.
 - Unmet requirements show an empty box, as in USWDS.
 
-**Palettes:** **Measured:** the alert heading is white on `rgb(231, 246, 248)` on dark, blue and black, 1.11:1. The checkmark is the same blue everywhere and stays legible.
+**Palettes:** **Measured:** the alert heading is black on `rgb(231, 246, 248)` on all six. The checkmark is the same blue everywhere and stays legible.
 
-**Accessibility:** The invisible heading above (WCAG 1.4.3). Upstream quirk: `init()` labels every item "status incomplete", including items marked checked, until the input next changes.
+**Accessibility:** axe finds no contrast failures. Upstream quirk: `init()` labels every item "status incomplete", including items marked checked, until the input next changes.
 
 **To theme:**
 
-- Fix `.usa-alert` first: pin each variant's surface to a matching palette, or give it palette-aware colours. That is a shipped-component fix, not lab work.
+- Fix `.usa-alert` first: pin each variant's surface to a matching palette, or give it palette-aware colours. That is a shipped-component fix, not lab work, and replaces the validation bridge.
 - Decide whether the checkmark takes the success colour, which means replacing the image, or stays USWDS blue.
 - Apply HDS typography to the checklist.
 - Consider a visible marker for unmet requirements.
 
 ## Icon List
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** Text and titles take palette colours, because USWDS doesn't colour them. An uncoloured icon inherits the text colour. Fonts resolve to Public Sans and Inter.
 
@@ -394,7 +378,7 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 - **Coloured icons ignore the palette.** The colour modifiers, used in all but one USWDS example, set a static system colour.
 - Icon sizes come from the USWDS type scale, not the HDS list sizing in `components/_list.scss`, which only targets `.usa-list`.
 
-**Palettes:** **Measured**, red icon (`rgb(216, 57, 51)`) against each background:
+**Palettes:** On blue, icons are [bridged](#surface-bridges) to white, whatever their modifier. `text-{color}` utilities still win. **Measured**, red icon (`rgb(216, 57, 51)`) against each background without the bridge:
 
 | Palette  | Background         | Contrast   | WCAG 1.4.11 (3:1) |
 | -------- | ------------------ | ---------- | ----------------- |
@@ -405,7 +389,7 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 | **blue** | `rgb(11,61,145)`   | **2.18:1** | **fail**          |
 | black    | `rgb(0,0,0)`       | 4.55:1     | pass              |
 
-**Accessibility:** The blue-palette failure above, for icons that carry meaning.
+**Accessibility:** White on NASA Blue Shade is 10.0:1. Colour is lost on blue, so an icon's shape or text has to carry its meaning.
 
 **To theme:**
 
@@ -414,7 +398,7 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 
 ## Collection
 
-**Severity:** Unusable
+**Severity:** Off-brand
 
 **Inherits from HDS:** Heading links are `.usa-link`, so fully themed. The calendar date is NASA Red by way of `primary`.
 
@@ -424,9 +408,9 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 - Tags are the unthemed [Tag](#tag); the "new" tag is `orange-50v`, outside HDS's colour roles.
 - The calendar date block has a 2px radius against HDS's square corners.
 
-**Palettes:** Only the heading links change; meta text, tags and the date block are the same on all six. **Measured:** the calendar day numeral is `primary` red (`rgb(216, 57, 51)`) straight on the palette background, 2.18:1 on blue.
+**Palettes:** Only the heading links change; meta text, tags and the date block are the same on all six. The calendar day numeral is [bridged](#surface-bridges) to the palette's heading colour on every palette but white, because its `primary` red failed axe on light, midtone, dark and blue.
 
-**Accessibility:** The day numeral fails WCAG 1.4.3 on blue.
+**Accessibility:** axe finds no contrast failures.
 
 **To theme:** Set the font role, theme Tag first, then square the date block and move its colours to palette tokens.
 
@@ -442,7 +426,7 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 - Heading and body use USWDS type, not HDS typography.
 - The close and footer buttons get the HDS dashed ring in place of USWDS's modal-tuned focus offset ([layer order](#layer-order)).
 
-**Palettes:** Not applicable to the open dialog: `init()` moves each modal into a wrapper on `document.body`, outside every palette ancestor.
+**Palettes:** Not applicable to the open dialog: `init()` moves each modal into a wrapper on `document.body`, outside every palette ancestor except one on `<body>`. The dialog is [bridged](#surface-bridges) to the light scheme for that case.
 
 **Accessibility:** **Measured:** opening a modal moves focus into it and hides the rest of the page from assistive technology, and Escape closes it. Nothing fails; the gaps are visual.
 
@@ -618,16 +602,15 @@ The heading is invisible on three palettes in the shipped markup; a link loses e
 
 **Breaks:**
 
-- Counter circles are literal white with a white halo, not palette colours ([fixed surfaces](#fixed-surfaces)).
 - HDS's DM Mono, NASA Blue ordered-list numerals target `.usa-list` only, so process-list numerals don't share them.
 
-**Palettes:** Doesn't adapt. On dark, blue and black the counters are bright cutouts, and the pale connector, faint on light palettes, becomes prominent.
+**Palettes:** Counters and headings follow the palette ([bridged](#surface-bridges)). The pale connector doesn't: faint on light palettes, prominent on dark ones.
 
 **Accessibility:** None beyond USWDS defaults. Counter contrast is high everywhere, and the connector is decorative.
 
 **To theme:**
 
-- Colour the counters from palette tokens, or bridge the component.
+- Move the bridge's counter and heading colours into `components/_process-list.scss`.
 - Decide the connector colour deliberately.
 - Decide whether numerals should match HDS ordered lists.
 

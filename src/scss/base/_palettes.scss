@@ -309,6 +309,10 @@
 // every light palette, and white header/footer links on white
 // inside a dark one.
 //
+// The same mismatch hides content in components that paint a light
+// surface: white headings and links on a white card, white options in
+// a combo box list, white weekday headers in a date picker.
+//
 // Each bridge pins the palette that matches the surface USWDS
 // paints, which leaves the default appearance untouched and only
 // corrects the mismatch. The background is set explicitly because
@@ -339,6 +343,70 @@
   --hds-palette-bg: #{$hds-color-carbon-black};
 
   background-color: var(--hds-palette-bg);
+}
+
+:where(
+  .usa-card__container,
+  .usa-modal,
+  .usa-combo-box__list,
+  .usa-date-picker__calendar
+) {
+  @include _scheme-universal;
+  @include _scheme-light;
+
+  --hds-palette-bg: #{$hds-color-spacesuit-white};
+
+  background-color: var(--hds-palette-bg);
+}
+
+// USWDS sets no text color on these two, so options and weekday
+// headers inherit it from the page.
+:where(.usa-combo-box__list, .usa-date-picker__calendar) {
+  color: var(--hds-palette-text);
+}
+
+// These keep their USWDS cyan surface.
+:where(.usa-summary-box, .usa-alert--validation) {
+  @include _scheme-universal;
+  @include _scheme-light;
+}
+
+:where(.usa-summary-box) {
+  --hds-palette-bg: #{color($theme-summary-box-background-color)};
+}
+
+:where(.usa-alert--validation) {
+  --hds-palette-bg: #{color('info-lighter')};
+}
+
+// The process list, icon list, and calendar date sit directly on the
+// page, so they follow the surrounding palette instead.
+:where(.usa-process-list__item)::before {
+  background-color: var(--hds-palette-bg);
+  border-color: var(--hds-palette-heading);
+  box-shadow: 0 0 0 units($theme-process-list-counter-gap-width) var(--hds-palette-bg);
+  color: var(--hds-palette-heading);
+}
+
+:where(.usa-process-list__heading) {
+  color: var(--hds-palette-heading);
+}
+
+// Icon colors are fixed USWDS colors, and red fails 3:1 on this palette.
+@include palette('blue') {
+  .usa-icon-list__icon {
+    color: var(--hds-palette-icon);
+  }
+}
+
+// USWDS red fails 4.5:1 here on every palette but white and black.
+// Black is included so the dark palettes match.
+@each $name in 'light', 'midtone', 'dark', 'blue', 'black' {
+  @include palette($name) {
+    .usa-collection__calendar-date-day {
+      color: var(--hds-palette-heading);
+    }
+  }
 }
 
 // ============================================================

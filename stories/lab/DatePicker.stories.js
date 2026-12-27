@@ -3,7 +3,8 @@
 // @nasa-hds/core
 //
 // HDS styling: none. The visible input keeps `.usa-input`, so it picks
-// up `components/_form.scss`; the button and calendar are stock USWDS.
+// up `components/_form.scss`; the button and calendar are stock USWDS,
+// apart from a bridge in `base/_palettes.scss`.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/date-picker/
 // USWDS styles: packages/usa-date-picker/src/styles/_usa-date-picker.scss

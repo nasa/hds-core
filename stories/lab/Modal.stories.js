@@ -2,7 +2,7 @@
 // Modal — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: none.
+// HDS styling: none, apart from a bridge in `base/_palettes.scss`.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/modal/
 // USWDS styles: packages/usa-modal/src/styles/_usa-modal.scss

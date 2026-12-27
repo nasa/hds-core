@@ -2,7 +2,7 @@
 // Process List — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: none.
+// HDS styling: none, apart from a bridge in `base/_palettes.scss`.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/process-list/
 // USWDS styles: packages/usa-process-list/src/styles/_usa-process-list.scss

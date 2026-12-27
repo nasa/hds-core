@@ -3,6 +3,7 @@
 // @nasa-hds/core
 //
 // HDS styling: none, including the metadata tags (`.usa-tag`).
+// `base/_palettes.scss` bridges the calendar date.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/collection/
 // USWDS styles: packages/usa-collection/src/styles/_usa-collection.scss

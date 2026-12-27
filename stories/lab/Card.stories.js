@@ -2,7 +2,7 @@
 // Card — unstyled USWDS baseline (lab)
 // @nasa-hds/core
 //
-// HDS styling: none.
+// HDS styling: none, apart from a bridge in `base/_palettes.scss`.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/card/
 // USWDS styles: packages/usa-card/src/styles/_usa-card.scss

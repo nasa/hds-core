@@ -4,7 +4,7 @@
 //
 // HDS styling: none. `components/_form.scss` themes the authored
 // `.usa-select`, but init hides it and builds a `.usa-combo-box__input`
-// that no HDS rule targets.
+// that no HDS rule targets. `base/_palettes.scss` bridges the list.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/combo-box/
 // USWDS styles: packages/usa-combo-box/src/styles/_usa-combo-box.scss

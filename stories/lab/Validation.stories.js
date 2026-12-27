@@ -3,8 +3,8 @@
 // @nasa-hds/core
 //
 // HDS styling: none on the checklist. `components/_alert.scss` sets only
-// the surrounding alert's radius and border width, so its heading takes
-// the palette colour on a fixed pale background.
+// the surrounding alert's radius and border width; `base/_palettes.scss`
+// bridges it.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/validation/
 // USWDS styles: packages/usa-checklist/src/styles/_usa-checklist.scss

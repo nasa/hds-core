@@ -4,7 +4,8 @@
 //
 // HDS styling: none. `base/_component-properties.scss` defines
 // `--hds-summary-border-radius` and `--hds-summary-border-width`, but
-// nothing applies them to `.usa-summary-box`.
+// nothing applies them to `.usa-summary-box`. `base/_palettes.scss`
+// bridges it.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/summary-box/
 // USWDS styles: packages/usa-summary-box/src/styles/_usa-summary-box.scss

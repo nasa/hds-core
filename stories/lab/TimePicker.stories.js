@@ -4,7 +4,7 @@
 //
 // HDS styling: none. The field is an enhanced combo box, and
 // `components/_form.scss` does not target `.usa-combo-box__input`, so no
-// HDS form styling reaches it.
+// HDS form styling reaches it. `base/_palettes.scss` bridges the list.
 //
 // USWDS docs:   https://designsystem.digital.gov/components/time-picker/
 // USWDS styles: packages/usa-time-picker/src/styles/_usa-time-picker.scss
