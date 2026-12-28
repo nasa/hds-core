@@ -143,6 +143,16 @@ Forced-colors mode (Windows High Contrast) repaints any `background-color` that 
 
 Precedent: `_accordion.scss`, `_link.scss`, `_table.scss`, `_form.scss`, `_blockquote.scss`. For an icon in markup rather than CSS, use the sprite with USWDS's icon class: `<svg class="usa-icon"><use href="/assets/img/hds-sprite.svg#<name>"></use></svg>`. One gotcha: `mask-image` does not load over `file://`, so a local HTML file shows an empty icon box. Serve over HTTP to check.
 
+A mask also clips the element's own fill, so it can't draw a white icon on a colored shape such as the checked checkbox. For that, use a white copy of the icon as a background image, and handle forced colors as `_form.scss` does:
+
+```scss
+@use 'inlined-icons' as icons;
+
+background-image: #{icons.$check};
+```
+
+`components/_inlined-icons.scss` is generated from the SVG files in `src/assets/img/hds-icons/`. To add an icon, add its file name to `ICONS` in `scripts/generate-inlined-icons.mjs`. After that, or after editing one of those icons, run `npm run build:icons` and commit the result. `npm test` fails if the file is stale or if an icon is pasted into any other Sass file.
+
 ### Register and wire up
 
 Register the component with a `@forward` in the correct category block of `src/scss/components/_index.scss`. That routes it into `@layer hds-components`, which outranks the base `@layer uswds`, so a restyle's overrides win without specificity hacks. This is true whether the component is net-new `hds-` or a `usa-` restyle: the layer does the work, not the selector weight.
