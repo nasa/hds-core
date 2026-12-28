@@ -138,7 +138,7 @@ When your change alters the compiled CSS, CI automatically runs visual-regressio
 
 ## Public API and versioning
 
-HDS Core maintains a committed file, `public-api.snapshot.txt`, capturing every public symbol the package promises to keep stable: custom properties, selectors, Sass variables, Sass mixins, entry points, and the adopter layer position. CI regenerates the snapshot on every PR that touches `src/scss/**` and fails if the committed file is stale.
+HDS Core maintains a committed file, `public-api.snapshot.txt`, capturing every public symbol the package promises to keep stable: custom properties, selectors, Sass variables, Sass mixins, entry points, package exports, icon IDs, and the adopter layer position. CI regenerates the snapshot on every PR that can change the published package (the `output_affecting` paths in [ci.yml](https://github.com/nasa/hds-core/blob/main/.github/workflows/ci.yml)) and fails if the committed file is stale.
 
 The snapshot is generated: change it by running `npm run update:api-snapshot`, not by hand, with one exception. When you rename a class, add `# deprecated -> .new-class` to the old name's line ([Rename a class](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#rename-a-class)). Regenerating keeps that note. The generator writes the other note itself: `# hds-only` on a `usa-` class USWDS doesn't define. The two can share a line.
 
@@ -150,6 +150,8 @@ Two rules define the public Sass surface:
 2. **Location:** only root-level Sass partials are public. Anything in `base/` or `components/` is internal, whatever its name.
 
 The public Sass files are `_hds-tokens.scss`, `_hds-config.scss`, `_hds-mixins.scss`, and `_hds-dataviz-palettes.scss`. Compiled CSS custom properties and selectors are public too and are tracked in the snapshot; the internal Sass that produces them is not. Refactoring internals without changing compiled output needs no changeset.
+
+The `exports` subpaths in `package.json` and the icon IDs in `hds-sprite.svg` are public as well. The icons in `sprite.svg` belong to USWDS and aren't tracked.
 
 Class names follow the [class naming convention](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#class-naming): which classes take `usa-` and which take `hds-`, and what may combine. Check a new selector against it before it ships, because renaming it afterward is a breaking change. To rename one that has already shipped, follow [Rename a class](https://github.com/nasa/hds-core/blob/main/docs/COMPONENTS.md#rename-a-class).
 
@@ -174,7 +176,7 @@ When the snapshot changes, use this to pick the bump for your changeset. The sna
 
 | What changed in the snapshot | Bump (post-v1.0) | Bump (pre-v1.0) |
 | --- | --- | --- |
-| Public symbol removed or renamed (custom property, variable, mixin, selector, or entry point), or `@layer site` no longer last | major | minor |
+| Public symbol removed or renamed (custom property, variable, mixin, selector, entry point, package export, or icon ID), or `@layer site` no longer last | major | minor |
 | Public symbol added, or a component promoted to stable | minor | minor |
 | A `# deprecated -> .new-class` note added (a rename also adds the new selector) | minor | minor |
 | A `# hds-only` note added or removed by a USWDS upgrade: USWDS now defines a class HDS invented, or no longer defines one HDS restyles | review the collision; no bump by itself | review the collision; no bump by itself |

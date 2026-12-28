@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { extractCustomProperties } from '../lib/extract-custom-properties.js';
+import { extractExports, extractIconIds } from '../lib/extract-package.js';
 import { extractSelectors } from '../lib/extract-selectors.js';
 import { extractSassVariables, extractSassMixins } from '../lib/extract-sass.js';
 import { validateAdopterLayer } from '../lib/validate-adopter-layer.js';
@@ -129,6 +130,19 @@ describe('extract-sass', () => {
     const mixins = extractSassMixins(resolve(FIXTURES, 'mixins.scss'));
     const sorted = [...mixins].sort();
     expect(mixins).toEqual(sorted);
+  });
+});
+
+describe('extract-package', () => {
+  it('lists every exports subpath, sorted', () => {
+    const pkg = JSON.stringify({ exports: { './css/uswds': 'b.css', '.': 'a.css', './assets/*': './dist/*' } });
+    expect(extractExports(pkg)).toEqual(['.', './assets/*', './css/uswds']);
+  });
+
+  it('lists symbol IDs, sorted, and skips IDs inside a symbol', () => {
+    const sprite =
+      '<svg><symbol viewBox="0 0 1 1" id="search"><clipPath id="a"/></symbol><symbol id="close" viewBox="0 0 1 1"/></svg>';
+    expect(extractIconIds(sprite)).toEqual(['hds-sprite.svg#close', 'hds-sprite.svg#search']);
   });
 });
 

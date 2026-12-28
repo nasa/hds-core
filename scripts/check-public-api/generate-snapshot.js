@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { extractCustomProperties } from './lib/extract-custom-properties.js';
+import { extractExports, extractIconIds } from './lib/extract-package.js';
 import { extractSelectors } from './lib/extract-selectors.js';
 import { extractSassVariables, extractSassMixins } from './lib/extract-sass.js';
 import { validateAdopterLayer } from './lib/validate-adopter-layer.js';
@@ -15,6 +16,11 @@ const CSS_BUNDLES = {
   hds: resolve(ROOT, 'dist/css/hds.min.css'),
   dataviz: resolve(ROOT, 'dist/css/hds-dataviz.min.css'),
 };
+
+const PACKAGE_JSON = resolve(ROOT, 'package.json');
+
+// The HDS sprite only. sprite.svg, shipped next to it, is USWDS's.
+const ICON_SPRITE = resolve(ROOT, 'dist/assets/img/hds-sprite.svg');
 
 const SASS_FILES = {
   config: resolve(ROOT, 'src/scss/_hds-config.scss'),
@@ -67,6 +73,10 @@ export function generateSnapshot({ previous = '', uswdsDefines = uswdsLookup(ROO
   const typographyVars = extractSassVariables(SASS_FILES.typography);
   const typographyMixins = extractSassMixins(SASS_FILES.typography);
 
+  // Package exports and icons
+  const packageExports = extractExports(readFileSync(PACKAGE_JSON, 'utf-8'));
+  const iconIds = extractIconIds(readFileSync(ICON_SPRITE, 'utf-8'));
+
   // Build snapshot
   const lines = [
     '# HDS Core Public API Surface',
@@ -76,6 +86,9 @@ export function generateSnapshot({ previous = '', uswdsDefines = uswdsLookup(ROO
     '',
     '## Entry Points',
     ...ENTRY_POINTS,
+    '',
+    '## Package Exports (package.json)',
+    ...packageExports,
     '',
     '## Adopter Layer',
     adopterLayer,
@@ -103,6 +116,9 @@ export function generateSnapshot({ previous = '', uswdsDefines = uswdsLookup(ROO
     '',
     '## Sass Mixins (_hds-typography.scss)',
     ...typographyMixins,
+    '',
+    '## Icon IDs (hds-sprite.svg)',
+    ...iconIds,
     '',
     SELECTOR_SECTION,
     ...annotateSelectors(allSelectors, { previous, uswdsDefines }),
