@@ -475,17 +475,25 @@
   // ----------------------------------------------------------
   // Step Indicator
   // ----------------------------------------------------------
-  // Segment gap is 4px per Figma, reachable on the scale as '05'.
-  // Bar height (6px) is off the scale (between '05' and '1'), so
-  // it is applied directly in components/_step-indicator.scss.
+  // Settings carry HDS values as far as USWDS tokens reach;
+  // components/_step-indicator.scss does the rest (6px bars, which
+  // fall between '05' and '1', and palette-aware colors).
   // Min-width pinned to USWDS's own default ('tablet', 640px) so
   // an upstream default change cannot move the condensed collapse.
-  // Segment colors are placeholders for parts HDS does not restyle
-  // (the USWDS counters variants); bars and labels resolve palette
-  // colors in components/_step-indicator.scss.
+  // Color settings reject hex, so segment colors are the nearest
+  // tokens to the white-palette bars: NASA Blue (current), NASA
+  // Blue Tint (complete), and the 20% track (pending). They show
+  // only on the USWDS counters variants' circles.
+  $theme-step-indicator-font-family: 'heading',
+  $theme-step-indicator-label-font-size: 'xs',
+  $theme-step-indicator-heading-font-family: 'body',
+  $theme-step-indicator-heading-font-size: '3xs',
+  $theme-step-indicator-heading-font-size-small: '3xs',
+  $theme-step-indicator-heading-color: 'base-darker',
+  $theme-step-indicator-text-pending-color: 'base-darker',
   $theme-step-indicator-min-width: 'tablet',
   $theme-step-indicator-segment-gap: '05',
-  $theme-step-indicator-segment-color-pending: 'gray-30',
+  $theme-step-indicator-segment-color-pending: 'gray-20',
   $theme-step-indicator-segment-color-complete: 'blue-40v',
-  $theme-step-indicator-segment-color-current: 'blue-60v'
+  $theme-step-indicator-segment-color-current: 'blue-warm-50v'
 );

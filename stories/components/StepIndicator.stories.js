@@ -205,15 +205,66 @@ export const AllVariants = {
 
 // --- Guidance embeds (MDX Canvas targets, hidden from sidebar) ---
 
-// Recommended page structure: the stepper sits above the page <h1>,
-// which carries the step title, so no USWDS header is needed.
+// Both examples follow the Stepper page in the HDS Guidelines (Figma).
+// The form: process name above, step title as the page <h1> below.
+const speakerSteps = [
+  { text: 'Background' },
+  { text: 'Contact information' },
+  { text: 'Event details' },
+  { text: 'Documents' },
+];
+
+const speakerFields = [
+  { id: 'speaker-first-name', text: 'First name', autocomplete: 'given-name' },
+  { id: 'speaker-last-name', text: 'Last name', autocomplete: 'family-name' },
+  { id: 'speaker-organization', text: 'Organization', autocomplete: 'organization' },
+];
+
+const textField = ({ id, text, autocomplete }) => `
+      <div class="usa-form-group">
+        <label class="usa-label" for="${id}">${text}</label>
+        <input class="usa-input" id="${id}" name="${id}" type="text" autocomplete="${autocomplete}" />
+      </div>`;
+
 export const InContext = {
   name: 'In a multi-page form',
   tags: ['!dev'],
   render: () => `
-    <p class="hds-overline">NASA Internship application</p>
-    ${stepIndicator({ currentStep: 2, showCaptions: false })}
-    <h1 class="hds-h2" style="margin-top: 2rem;">Academic background</h1>
+    <p class="hds-h5" style="margin: 0 0 1rem;">Request a Speaker</p>
+    ${stepIndicator({ steps: speakerSteps, currentStep: 2, showCaptions: false })}
+    <h1 class="hds-h2" style="margin-top: 2rem;">Contact information</h1>
+    <form class="usa-form">${speakerFields.map(textField).join('')}
+      <button class="usa-button usa-button--outline" type="button">Back</button>
+      <button class="usa-button" type="button">Continue</button>
+    </form>
+  `,
+};
+
+// The quiz: numbered steps with no meaningful titles, on dark.
+const quizSteps = Array.from({ length: 9 }, (_, i) => ({ text: `Question ${i + 1}` }));
+const quizAnswers = ['Hells Gate', 'Mermaid Sound', 'The Graveyard', 'The Funnel'];
+
+export const CondensedQuiz = {
+  name: 'Condensed, in a quiz',
+  tags: ['!dev'],
+  render: () => `
+    <div class="hds-palette-dark" style="padding: 2rem;">
+      <p class="hds-h5" style="margin: 0 0 1rem;">Where on Earth…? Quiz #29</p>
+      ${stepIndicator({ steps: quizSteps, currentStep: 3, condensed: true, showCaptions: false })}
+      <h1 class="hds-h2" style="margin-top: 2rem;">Water Titles</h1>
+      <fieldset class="usa-fieldset">
+        <legend class="usa-legend">Which of the following is not a placename from the waters around the Buccaneer Archipelago?</legend>
+        ${quizAnswers
+          .map(
+            (text, i) => `
+        <div class="usa-radio">
+          <input class="usa-radio__input" id="quiz-answer-${i + 1}" type="radio" name="quiz-answer" value="${i + 1}" />
+          <label class="usa-radio__label" for="quiz-answer-${i + 1}">${text}</label>
+        </div>`,
+          )
+          .join('')}
+      </fieldset>
+    </div>
   `,
 };
 

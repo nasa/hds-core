@@ -14,7 +14,7 @@ Each step is a bar. A step is upcoming, current, complete, or has an error. The 
 
 ### Default
 
-A bar per step with a short title and an optional caption. Use when the steps are clearly defined and distinct from each other.
+A bar per step with a short title and an optional caption. Use when the steps are clearly defined and different from each other.
 
 <Canvas of={StepIndicatorStories.Default} />
 
@@ -28,7 +28,7 @@ Below tablet width (640px) the default step indicator collapses to the condensed
 
 ### Condensed
 
-Bars only, with a "Step X of Y" line beneath. Add `.usa-step-indicator--condensed` to the container. Use when space is tight, there are many steps, or step titles carry little meaning on their own.
+Bars only, with a "Step X of Y" line beneath. Add `.usa-step-indicator--condensed` to the container. Use when space is tight, there are many steps, or the step titles are not descriptive, such as a quiz with numbered steps.
 
 <Canvas of={StepIndicatorStories.Condensed} />
 
@@ -49,6 +49,10 @@ The "Step X of Y" line uses the USWDS header markup, with the word "Step" visibl
 Condensed bars are a fixed width and shrink to fit when there are many steps:
 
 <Canvas of={StepIndicatorStories.CondensedManySteps} />
+
+In a quiz, the question number is the only thing that changes from step to step, so the condensed form says enough:
+
+<Canvas of={StepIndicatorStories.CondensedQuiz} />
 
 <Note type="uswds">`.usa-step-indicator--condensed` is an HDS addition. Use it instead of USWDS `--no-labels`. Condensed keeps the step titles in your markup, so you do not need to add `aria-hidden` to segments.</Note>
 
@@ -71,22 +75,24 @@ Add `.usa-step-indicator__segment--error` to a step whose answers need fixing. T
 ## When to consider something else
 
 - **Short forms:** if a form has fewer than three sections, or fits on one page, use [Form](?path=/docs/components-form-guidance--docs) section headings instead.
-- **A changing number of steps:** if answers add or remove steps, the total shown would be wrong partway through.
+- **A changing number of steps:** if a form has conditional logic, so answers add or remove steps, the total shown would be wrong partway through.
 - **Non-linear tasks:** if people can complete sections in any order, a step indicator implies a sequence that does not exist. Consider a list of sections with their status.
 - **Site navigation:** the step indicator is not a navigation control. Use [Side Navigation](?path=/docs/components-side-navigation-guidance--docs) or [Breadcrumb](?path=/docs/components-breadcrumb-guidance--docs) to show where a page sits in a site.
 
 ## Usability guidance
 
-- **Put the step title in the page heading.** Place the step indicator above the page `<h1>`, and use the current step's title as that heading. The step indicator then needs no USWDS header.
-- **Keep titles short.** One to three words per step. Titles wrap within their segment, so long titles make the row uneven.
+Put the name of the whole process above the step indicator and the current step's title below it, as the page heading:
+
+<Canvas of={StepIndicatorStories.InContext} />
+
+- **Give the page its own heading.** Titles in the step indicator are not the page heading. Place the step indicator above the page `<h1>`, and use the current step's title as that heading. The step indicator then needs no USWDS header.
+- **Keep titles as short as possible.** Aim for one or two words per step. Titles wrap within their segment, so long titles make the row uneven.
 - **Captions are optional.** Use them to say what a step covers ("Name and contact details"), not to repeat the title.
-- **Place navigation outside.** Back, Continue, and Cancel controls go below the form, not inside the step indicator.
+- **Place navigation outside.** The step indicator is not interactive. If people need links or buttons to move between steps, such as Back and Continue, put them below the form.
 - **Show errors where they are.** Mark a step with an error only when its answers need fixing, and explain the error on that step's page.
 - **Small screens:** the default form collapses to bars only. If people need to see their position on small screens, use the condensed form, which always shows the "Step X of Y" line.
 
 <Note type="uswds">USWDS recommends showing "step of total" (such as "Step 2 of 4") next to the page heading. The HDS default form shows the count through the bars and their titles instead; the condensed form keeps the "Step X of Y" line.</Note>
-
-<Canvas of={StepIndicatorStories.InContext} />
 
 <Note type="figma">Three type details follow the HDS type ramp rather than Figma: step titles use the ramp's tighter tracking (−0.02em, about −0.32px at 16px, where Figma shows −0.5px); captions use the ramp's 1.35 line height (Figma 16/12, about 1.33); and the "Step X of Y" line uses the caption style, where Figma sets it in Inter.</Note>
 

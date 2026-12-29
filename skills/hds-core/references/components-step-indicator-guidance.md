@@ -10,7 +10,7 @@ Each step is a bar. A step is upcoming, current, complete, or has an error. The 
 
 ### Default
 
-A bar per step with a short title and an optional caption. Use when the steps are clearly defined and distinct from each other.
+A bar per step with a short title and an optional caption. Use when the steps are clearly defined and different from each other.
 
 ```html
 <div class="usa-step-indicator">
@@ -43,7 +43,7 @@ Below tablet width (640px) the default step indicator collapses to the condensed
 
 ### Condensed
 
-Bars only, with a "Step X of Y" line beneath. Add `.usa-step-indicator--condensed` to the container. Use when space is tight, there are many steps, or step titles carry little meaning on their own.
+Bars only, with a "Step X of Y" line beneath. Add `.usa-step-indicator--condensed` to the container. Use when space is tight, there are many steps, or the step titles are not descriptive, such as a quiz with numbered steps.
 
 ```html
 <div class="usa-step-indicator usa-step-indicator--condensed">
@@ -134,6 +134,75 @@ Condensed bars are a fixed width and shrink to fit when there are many steps:
 </div>
 ```
 
+In a quiz, the question number is the only thing that changes from step to step, so the condensed form says enough:
+
+```html
+    <div class="hds-palette-dark" style="padding: 2rem;">
+      <p class="hds-h5" style="margin: 0 0 1rem;">Where on Earth…? Quiz #29</p>
+
+<div class="usa-step-indicator usa-step-indicator--condensed">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
+  <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+    <span class="usa-step-indicator__segment-label">Question 1 <span class="usa-sr-only">completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+    <span class="usa-step-indicator__segment-label">Question 2 <span class="usa-sr-only">completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
+    <span class="usa-step-indicator__segment-label">Question 3</span>
+  </li>
+  <li class="usa-step-indicator__segment">
+    <span class="usa-step-indicator__segment-label">Question 4 <span class="usa-sr-only">not completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment">
+    <span class="usa-step-indicator__segment-label">Question 5 <span class="usa-sr-only">not completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment">
+    <span class="usa-step-indicator__segment-label">Question 6 <span class="usa-sr-only">not completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment">
+    <span class="usa-step-indicator__segment-label">Question 7 <span class="usa-sr-only">not completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment">
+    <span class="usa-step-indicator__segment-label">Question 8 <span class="usa-sr-only">not completed</span></span>
+  </li>
+  <li class="usa-step-indicator__segment">
+    <span class="usa-step-indicator__segment-label">Question 9 <span class="usa-sr-only">not completed</span></span>
+  </li>
+  </ol>
+  <div class="usa-step-indicator__header">
+    <p class="usa-step-indicator__heading">
+      <span class="usa-step-indicator__heading-counter">Step
+        <span class="usa-step-indicator__current-step">3</span>
+        <span class="usa-step-indicator__total-steps">of 9</span>
+      </span>
+    </p>
+  </div>
+</div>
+      <h1 class="hds-h2" style="margin-top: 2rem;">Water Titles</h1>
+      <fieldset class="usa-fieldset">
+        <legend class="usa-legend">Which of the following is not a placename from the waters around the Buccaneer Archipelago?</legend>
+
+        <div class="usa-radio">
+          <input class="usa-radio__input" id="quiz-answer-1" type="radio" name="quiz-answer" value="1" />
+          <label class="usa-radio__label" for="quiz-answer-1">Hells Gate</label>
+        </div>
+        <div class="usa-radio">
+          <input class="usa-radio__input" id="quiz-answer-2" type="radio" name="quiz-answer" value="2" />
+          <label class="usa-radio__label" for="quiz-answer-2">Mermaid Sound</label>
+        </div>
+        <div class="usa-radio">
+          <input class="usa-radio__input" id="quiz-answer-3" type="radio" name="quiz-answer" value="3" />
+          <label class="usa-radio__label" for="quiz-answer-3">The Graveyard</label>
+        </div>
+        <div class="usa-radio">
+          <input class="usa-radio__input" id="quiz-answer-4" type="radio" name="quiz-answer" value="4" />
+          <label class="usa-radio__label" for="quiz-answer-4">The Funnel</label>
+        </div>
+      </fieldset>
+    </div>
+```
+
 > **Differs from USWDS:** `.usa-step-indicator--condensed` is an HDS addition. Use it instead of USWDS `--no-labels`. Condensed keeps the step titles in your markup, so you do not need to add `aria-hidden` to segments.
 
 ### Error state
@@ -176,42 +245,60 @@ Add `.usa-step-indicator__segment--error` to a step whose answers need fixing. T
 ## When to consider something else
 
 - **Short forms:** if a form has fewer than three sections, or fits on one page, use [Form](./components-form-guidance.md) section headings instead.
-- **A changing number of steps:** if answers add or remove steps, the total shown would be wrong partway through.
+- **A changing number of steps:** if a form has conditional logic, so answers add or remove steps, the total shown would be wrong partway through.
 - **Non-linear tasks:** if people can complete sections in any order, a step indicator implies a sequence that does not exist. Consider a list of sections with their status.
 - **Site navigation:** the step indicator is not a navigation control. Use [Side Navigation](./components-side-navigation-guidance.md) or [Breadcrumb](./components-breadcrumb-guidance.md) to show where a page sits in a site.
 
 ## Usability guidance
 
-- **Put the step title in the page heading.** Place the step indicator above the page `<h1>`, and use the current step's title as that heading. The step indicator then needs no USWDS header.
-- **Keep titles short.** One to three words per step. Titles wrap within their segment, so long titles make the row uneven.
-- **Captions are optional.** Use them to say what a step covers ("Name and contact details"), not to repeat the title.
-- **Place navigation outside.** Back, Continue, and Cancel controls go below the form, not inside the step indicator.
-- **Show errors where they are.** Mark a step with an error only when its answers need fixing, and explain the error on that step's page.
-- **Small screens:** the default form collapses to bars only. If people need to see their position on small screens, use the condensed form, which always shows the "Step X of Y" line.
-
-> **Differs from USWDS:** USWDS recommends showing "step of total" (such as "Step 2 of 4") next to the page heading. The HDS default form shows the count through the bars and their titles instead; the condensed form keeps the "Step X of Y" line.
+Put the name of the whole process above the step indicator and the current step's title below it, as the page heading:
 
 ```html
-    <p class="hds-overline">NASA Internship application</p>
+    <p class="hds-h5" style="margin: 0 0 1rem;">Request a Speaker</p>
 
 <div class="usa-step-indicator">
   <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
   <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
-    <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
+    <span class="usa-step-indicator__segment-label">Background <span class="usa-sr-only">completed</span></span>
   </li>
   <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
-    <span class="usa-step-indicator__segment-label">Academic background</span>
+    <span class="usa-step-indicator__segment-label">Contact information</span>
   </li>
   <li class="usa-step-indicator__segment">
-    <span class="usa-step-indicator__segment-label">Opportunity preferences <span class="usa-sr-only">not completed</span></span>
+    <span class="usa-step-indicator__segment-label">Event details <span class="usa-sr-only">not completed</span></span>
   </li>
   <li class="usa-step-indicator__segment">
-    <span class="usa-step-indicator__segment-label">Review and submit <span class="usa-sr-only">not completed</span></span>
+    <span class="usa-step-indicator__segment-label">Documents <span class="usa-sr-only">not completed</span></span>
   </li>
   </ol>
 </div>
-    <h1 class="hds-h2" style="margin-top: 2rem;">Academic background</h1>
+    <h1 class="hds-h2" style="margin-top: 2rem;">Contact information</h1>
+    <form class="usa-form">
+      <div class="usa-form-group">
+        <label class="usa-label" for="speaker-first-name">First name</label>
+        <input class="usa-input" id="speaker-first-name" name="speaker-first-name" type="text" autocomplete="given-name" />
+      </div>
+      <div class="usa-form-group">
+        <label class="usa-label" for="speaker-last-name">Last name</label>
+        <input class="usa-input" id="speaker-last-name" name="speaker-last-name" type="text" autocomplete="family-name" />
+      </div>
+      <div class="usa-form-group">
+        <label class="usa-label" for="speaker-organization">Organization</label>
+        <input class="usa-input" id="speaker-organization" name="speaker-organization" type="text" autocomplete="organization" />
+      </div>
+      <button class="usa-button usa-button--outline" type="button">Back</button>
+      <button class="usa-button" type="button">Continue</button>
+    </form>
 ```
+
+- **Give the page its own heading.** Titles in the step indicator are not the page heading. Place the step indicator above the page `<h1>`, and use the current step's title as that heading. The step indicator then needs no USWDS header.
+- **Keep titles as short as possible.** Aim for one or two words per step. Titles wrap within their segment, so long titles make the row uneven.
+- **Captions are optional.** Use them to say what a step covers ("Name and contact details"), not to repeat the title.
+- **Place navigation outside.** The step indicator is not interactive. If people need links or buttons to move between steps, such as Back and Continue, put them below the form.
+- **Show errors where they are.** Mark a step with an error only when its answers need fixing, and explain the error on that step's page.
+- **Small screens:** the default form collapses to bars only. If people need to see their position on small screens, use the condensed form, which always shows the "Step X of Y" line.
+
+> **Differs from USWDS:** USWDS recommends showing "step of total" (such as "Step 2 of 4") next to the page heading. The HDS default form shows the count through the bars and their titles instead; the condensed form keeps the "Step X of Y" line.
 
 > **Differs from Figma:** Three type details follow the HDS type ramp rather than Figma: step titles use the ramp's tighter tracking (−0.02em, about −0.32px at 16px, where Figma shows −0.5px); captions use the ramp's 1.35 line height (Figma 16/12, about 1.33); and the "Step X of Y" line uses the caption style, where Figma sets it in Inter.
 
