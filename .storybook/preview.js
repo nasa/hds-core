@@ -8,8 +8,13 @@
 // ============================================================
 
 import initInPageNav from './utils/in-page-nav-init';
+import initUswdsComponents, { cleanUpStaleModals, startUswds } from './utils/uswds-components';
 import { DocsContainer } from './DocsContainer.jsx';
 import 'remark-github-blockquote-alert/alert.css';
+
+// Storybook's only copy of USWDS. Don't also load uswds.min.js in
+// preview-head.html; see utils/uswds-components.js.
+startUswds();
 
 const preview = {
   parameters: {
@@ -126,12 +131,21 @@ const preview = {
     //
     // NOT shipped to consumers. In production, uswds.min.js
     // handles initial state natively on page load.
-    (Story) => {
+    //
+    // Skipped for stories that set `parameters.uswds`, which get the real
+    // init instead (this nav hiding would hide the desktop nav). An empty
+    // list skips both and keeps the authored state.
+    (Story, context) => {
       const html = Story();
 
+      if (context.parameters?.uswds) return html;
+
       setTimeout(() => {
+        // This story only, so a docs page embed can't hide another's nav.
+        const root = context.canvasElement || document;
+
         // Collapse accordion panels whose button starts closed
-        document.querySelectorAll('.usa-accordion__button[aria-expanded="false"]').forEach((btn) => {
+        root.querySelectorAll('.usa-accordion__button[aria-expanded="false"]').forEach((btn) => {
           const id = btn.getAttribute('aria-controls');
           if (!id) return;
           const content = document.getElementById(id);
@@ -139,7 +153,7 @@ const preview = {
         });
 
         // Hide mobile nav (USWDS shows via .is-visible on toggle)
-        document.querySelectorAll('.usa-nav:not(.is-visible)').forEach((nav) => {
+        root.querySelectorAll('.usa-nav:not(.is-visible)').forEach((nav) => {
           nav.setAttribute('hidden', '');
         });
       }, 0);
@@ -232,6 +246,24 @@ const preview = {
 
       setTimeout(() => {
         initInPageNav(document);
+      }, 0);
+
+      return html;
+    },
+
+    // Runs USWDS `init()` for the components a story lists in
+    // `parameters.uswds`, e.g. `['comboBox']`, after clearing anything a
+    // modal from an earlier story left behind. Opt-in, because the
+    // decorators above already cover the themed components. See
+    // utils/uswds-components.js.
+    (Story, context) => {
+      const html = Story();
+      const names = context.parameters?.uswds;
+      const hasNames = Array.isArray(names) && names.length > 0;
+
+      setTimeout(() => {
+        cleanUpStaleModals();
+        if (hasNames) initUswdsComponents(names, context.canvasElement);
       }, 0);
 
       return html;
