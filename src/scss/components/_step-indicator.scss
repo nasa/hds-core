@@ -210,8 +210,8 @@ $_counter-size-sm: units(3);
 .usa-step-indicator__segment--complete .usa-step-indicator__segment-label,
 .usa-step-indicator__segment--error .usa-step-indicator__segment-label {
   // Icon sits on the title line: 20px box (one 20px line), 18px
-  // glyph, 4px gap. Glyph is 20 in a 24 viewBox, so mask-size
-  // 21.6px renders it at 18px (same math as components/_form.scss).
+  // glyph, 4px gap. Both circles are 18 units in the 24-unit
+  // viewBox, so mask-size 24px renders them at 18px.
   &::before {
     content: '';
     display: inline-block;
@@ -219,7 +219,7 @@ $_counter-size-sm: units(3);
     margin-inline-end: units('05');
     mask-position: center;
     mask-repeat: no-repeat;
-    mask-size: 21.6px 21.6px;
+    mask-size: 24px 24px;
     vertical-align: top;
     width: 20px;
   }
