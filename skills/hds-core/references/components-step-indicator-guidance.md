@@ -13,8 +13,8 @@ Each step is a bar. A step is upcoming, current, complete, or has an error. The 
 A bar per step with a short title and an optional caption. Use when the steps are clearly defined and distinct from each other.
 
 ```html
-<div class="usa-step-indicator" aria-label="progress">
-  <ol class="usa-step-indicator__segments">
+<div class="usa-step-indicator">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
   <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
     <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
     <span class="usa-step-indicator__segment-caption">Name and contact details</span>
@@ -46,8 +46,8 @@ Below tablet width (640px) the default step indicator collapses to the condensed
 Bars only, with a "Step X of Y" line beneath. Add `.usa-step-indicator--condensed` to the container. Use when space is tight, there are many steps, or step titles carry little meaning on their own.
 
 ```html
-<div class="usa-step-indicator usa-step-indicator--condensed" aria-label="progress">
-  <ol class="usa-step-indicator__segments">
+<div class="usa-step-indicator usa-step-indicator--condensed">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
   <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
     <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
     <span class="usa-step-indicator__segment-caption">Name and contact details</span>
@@ -93,8 +93,8 @@ The "Step X of Y" line uses the USWDS header markup, with the word "Step" visibl
 Condensed bars are a fixed width and shrink to fit when there are many steps:
 
 ```html
-<div class="usa-step-indicator usa-step-indicator--condensed" aria-label="progress">
-  <ol class="usa-step-indicator__segments">
+<div class="usa-step-indicator usa-step-indicator--condensed">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
   <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
     <span class="usa-step-indicator__segment-label">Eligibility <span class="usa-sr-only">completed</span></span>
   </li>
@@ -141,8 +141,8 @@ Condensed bars are a fixed width and shrink to fit when there are many steps:
 Add `.usa-step-indicator__segment--error` to a step whose answers need fixing. The bar turns red and an alert icon appears before the title.
 
 ```html
-<div class="usa-step-indicator" aria-label="progress">
-  <ol class="usa-step-indicator__segments">
+<div class="usa-step-indicator">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
   <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
     <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
     <span class="usa-step-indicator__segment-caption">Name and contact details</span>
@@ -194,8 +194,8 @@ Add `.usa-step-indicator__segment--error` to a step whose answers need fixing. T
 ```html
     <p class="hds-overline">NASA Internship application</p>
 
-<div class="usa-step-indicator" aria-label="progress">
-  <ol class="usa-step-indicator__segments">
+<div class="usa-step-indicator">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">
   <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
     <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
   </li>
@@ -256,10 +256,11 @@ For a full multi-page form built from unmodified USWDS markup, see the [Multi-St
 
 ## Accessibility
 
-- **Label the container:** add `aria-label="progress"` to `.usa-step-indicator`.
+- **Label the list:** add `role="list"` and `aria-label="Progress"` to the `<ol>`. Safari with VoiceOver stops announcing a list once its numbers are hidden, and `role="list"` restores it. USWDS puts the label on the outer `<div>`, where screen readers can ignore it.
 - **Mark the current step:** add `aria-current="true"` to the current `<li>`.
 - **State every other step in text:** inside each non-current label, add visually hidden status text: `<span class="usa-sr-only">completed</span>`, `<span class="usa-sr-only">not completed</span>`, or for an error step, `<span class="usa-sr-only">not completed, has errors</span>`. Bar color and icons are never the only signal: upcoming bars are deliberately quiet, at lower contrast than USWDS asks for pending segments, and the complete check icon is low contrast on light backgrounds, so the status text is what carries each step's state.
 - **Keep titles in condensed markup.** Condensed hides titles visually but screen readers still read them, so every step keeps its name. Do not use `display: none` or `aria-hidden` to hide them yourself.
+- **High contrast modes:** in forced colors (such as Windows contrast themes), the bars and icons switch to system colors, and an error bar becomes an outline.
 - **Not focusable:** the step indicator contains no links or buttons and is not in the tab order.
 
 See [Accessibility](./foundations-accessibility.md) for HDS-wide guidance and the [USWDS step indicator accessibility tests](https://designsystem.digital.gov/components/step-indicator/accessibility-tests/) for component-specific manual testing guidance.

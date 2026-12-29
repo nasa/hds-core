@@ -13,4 +13,4 @@ New, all in the `usa-step-indicator` namespace:
 - `.usa-step-indicator__segment-caption`: an optional line under each step title.
 - `--hds-palette-step-track`, `--hds-palette-step-complete`, and `--hds-palette-step-current` palette custom properties.
 
-Completed steps now show a check icon. Below 640px, step titles are hidden visually rather than removed, so screen readers still read every step's name. See Components → Step Indicator in Storybook.
+Completed steps now show a check icon. Below 640px, step titles are hidden visually rather than removed, so screen readers still read every step's name. In forced-colors modes such as Windows contrast themes, bars and icons stay visible. See Components → Step Indicator in Storybook.

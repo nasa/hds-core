@@ -279,6 +279,7 @@ Components are organized by category in `components/_index.scss`:
 | **Navigation** | `_breadcrumb.scss` | Forward-slash separators replace USWDS chevrons |
 |  | `_pagination.scss` | Numbered + HDS simplified variant. Legacy USWDS arrows auto-restyled. |
 |  | `_in-page-nav.scss` | Scroll spy sidebar for long-form content. Uses USWDS JS. |
+|  | `_step-indicator.scss` | HDS Stepper. Default and condensed forms, error state, captions. |
 | **Notifications** | `_site-alert.scss` | Emergency (red) and info (blue) variants with scoped palette vars |
 |  | `_alert.scss` | Minimal override. Pure USWDS, not in HDS Figma. |
 | **Layout** | `_grid-utilities.scss` | Responsive reverse, horizontal lists, section spacing |

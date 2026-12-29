@@ -53,7 +53,6 @@ HDS maps `$theme-font-role-ui` to Inter, HDS's heading face. Components whose US
 | [Character Count](#character-count) | `Unusable` | HDS `.usa-hint` erases the over-limit state: both states measure identical. |
 | [Input Prefix and Suffix](#input-prefix-and-suffix) | `Unusable` | The input fills the whole group: typed text runs into the prefix, and focus hides an icon prefix. |
 | [Card](#card) | `Unusable` | White card on every palette; on dark, blue and black its heading and links turn white too (1:1). |
-| [Step Indicator](#step-indicator) | `Unusable` | Upstream USWDS: `--no-labels` removes the step-state text from the accessibility tree. |
 | [File Input](#file-input) | `Unusable` | Rejected file types are reported in blue text on an orange border. |
 | [Date Picker](#date-picker) | `Unusable` | Calendar unthemed; on dark, blue and black its weekday headers are white on white. |
 | [Date Range Picker](#date-range-picker) | `Unusable` | Ships no styles of its own; inherits Date Picker entirely, invisible weekday headers included. |
@@ -248,28 +247,6 @@ The heading takes the palette's heading colour the same way, in or out of prose:
 The heading is invisible on three palettes in the shipped markup; a link loses everything but its dotted underline. Body text and the footer button pass everywhere.
 
 **To theme:** Decide the surface's palette contract (together with Summary Box) before styling anything inside it: a palette-aware surface, or a bridge like `.usa-banner`'s.
-
-## Step Indicator
-
-**Severity:** Unusable
-
-**Inherits from HDS:** Segment colours, through the HDS remap of the `primary` family: current is `red-50`, complete is `red-70v`.
-
-**Breaks:**
-
-- Current and complete are now two shades of one red, where USWDS's default separated them by hue.
-- The indicator paints its own white background, but its heading text takes the palette's heading colour.
-
-**Palettes:** **Measured:** on dark, blue and black the heading text ("Records are searched and reviewed") is white on the indicator's white background, 1:1, so only "3 of 4" shows. Pending labels stay `base-dark` and pass at 13.58:1. Segment bars stay visible everywhere.
-
-**Accessibility:** **Upstream defect.** `.usa-step-indicator--no-labels` hides the segment labels with `display: none`, and the `.usa-sr-only` "completed" / "not completed" text lives inside them. **Measured:** in `--no-labels` that text is out of the accessibility tree on every completed and pending segment, so step state is colour only for everyone (WCAG 1.4.1). `aria-current` still marks the current step. The labelled default variant is unaffected. `docs/508.md` already cites USWDS issue #5294 for this component.
-
-**To theme:**
-
-- Fix `--no-labels`: hide the labels visually only, or don't ship the variant.
-- Give the three states distinct hues, or a non-colour cue on the bar.
-- Pin the indicator to the light palette, as the surface bridges do, or colour its text from tokens that match its white background.
-- Theme it early: Breadcrumb and Pagination guidance already send authors here for step-by-step processes.
 
 ## File Input
 

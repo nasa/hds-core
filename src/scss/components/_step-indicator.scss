@@ -9,8 +9,9 @@
 //   Condensed — bars only, plus a "Step X of Y" line beneath.
 //
 // MARKUP (recommended — default):
-//   <div class="usa-step-indicator" aria-label="progress">
-//     <ol class="usa-step-indicator__segments">
+//   <div class="usa-step-indicator">
+//     <ol class="usa-step-indicator__segments" role="list"
+//         aria-label="Progress">
 //       <li class="usa-step-indicator__segment
 //                  usa-step-indicator__segment--complete">
 //         <span class="usa-step-indicator__segment-label">Title
@@ -58,6 +59,10 @@
 //   Mobile (<640px):  condensed form, whatever the markup.
 //   Desktop (≥640px): default form unless --condensed is set.
 //   Both are driven by the one step-indicator-condensed mixin.
+//
+// FORCED COLORS: bars and icons are backgrounds, which the mode
+// erases, so each state gets a system color. Error is a hollow
+// bar, so it differs from complete without relying on hue.
 //
 // INTERACTION: presentational only. Nothing inside is focusable
 // or hoverable; navigation controls sit outside the stepper.
@@ -150,19 +155,37 @@ $_counter-size-sm: units(3);
   &::after {
     background-color: var(--hds-palette-step-track, rgb(0 0 0 / 20%));
     height: $_bar-height;
+
+    @media (forced-colors: active) {
+      background-color: GrayText;
+    }
   }
 }
 
 .usa-step-indicator__segment--complete::after {
   background-color: var(--hds-palette-step-complete, #{$hds-color-nasa-blue-tint});
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
 }
 
 .usa-step-indicator__segment--current::after {
   background-color: var(--hds-palette-step-current, #{$hds-color-nasa-blue});
+
+  @media (forced-colors: active) {
+    background-color: Highlight;
+  }
 }
 
 .usa-step-indicator__segment--error::after {
   background-color: var(--hds-palette-error-indicator, #{$hds-color-nasa-red});
+
+  @media (forced-colors: active) {
+    background-color: Canvas;
+    border: 2px solid CanvasText;
+    box-sizing: border-box;
+  }
 }
 
 // ------------------------------------------------------------
@@ -205,11 +228,19 @@ $_counter-size-sm: units(3);
 .usa-step-indicator__segment--complete .usa-step-indicator__segment-label::before {
   background-color: $hds-color-active-green;
   mask-image: url('#{$hds-image-path}/hds-icons/check-circled.svg');
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
 }
 
 .usa-step-indicator__segment--error .usa-step-indicator__segment-label::before {
   background-color: var(--hds-palette-error-indicator, #{$hds-color-nasa-red});
   mask-image: url('#{$hds-image-path}/hds-icons/error.svg');
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
 }
 
 .usa-step-indicator__segment--current .usa-step-indicator__segment-label {

@@ -83,16 +83,16 @@ const stepIndicator = ({
   // the page <h1> carries the step title.
   const header = condensed ? stepCounter(currentStep, steps.length) : '';
   return `
-<div class="${classes}" aria-label="progress">
-  <ol class="usa-step-indicator__segments">${segments}
+<div class="${classes}">
+  <ol class="usa-step-indicator__segments" role="list" aria-label="Progress">${segments}
   </ol>${header}
 </div>`;
 };
 
 // Legacy USWDS markup, verbatim: header with the counter circle and
 // heading text, no captions. Shows what a USWDS site carries over.
-const legacyUSWDS = () => `
-<div class="usa-step-indicator" aria-label="progress">
+const legacyUSWDS = (modifier = '') => `
+<div class="usa-step-indicator${modifier ? ` ${modifier}` : ''}" aria-label="progress">
   <ol class="usa-step-indicator__segments">
     <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
       <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
@@ -241,6 +241,21 @@ export const LegacyUSWDS = {
   name: 'Legacy USWDS markup',
   tags: ['!dev'],
   render: () => legacyUSWDS(),
+};
+
+// USWDS variants outside the HDS design. Hidden: shown only to check
+// that migrated markup keeps rendering.
+export const LegacyUSWDSVariants = {
+  name: 'Legacy USWDS variants',
+  tags: ['!dev'],
+  render: () => `
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+      ${legacyUSWDS('usa-step-indicator--counters')}
+      ${legacyUSWDS('usa-step-indicator--counters-sm')}
+      ${legacyUSWDS('usa-step-indicator--center')}
+      ${legacyUSWDS('usa-step-indicator--no-labels')}
+    </div>
+  `,
 };
 
 // --- Palette accessibility tests ---
