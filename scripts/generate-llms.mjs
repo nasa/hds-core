@@ -187,7 +187,7 @@ function rewriteDocLinks(text, knownSlugs, unresolved) {
 
 const CANVAS_RE = /<Canvas\s+of=\{([A-Za-z0-9_$]+)\.([A-Za-z0-9_$]+)\}([^>]*?)\/>/g;
 
-// <TokenTable category="…" [view="cards"] [names={['--hds-…', …]}] /> renders
+// <TokenTable category="…" [names={['--hds-…', …]}] /> renders
 // from the same generated data, so the export carries the token values and
 // usage guidance instead of an opaque tag.
 const TOKEN_TABLE_RE = /<TokenTable\b([^>]*?)\/>/g;

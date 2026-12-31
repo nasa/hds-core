@@ -60,7 +60,9 @@ The generated `$hds-*` scalars should be consumed downstream:
 
 ## 4. Update docs (mostly automatic)
 
-`stories/overview/DesignTokens.mdx` renders the whole reference with `<TokenIndex />` (`stories/helpers/TokenTable.jsx`): a filter box, then one section per entry in `stories/helpers/token-sections.js`, each a table read from the `design-tokens.json` that `sd.config.js` emits. The filter matches token names, values, and usage text, hides sections with no matches, and opens a token's "More" text when the match is only there. Adding a token to an **existing** group is automatic: your new row and its description appear with no manual edit, on the docs site and in the llms and Agent Skill export. A **new** group needs a `TOKEN_SECTIONS` entry (see [Adding a new token group](#adding-a-new-token-group)).
+`stories/overview/DesignTokens.mdx` renders the whole reference with `<TokenIndex />` (`stories/helpers/TokenTable.jsx`): a filter box, then one section per entry in `stories/helpers/token-sections.js`, each read from the `design-tokens.json` that `sd.config.js` emits. The filter matches token names, values, and usage text, hides sections with no matches, and opens a token's "More" text when the match is only there. Adding a token to an **existing** group is automatic: your new row and its description appear with no manual edit, on the docs site and in the llms and Agent Skill export. A **new** group needs a `TOKEN_SECTIONS` entry (see [Adding a new token group](#adding-a-new-token-group)).
+
+Colors render as swatch cards and every other category as a table. Both are styled to match Storybook's docs pages rather than HDS components; only the previews show HDS.
 
 Other pages show a subset with `<TokenTable category="…" />`, where `category` exactly matches the label from `tokenCategory()`. Pass `names={['--hds-…']}` to show only the tokens listed, in that order. Keep the props literal: the llms export reads them from the MDX source.
 

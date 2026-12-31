@@ -18,10 +18,14 @@ import './TokenTable.css';
  * it, every token in the category is shown in output order.
  *
  * <TokenIndex> is the whole reference with one filter box on top: every
- * section in token-sections.js, each under its own h2, so a section with
- * no matches disappears heading and all.
+ * section in token-sections.js, each under its own h2. A section with no
+ * matches is hidden, along with its "On this page" link.
  *
- * Each row shows the first sentence of the token's $description, with the
+ * Colors render as swatch cards, everything else as a table. Both are styled
+ * to match Storybook's docs pages, not HDS: they are documentation chrome,
+ * and only the previews show HDS.
+ *
+ * Each token shows the first sentence of the token's $description, with the
  * rest behind "More". Previews use each token's own custom property, so
  * they show what hds.min.css ships. scripts/generate-llms.mjs turns each
  * block into Markdown for the llms and Agent Skill export, so keep props
@@ -64,39 +68,42 @@ export function TokenIndex() {
   return (
     <>
       <div className="sb-unstyled hds-token-filter" role="search">
-        <label className="usa-label" htmlFor="hds-token-filter-input">
-          Filter tokens
-        </label>
-        <div className="usa-hint" id="hds-token-filter-hint">
-          Matches token names, values, and usage text.
-        </div>
-        <div className="hds-token-filter__row">
+        <div className="hds-token-filter__field">
+          <Icon name="search" />
           <input
-            className="usa-input"
             id="hds-token-filter-input"
             type="search"
             value={query}
             autoComplete="off"
             spellCheck="false"
-            aria-describedby="hds-token-filter-hint hds-token-filter-count"
+            placeholder="Filter by name, value, or usage"
+            aria-label="Filter tokens by name, value, or usage"
+            aria-describedby="hds-token-filter-count"
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Escape') setQuery('');
             }}
           />
-          <p className="hds-token-filter__count" id="hds-token-filter-count" role="status">
-            {terms.length ? `${shown} of ${total} tokens` : `${total} tokens`}
-          </p>
         </div>
+        <p className="hds-token-filter__count" id="hds-token-filter-count" role="status">
+          {terms.length ? `${shown} of ${total} tokens` : `${total} tokens`}
+        </p>
       </div>
-      {visible.map((s) =>
-        s.rows.length ? (
-          <section key={s.category} aria-labelledby={sectionId(s.category)}>
-            <h2 id={sectionId(s.category)}>{s.title}</h2>
-            <TokenRows category={s.category} rows={s.rows} open={s.open} />
-          </section>
-        ) : null,
-      )}
+      {/* Storybook builds "On this page" once, from the headings present at
+          load. Sections are therefore hidden rather than unmounted, and the
+          links to hidden ones are hidden with them. */}
+      <style>
+        {visible
+          .filter((s) => !s.rows.length)
+          .map((s) => `.toc-list-item:has(> a[href="#${sectionId(s.category)}"]) { display: none; }`)
+          .join('\n')}
+      </style>
+      {visible.map((s) => (
+        <section key={s.category} aria-labelledby={sectionId(s.category)} hidden={!s.rows.length}>
+          <h2 id={sectionId(s.category)}>{s.title}</h2>
+          <TokenRows category={s.category} rows={s.rows} open={s.open} />
+        </section>
+      ))}
       {shown === 0 && (
         <p className="sb-unstyled hds-token-empty">
           No tokens match “{query.trim()}”. Try part of a name, such as <code>blue</code> or <code>spacing</code>.
@@ -122,83 +129,155 @@ function selectTokens(category, names) {
 }
 
 function TokenRows({ category, rows, open }) {
+  // The last copy attempt: { name, ok }, cleared after a moment.
   const [copied, setCopied] = useState(null);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async (name) => {
+    let ok = true;
     try {
       await navigator.clipboard.writeText(`var(${name})`);
     } catch {
-      return; // Clipboard blocked (insecure origin, permissions): leave state alone.
+      ok = false; // Clipboard blocked: insecure origin or permissions.
     }
-    setCopied(name);
+    setCopied({ name, ok });
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(null), 2000);
+    timer.current = setTimeout(() => setCopied(null), ok ? 2000 : 5000);
   };
+
+  const parts = (t) => ({
+    name: <TokenName token={t} copied={copied?.name === t.name ? copied : null} onCopy={copy} />,
+    usage: <Usage token={t} open={open?.has(t.name)} />,
+  });
 
   return (
     <div className="sb-unstyled hds-token-block">
-      <table className="usa-table usa-table--borderless usa-table--compact hds-token-table">
-        <caption className="usa-sr-only">{category} tokens</caption>
-        <thead>
-          <tr>
-            <th scope="col">Token</th>
-            <th scope="col">Value</th>
-            <th scope="col">Preview</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((t) => (
-            <tr key={t.name} id={t.name.slice(2)}>
-              <td>
-                <TokenName token={t} copied={copied === t.name} onCopy={copy} />
-                <p className="hds-token-desc">{t.summary}</p>
-                {t.details && (
-                  <details className="hds-token-more" open={open?.has(t.name) || undefined}>
-                    <summary>
-                      More<span className="usa-sr-only"> about {t.name}</span>
-                    </summary>
-                    <p className="hds-token-desc">{t.details}</p>
-                  </details>
-                )}
-              </td>
-              <td>
-                <code className="hds-token-value">{t.value}</code>
-              </td>
-              <td className="hds-token-table__preview">
-                <Preview token={t} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {rows.some((t) => t.preview === 'color') ? (
+        <TokenCards rows={rows} parts={parts} />
+      ) : (
+        <TokenGrid category={category} rows={rows} parts={parts} />
+      )}
       <span className="usa-sr-only" role="status">
-        {copied ? `Copied var(${copied})` : ''}
+        {copied && (copied.ok ? `Copied var(${copied.name})` : COPY_FAILED)}
       </span>
     </div>
   );
 }
 
+function TokenCards({ rows, parts }) {
+  return (
+    // role: Safari drops list semantics when list-style is none.
+    <ul className="hds-token-cards" role="list">
+      {rows.map((t) => {
+        const { name, usage } = parts(t);
+        return (
+          <li className="hds-token-card" key={t.name} id={t.name.slice(2)}>
+            {name}
+            <div className="hds-token-value">{t.value}</div>
+            <Preview token={t} />
+            {usage}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+// The explicit roles keep table semantics when the narrow layout changes
+// the elements' display.
+function TokenGrid({ category, rows, parts }) {
+  return (
+    <table className="hds-token-table" role="table">
+      <caption className="usa-sr-only">{category} tokens</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">
+            Token
+          </th>
+          <th scope="col" role="columnheader">
+            Value
+          </th>
+          <th scope="col" role="columnheader">
+            Preview
+          </th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {rows.map((t) => {
+          const { name, usage } = parts(t);
+          return (
+            <tr key={t.name} id={t.name.slice(2)} role="row">
+              <td role="cell">
+                {name}
+                {usage}
+              </td>
+              <td className="hds-token-value" role="cell">
+                {t.value}
+              </td>
+              <td className="hds-token-table__preview" role="cell">
+                <Preview token={t} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+function Icon({ name, sprite = 'sprite' }) {
+  return (
+    <svg className="usa-icon" aria-hidden="true" focusable="false">
+      <use xlinkHref={`assets/img/${sprite}.svg#${name}`} />
+    </svg>
+  );
+}
+
+function Usage({ token, open }) {
+  return (
+    <>
+      <p className="hds-token-desc">{token.summary}</p>
+      {token.details && (
+        <details className="hds-token-more" open={open || undefined}>
+          <summary>
+            More<span className="usa-sr-only"> about {token.name}</span>
+          </summary>
+          <p className="hds-token-desc">{token.details}</p>
+        </details>
+      )}
+    </>
+  );
+}
+
+const COPY_FAILED = 'Copy blocked by the browser. Select the name instead.';
+
 function TokenName({ token, copied, onCopy }) {
   return (
-    <span className="hds-token-name">
-      <code>{token.name}</code>
-      <button
-        type="button"
-        className="hds-btn-icon hds-btn-icon--utility hds-token-copy"
-        aria-label={`Copy var(${token.name})`}
-        onClick={() => onCopy(token.name)}
-      >
-        <svg className="usa-icon" aria-hidden="true" focusable="false">
-          <use xlinkHref={copied ? 'assets/img/hds-sprite.svg#check' : 'assets/img/sprite.svg#content_copy'} />
-        </svg>
-      </button>
-    </span>
+    <>
+      <div className="hds-token-name">
+        <code>{token.name}</code>
+        <button
+          type="button"
+          className="hds-token-button"
+          aria-label={`Copy var(${token.name})`}
+          title={`Copy var(${token.name})`}
+          onClick={() => onCopy(token.name)}
+        >
+          {copied?.ok ? <Icon sprite="hds-sprite" name="check" /> : <Icon name="content_copy" />}
+        </button>
+      </div>
+      {copied && !copied.ok && (
+        <p className="hds-token-error" aria-hidden="true">
+          {COPY_FAILED}
+        </p>
+      )}
+    </>
   );
 }
 
 const SAMPLE = 'Artemis 2026';
+const MAX_LENGTH = 240; // px. Longer bars do not fit the preview column.
 
 // One visual per `preview` kind from sd.config.js. The drawing is
 // decorative (the name and value cells carry the information), so it is
@@ -219,7 +298,14 @@ function Preview({ token }) {
         </>
       );
     case 'length':
-      return box({ width: v });
+      return parseFloat(token.value) > MAX_LENGTH ? (
+        <figure className="hds-token-figure">
+          {box({ width: '100%' })}
+          <figcaption>Wider than shown</figcaption>
+        </figure>
+      ) : (
+        box({ width: v })
+      );
     case 'border-width':
       return box({ borderTopWidth: v });
     case 'border-radius':
@@ -250,16 +336,13 @@ function Preview({ token }) {
 }
 
 // Small values (1px, 2px) are invisible at 1×, so these previews are drawn
-// at 3× and say so.
+// at 3× and say so. CSS `zoom`, unlike a scale transform, takes up the
+// space it draws in, so outlines are not clipped.
 const ZOOM = 3;
 function Zoom({ note, children }) {
   return (
-    <figure className="hds-token-zoom">
-      <div className="hds-token-zoom__stage" aria-hidden="true">
-        <div className="hds-token-zoom__scale" style={{ transform: `scale(${ZOOM})` }}>
-          {children}
-        </div>
-      </div>
+    <figure className="hds-token-figure">
+      <div style={{ zoom: ZOOM }}>{children}</div>
       <figcaption>
         Shown at {ZOOM}×{note ? `, ${note}` : ''}
       </figcaption>
@@ -267,7 +350,7 @@ function Zoom({ note, children }) {
   );
 }
 
-const level = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large text' : 'Below 3:1');
+const level = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'Fails');
 const SURFACES = [
   ['white', 'On white'],
   ['black', 'On black'],
@@ -279,7 +362,7 @@ function Contrast({ ratios }) {
         <div key={key}>
           <dt>{text}</dt>
           <dd>
-            {ratios[key]}:1 <span className="hds-token-contrast__level">{level(ratios[key])}</span>
+            {ratios[key]} {level(ratios[key])}
           </dd>
         </div>
       ))}
@@ -378,13 +461,11 @@ function MotionDemo({ token, easing, duration, durationMs }) {
       {!reduced && (
         <button
           type="button"
-          className="hds-btn-icon hds-btn-icon--utility hds-token-play"
+          className="hds-token-button"
           aria-label={`${playing ? 'Pause' : 'Play'} ${token.name} demo`}
           onClick={() => setPlaying((p) => !p)}
         >
-          <svg className="usa-icon" aria-hidden="true" focusable="false">
-            <use xlinkHref={`assets/img/hds-sprite.svg#${playing ? 'pause' : 'play'}`} />
-          </svg>
+          <Icon sprite="hds-sprite" name={playing ? 'pause' : 'play'} />
         </button>
       )}
     </div>

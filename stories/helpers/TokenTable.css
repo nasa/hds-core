@@ -1,54 +1,115 @@
 /*
  * Docs-only styles for <TokenTable> and <TokenIndex>
  * (stories/helpers/TokenTable.jsx). Loaded by Storybook, never shipped in
- * dist/. `sb-unstyled` on the wrappers keeps Storybook's docs typography
- * off, so tables and form controls render with HDS's own styles.
+ * dist/.
+ *
+ * The blocks are documentation chrome, so they match Storybook's docs pages
+ * (its default light theme) rather than HDS. Only the previews show HDS.
+ * `sb-unstyled` keeps Storybook's element styles from leaking in, so its
+ * theme values are restated here.
  */
 
+.hds-token-block,
+.hds-token-filter,
+.hds-token-empty {
+  --docs-font:
+    'Nunito Sans', -apple-system, '.SFNSText-Regular', 'San Francisco', BlinkMacSystemFont, 'Segoe UI',
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --docs-mono:
+    ui-monospace, Menlo, Monaco, 'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro', 'Droid Sans Mono',
+    'Courier New', monospace;
+  --docs-text: #2e3338;
+  --docs-muted: #5c6570;
+  --docs-link: #006deb;
+  --docs-border: hsl(212 50% 30% / 15%);
+  --docs-hover: hsl(212 50% 30% / 8%);
+
+  color: var(--docs-text);
+  font-family: var(--docs-font);
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .hds-token-block {
-  margin: var(--hds-spacing-3) 0 var(--hds-spacing-4);
+  margin: 16px 0 32px;
+}
+
+.hds-token-block p,
+.hds-token-filter p {
+  font: inherit;
+  letter-spacing: normal;
+  margin: 0;
+  max-width: none;
 }
 
 .hds-token-block code,
 .hds-token-empty code {
-  font-family: var(--hds-font-family-code);
-  font-size: var(--hds-font-size-2xs);
+  font-family: var(--docs-mono);
+  font-size: 12px;
 }
 
+/* ─── Shared parts ──────────────────────────────────── */
+
 .hds-token-name {
-  align-items: center;
-  display: inline-flex;
-  gap: var(--hds-spacing-1);
-  overflow-wrap: anywhere;
+  line-height: 24px;
 }
 
 .hds-token-name code {
-  font-weight: var(--hds-font-weight-semibold);
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.hds-token-copy,
-.hds-token-play {
+.hds-token-button {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--docs-muted);
+  cursor: pointer;
+  display: inline-flex;
   flex: none;
+  height: 24px;
+  justify-content: center;
+  margin-left: 4px;
+  padding: 0;
+  vertical-align: middle;
+  width: 24px;
 }
 
-.hds-token-desc {
-  color: var(--hds-color-carbon-70);
-  font-size: var(--hds-font-size-2xs);
-  line-height: var(--hds-line-height-4);
-  margin: var(--hds-spacing-0-5) 0 0;
-  max-width: none;
+.hds-token-button:hover {
+  background-color: var(--docs-hover);
+  color: var(--docs-text);
 }
 
+.hds-token-button .usa-icon {
+  height: 16px;
+  width: 16px;
+}
+
+.hds-token-block .hds-token-desc,
 .hds-token-more {
-  font-size: var(--hds-font-size-2xs);
-  margin-top: var(--hds-spacing-0-5);
+  color: var(--docs-muted);
+  font-size: 13px;
 }
 
 .hds-token-more summary {
-  color: var(--hds-color-nasa-blue-shade);
+  color: var(--docs-link);
   cursor: pointer;
-  text-decoration: underline;
+  list-style: none;
   width: fit-content;
+}
+
+.hds-token-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.hds-token-more summary:hover {
+  text-decoration: underline;
+}
+
+.hds-token-block .hds-token-error {
+  color: #b60109;
+  font-size: 12px;
 }
 
 .hds-token-value {
@@ -57,65 +118,189 @@
 
 /* ─── Filter (TokenIndex) ───────────────────────────── */
 
+/* The bar is 4px wider than the blocks on each side, so card edges and
+ * shadows scroll out of sight beneath it. */
 .hds-token-filter {
-  background-color: var(--hds-color-spacesuit-white);
-  border-bottom: var(--hds-border-width-thin) solid var(--hds-color-carbon-20);
-  margin-bottom: var(--hds-spacing-2);
-  padding: var(--hds-spacing-1) 0 var(--hds-spacing-2);
+  align-items: center;
+  background-color: #fff;
+  display: flex;
+  gap: 16px;
+  margin: 24px -4px -8px;
+  padding: 8px 4px;
   position: sticky;
   top: 0;
   z-index: 1;
 }
 
-.hds-token-filter .usa-label {
-  margin-top: 0;
+.hds-token-filter__field {
+  flex: 1;
+  position: relative;
 }
 
-.hds-token-filter__row {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--hds-spacing-2);
+.hds-token-filter__field .usa-icon {
+  color: var(--docs-muted);
+  height: 16px;
+  left: 10px;
+  pointer-events: none;
+  position: absolute;
+  top: 8px;
+  width: 16px;
+  z-index: 1;
 }
 
-.hds-token-filter .usa-input {
+.hds-token-filter input {
+  background-color: #fff;
+  border: 1px solid var(--docs-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: inherit;
+  font: inherit;
+  height: 32px;
   margin: 0;
-  max-width: 30rem;
+  max-width: none;
+  padding: 0 8px 0 32px;
+  width: 100%;
 }
 
-.hds-token-filter__count {
-  color: var(--hds-color-carbon-70);
-  font-size: var(--hds-font-size-2xs);
+.hds-token-filter input:focus {
+  border-color: var(--docs-link);
+  outline: 1px solid var(--docs-link);
+  outline-offset: 0;
+}
+
+.hds-token-filter input::placeholder {
+  color: var(--docs-muted);
+  opacity: 1;
+}
+
+.hds-token-filter .hds-token-filter__count {
+  color: var(--docs-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.hds-token-empty {
+  margin: 32px 0;
+}
+
+/* "On this page" scrolls a heading to 40px from the top and highlights by
+ * the same line. The padding brings the text clear of the sticky filter.
+ * [id] outweighs Storybook's own heading rule. */
+.hds-token-filter ~ section h2[id] {
+  padding-top: 32px;
+  scroll-margin-top: 40px;
+}
+
+.hds-token-filter ~ section .hds-token-block {
+  margin-bottom: 0;
+}
+
+.hds-token-table tr,
+.hds-token-card {
+  scroll-margin-top: 64px;
+}
+
+/* ─── Color cards ───────────────────────────────────── */
+
+.hds-token-cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  list-style: none;
   margin: 0;
+  max-width: none;
+  padding: 0;
 }
 
-/* Section headings scroll into view below the sticky filter. */
-.hds-token-filter ~ section h2,
-.hds-token-table tr {
-  scroll-margin-top: 10rem;
+.hds-token-card,
+.hds-token-table {
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 10%),
+    0 0 0 1px var(--docs-border);
+}
+
+.hds-token-card {
+  margin: 0;
+  max-width: none;
+  padding: 12px;
 }
 
 /* ─── Table ─────────────────────────────────────────── */
 
 .hds-token-table {
+  border-collapse: collapse;
   table-layout: fixed;
   width: 100%;
 }
 
+.hds-token-table th,
+.hds-token-table td {
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.hds-token-table th {
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .hds-token-table th:nth-child(1) {
-  width: 45%;
+  width: 48%;
 }
 
 .hds-token-table th:nth-child(2) {
-  width: 25%;
+  width: 22%;
 }
 
-.hds-token-table td {
-  vertical-align: top;
+.hds-token-table tbody tr {
+  border-top: 1px solid var(--docs-border);
+}
+
+/* Align the first line of each cell with the name beside its copy button. */
+.hds-token-table td:not(:first-child) {
+  padding-top: 12px;
 }
 
 .hds-token-table__preview {
   overflow: hidden;
+}
+
+/* Narrow: each row stacks as name, value, preview. */
+@media (width < 640px) {
+  .hds-token-table,
+  .hds-token-table tbody,
+  .hds-token-table tbody tr,
+  .hds-token-table td {
+    display: block;
+  }
+
+  .hds-token-table thead {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+
+  .hds-token-table tbody tr {
+    padding: 12px;
+  }
+
+  .hds-token-table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .hds-token-table td,
+  .hds-token-table td:not(:first-child) {
+    padding: 0;
+  }
+
+  .hds-token-table td + td {
+    margin-top: 8px;
+  }
 }
 
 /* ─── Previews (one modifier per `preview` kind in sd.config.js) ── */
@@ -125,37 +310,36 @@
 }
 
 .hds-token-preview--color {
-  border: var(--hds-border-width-thin) solid var(--hds-color-carbon-20);
-  height: var(--hds-spacing-6);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%);
+  height: 48px;
+  margin-top: 8px;
 }
 
 .hds-token-contrast {
-  font-size: var(--hds-font-size-3xs);
-  line-height: var(--hds-line-height-3);
-  margin: var(--hds-spacing-0-5) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 0 8px;
+  margin: 4px 0 8px;
 }
 
 .hds-token-contrast div {
   display: flex;
-  gap: var(--hds-spacing-0-5);
+  gap: 4px;
 }
 
 .hds-token-contrast dt {
-  color: var(--hds-color-carbon-70);
+  color: var(--docs-muted);
 }
 
 .hds-token-contrast dd {
   margin: 0;
 }
 
-.hds-token-contrast__level {
-  color: var(--hds-color-carbon-70);
-}
-
 .hds-token-preview--length {
   background-color: var(--hds-color-nasa-blue);
   height: var(--hds-spacing-2);
-  max-width: 100%;
 }
 
 .hds-token-preview--border-width {
@@ -164,25 +348,15 @@
   margin-top: var(--hds-spacing-1);
 }
 
-/* Zoomed previews: the child is drawn at 1× and scaled from its corner. */
-.hds-token-zoom {
+.hds-token-figure {
   margin: 0;
 }
 
-.hds-token-zoom__stage {
-  height: var(--hds-spacing-8);
-  overflow: hidden;
-  padding: var(--hds-spacing-1);
-}
-
-.hds-token-zoom__scale {
-  transform-origin: top left;
-  width: fit-content;
-}
-
-.hds-token-zoom figcaption {
-  color: var(--hds-color-carbon-70);
-  font-size: var(--hds-font-size-3xs);
+.hds-token-figure figcaption {
+  color: var(--docs-muted);
+  font-family: inherit;
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 .hds-token-preview--border-radius {
