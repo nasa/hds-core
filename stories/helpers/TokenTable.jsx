@@ -25,8 +25,8 @@ import './TokenTable.css';
  * to match Storybook's docs pages, not HDS: they are documentation chrome,
  * and only the previews show HDS.
  *
- * Each token shows the first sentence of the token's $description, with the
- * rest behind "More". Previews use each token's own custom property, so
+ * An info button opens each token's $description in a panel that floats
+ * over the page, so cards and rows stay compact. Previews use each token's own custom property, so
  * they show what hds.min.css ships. scripts/generate-llms.mjs turns each
  * block into Markdown for the llms and Agent Skill export, so keep props
  * as literal strings and a literal array.
@@ -53,11 +53,11 @@ export function TokenIndex() {
     const rows = [];
     const open = new Set();
     for (const t of s.all) {
-      const fields = [t.name, t.value, t.summary, s.title];
-      const hit = terms.every((term) => fields.some((f) => has(f, term)) || has(t.details, term));
+      const fields = [t.name, t.value, s.title];
+      const hit = terms.every((term) => fields.some((f) => has(f, term)) || has(t.description, term));
       if (!hit) continue;
       rows.push(t);
-      // A term found only in the hidden detail opens it, so the match is visible.
+      // A term found only in the usage text shows that text, so the match is visible.
       if (terms.some((term) => !fields.some((f) => has(f, term)))) open.add(t.name);
     }
     return { ...s, rows, open };
@@ -133,8 +133,32 @@ function TokenRows({ category, rows, open }) {
   const [copied, setCopied] = useState(null);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
-  // Counts "Play all" presses; each change starts every motion demo at once.
-  const [playAll, setPlayAll] = useState(0);
+  // The token whose usage panel is open. Closes on Escape or a press elsewhere.
+  const [info, setInfo] = useState(null);
+  useEffect(() => {
+    if (!info) return undefined;
+    const close = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !e.target.closest?.('[data-token-info]')) setInfo(null);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [info]);
+
+  // Running motion demos: { [token name]: { cycle } }. A new object restarts
+  // the demo, so "Play all" starts every one together, on one shared cycle.
+  const [runs, setRuns] = useState({});
+  const allPlaying = rows.every((t) => runs[t.name]);
+  const toggleRun = (t) =>
+    setRuns(({ [t.name]: on, ...rest }) => (on ? rest : { ...rest, [t.name]: { cycle: cycleMs(t) } }));
+  const toggleAll = () => {
+    const cycle = Math.max(...rows.map(cycleMs));
+    setRuns(allPlaying ? {} : Object.fromEntries(rows.map((t) => [t.name, { cycle }])));
+  };
+
   const reduced = useReducedMotion();
   const { preview } = rows[0] ?? {};
   const isMotion = preview === 'easing' || preview === 'duration';
@@ -152,9 +176,17 @@ function TokenRows({ category, rows, open }) {
   };
 
   const parts = (t) => ({
-    name: <TokenName token={t} copied={copied?.name === t.name ? copied : null} onCopy={copy} />,
-    usage: <Usage token={t} open={open?.has(t.name)} />,
-    preview: <Preview token={t} playAll={playAll} reduced={reduced} />,
+    name: (
+      <TokenName
+        token={t}
+        copied={copied?.name === t.name ? copied : null}
+        onCopy={copy}
+        infoOpen={info === t.name}
+        onInfo={() => setInfo(info === t.name ? null : t.name)}
+      />
+    ),
+    usage: open?.has(t.name) && <p className="hds-token-desc">{t.description}</p>,
+    preview: <Preview token={t} run={runs[t.name]} onToggle={() => toggleRun(t)} reduced={reduced} />,
   });
 
   return (
@@ -164,9 +196,10 @@ function TokenRows({ category, rows, open }) {
       )}
       {isMotion && !reduced && rows.length > 1 && (
         <div className="hds-token-toolbar">
-          <button type="button" className="hds-token-play-all" onClick={() => setPlayAll((n) => n + 1)}>
-            <Icon sprite="hds-sprite" name="play" />
-            Play all<span className="usa-sr-only"> {category} demos</span>
+          <button type="button" className="hds-token-play-all" onClick={toggleAll}>
+            <PlayIcon playing={allPlaying} />
+            {allPlaying ? 'Stop all' : 'Play all'}
+            <span className="usa-sr-only"> {category} demos</span>
           </button>
         </div>
       )}
@@ -252,25 +285,10 @@ function Icon({ name, sprite = 'sprite' }) {
   );
 }
 
-function Usage({ token, open }) {
-  return (
-    <>
-      <p className="hds-token-desc">{token.summary}</p>
-      {token.details && (
-        <details className="hds-token-more" open={open || undefined}>
-          <summary>
-            More<span className="usa-sr-only"> about {token.name}</span>
-          </summary>
-          <p className="hds-token-desc">{token.details}</p>
-        </details>
-      )}
-    </>
-  );
-}
-
 const COPY_FAILED = 'Copy blocked by the browser. Select the name instead.';
 
-function TokenName({ token, copied, onCopy }) {
+function TokenName({ token, copied, onCopy, infoOpen, onInfo }) {
+  const panelId = `${token.name.slice(2)}-usage`;
   return (
     <>
       <div className="hds-token-name">
@@ -284,6 +302,32 @@ function TokenName({ token, copied, onCopy }) {
         >
           {copied?.ok ? <Icon sprite="hds-sprite" name="check" /> : <Icon name="content_copy" />}
         </button>
+        {token.description && (
+          <span data-token-info>
+            <button
+              type="button"
+              className="hds-token-button"
+              aria-label={`Usage for ${token.name}`}
+              aria-expanded={infoOpen}
+              aria-controls={infoOpen ? panelId : undefined}
+              title="Usage"
+              onClick={onInfo}
+            >
+              <Icon name="info_outline" />
+            </button>
+            {infoOpen && (
+              <div className="hds-token-info" id={panelId}>
+                <p>{token.summary}</p>
+                {token.details && <p>{token.details}</p>}
+                {token.contrast && (
+                  <p>
+                    Contrast is {token.contrast.white}:1 with white and {token.contrast.black}:1 with black.
+                  </p>
+                )}
+              </div>
+            )}
+          </span>
+        )}
       </div>
       {copied && !copied.ok && (
         <p className="hds-token-error" aria-hidden="true">
@@ -301,7 +345,7 @@ const MAX_LENGTH = 240; // px. Longer bars do not fit the preview column.
 // One visual per `preview` kind from sd.config.js. The drawing is
 // decorative (the name and value cells carry the information), so it is
 // hidden from assistive tech; text beside it, like contrast ratios, is not.
-function Preview({ token, playAll, reduced }) {
+function Preview({ token, run, onToggle, reduced }) {
   const v = `var(${token.name})`;
   const box = (style, children) => (
     <div className={`hds-token-preview hds-token-preview--${token.preview}`} style={style} aria-hidden="true">
@@ -311,10 +355,9 @@ function Preview({ token, playAll, reduced }) {
   switch (token.preview) {
     case 'color':
       return (
-        <>
-          {box({ backgroundColor: v })}
+        <div className="hds-token-preview hds-token-preview--color" style={{ backgroundColor: v }}>
           <Contrast ratios={token.contrast} />
-        </>
+        </div>
       );
     case 'length':
       return parseFloat(token.value) > MAX_LENGTH ? (
@@ -349,13 +392,13 @@ function Preview({ token, playAll, reduced }) {
       return (
         <>
           <Curve value={token.value} />
-          <MotionDemo token={token} easing={token.name} durationMs={EASING_DEMO_MS} {...{ playAll, reduced }} />
+          <MotionDemo token={token} easing={token.name} {...{ run, onToggle, reduced }} />
         </>
       );
     case 'duration':
       return (
         <>
-          <MotionDemo token={token} easing={token.easing} duration={token.name} {...{ playAll, reduced }} />
+          <MotionDemo token={token} easing={token.easing} duration={token.name} {...{ run, onToggle, reduced }} />
           <p className="hds-token-pair">
             Pair with <code>{token.easing}</code>
           </p>
@@ -381,34 +424,30 @@ function Zoom({ note, children }) {
   );
 }
 
-const level = (r) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'Fails');
-const SURFACES = [
-  ['white', 'On white'],
-  ['black', 'On black'],
+// Printed on the swatch in the text color it measures, and only for text
+// colors that pass WCAG AA (4.5:1), so every number shown is a usable pairing.
+const AA = 4.5;
+const TEXT_COLORS = [
+  ['white', 'var(--hds-color-spacesuit-white)'],
+  ['black', 'var(--hds-color-carbon-black)'],
 ];
 function Contrast({ ratios }) {
-  return (
-    <dl className="hds-token-contrast">
-      {SURFACES.map(([key, text]) => (
-        <div key={key}>
-          <dt>{text}</dt>
-          <dd>
-            {ratios[key]} {level(ratios[key])}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return TEXT_COLORS.filter(([key]) => ratios[key] >= AA).map(([key, color]) => (
+    <span key={key} className="hds-token-contrast" style={{ color }} title={`Contrast with ${key} text`}>
+      {ratios[key]}
+      <span className="usa-sr-only">:1 contrast with {key} text</span>
+    </span>
+  ));
 }
 
 // ─── Motion ──────────────────────────────────────────────────────────
-// A dot crosses a track once per press, then returns to the start. Nothing
-// moves on its own and nothing loops, matching HDS motion guidance. Every
-// track in a block is the same length, so "Play all" is a fair race. With
+// A dot crosses a track, rests, and repeats until stopped, then returns to
+// the start. Nothing moves until the visitor presses play. With
 // prefers-reduced-motion the demos are not rendered at all.
 
 const EASING_DEMO_MS = 1000; // Curves are compared at one duration.
-const HOLD_MS = 600; // Rest at the end before the dot returns.
+const HOLD_MS = 800; // Rest at the end, so each start is visible.
+const cycleMs = (token) => (token.preview === 'easing' ? EASING_DEMO_MS : toMs(token.value)) + HOLD_MS;
 
 const toMs = (value) => {
   const n = parseFloat(value);
@@ -428,40 +467,44 @@ function useReducedMotion() {
   return reduced;
 }
 
-function MotionDemo({ token, easing, duration, durationMs, playAll, reduced }) {
+function PlayIcon({ playing }) {
+  if (!playing) return <Icon sprite="hds-sprite" name="play" />;
+  return (
+    <svg className="usa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M5 5h14v14H5z" />
+    </svg>
+  );
+}
+
+function MotionDemo({ token, easing, duration, run, onToggle, reduced }) {
   const track = useRef();
   const dot = useRef();
-  const run = useRef();
 
   // Reads the shipped values from the custom properties, so the demo plays
-  // exactly what hds.min.css defines.
-  const play = () => {
+  // exactly what hds.min.css defines. Cancelling returns the dot to the start.
+  useEffect(() => {
+    if (!run || reduced) return undefined;
     const css = getComputedStyle(dot.current);
     const curve = css.getPropertyValue(easing).trim();
-    const ms = durationMs ?? toMs(css.getPropertyValue(duration));
+    const ms = duration ? toMs(css.getPropertyValue(duration)) : EASING_DEMO_MS;
     const end = `translateX(${track.current.clientWidth - dot.current.offsetWidth}px)`;
-    const total = ms + HOLD_MS;
-    run.current?.cancel();
-    run.current = dot.current.animate(
-      [{ transform: 'translateX(0)', easing: curve }, { transform: end, offset: ms / total }, { transform: end }],
-      { duration: total },
+    const animation = dot.current.animate(
+      [{ transform: 'translateX(0)', easing: curve }, { transform: end, offset: ms / run.cycle }, { transform: end }],
+      { duration: run.cycle, iterations: Infinity },
     );
-  };
-
-  // Only a new "Play all" press starts a run, not a remount after filtering.
-  const seen = useRef(playAll);
-  useEffect(() => {
-    if (playAll === seen.current) return;
-    seen.current = playAll;
-    if (!reduced) play();
-  });
-  useEffect(() => () => run.current?.cancel(), []);
+    return () => animation.cancel();
+  }, [run, reduced, easing, duration]);
 
   if (reduced) return null;
   return (
     <div className="hds-token-motion">
-      <button type="button" className="hds-token-button" aria-label={`Play ${token.name} demo`} onClick={play}>
-        <Icon sprite="hds-sprite" name="play" />
+      <button
+        type="button"
+        className="hds-token-button"
+        aria-label={`${run ? 'Stop' : 'Play'} ${token.name} demo`}
+        onClick={onToggle}
+      >
+        <PlayIcon playing={Boolean(run)} />
       </button>
       <div className="hds-token-motion__track" ref={track} aria-hidden="true">
         <div className="hds-token-motion__dot" ref={dot} />

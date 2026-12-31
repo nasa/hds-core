@@ -2,7 +2,7 @@
 <!-- Storybook: https://nasa.github.io/hds-core/?path=/docs/overview-design-tokens--docs -->
 # Design Tokens
 
-The complete HDS Core token reference. Everything on this page is generated from `tokens.json`, so it always matches what ships. Each token is listed with its value, a one-line usage summary, and a live preview; use the filter to find a token by name, value, or usage.
+The complete HDS Core token reference. Everything on this page is generated from `tokens.json`, so it always matches what ships. Each token is listed with its value and a live preview. Select the info icon for usage guidance, or use the filter to find a token by name, value, or usage.
 
 These are the primitive values. For how they combine into type styles, see [Typography](./foundations-typography.md); for usage in context, see [Color](./foundations-color.md) and [Spacing](./foundations-spacing.md).
 

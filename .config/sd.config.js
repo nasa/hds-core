@@ -121,7 +121,7 @@ StyleDictionary.registerFormat({
       if (summary.length > SUMMARY_MAX) {
         throw new Error(
           `${name}: the first sentence of its $description is ${summary.length} characters (max ${SUMMARY_MAX}). ` +
-            'Docs show only that sentence until expanded, so it must stand alone: shorten it and move detail into later sentences.',
+            'The docs lead with that sentence, so it must stand alone: shorten it and move detail into later sentences.',
         );
       }
       const entry = { name, value, category: label, preview, description, summary, details };
@@ -136,8 +136,8 @@ StyleDictionary.registerFormat({
   },
 });
 
-// The docs show a description's first sentence and put the rest behind a
-// "More" control, so that sentence is the token's one-line summary. Split
+// The docs' usage panel leads with a description's first sentence and sets
+// the rest below it, so that sentence is the token's one-line summary. Split
 // at a sentence end followed by a capital (".usa-button" mid-sentence is
 // not a sentence end).
 const SUMMARY_MAX = 100;
