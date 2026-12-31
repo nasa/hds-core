@@ -305,8 +305,10 @@
 
 /* ─── Previews (one modifier per `preview` kind in sd.config.js) ── */
 
+/* Samples show HDS type, not the docs font around them. */
 .hds-token-preview {
   color: var(--hds-color-carbon-black);
+  font-family: var(--hds-font-family-body);
 }
 
 .hds-token-preview--color {
@@ -411,57 +413,130 @@
 
 /* ─── Motion ────────────────────────────────────────── */
 
+.hds-token-cards--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+}
+
+.hds-token-toolbar {
+  color: var(--docs-muted);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hds-token-block .hds-token-toolbar {
+  margin-bottom: 12px;
+}
+
+.hds-token-play-all {
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid var(--docs-border);
+  border-radius: 4px;
+  color: var(--docs-text);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+}
+
+.hds-token-play-all:hover {
+  background-color: var(--docs-hover);
+}
+
+.hds-token-play-all .usa-icon {
+  height: 14px;
+  width: 14px;
+}
+
 .hds-token-motion {
   align-items: center;
   display: flex;
-  gap: var(--hds-spacing-1);
+  gap: 8px;
 }
 
-.hds-token-motion__figure {
-  display: grid;
-  flex: 1;
-  gap: var(--hds-spacing-1);
-  min-width: 0;
-}
-
-.hds-token-motion__curve {
-  height: var(--hds-spacing-6);
-  overflow: visible;
-  width: var(--hds-spacing-6);
-}
-
-.hds-token-motion__curve path {
-  fill: none;
-}
-
-.hds-token-motion__axis {
-  stroke: var(--hds-color-carbon-30);
-  stroke-width: 1;
-}
-
-.hds-token-motion__handle {
-  stroke: var(--hds-color-carbon-50);
-  stroke-dasharray: 2 2;
-  stroke-width: 1;
-}
-
-.hds-token-motion__line {
-  stroke: var(--hds-color-nasa-blue);
-  stroke-width: 2;
-}
-
-.hds-token-motion__bar {
-  background-color: var(--hds-color-nasa-blue);
-  height: var(--hds-spacing-1);
+.hds-token-motion .hds-token-button {
+  margin-left: -4px;
 }
 
 .hds-token-motion__track {
-  background-color: var(--hds-color-carbon-10);
-  height: var(--hds-spacing-2);
+  background-image: linear-gradient(var(--hds-color-carbon-20), var(--hds-color-carbon-20));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  flex: 1;
+  min-width: 0;
 }
 
 .hds-token-motion__dot {
-  background-color: var(--hds-color-carbon-black);
-  height: var(--hds-spacing-2);
-  width: var(--hds-spacing-2);
+  background-color: var(--hds-color-nasa-blue);
+  border-radius: 50%;
+  height: 16px;
+  width: 16px;
+}
+
+.hds-token-block .hds-token-pair {
+  color: var(--docs-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.hds-token-card .hds-token-motion {
+  margin: 8px 0;
+}
+
+.hds-token-curve {
+  color: var(--docs-muted);
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+  grid-template-columns: auto 1fr;
+  margin: 12px 0 8px;
+}
+
+.hds-token-curve svg {
+  display: block;
+  width: 100%;
+}
+
+.hds-token-curve__y {
+  text-align: center;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+}
+
+.hds-token-curve__x {
+  grid-column: 2;
+  text-align: center;
+}
+
+.hds-token-curve path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.hds-token-curve__grid {
+  stroke: var(--hds-color-carbon-10);
+}
+
+.hds-token-curve__axis {
+  stroke: var(--hds-color-carbon-30);
+}
+
+.hds-token-curve__handle {
+  stroke: var(--hds-color-carbon-50);
+  stroke-dasharray: 3 3;
+}
+
+.hds-token-curve__line {
+  stroke: var(--hds-color-nasa-blue);
+  stroke-width: 2.5;
+}
+
+.hds-token-curve__point {
+  fill: #fff;
+  stroke: var(--hds-color-carbon-50);
 }

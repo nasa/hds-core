@@ -21,7 +21,7 @@ import './TokenTable.css';
  * section in token-sections.js, each under its own h2. A section with no
  * matches is hidden, along with its "On this page" link.
  *
- * Colors render as swatch cards, everything else as a table. Both are styled
+ * Colors and easing curves render as cards, everything else as a table. Both are styled
  * to match Storybook's docs pages, not HDS: they are documentation chrome,
  * and only the previews show HDS.
  *
@@ -133,6 +133,11 @@ function TokenRows({ category, rows, open }) {
   const [copied, setCopied] = useState(null);
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
+  // Counts "Play all" presses; each change starts every motion demo at once.
+  const [playAll, setPlayAll] = useState(0);
+  const reduced = useReducedMotion();
+  const { preview } = rows[0] ?? {};
+  const isMotion = preview === 'easing' || preview === 'duration';
 
   const copy = async (name) => {
     let ok = true;
@@ -149,12 +154,24 @@ function TokenRows({ category, rows, open }) {
   const parts = (t) => ({
     name: <TokenName token={t} copied={copied?.name === t.name ? copied : null} onCopy={copy} />,
     usage: <Usage token={t} open={open?.has(t.name)} />,
+    preview: <Preview token={t} playAll={playAll} reduced={reduced} />,
   });
 
   return (
     <div className="sb-unstyled hds-token-block">
-      {rows.some((t) => t.preview === 'color') ? (
-        <TokenCards rows={rows} parts={parts} />
+      {isMotion && reduced && (
+        <p className="hds-token-toolbar">Demos are off because your system is set to reduce motion.</p>
+      )}
+      {isMotion && !reduced && rows.length > 1 && (
+        <div className="hds-token-toolbar">
+          <button type="button" className="hds-token-play-all" onClick={() => setPlayAll((n) => n + 1)}>
+            <Icon sprite="hds-sprite" name="play" />
+            Play all<span className="usa-sr-only"> {category} demos</span>
+          </button>
+        </div>
+      )}
+      {CARD_PREVIEWS.includes(preview) ? (
+        <TokenCards rows={rows} parts={parts} wide={preview === 'easing'} />
       ) : (
         <TokenGrid category={category} rows={rows} parts={parts} />
       )}
@@ -165,17 +182,18 @@ function TokenRows({ category, rows, open }) {
   );
 }
 
-function TokenCards({ rows, parts }) {
+const CARD_PREVIEWS = ['color', 'easing'];
+function TokenCards({ rows, parts, wide }) {
   return (
     // role: Safari drops list semantics when list-style is none.
-    <ul className="hds-token-cards" role="list">
+    <ul className={`hds-token-cards${wide ? ' hds-token-cards--wide' : ''}`} role="list">
       {rows.map((t) => {
-        const { name, usage } = parts(t);
+        const { name, usage, preview } = parts(t);
         return (
           <li className="hds-token-card" key={t.name} id={t.name.slice(2)}>
             {name}
             <div className="hds-token-value">{t.value}</div>
-            <Preview token={t} />
+            {preview}
             {usage}
           </li>
         );
@@ -205,7 +223,7 @@ function TokenGrid({ category, rows, parts }) {
       </thead>
       <tbody role="rowgroup">
         {rows.map((t) => {
-          const { name, usage } = parts(t);
+          const { name, usage, preview } = parts(t);
           return (
             <tr key={t.name} id={t.name.slice(2)} role="row">
               <td role="cell">
@@ -216,7 +234,7 @@ function TokenGrid({ category, rows, parts }) {
                 {t.value}
               </td>
               <td className="hds-token-table__preview" role="cell">
-                <Preview token={t} />
+                {preview}
               </td>
             </tr>
           );
@@ -276,13 +294,14 @@ function TokenName({ token, copied, onCopy }) {
   );
 }
 
-const SAMPLE = 'Artemis 2026';
+// Undated, so it never goes stale; has capitals and figures to compare.
+const SAMPLE = 'Apollo 11 Moon landing';
 const MAX_LENGTH = 240; // px. Longer bars do not fit the preview column.
 
 // One visual per `preview` kind from sd.config.js. The drawing is
 // decorative (the name and value cells carry the information), so it is
 // hidden from assistive tech; text beside it, like contrast ratios, is not.
-function Preview({ token }) {
+function Preview({ token, playAll, reduced }) {
   const v = `var(${token.name})`;
   const box = (style, children) => (
     <div className={`hds-token-preview hds-token-preview--${token.preview}`} style={style} aria-hidden="true">
@@ -327,9 +346,21 @@ function Preview({ token }) {
     case 'letter-spacing':
       return box({ letterSpacing: v }, SAMPLE);
     case 'easing':
-      return <MotionDemo token={token} easing={token.name} durationMs={EASING_DEMO_MS} />;
+      return (
+        <>
+          <Curve value={token.value} />
+          <MotionDemo token={token} easing={token.name} durationMs={EASING_DEMO_MS} {...{ playAll, reduced }} />
+        </>
+      );
     case 'duration':
-      return <MotionDemo token={token} easing={token.easing} duration={token.name} />;
+      return (
+        <>
+          <MotionDemo token={token} easing={token.easing} duration={token.name} {...{ playAll, reduced }} />
+          <p className="hds-token-pair">
+            Pair with <code>{token.easing}</code>
+          </p>
+        </>
+      );
     default:
       return null;
   }
@@ -371,15 +402,13 @@ function Contrast({ ratios }) {
 }
 
 // ─── Motion ──────────────────────────────────────────────────────────
-// A static drawing (the curve, or a bar scaled to the duration) plus a
-// play button. Nothing moves until the visitor presses play; then the dot
-// loops until they press pause (WCAG 2.2.2 covers only motion that starts
-// on its own, but a pause control is offered regardless). With prefers-reduced-motion, only the
-// static drawing is shown, matching HDS's rule that all motion is removed.
+// A dot crosses a track once per press, then returns to the start. Nothing
+// moves on its own and nothing loops, matching HDS motion guidance. Every
+// track in a block is the same length, so "Play all" is a fair race. With
+// prefers-reduced-motion the demos are not rendered at all.
 
 const EASING_DEMO_MS = 1000; // Curves are compared at one duration.
-const HOLD_MS = 800; // Pause at the end of each run, so each start is visible.
-const LONGEST_MS = 2000; // Duration bars are drawn against this.
+const HOLD_MS = 600; // Rest at the end before the dot returns.
 
 const toMs = (value) => {
   const n = parseFloat(value);
@@ -399,91 +428,72 @@ function useReducedMotion() {
   return reduced;
 }
 
-function MotionDemo({ token, easing, duration, durationMs }) {
-  const reduced = useReducedMotion();
-  const [playing, setPlaying] = useState(false);
+function MotionDemo({ token, easing, duration, durationMs, playAll, reduced }) {
   const track = useRef();
   const dot = useRef();
   const run = useRef();
 
-  // Built on first play, then paused and resumed in place. Read the shipped
-  // values from the custom properties, so the demo plays exactly what
-  // hds.min.css defines.
-  useEffect(() => {
-    if (!playing || reduced) {
-      run.current?.pause();
-      return;
-    }
-    if (!run.current) {
-      const css = getComputedStyle(dot.current);
-      const curve = css.getPropertyValue(easing).trim();
-      const ms = durationMs ?? toMs(css.getPropertyValue(duration).trim());
-      const distance = track.current.clientWidth - dot.current.offsetWidth;
-      const total = ms + HOLD_MS;
-      run.current = dot.current.animate(
-        [
-          { transform: 'translateX(0)', easing: curve },
-          { transform: `translateX(${distance}px)`, offset: ms / total },
-          { transform: `translateX(${distance}px)` },
-        ],
-        { duration: total, iterations: Infinity },
-      );
-    } else {
-      run.current.play();
-    }
-  }, [playing, reduced, easing, duration, durationMs]);
-
-  useEffect(() => () => run.current?.cancel(), []);
-  // Reduced motion switched on mid-play: drop the run, so the dot is back
-  // at rest rather than frozen partway along the track.
-  useEffect(() => {
-    if (!reduced) return;
+  // Reads the shipped values from the custom properties, so the demo plays
+  // exactly what hds.min.css defines.
+  const play = () => {
+    const css = getComputedStyle(dot.current);
+    const curve = css.getPropertyValue(easing).trim();
+    const ms = durationMs ?? toMs(css.getPropertyValue(duration));
+    const end = `translateX(${track.current.clientWidth - dot.current.offsetWidth}px)`;
+    const total = ms + HOLD_MS;
     run.current?.cancel();
-    run.current = null;
-    setPlaying(false);
-  }, [reduced]);
+    run.current = dot.current.animate(
+      [{ transform: 'translateX(0)', easing: curve }, { transform: end, offset: ms / total }, { transform: end }],
+      { duration: total },
+    );
+  };
 
-  const ms = durationMs ?? toMs(token.value);
+  // Only a new "Play all" press starts a run, not a remount after filtering.
+  const seen = useRef(playAll);
+  useEffect(() => {
+    if (playAll === seen.current) return;
+    seen.current = playAll;
+    if (!reduced) play();
+  });
+  useEffect(() => () => run.current?.cancel(), []);
+
+  if (reduced) return null;
   return (
     <div className="hds-token-motion">
-      <div className="hds-token-motion__figure" aria-hidden="true">
-        {token.preview === 'easing' ? (
-          <Curve value={token.value} />
-        ) : (
-          <div className="hds-token-motion__bar" style={{ width: `${Math.min(100, (ms / LONGEST_MS) * 100)}%` }} />
-        )}
-        {!reduced && (
-          <div className="hds-token-motion__track" ref={track}>
-            <div className="hds-token-motion__dot" ref={dot} />
-          </div>
-        )}
+      <button type="button" className="hds-token-button" aria-label={`Play ${token.name} demo`} onClick={play}>
+        <Icon sprite="hds-sprite" name="play" />
+      </button>
+      <div className="hds-token-motion__track" ref={track} aria-hidden="true">
+        <div className="hds-token-motion__dot" ref={dot} />
       </div>
-      {!reduced && (
-        <button
-          type="button"
-          className="hds-token-button"
-          aria-label={`${playing ? 'Pause' : 'Play'} ${token.name} demo`}
-          onClick={() => setPlaying((p) => !p)}
-        >
-          <Icon sprite="hds-sprite" name={playing ? 'pause' : 'play'} />
-        </button>
-      )}
     </div>
   );
 }
 
-// cubic-bezier(x1, y1, x2, y2) drawn in a unit square, y up.
+// cubic-bezier(x1, y1, x2, y2) as a graph of progress over time, y up,
+// with its two control handles.
 function Curve({ value }) {
   const n = (value.match(/-?\d*\.?\d+/g) || []).map(Number);
   if (n.length !== 4) return null;
   const [x1, y1, x2, y2] = n;
-  const S = 40;
-  const pt = (x, y) => `${x * S} ${S - y * S}`;
+  const [W, H] = [240, 120];
+  const at = (x, y) => [x * W, H - y * H];
+  const pt = (x, y) => at(x, y).join(' ');
+  const quarters = [0.25, 0.5, 0.75, 1];
+  const grid = quarters.map((q) => `M${pt(q, 0)}V0M${pt(0, q)}H${W}`).join('');
   return (
-    <svg className="hds-token-motion__curve" viewBox={`-4 -4 ${S + 8} ${S + 8}`}>
-      <path className="hds-token-motion__axis" d={`M0 0V${S}H${S}`} />
-      <path className="hds-token-motion__handle" d={`M${pt(0, 0)}L${pt(x1, y1)}M${pt(1, 1)}L${pt(x2, y2)}`} />
-      <path className="hds-token-motion__line" d={`M${pt(0, 0)}C${pt(x1, y1)} ${pt(x2, y2)} ${pt(1, 1)}`} />
-    </svg>
+    <div className="hds-token-curve" aria-hidden="true">
+      <span className="hds-token-curve__y">Progress</span>
+      <svg viewBox={`-5 -5 ${W + 10} ${H + 10}`}>
+        <path className="hds-token-curve__grid" d={grid} />
+        <path className="hds-token-curve__axis" d={`M0 0V${H}H${W}`} />
+        <path className="hds-token-curve__handle" d={`M${pt(0, 0)}L${pt(x1, y1)}M${pt(1, 1)}L${pt(x2, y2)}`} />
+        <path className="hds-token-curve__line" d={`M${pt(0, 0)}C${pt(x1, y1)} ${pt(x2, y2)} ${pt(1, 1)}`} />
+        {[at(x1, y1), at(x2, y2)].map(([cx, cy], i) => (
+          <circle key={i} className="hds-token-curve__point" cx={cx} cy={cy} r="3.5" />
+        ))}
+      </svg>
+      <span className="hds-token-curve__x">Time</span>
+    </div>
   );
 }
