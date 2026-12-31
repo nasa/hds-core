@@ -17,7 +17,7 @@ Last updated: 2026-09-09
 ## Quick Start
 
 ```bash
-npm install          # Install dependencies
+npm ci               # Install dependencies
 npm run build        # Full production build
 npm run dev          # Sass watch + Storybook (day-to-day development)
 npm test             # Run all Vitest functional and a11y tests
@@ -380,13 +380,15 @@ Chromatic accessibility tests are OFF; Vitest handles local a11y via axe-core. T
 
 ### Dependency and Toolchain Changes
 
-Any change to `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too. So does every Storybook, Storybook addon, or Vite bump, even with identical output. To keep that affordable, Dependabot groups those packages into one `storybook` PR (and one `storybook-security` PR for advisories) and skips their patch releases, which arrive rolled into the next minor's PR. Security updates still open at any version. A unit test fails if `scripts/visual-fingerprint.sh` hashes a package the groups or the patch-ignore rules miss.
+**Node version.** `.nvmrc` pins the exact Node version for local work (`nvm install`), Codespaces, and CI. Dependabot does not update it. To bump it, change `.nvmrc` and the two `node-version` values in `.github/workflows/release.yml` together.
+
+Any change to `.nvmrc`, `package.json`, `package-lock.json`, `.github/workflows/` or `.github/actions/` runs every CI job and lint step, so Dependabot PRs get full CI. If a bump changes built output, Chromatic runs too. So does every Storybook, Storybook addon, or Vite bump, even with identical output. To keep that affordable, Dependabot groups those packages into one `storybook` PR (and one `storybook-security` PR for advisories) and skips their patch releases, which arrive rolled into the next minor's PR. Security updates still open at any version. A unit test fails if `scripts/visual-fingerprint.sh` hashes a package the groups or the patch-ignore rules miss.
 
 ## Codespaces
 
 The devcontainer (`.devcontainer/devcontainer.json`) automates the full setup:
 
-- **`postCreateCommand`**: Runs once when the Codespace is created or rebuilt. Installs npm dependencies, runs a full build, and installs Playwright's Chromium binary and OS dependencies.
+- **`postCreateCommand`**: Runs once when the Codespace is created or rebuilt. Installs the Node version in `.nvmrc`, installs npm dependencies with `npm ci`, runs a full build, and installs Playwright's Chromium binary and OS dependencies.
 - **Auto-start task** (`.vscode/tasks.json`): Runs `npm run dev` every time the Codespace opens, in a dedicated terminal tab labeled "HDS Core Dev." The first time a user opens the Codespace, VS Code will prompt "This workspace has tasks that run automatically. Allow?" — they need to click Allow once.
 
 The intended Codespace experience: open → wait for build → Storybook auto-opens in browser → dedicated terminal shows Sass + Storybook output → default terminal is free for commands.
