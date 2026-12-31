@@ -16,3 +16,16 @@ $hds-enable-dataviz-tokens: false !default;
 /// Enable automatic dark mode detection via prefers-color-scheme
 /// @type Boolean
 $hds-enable-auto-dark-mode: false !default;
+
+/// Base path for fonts and images, emitted verbatim into url()s.
+/// The default matches the published `css/` + `assets/` layout.
+/// @type String
+$hds-asset-path: '../assets' !default;
+
+/// Image path (USWDS images and HDS icons).
+/// @type String
+$hds-image-path: '#{$hds-asset-path}/img' !default;
+
+/// Webfont path (Inter, DM Mono and Public Sans).
+/// @type String
+$hds-font-path: '#{$hds-asset-path}/fonts' !default;

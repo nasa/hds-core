@@ -46,7 +46,7 @@ Because your components are built on the shared HDS token surface rather than a 
 
 ## Configuration flags
 
-Two public flags are set when you load HDS Core, in the `with (...)` of your `@use`:
+Two public flags, and the [asset paths](#asset-paths), are set when you load HDS Core, in the `with (...)` of your `@use`:
 
 ```scss
 @use '@nasa-hds/core/scss' as * with (
@@ -65,6 +65,24 @@ Two public flags are set when you load HDS Core, in the `with (...)` of your `@u
 ```
 
 If you instead load the dataviz entry point (`@nasa-hds/core/scss/dataviz`), it always emits the tokens (into the `hds-dataviz` cascade layer), so the flag is not involved. Both entry points can be loaded from one stylesheet, but pick one route for the tokens: enabling the flag while also loading the dataviz entry point emits the same custom properties twice.
+
+### Asset paths
+
+By default, the compiled CSS looks for `assets/` one directory up from the stylesheet. To serve it from somewhere else, set `$hds-asset-path`:
+
+```scss
+@use '@nasa-hds/core/scss' as * with (
+  $hds-asset-path: '/hds-core/assets'
+);
+```
+
+| Setting           | Default                      |
+| ----------------- | ---------------------------- |
+| `$hds-asset-path` | `'../assets'`                |
+| `$hds-image-path` | `'#{$hds-asset-path}/img'`   |
+| `$hds-font-path`  | `'#{$hds-asset-path}/fonts'` |
+
+`$hds-asset-path` moves every font and image URL, USWDS's and HDS's. Set `$hds-image-path` or `$hds-font-path` only to split them, for example to serve fonts from a CDN. The value is written into your CSS as is, so it must be relative to the compiled stylesheet, root-relative, or absolute.
 
 ## HDS utility classes
 
@@ -128,6 +146,8 @@ Inside either scope, add `.hds-global-styles-reset` to an element to return it a
 ## USWDS settings
 
 USWDS Sass settings (`$theme-*` variables) cannot be overridden from consumer stylesheets. HDS Core calls `@use 'uswds-core' with (...)` internally before your entry point runs, and in Sass's module system a module can only be configured the first time it loads. A second `@use 'uswds-core' with (...)` in your own Sass throws a compile error, so do not add `@use 'uswds-core'` to your project stylesheets.
+
+The one USWDS setting HDS Core gives you a replacement for is the asset location. Instead of `$theme-image-path` and `$theme-font-path`, set [`$hds-asset-path`](#asset-paths).
 
 This is why `@use` and `@forward` order matters on the Sass path: forward HDS Core before any of your own Sass that touches USWDS, so HDS configures `uswds-core` first. (Compiled-CSS link order is separate and does not matter; HDS manages that with cascade layers.)
 

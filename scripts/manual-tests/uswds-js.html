@@ -1,9 +1,15 @@
 <!--
-  HDS Core — USWDS JS Component Test
-  Tests USWDS JS components that require DOMContentLoaded initialization.
-  These components fall back to native elements in Storybook due to
-  timing — this page confirms they work in a standard HTML context.
-  Not shipped. Open directly: npx serve . → /scripts/manual-tests/uswds-js.html
+  HDS Core: USWDS JavaScript manual check. Not shipped.
+
+  Loads the built CSS and uswds.min.js from dist/, the way an adopter's
+  page does, with no Storybook in between. Storybook starts USWDS its own
+  way (.storybook/utils/uswds-components.js), so a component that works
+  there can still break on a real page. Use this page to check the
+  shipped bundle against the shipped CSS.
+
+  Run `npm run build`, then `npx serve .` and open
+  /scripts/manual-tests/uswds-js.html. Every component should render
+  enhanced, not as a plain native input.
 -->
 <!doctype html>
 <html lang="en">

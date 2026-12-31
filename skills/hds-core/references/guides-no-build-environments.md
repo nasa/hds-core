@@ -8,17 +8,17 @@ Before using this guide, confirm your site is approved to remain standalone. See
 
 ## Add the stylesheet and scripts
 
-First [get the package](./overview-installation.md#get-the-package): download the dist zip or install via npm, and verify the download. Then add these to your HTML:
+First [get the package](./overview-installation.md#get-the-package): download the dist zip or install via npm, and verify the download. Copy the files into a folder of their own, such as `/hds-core/` (see [Assets](./overview-installation.md#assets)). Then add these to your HTML:
 
 ```html
 <head>
   <!-- Prevents flash of unstyled content on interactive components -->
-  <script src="path/to/hds-core/dist/js/uswds-init.min.js"></script>
-  <link rel="stylesheet" href="path/to/hds-core/dist/css/hds.min.css" />
+  <script src="/hds-core/js/uswds-init.min.js"></script>
+  <link rel="stylesheet" href="/hds-core/css/hds.min.css" />
 </head>
 <body>
   <!-- your content -->
-  <script src="path/to/hds-core/dist/js/uswds.min.js" defer></script>
+  <script src="/hds-core/js/uswds.min.js" defer></script>
 </body>
 ```
 

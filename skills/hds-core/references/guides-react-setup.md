@@ -24,7 +24,7 @@ Use a single compiled stylesheet that includes USWDS base styles, HDS overrides,
 npm install -D vite-plugin-static-copy
 ```
 
-HDS Core's Sass source references fonts and icons using relative paths (e.g. `url('../assets/fonts/...')`). The pre-compiled CSS path resolves these automatically, but Sass-from-source requires you to copy the assets to the expected location in your build output.
+HDS Core's Sass source references fonts and icons using relative paths (e.g. `url('../assets/fonts/...')`). The pre-compiled CSS path resolves these automatically, but Sass-from-source requires you to copy the assets to the expected location in your build output. To serve them from a different location instead, set [`$hds-asset-path`](./guides-sass-configuration.md#asset-paths).
 
 **2. Your Sass entry point:**
 

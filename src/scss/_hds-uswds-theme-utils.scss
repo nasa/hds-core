@@ -6,6 +6,7 @@
 // $output-these-utilities is enabled by default. Keep in sync.
 // ============================================================
 
+@use 'hds-config' as *;
 @use 'hds-tokens' as hds;
 @use 'sass:map';
 @use 'uswds-core' with (
@@ -19,8 +20,8 @@
   // ----------------------------------------------------------
   // Asset Paths
   // ----------------------------------------------------------
-  $theme-image-path: '../assets/img',
-  $theme-font-path: '../assets/fonts',
+  $theme-image-path: $hds-image-path,
+  $theme-font-path: $hds-font-path,
 
   // ----------------------------------------------------------
   // Base Color Family — Carbon Scale
