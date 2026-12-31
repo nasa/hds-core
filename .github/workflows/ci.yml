@@ -134,6 +134,7 @@ jobs:
               - 'scripts/**'
             # Dependencies and the CI definition. Runs everything.
             toolchain:
+              - '.nvmrc'
               - 'package.json'
               - 'package-lock.json'
               - '.github/workflows/**'

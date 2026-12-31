@@ -1,5 +1,5 @@
-# Shared Node setup: pins the Node version and installs dependencies with a
-# cached node_modules so repeat installs across jobs are near-instant.
+# Shared Node setup: uses the Node version in .nvmrc and installs dependencies with
+# a cached node_modules so repeat installs across jobs are near-instant.
 #
 # The cache is keyed on the OS, Node version, and package-lock.json hash, so
 # it only reinstalls when the lockfile changes. setup-node's own 'npm' cache
@@ -14,9 +14,10 @@ description: 'Set up Node and install dependencies with a cached node_modules.'
 runs:
   using: 'composite'
   steps:
-    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+    - id: node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: '24.15.0'
+        node-version-file: '.nvmrc'
         cache: 'npm'
 
     - name: Restore node_modules
@@ -24,7 +25,7 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: node_modules
-        key: node-modules-${{ runner.os }}-node-24.15.0-${{ hashFiles('package-lock.json') }}
+        key: node-modules-${{ runner.os }}-node-${{ steps.node.outputs.node-version }}-${{ hashFiles('package-lock.json') }}
 
     - name: Install dependencies
       if: steps.cache-node-modules.outputs.cache-hit != 'true'
