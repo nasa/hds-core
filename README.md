@@ -14,7 +14,7 @@ Before adopting HDS Core, please read our [Getting Started guide](https://nasa.g
 
 ## Requirements
 
-- Node.js 20+
+- Node.js 20+ to install the package; 22.22.3+ or 24.15+ to build HDS Core from source
 - npm 10+
 - Peer dependency: `@uswds/uswds` 3.14+
 
