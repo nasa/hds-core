@@ -337,7 +337,123 @@ Step indicator markup from an existing USWDS site renders in HDS styles with no 
 
 For new pages, drop the header and use the current step's title as the page heading (see [Usability guidance](#usability-guidance)). If you keep the header, use the heading level that fits your page outline rather than the `<h4>` in the USWDS sample code. HDS Figma shows no header on the default step indicator. Whether HDS should hide the header on the default form to match is under design review; for now it stays visible.
 
-The USWDS `--counters`, `--counters-sm`, and `--center` variants still render, but they are not part of the HDS design and their numbered circles keep the USWDS look on every background. `--no-labels` hides titles visually the same way condensed does.
+The USWDS `--counters`, `--counters-sm`, `--center`, and `--no-labels` variants are supported for existing sites only. They are not part of the HDS design, so use the default or condensed form on new pages.
+
+```html
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+
+<div class="usa-step-indicator usa-step-indicator--counters" aria-label="progress">
+  <ol class="usa-step-indicator__segments">
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Academic background <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
+      <span class="usa-step-indicator__segment-label">Opportunity preferences</span>
+    </li>
+    <li class="usa-step-indicator__segment">
+      <span class="usa-step-indicator__segment-label">Review and submit <span class="usa-sr-only">not completed</span></span>
+    </li>
+  </ol>
+  <div class="usa-step-indicator__header">
+    <h4 class="usa-step-indicator__heading">
+      <span class="usa-step-indicator__heading-counter">
+        <span class="usa-sr-only">Step</span>
+        <span class="usa-step-indicator__current-step">3</span>
+        <span class="usa-step-indicator__total-steps">of 4</span>
+      </span>
+      <span class="usa-step-indicator__heading-text">Opportunity preferences</span>
+    </h4>
+  </div>
+</div>
+
+<div class="usa-step-indicator usa-step-indicator--counters-sm" aria-label="progress">
+  <ol class="usa-step-indicator__segments">
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Academic background <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
+      <span class="usa-step-indicator__segment-label">Opportunity preferences</span>
+    </li>
+    <li class="usa-step-indicator__segment">
+      <span class="usa-step-indicator__segment-label">Review and submit <span class="usa-sr-only">not completed</span></span>
+    </li>
+  </ol>
+  <div class="usa-step-indicator__header">
+    <h4 class="usa-step-indicator__heading">
+      <span class="usa-step-indicator__heading-counter">
+        <span class="usa-sr-only">Step</span>
+        <span class="usa-step-indicator__current-step">3</span>
+        <span class="usa-step-indicator__total-steps">of 4</span>
+      </span>
+      <span class="usa-step-indicator__heading-text">Opportunity preferences</span>
+    </h4>
+  </div>
+</div>
+
+<div class="usa-step-indicator usa-step-indicator--center" aria-label="progress">
+  <ol class="usa-step-indicator__segments">
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Academic background <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
+      <span class="usa-step-indicator__segment-label">Opportunity preferences</span>
+    </li>
+    <li class="usa-step-indicator__segment">
+      <span class="usa-step-indicator__segment-label">Review and submit <span class="usa-sr-only">not completed</span></span>
+    </li>
+  </ol>
+  <div class="usa-step-indicator__header">
+    <h4 class="usa-step-indicator__heading">
+      <span class="usa-step-indicator__heading-counter">
+        <span class="usa-sr-only">Step</span>
+        <span class="usa-step-indicator__current-step">3</span>
+        <span class="usa-step-indicator__total-steps">of 4</span>
+      </span>
+      <span class="usa-step-indicator__heading-text">Opportunity preferences</span>
+    </h4>
+  </div>
+</div>
+
+<div class="usa-step-indicator usa-step-indicator--no-labels" aria-label="progress">
+  <ol class="usa-step-indicator__segments">
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Personal information <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--complete">
+      <span class="usa-step-indicator__segment-label">Academic background <span class="usa-sr-only">completed</span></span>
+    </li>
+    <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
+      <span class="usa-step-indicator__segment-label">Opportunity preferences</span>
+    </li>
+    <li class="usa-step-indicator__segment">
+      <span class="usa-step-indicator__segment-label">Review and submit <span class="usa-sr-only">not completed</span></span>
+    </li>
+  </ol>
+  <div class="usa-step-indicator__header">
+    <h4 class="usa-step-indicator__heading">
+      <span class="usa-step-indicator__heading-counter">
+        <span class="usa-sr-only">Step</span>
+        <span class="usa-step-indicator__current-step">3</span>
+        <span class="usa-step-indicator__total-steps">of 4</span>
+      </span>
+      <span class="usa-step-indicator__heading-text">Opportunity preferences</span>
+    </h4>
+  </div>
+</div>
+    </div>
+```
+
+- **Numbered circles** (`--counters`, `--counters-sm`) use HDS colors on every palette: filled for completed and current steps, outlined for upcoming ones. They show the number only, without the check icon. The error state is not designed for numbered circles.
+- **No labels** (`--no-labels`) hides titles visually but keeps them for screen readers, the same way condensed does.
 
 For a full multi-page form built from unmodified USWDS markup, see the [Multi-Step Form guide](https://nasa.github.io/hds-core/?path=/story/guides-existing-uswds-site-multi-step-form--form-templates).
 

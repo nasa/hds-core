@@ -128,6 +128,7 @@ src/scss/hds-uswds.scss
 --hds-palette-social-hover-fill
 --hds-palette-social-icon
 --hds-palette-step-complete
+--hds-palette-step-complete-text
 --hds-palette-step-current
 --hds-palette-step-track
 --hds-palette-text

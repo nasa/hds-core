@@ -54,6 +54,8 @@
 //   Title        → --hds-palette-text
 //   Caption      → --hds-palette-muted
 //   Complete icon → Active Green, every palette
+//   Counter circles → filled with the complete / current bar
+//                  color, or a muted outline (legacy only)
 //
 // RESPONSIVE:
 //   Mobile (<640px):  condensed form, whatever the markup.
@@ -90,8 +92,8 @@ $_bar-height: 6px;
 // Condensed segments: 40px, fixed but allowed to shrink.
 $_condensed-segment-width: units(5);
 
-// USWDS counter sizes, needed to re-place labels in the legacy
-// counters variants (see below).
+// USWDS counter sizes, needed to place circles and labels in the
+// legacy counters variants (see below).
 $_counter-size: units(5);
 $_counter-size-sm: units(3);
 
@@ -317,7 +319,6 @@ $_counter-size-sm: units(3);
 //
 // --no-labels: full-width bars, labels hidden. Hidden visually
 // (not display: none) for the same reason as condensed.
-// ------------------------------------------------------------
 
 .usa-step-indicator--no-labels {
   .usa-step-indicator__segment-label,
@@ -326,15 +327,89 @@ $_counter-size-sm: units(3);
   }
 }
 
-// --counters / --counters-sm: re-place the label below the
-// counter circle using HDS's bar height. Counter circles keep
-// the USWDS treatment and are not palette-aware.
-@include at-media($theme-step-indicator-min-width) {
-  .usa-step-indicator--counters .usa-step-indicator__segment-label {
-    margin-block-start: calc((#{$_counter-size} + #{$_bar-height}) / 2 + #{units(1)});
+// --counters / --counters-sm: USWDS number circles in HDS colors.
+// Complete and current are filled, as HDS Figma draws numbered
+// markers; upcoming is outlined. The gap around each circle is
+// the palette surface. Two fixes to USWDS geometry: circles
+// center on the 6px bar, and the completed check is dropped
+// because the circle already carries the state.
+//
+// USWDS draws the circles from this width up, and hides them in
+// --no-labels with display: none, so display is not set here.
+// ------------------------------------------------------------
+
+@mixin step-indicator-counter($size) {
+  .usa-step-indicator__segment::before {
+    line-height: $size;
+    top: calc((#{$size} - #{$_bar-height}) / -2);
   }
 
-  .usa-step-indicator--counters-sm .usa-step-indicator__segment-label {
-    margin-block-start: calc((#{$_counter-size-sm} + #{$_bar-height}) / 2 + #{units(1)});
+  .usa-step-indicator__segment-label {
+    margin-block-start: calc((#{$size} + #{$_bar-height}) / 2 + #{units(1)});
+  }
+}
+
+@include at-media($theme-step-indicator-min-width) {
+  .usa-step-indicator--counters,
+  .usa-step-indicator--counters-sm {
+    .usa-step-indicator__segment::before {
+      background-color: var(--hds-palette-bg, #{$hds-color-spacesuit-white});
+      box-shadow:
+        inset 0 0 0 2px var(--hds-palette-muted, #{$hds-color-carbon-60}),
+        0 0 0 units('05') var(--hds-palette-bg, #{$hds-color-spacesuit-white});
+      color: var(--hds-palette-text, #{$hds-color-carbon-90});
+      font-weight: $hds-font-weight-semibold;
+      padding: 0;
+
+      // Shadows are dropped in this mode; redraw the outline.
+      @media (forced-colors: active) {
+        outline: 2px solid CanvasText;
+        outline-offset: -2px;
+      }
+    }
+
+    .usa-step-indicator__segment--complete::before,
+    .usa-step-indicator__segment--current::before {
+      box-shadow: 0 0 0 units('05') var(--hds-palette-bg, #{$hds-color-spacesuit-white});
+
+      // Keeps Chromium's text backplate from covering the fill.
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
+    }
+
+    .usa-step-indicator__segment--complete::before {
+      background-color: var(--hds-palette-step-complete, #{$hds-color-nasa-blue-tint});
+      color: var(--hds-palette-step-complete-text, #{$hds-color-carbon-90});
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+        box-shadow: none;
+        color: Canvas;
+      }
+    }
+
+    .usa-step-indicator__segment--current::before {
+      background-color: var(--hds-palette-step-current, #{$hds-color-nasa-blue});
+      color: var(--hds-palette-bg, #{$hds-color-spacesuit-white});
+
+      @media (forced-colors: active) {
+        background-color: Highlight;
+        box-shadow: none;
+        color: HighlightText;
+      }
+    }
+
+    .usa-step-indicator__segment--complete .usa-step-indicator__segment-label::before {
+      content: none;
+    }
+  }
+
+  .usa-step-indicator--counters {
+    @include step-indicator-counter($_counter-size);
+  }
+
+  .usa-step-indicator--counters-sm {
+    @include step-indicator-counter($_counter-size-sm);
   }
 }

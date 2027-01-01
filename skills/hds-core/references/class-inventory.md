@@ -8,9 +8,9 @@ Every class HDS Core ships that an agent may need, for `@nasa-hds/core` v0.11.0.
 This table is the union of two sources, because neither is complete on its own:
 
 - **172 HDS-authored selectors** from `public-api.snapshot.txt`, the enforced adopter
-  contract. 38 of them appear in no documented example, so their
+  contract. 35 of them appear in no documented example, so their
   element column reads `—`; they still exist in the shipped CSS.
-- **26 inherited USWDS classes** that documented example markup depends on.
+- **27 inherited USWDS classes** that documented example markup depends on.
   These are not HDS-authored and will never appear in the snapshot, but the examples do not work
   without them — `.usa-sr-only`, for instance.
 
@@ -208,10 +208,11 @@ not error, it just will not style.
 | `.usa-skipnav` | — | USWDS, restyled by HDS | — not in an example |
 | `.usa-sr-only` | `<div>`, `<span>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md), [`components-table-guidance`](./components-table-guidance.md) |
 | `.usa-step-indicator` | `<div>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator--center` | `<div>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
 | `.usa-step-indicator--condensed` | `<div>` | HDS-only, not in USWDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
-| `.usa-step-indicator--counters` | — | USWDS, restyled by HDS | — not in an example |
-| `.usa-step-indicator--counters-sm` | — | USWDS, restyled by HDS | — not in an example |
-| `.usa-step-indicator--no-labels` | — | USWDS, restyled by HDS | — not in an example |
+| `.usa-step-indicator--counters` | `<div>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator--counters-sm` | `<div>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
+| `.usa-step-indicator--no-labels` | `<div>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
 | `.usa-step-indicator__current-step` | `<span>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
 | `.usa-step-indicator__header` | `<div>` | USWDS (inherited) | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |
 | `.usa-step-indicator__heading` | `<h4>`, `<p>` | USWDS, restyled by HDS | [`components-step-indicator-guidance`](./components-step-indicator-guidance.md) |

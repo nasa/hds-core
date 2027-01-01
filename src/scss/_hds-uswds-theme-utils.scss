@@ -437,8 +437,8 @@
   // an upstream default change cannot move the condensed collapse.
   // Color settings reject hex, so segment colors are the nearest
   // tokens to the white-palette bars: NASA Blue (current), NASA
-  // Blue Tint (complete), and the 20% track (pending). They show
-  // only on the USWDS counters variants' circles.
+  // Blue Tint (complete), and the 20% track (pending). HDS palette
+  // colors override them in the compiled CSS.
   $theme-step-indicator-font-family: 'heading',
   $theme-step-indicator-label-font-size: 'xs',
   $theme-step-indicator-heading-font-family: 'body',

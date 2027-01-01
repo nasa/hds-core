@@ -294,8 +294,7 @@ export const LegacyUSWDS = {
   render: () => legacyUSWDS(),
 };
 
-// USWDS variants outside the HDS design. Hidden: shown only to check
-// that migrated markup keeps rendering.
+// USWDS variants outside the HDS design, kept for migrated markup.
 export const LegacyUSWDSVariants = {
   name: 'Legacy USWDS variants',
   tags: ['!dev'],
@@ -317,4 +316,11 @@ export const PaletteA11y = {
   tags: ['!dev'],
   parameters: paletteA11yParams,
   render: paletteRender(AllVariants.render),
+};
+
+export const PaletteA11yLegacy = {
+  name: 'Palette a11y [legacy variants]',
+  tags: ['!dev'],
+  parameters: paletteA11yParams,
+  render: paletteRender(LegacyUSWDSVariants.render),
 };
