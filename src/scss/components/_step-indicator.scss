@@ -54,8 +54,8 @@
 //   Title        → --hds-palette-text
 //   Caption      → --hds-palette-muted
 //   Complete icon → Active Green, every palette
-//   Counter circles → filled with the complete / current bar
-//                  color, or a muted outline (legacy only)
+//   Counter circles → --hds-palette-step-counter-* (legacy only):
+//                  one blue darker than the bar, white number
 //
 // RESPONSIVE:
 //   Mobile (<640px):  condensed form, whatever the markup.
@@ -355,7 +355,7 @@ $_counter-size-sm: units(3);
     .usa-step-indicator__segment::before {
       background-color: var(--hds-palette-bg, #{$hds-color-spacesuit-white});
       box-shadow:
-        inset 0 0 0 2px var(--hds-palette-muted, #{$hds-color-carbon-60}),
+        inset 0 0 0 2px var(--hds-palette-step-counter-outline, #{$hds-color-carbon-50}),
         0 0 0 units('05') var(--hds-palette-bg, #{$hds-color-spacesuit-white});
       color: var(--hds-palette-text, #{$hds-color-carbon-90});
       font-weight: $hds-font-weight-semibold;
@@ -371,6 +371,7 @@ $_counter-size-sm: units(3);
     .usa-step-indicator__segment--complete::before,
     .usa-step-indicator__segment--current::before {
       box-shadow: 0 0 0 units('05') var(--hds-palette-bg, #{$hds-color-spacesuit-white});
+      color: var(--hds-palette-step-counter-text, #{$hds-color-spacesuit-white});
 
       // Keeps Chromium's text backplate from covering the fill.
       @media (forced-colors: active) {
@@ -379,8 +380,7 @@ $_counter-size-sm: units(3);
     }
 
     .usa-step-indicator__segment--complete::before {
-      background-color: var(--hds-palette-step-complete, #{$hds-color-nasa-blue-tint});
-      color: var(--hds-palette-step-complete-text, #{$hds-color-carbon-90});
+      background-color: var(--hds-palette-step-counter-complete, #{$hds-color-nasa-blue});
 
       @media (forced-colors: active) {
         background-color: CanvasText;
@@ -390,8 +390,7 @@ $_counter-size-sm: units(3);
     }
 
     .usa-step-indicator__segment--current::before {
-      background-color: var(--hds-palette-step-current, #{$hds-color-nasa-blue});
-      color: var(--hds-palette-bg, #{$hds-color-spacesuit-white});
+      background-color: var(--hds-palette-step-counter-current, #{$hds-color-nasa-blue-shade});
 
       @media (forced-colors: active) {
         background-color: Highlight;
@@ -402,6 +401,15 @@ $_counter-size-sm: units(3);
 
     .usa-step-indicator__segment--complete .usa-step-indicator__segment-label::before {
       content: none;
+    }
+  }
+
+  // USWDS drops segment gaps here (unless centered or unlabeled),
+  // so there is no half-gap to cancel at the row's edges.
+  .usa-step-indicator--counters,
+  .usa-step-indicator--counters-sm {
+    &:not(.usa-step-indicator--center, .usa-step-indicator--no-labels) .usa-step-indicator__segments {
+      margin-inline: 0;
     }
   }
 

@@ -452,7 +452,7 @@ The USWDS `--counters`, `--counters-sm`, `--center`, and `--no-labels` variants 
     </div>
 ```
 
-- **Numbered circles** (`--counters`, `--counters-sm`) use HDS colors on every palette: filled for completed and current steps, outlined for upcoming ones. They show the number only, without the check icon. The error state is not designed for numbered circles.
+- **Numbered circles** (`--counters`, `--counters-sm`) use HDS colors on every palette: filled for completed and current steps, outlined for upcoming ones. Circles are one blue darker than their bars so the numbers stay white and readable. On the blue palette, circles match their bars and the numbers are dark blue. They show the number only, without the check icon. The error state is not designed for numbered circles.
 - **No labels** (`--no-labels`) hides titles visually but keeps them for screen readers, the same way condensed does.
 
 For a full multi-page form built from unmodified USWDS markup, see the [Multi-Step Form guide](https://nasa.github.io/hds-core/?path=/story/guides-existing-uswds-site-multi-step-form--form-templates).

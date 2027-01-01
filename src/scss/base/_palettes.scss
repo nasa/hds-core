@@ -103,12 +103,17 @@
   // (both clear WCAG 1.4.11 3:1). The upcoming track stays a
   // translucent 20% overlay per Figma; it is decorative, the label
   // and its visually hidden status text carry the state.
-  // complete-text is the number on a complete counter circle: 4.5:1
-  // against step-complete.
   --hds-palette-step-track: rgb(0 0 0 / 20%);
   --hds-palette-step-complete: #{$hds-color-nasa-blue-tint};
-  --hds-palette-step-complete-text: #{$hds-color-carbon-90};
   --hds-palette-step-current: #{$hds-color-nasa-blue};
+
+  // USWDS numbered circles: one blue darker than their bar, because
+  // no HDS color reads at 4.5:1 on both bar blues. Numbers then stay
+  // one color across complete and current.
+  --hds-palette-step-counter-complete: #{$hds-color-nasa-blue};
+  --hds-palette-step-counter-current: #{$hds-color-nasa-blue-shade};
+  --hds-palette-step-counter-text: #{$hds-color-spacesuit-white};
+  --hds-palette-step-counter-outline: #{$hds-color-carbon-50};
 }
 
 // --- Dark scheme (dark, black) ---
@@ -169,8 +174,14 @@
   // current stays the higher-contrast bar on a dark surface.
   --hds-palette-step-track: rgb(255 255 255 / 20%);
   --hds-palette-step-complete: #{$hds-color-nasa-blue};
-  --hds-palette-step-complete-text: #{$hds-color-spacesuit-white};
   --hds-palette-step-current: #{$hds-color-nasa-blue-tint};
+
+  // Blue Shade is under 3:1 on dark surfaces. Accepted: the number
+  // (10:1), the bar (3.5:1), and hidden status text carry the state.
+  --hds-palette-step-counter-complete: #{$hds-color-nasa-blue-shade};
+  --hds-palette-step-counter-current: #{$hds-color-nasa-blue};
+  --hds-palette-step-counter-text: #{$hds-color-spacesuit-white};
+  --hds-palette-step-counter-outline: #{$hds-color-carbon-50};
 
   @if $hds-enable-dataviz-tokens {
     @include scheme-dataviz-dark;
@@ -234,8 +245,10 @@
   // both blues down one shade to hold the hierarchy: NASA Blue
   // complete 3.36:1, NASA Blue Shade current 6.58:1.
   --hds-palette-step-complete: #{$hds-color-nasa-blue};
-  --hds-palette-step-complete-text: #{$hds-color-spacesuit-white};
   --hds-palette-step-current: #{$hds-color-nasa-blue-shade};
+
+  // Circles inherit the light scheme, which equals these bars.
+  --hds-palette-step-counter-outline: #{$hds-color-carbon-60};
 }
 
 // Palette 4 — Dark (Carbon 90)
@@ -316,8 +329,11 @@
   // Carbon 30 complete 5.13:1, Spacesuit White current 10.04:1.
   --hds-palette-step-track: rgb(255 255 255 / 20%);
   --hds-palette-step-complete: #{$hds-color-carbon-30};
-  --hds-palette-step-complete-text: #{$hds-color-nasa-blue-shade};
   --hds-palette-step-current: #{$hds-color-spacesuit-white};
+  --hds-palette-step-counter-complete: #{$hds-color-carbon-30};
+  --hds-palette-step-counter-current: #{$hds-color-spacesuit-white};
+  --hds-palette-step-counter-text: #{$hds-color-nasa-blue-shade};
+  --hds-palette-step-counter-outline: #{$hds-color-carbon-10};
 
   // Data visualization: Blue palette inherits light defaults
   // from :root (base/_custom-properties.scss). Chart surfaces

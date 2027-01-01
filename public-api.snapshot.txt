@@ -128,7 +128,10 @@ src/scss/hds-uswds.scss
 --hds-palette-social-hover-fill
 --hds-palette-social-icon
 --hds-palette-step-complete
---hds-palette-step-complete-text
+--hds-palette-step-counter-complete
+--hds-palette-step-counter-current
+--hds-palette-step-counter-outline
+--hds-palette-step-counter-text
 --hds-palette-step-current
 --hds-palette-step-track
 --hds-palette-text
@@ -549,6 +552,7 @@ hds-type-classes
 .usa-site-alert--info
 .usa-skipnav
 .usa-step-indicator
+.usa-step-indicator--center
 .usa-step-indicator--condensed # hds-only
 .usa-step-indicator--counters
 .usa-step-indicator--counters-sm
