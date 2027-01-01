@@ -544,10 +544,12 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 // container by 1.8px per side, which exactly clips the scaled
 // viewbox padding. mask-position: center keeps it centered.
 //
-// Icon color: --hds-palette-error-indicator (NASA Red on light/dark).
-// Text color: --hds-palette-error-text (NASA Red Shade on light/dark).
-// These are intentionally different tokens — the icon uses the
-// brighter red and the text uses the darker shade for contrast.
+// Icon color: --hds-palette-error-indicator (NASA Red on white/light,
+// NASA Red Tint on dark/black).
+// Text color: --hds-palette-error-text (NASA Red Shade on white/light,
+// NASA Red Tint on dark/black).
+// These are intentionally different tokens — on light surfaces the
+// text needs a darker red than the icon for contrast.
 // Palette-specific overrides live in base/_palettes.scss.
 
 .usa-input--error,

@@ -49,8 +49,10 @@
 //   Upcoming bar → --hds-palette-step-track (20% overlay)
 //   Complete bar → --hds-palette-step-complete
 //   Current bar  → --hds-palette-step-current
-//   Error bar    → --hds-palette-error-indicator (one red with
-//                  the form beneath; token wins over Figma)
+//   Error bar    → --hds-palette-error-indicator, same red as
+//     and icon     form field errors. Figma swaps the two reds:
+//                  its Red Tint on light is 3.04:1 on white and
+//                  2.8:1 on Carbon 05. Do not "correct" to Figma.
 //   Title        → --hds-palette-text
 //   Caption      → --hds-palette-muted
 //   Complete icon → Active Green, every palette
