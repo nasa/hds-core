@@ -331,7 +331,7 @@ USWDS reuses the `.usa-accordion*` classes outside real accordions — for the b
 
 ## Storybook
 
-**Version:** Storybook 10 with Vite (ESM-only)
+**Version:** Storybook 11 with Vite (ESM-only)
 
 **Stories:** HTML template literals (not React/Twig). JSX used only for docs helpers (`Note.jsx`, `StatusBadge.jsx`, `TokenTable.jsx`).
 
@@ -344,7 +344,7 @@ USWDS reuses the `.usa-accordion*` classes outside real accordions — for the b
 - `storybook-addon-pseudo-states` — hover/focus/active simulation
 - `@chromatic-com/storybook` — visual regression testing
 
-**Server flags:** `--no-open` (devcontainer port forwarding handles the browser tab) and `--ci` (skips interactive prompts — auto-selects next port if 6006 is occupied, prevents the process from hanging in unattended environments).
+**Server flags:** `--ci` (skips interactive prompts — auto-selects next port if 6006 is occupied, prevents the process from hanging in unattended environments).
 
 **Codespaces:** Vite file watching requires polling mode. Configured in `main.js`. Sass watch also uses `--poll` for consistent recompilation in remote containers.
 

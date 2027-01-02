@@ -47,7 +47,7 @@ const baseUrl = opt('base-url', 'https://nasa.github.io/hds-core').replace(/\/$/
 const outDir = path.join(distDir, 'llms');
 const PORT = 6120;
 
-// Sidebar order from .storybook/preview.js storySort.
+// Sidebar order from .storybook/main.js storySorts.
 const SECTIONS = ['Overview', 'Reference', 'Foundations', 'Components', 'Guides', 'About'];
 
 // ─── Static file server (Playwright needs an origin, not file://) ─────────────
