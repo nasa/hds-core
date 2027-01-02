@@ -52,9 +52,7 @@
 @use 'hds-tokens' as *;
 @use 'hds-mixins' as *;
 @use 'hds-typography' as *;
-
-// HDS check icon — replaces USWDS default checkmark glyph
-$hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M17.7071 5.70712L7.99995 15.4142L2.29285 9.70712L3.70706 8.29291L7.99995 12.5858L16.2928 4.29291L17.7071 5.70712Z' fill='%23fff'/%3E%3C/svg%3E");
+@use 'inlined-icons' as icons;
 
 // ── Container resets ──────────────────────────────────────────
 // USWDS applies $theme-input-background-color to checkbox/radio
@@ -302,7 +300,7 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 // Selected — blue fill, HDS check icon, Shade/Tint stroke
 .usa-checkbox__input:checked + .usa-checkbox__label::before {
   background-color: var(--hds-palette-control-fill);
-  background-image: #{$hds-checkbox-icon};
+  background-image: #{icons.$check};
   background-position: center center;
   background-size: 16px auto;
   background-repeat: no-repeat;
@@ -322,7 +320,7 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
   @media (forced-colors: active) {
     background-color: Highlight;
     mask:
-      #{$hds-checkbox-icon} center / 16px auto no-repeat exclude,
+      #{icons.$check} center / 16px auto no-repeat exclude,
       linear-gradient(#000, #000) center / calc(100% + 8px) calc(100% + 8px) no-repeat;
     mask-clip: no-clip;
   }
@@ -353,7 +351,7 @@ $hds-checkbox-icon: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='
 // Disabled + checked — preserve HDS icon with dimmed colors
 .usa-checkbox__input:disabled:checked + .usa-checkbox__label::before {
   background-color: var(--hds-palette-disabled);
-  background-image: #{$hds-checkbox-icon};
+  background-image: #{icons.$check};
   background-position: center center;
   background-size: 16px auto;
   background-repeat: no-repeat;

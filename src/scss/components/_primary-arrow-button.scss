@@ -27,12 +27,7 @@
 @use 'uswds-core' as *;
 @use 'hds-tokens' as *;
 @use 'hds-mixins' as *;
-
-// Inlined from src/assets/img/hds-icons/arrow-line-{right,diagonal}.svg
-// (filled paths, fill='white' for the always-white-on-red circle).
-// Keeps glyph identity with the HDS icon family used elsewhere.
-$_arrow-right: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 11.1944L15.7545 11.1944L10.9496 16.3277L12.5145 18L20 10L12.5145 2L10.9496 3.6723L15.7545 8.80562L0 8.80562L0 11.1944Z' fill='white'/%3E%3C/svg%3E");
-$_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.77359 17.9156L14.9137 6.77551L15.1459 13.8029L17.435 13.8788L17.0712 2.92893L6.1213 2.5651L6.1972 4.85419L13.2246 5.0864L2.08448 16.2265L3.77359 17.9156Z' fill='white'/%3E%3C/svg%3E");
+@use 'inlined-icons' as icons;
 
 // ── Base ──────────────────────────────────────────────────────
 
@@ -54,7 +49,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 
   &::after {
     background-color: var(--hds-palette-btn-primary-bg, #{$hds-color-nasa-red});
-    background-image: #{$_arrow-right};
+    background-image: #{icons.$arrow-line-right};
     background-position: center;
     background-repeat: no-repeat;
     background-size: 55%;
@@ -72,7 +67,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
       background-color: LinkText;
       background-image: none;
       mask:
-        #{$_arrow-right} center / 55% no-repeat exclude,
+        #{icons.$arrow-line-right} center / 55% no-repeat exclude,
         linear-gradient(#000, #000);
     }
   }
@@ -110,7 +105,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
 .hds-btn-primary-arrow--external::after,
 .hds-btn-primary-arrow.usa-link--external::after,
 .hds-btn--primary.usa-link--external::after { // deprecated, will be removed in the next major version
-  background-image: #{$_arrow-diagonal};
+  background-image: #{icons.$arrow-line-diagonal};
   mask-image: none;
   padding: 0;
 
@@ -119,7 +114,7 @@ $_arrow-diagonal: url("data:image/svg+xml,%3Csvg viewBox='-2 -2 24 24' xmlns='ht
   @media (forced-colors: active) {
     background-color: LinkText;
     mask:
-      #{$_arrow-diagonal} center / 55% no-repeat exclude,
+      #{icons.$arrow-line-diagonal} center / 55% no-repeat exclude,
       linear-gradient(#000, #000);
   }
 }
