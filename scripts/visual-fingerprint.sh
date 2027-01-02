@@ -21,7 +21,7 @@ cd "${1:-$SCRIPT_DIR/..}"
 
 # Packages whose upgrade can change a snapshot with no change to our own
 # files: Storybook and its addons render the preview, Vite builds it.
-PREVIEW_PACKAGES='^(storybook|@storybook/[^/]+|storybook-addon-[^/]+|storybook-design-token|@chromatic-com/[^/]+|vite)$'
+PREVIEW_PACKAGES='^(storybook|@storybook/[^/]+|storybook-addon-[^/]+|@chromatic-com/[^/]+|vite)$'
 
 # shasum (not sha256sum) for macOS. Its mode marker (' ' vs '*') differs by
 # OS, so sed strips it. Paths stay in the hash so renames count.

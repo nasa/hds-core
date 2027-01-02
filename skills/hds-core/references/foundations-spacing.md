@@ -8,9 +8,23 @@ For grid layout and breakpoints, see [Grid](./foundations-grid.md).
 
 ## Spacing scale
 
-The scale below is generated from `tokens.json`, so it always matches what ships. Whole-number steps are the primary layout scale. Fractional steps (`0-5`, `1-5`, `2-5`) are intermediate values for component-internal spacing only, never for layout. Click on the info icon on any token for its usage guidance.
+The scale below is generated from `tokens.json`, so it always matches what ships. Whole-number steps are the primary layout scale. Fractional steps (`0-5`, `1-5`, `2-5`) are intermediate values for component-internal spacing only, never for layout. Each token is listed with its usage guidance.
 
-<DesignTokenDocBlock categoryName="Spacing" viewType="table" />
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--hds-spacing-0` | `0px` | Zero spacing, to explicitly collapse gaps. |
+| `--hds-spacing-1` | `8px` | Tightest spacing, for closely related elements within a single component. |
+| `--hds-spacing-2` | `16px` | Default horizontal and vertical spacing between sibling elements. |
+| `--hds-spacing-3` | `24px` | Content section separation within the same component area. |
+| `--hds-spacing-4` | `32px` | Component separation at mobile and tablet breakpoints. |
+| `--hds-spacing-6` | `48px` | Component separation at desktop breakpoints. |
+| `--hds-spacing-8` | `64px` | Section-level vertical padding for major layout blocks (.usa-section). |
+| `--hds-spacing-9` | `72px` | Component separation at widescreen and TV breakpoints. |
+| `--hds-spacing-15` | `120px` | Layout section division at desktop-lg and below. |
+| `--hds-spacing-30` | `240px` | Layout section division at TV breakpoint. |
+| `--hds-spacing-0-5` | `4px` | Component-internal step for compact table cell padding and in-page nav sub-link gaps. Not for layout spacing. |
+| `--hds-spacing-1-5` | `12px` | The most common component-internal step, for table cell and button block padding. Also nav indentation and list marker gaps. Not for layout spacing. |
+| `--hds-spacing-2-5` | `20px` | Component-internal step for list items, button inline padding, and form label margins. Also blockquote attribution spacing. Not for layout spacing. |
 
 ## Spacing in practice
 
