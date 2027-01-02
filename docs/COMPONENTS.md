@@ -182,7 +182,7 @@ npm run update:api-snapshot   # regenerate public-api.snapshot.txt
 npx changeset
 ```
 
-`update:api-snapshot` reads the compiled `dist/css/*.min.css`, not SCSS source. Regenerating against a stale `dist/` produces a wrong snapshot that still passes `check:api-snapshot`, so build first.
+`update:api-snapshot` reads the compiled CSS and icon sprite in `dist/`, not the source files. Regenerating against a stale `dist/` produces a wrong snapshot that still passes `check:api-snapshot`, so build first.
 
 A new experimental component is a `minor` bump. For the full rules and the experimental carve-out, see the [semver rubric](../CONTRIBUTING.md#semver-rubric). Commit both the snapshot and the changeset. If you edited `tokens.json`, also run `npm run build:tokens` and commit the regenerated files.
 
