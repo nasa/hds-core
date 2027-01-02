@@ -63,7 +63,7 @@ Component and foundation pages follow a predictable naming convention: `{Name}.m
 | --- | --- |
 | `.storybook/main.js` | Stories glob (MDX + CSF), addons, remark-gfm, staticDirs, storySorts (sidebar order), disableSaveFromUI |
 | `.storybook/manager.js` | Theme settings for Storybook with HDS colors, typography |
-| `.storybook/manager-head.html` | Fixes for Storybook sidebar and main templates |
+| `.storybook/manager-head.html` | Sidebar logo styles and the `llms.txt` discovery link |
 | `.storybook/modes.js` | Chromatic palette modes for FocusTest stories (imported by story files, not preview.js) |
 | `.storybook/preview.js` | Palette toolbar, decorators, a11y test config, Chromatic global opt-out |
 | `.storybook/preview-head.html` | Favicon link (`stories/assets/favicon.svg`), CSS links to `hds.min.css` and `hds-uswds.min.css`, `uswds-init.min.js` script, docs-only CSS (`.hds-note__icon`) |
