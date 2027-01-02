@@ -61,11 +61,11 @@ Component and foundation pages follow a predictable naming convention: `{Name}.m
 
 | File | Purpose |
 | --- | --- |
-| `.storybook/main.js` | Stories glob (MDX + CSF), addons, remark-gfm, staticDirs, disableSaveFromUI |
+| `.storybook/main.js` | Stories glob (MDX + CSF), addons, remark-gfm, staticDirs, storySorts (sidebar order), disableSaveFromUI |
 | `.storybook/manager.js` | Theme settings for Storybook with HDS colors, typography |
 | `.storybook/manager-head.html` | Fixes for Storybook sidebar and main templates |
 | `.storybook/modes.js` | Chromatic palette modes for FocusTest stories (imported by story files, not preview.js) |
-| `.storybook/preview.js` | Palette toolbar, decorators, storySort, a11y test config, code panel, Chromatic global opt-out |
+| `.storybook/preview.js` | Palette toolbar, decorators, a11y test config, Chromatic global opt-out |
 | `.storybook/preview-head.html` | CSS links to `hds.min.css` and `hds-uswds.min.css`, `uswds-init.min.js` script, docs-only CSS (`.hds-note__icon`) |
 | `.storybook/utils/in-page-nav-init.js` | Re-initializes USWDS in-page navigation per story render. Required because `DOMContentLoaded` has already fired when stories mount — USWDS JS does not auto-initialize dynamically rendered components. |
 | `.config/chromatic.config.json` | Chromatic project link and upload settings (`onlyChanged: false` keeps TurboSnap off; see ARCHITECTURE.md) |
@@ -539,7 +539,7 @@ export const FocusButton = {
 
 **Import path:** `paletteModes` is imported from `.storybook/modes.js` in each story file that uses it. Never apply it globally from `preview.js`, which would put six modes on every snapshot.
 
-**Storybook API:** Use the Storybook 10 play function context — `canvas` and `userEvent` come from the context, not imported separately. Import `expect` from `storybook/test`.
+**Storybook API:** Use the Storybook 11 play function context — `canvas` and `userEvent` come from the context, not imported separately. Import `expect` from `storybook/test`.
 
 ### How many FocusTest stories per component
 

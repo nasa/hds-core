@@ -3,8 +3,8 @@
 // @nasa-hds/core
 // ============================================================
 // Configures the story rendering environment: palette toolbar,
-// viewport presets, accessibility testing, story sort order,
-// docs settings, and decorators.
+// viewport presets, accessibility testing, docs settings, and
+// decorators. Story sort order lives in main.js.
 // ============================================================
 
 import initInPageNav from './utils/in-page-nav-init';
@@ -30,26 +30,9 @@ const preview = {
     },
     docs: {
       container: DocsContainer,
-      codePanel: true,
       toc: {
         headingSelector: 'h2, h3',
         title: 'On this page',
-      },
-    },
-    options: {
-      storySort: {
-        includeNames: true,
-        order: [
-          'Overview',
-          ['Introduction', 'Design Standards', 'Getting Started', 'Installation', 'Design Tokens', 'Roadmap'],
-          'Foundations',
-          'Components',
-          ['*', ['Guidance', '*']],
-          'Guides',
-          ['Existing USWDS Site', 'React', 'No-Build Environments', 'Sass Configuration'],
-          'About',
-          ['Credits', 'Section 508 Conformance', 'Changelog', 'Contributing'],
-        ],
       },
     },
     viewport: {
@@ -89,10 +72,12 @@ const preview = {
       },
     },
   },
+  initialGlobals: {
+    palette: 'none',
+  },
   globalTypes: {
     palette: {
       description: 'HDS Palette',
-      defaultValue: 'none',
       toolbar: {
         title: 'Palette',
         icon: 'paintbrush',
