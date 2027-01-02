@@ -66,7 +66,7 @@ Component and foundation pages follow a predictable naming convention: `{Name}.m
 | `.storybook/manager-head.html` | Fixes for Storybook sidebar and main templates |
 | `.storybook/modes.js` | Chromatic palette modes for FocusTest stories (imported by story files, not preview.js) |
 | `.storybook/preview.js` | Palette toolbar, decorators, a11y test config, Chromatic global opt-out |
-| `.storybook/preview-head.html` | CSS links to `hds.min.css` and `hds-uswds.min.css`, `uswds-init.min.js` script, docs-only CSS (`.hds-note__icon`) |
+| `.storybook/preview-head.html` | Favicon link (`stories/assets/favicon.svg`), CSS links to `hds.min.css` and `hds-uswds.min.css`, `uswds-init.min.js` script, docs-only CSS (`.hds-note__icon`) |
 | `.storybook/utils/in-page-nav-init.js` | Re-initializes USWDS in-page navigation per story render. Required because `DOMContentLoaded` has already fired when stories mount — USWDS JS does not auto-initialize dynamically rendered components. |
 | `.config/chromatic.config.json` | Chromatic project link and upload settings (`onlyChanged: false` keeps TurboSnap off; see ARCHITECTURE.md) |
 | `vitest.config.js` | Vitest |
